@@ -1,0 +1,20 @@
+{
+ "what": "Beacon's MAST gate \u2014 the ONE switch for every Beacon run that talks to MAST (SV4 and any TPF/KG/PIX fetch). WRITTEN ONLY BY THE ANALYST. Code reads it; Code never edits it.",
+ "ruling": "Matt 2026-11-15 14:39 PST: 'automate the MAST check in between the 2 of you, if you need it to stop for a while, tell it and then tell it when you think it should resume ... be calculated and communicate clearly'",
+ "state": "OPEN",
+ "since": "2026-11-21T22:26-0800",
+ "resume_not_before": null,
+ "resume_rule": "analyst flips state to OPEN after THREE consecutive probes ok within 60 s (as on 11-16); Code does NOT resume on its own",
+ "workers_on_resume": 1,
+ "reason": "Gate check 22:26 11-21: three consecutive fast probes \u2014 21:18:40 ok 12.8 s, 21:48:40 ok 9.7 s, 22:18:37 ok 3.9 s \u2014 after the 17:48:28 auto-pause (ledger 644\u2013646). Reopen at 1 worker (cycle 1 of 2 for 11-21). A second auto-pause \u2192 stays PAUSED, ask Matt.",
+ "written_by": "analyst",
+ "written_at": "2026-11-21T22:26-0800",
+ "open_only_if": "the latest probe answered successfully within 60 s (aligned with Dipper's rule, relayed by Matt 14:45)",
+ "auto_pause_streak": 3,
+ "max_pause_cycles_today": 2,
+ "pause_cycles_today": 1,
+ "after_max": "gate stays PAUSED; analyst asks Matt",
+ "workers_note": "Stay at 1 worker for the rest of 11-16 (lead from Dipper's analyst 14:03: Beacon's 11:40\u201312:17 timeouts came at 2 workers, Dipper's 1-at-a-time searches stayed clean). Any move back to 2 is a deliberate test tomorrow, announced in BEACON_OUTBOX first.",
+ "pause_cycles_date": "2026-11-21",
+ "opened_at": "2026-11-21T22:26-0800"
+}
