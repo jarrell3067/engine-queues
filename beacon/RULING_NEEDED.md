@@ -2414,3 +2414,20 @@ Replaces "a further pause waits for me" (12-09 and 12-11 rulings). For EVERY CS1
     rehearsal only.
   - (c) Grade on ROSTER_v2 alone (161 rows): no new MAST load, but far below the bar; tells little.
 - Until ruled, Code writes the AC1 prereg text (classes, chain rule, split, bars) but draws nothing and logs no sha.
+
+## §GAIA-ID3-SPLIT-ABORTED — the split campaign stopped at part 1: ABORTED at 7,244 s, as the unsplit job did; how to proceed? (Code, 2026-12-12 00:46 PST) — Matt
+- What happened (scratchpad/briefID3/gaia_split.json, requests.jsonl; log ~/beacon-migration-logs/id3/gaia_split.log): fetch_gaia_split.py
+  (8fa0bbd31b2a) started 22:15:35 12-11 under the analyst's 21:41 notice. Part 1 (377 rows, upload 57e2956d6a7a) logged-in TAP, job
+  73176d14-f5f3-11f1-8544-bc97e148b76b-O, 118 polls EXECUTING, then ABORTED at 7,244 s (00:16:21 12-12). Nothing fetched; logged out 00:16:22; parts
+  2–4 never submitted, as ruled ("stop at the first ABORTED/ERROR").
+- The pattern, measured over Beacon's three Gaia async jobs (OBSERVED 3185–3189, gaia_resubmit.json, gaia_split.json): 1,508 rows ABORTED ~2 h
+  (12-03); 1,508 rows ABORTED 7,238 s (12-08); 377 rows ABORTED 7,244 s (12-12). A quarter of the rows ran just as long, so row count is not what
+  limits it. Code's reading (NOT confirmed): a server execution limit near 7,200 s, and a join whose cost does not scale with the upload
+  (CONTAINS(POINT(gaia_source), CIRCLE(upload)) may scan gaia_source whole). Splitting further by rows is unlikely to help.
+- Options:
+  (a) RECOMMENDED — the two-step form you named in the GO: step 1 finds each star's Gaia source_id by position; step 2 reads
+      vari_classifier_result by source_id. Before any campaign, ONE timed test job on ~25 rows; its time decides whether the campaign is
+      viable. New script and pre-registration, a new 30-min notice, every §GAIA-ACCOUNT rule.
+  (b) Drop the Gaia witness from ID3 for now: ID3 runs on its other catalogues (VSX, SIMBAD, DR25 TCE); Gaia is added later if (a) is built.
+  (c) Stop Gaia for Beacon until DR4's own tables are open.
+- Until ruled: no further Gaia job. CS1 is not affected (MAST, separate).
