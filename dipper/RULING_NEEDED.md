@@ -1,0 +1,2062 @@
+# RULING NEEDED — remaining items for Matt (rewritten by Code after DJ-2, 2026-10-15)
+
+Matt's 08:55 rulings are applied (`scratchpad/briefDJ/REPORT_briefDJ2.md`):
+- the 6 SIMBAD maps were superseded then resolved eclipsing-binary;
+- KIC 9520700 was resolved;
+- 6 star-level rulings were carried.
+
+DK, CD-2 and DG-2 follow in the queue.
+
+What is still Matt's:
+
+1. **KIC 10925104 = Kepler-114.** SIMBAD types a confirmed multi-planet host EB*. Its activity verdict stands; it needs Matt's own look. Dossier: `scratchpad/briefDJ/dossiers/kic10925104.md`.
+2. **KIC 11499757's 3 truth-arm copies** (truth_v1/v2/v3_s1). These are star-level (EB), but truth dirs are never written: Matt's.
+3. **NEW from DJ-2 — 12 truth-arm copies now read "ruled on a different detection".**
+   - **Cause:** each `dipper resolve` writes a STAR-scoped decision whose basis is the resolved record, and 4 of the resolved stars also have truth_v1/v2/v3 copies: KIC 6443392 (s1), 9520700 (s1), 10613718 (s2), 9839081 (s2).
+   - **Nine of the twelve differ only in depth at the 4th significant figure.** `dossier.basis_matches`' 1e-4 relative tolerance flags them.
+   - **The 3 copies of KIC 9839081 differ by the 2× period alias** (2.559 vs 1.279 d).
+   - `basis_stale_rulings` therefore reads **35**: 29 − 6 carried + 12 new. Truth dirs were not written.
+   - **Question:** carry star-level rulings onto truth copies, or let the truth arm stay outside the drawer's stale-basis check?
+4. **The 6 signal-level and 14 not-a-verdict stale-basis records:** dossiers in `scratchpad/briefDJ/dossiers/d_*.md`, for Matt's re-read.
+5. **The 45 fold-only candidates' review sheet** (analyst, pending).
+
+6. **RULED 2026-10-15 14:33 PDT by Matt: option (A), run after CD-2/DG-2 — queued in NEXT_BRIEF.md (see BRIEF_DK.md's amended header). Kept for the record:** DK was HELD because the brief's premise about where `dipper propose` writes was false (ANALYST ERROR #187) (report: `scratchpad/briefDK/REPORT_briefDK.md`).
+   - **What the door does:** `propose.propose_one` writes ONE key, `res["proposal"]`, into each star's JSON under `results/<run>/<slug>.json`. It then runs `dipper status`, which rebuilds the ledger and dashboard, and records failures in `results/advance_log.json`. It never writes `submissions/pending_review/` (its own docstring says it never touches `submissions/`).
+   - **The brief expects the opposite:** "propose writes only under submissions/pending_review/ … snapshot diff of results/ and data/ … 0 changes expected". Running the door would write 148 records under `results/`, none of them named, against the night rule of named records via dry-run-then-apply.
+   - **The door selects 150, not ~199.** 148 at the propose rung, plus 2 (EPIC 211477825, EPIC 246464399) that already carry CURRENT proposals, which it skips; it never overwrites a current one. A proposal whose basis or prompt changed IS overwritten.
+   - **It never selects the 45 fold-only stars.** Their rung is "scorer escalation", not "verdict", and its material (`build_inputs` → `ledger.escalation_prompt`) does not carry `scorer_escalation.folded_battery`.
+   - **Probe:** one WRITE-FREE call through the door's own `build_inputs` + `_ask` (TIC 219196871). `claude-opus-5` answers: 24 s, 7,541 in / 1,459 out. `results/*/*.json` md5 was identical before and after.
+   - **Cost of the full run:** ~148 × 24 s ≈ 60 min, ≈ 1.1M input / 0.22M output tokens.
+   - **Options:**
+     - **(A)** run the door as built (`dipper propose --all`, serve stopped). Proposals land on the records and the dashboard cards; label-only, outcome and verdict untouched.
+     - **(B)** a write-free harness, the same calls as the probe, with drafts written to `scratchpad/briefDK/drafts/`. Nothing under `results/`, the dashboard shows nothing, and a later (A) would pay for all 148 again.
+     - **(C)** extend propose to the fold-only 45 with `folded_battery` in the material: a `dipper/` change, a separate brief.
+   - **Recommendation:** (A). It is the door's designed product (Matt 2026-09-03) and writes a label field only. Coverage should be byte-identical; verify it, and STOP if not.
+   - **Also the pre-flight:** `zsh -lc` does NOT load `~/.zshrc` (zsh reads it only for INTERACTIVE shells), so the amended pre-flight printed nothing. `zsh -ic 'echo ${ANTHROPIC_API_KEY:+set}'` prints `set`, and the probe used `zsh -ic`. Any re-issued DK should say `zsh -ic`.
+
+7. **NEW — DP (basis_matches' depth tolerance): measured, NOT applied** (report: `scratchpad/briefDP/REPORT_briefDP.md`).
+   - **The null** is 413 ruling–record pairs:
+     - same-peak pairs: median |Δdepth|/depth 0, 366 of 369 within 1e-2;
+     - different-detection pairs: median 0.25.
+   - **R1 (1e-3)** fails: KIC 9520700, at 1.32e-3, stays flagged.
+   - **R2 (1e-2)** silences exactly the 9 same-detection truth copies (KIC 6443392, 10613718, 9520700 ×3).
+   - **R3 (ignore depth when period+t0 match)** silences the 9 plus EPIC 211495551 / regen_v1_k2-orphan_k2_targets_v10, a human-resolved star whose only change is a 20.5% depth move.
+   - KIC 9839081's alias copies and KIC 11499757's copies stay flagged under every candidate.
+   - **Why not applied:** the brief's STOP rule fires because R2 and R3 differ beyond the 9.
+   - **Recommendation: R2.** Applying it is a one-constant change in `dossier.basis_matches`, with the measured cases as tests. dossier.py is not in the gate fingerprint.
+8. **NEW — DR:**
+   - **(a) ESO** answers **HTTP 400** (17:01, 17:23 PDT; DNS/TLS fine, first byte 1.3 s). The stage-5 ADQL may need re-forming; a retry won't clear it. The 15 stale stages stay UNTESTED.
+   - **(b) The not-a-verdict rule:** "basis-stale only on verdicts and dossier rulings" would drop 35 → 21. That includes the 10 F80 null-closes whose premise ("a single residual dip") the regen copies now contradict (3–45 dips).
+   - **Options:** exclude only the 3 supersede→open rows, or nothing. Table in `scratchpad/briefDR/REPORT_briefDR.md`.
+
+9. **NEW from DT (2026-10-26 20:45) — 7 of Matt's Sheet-1 R marks HELD, not applied.** Each would write a pdc-artifact verdict on the regen record while the star's OTHER run already holds a different FALSE POSITIVE mechanism. The group ruling ("every proposed close → R as proposed") did not show the other-run verdict. Table: `scratchpad/briefDT/REPORT_briefDT.md` § HELD.
+   - **EPIC 246494296: eccentric-EB discovery; its bundle holds VSX_SUBMISSION.md under FILING HOLD.** Resolve would regenerate that bundle from the regen record.
+   - **TIC 374029463: hand-verified off-target blend.**
+   - **EPIC 212088560: alias.** Matt affirmed that same alias decision on this record in Sheet 3.
+   - EPIC 245946528: roll-systematics.
+   - EPIC 212744376: instrumental (C6).
+   - KIC 8673190: activity.
+   - TIC 150282725: activity.
+   - **Recommendation:** for each, either (i) mark O and let the standing verdict speak, or (ii) resolve with the OTHER run's disposition so both records agree. Never pdc-artifact on EPIC 246494296. Commands are ready in `scratchpad/briefDT/plan.json` (field argv, with `--disposition` to substitute).
+10. **NEW from DT — 3 Sheet-3 "X reopen" verdict rows REFUSED by `dipper supersede`.** The named record carries no verdict; the verdict and the stale "resolved" decision belong to the star's other run.
+    - EPIC 245946528 (regen_v1_k2-orphan_k2_targets_v2, already candidate; its verdict is on k2_survey_v2)
+    - TIC 402104884 (regen_v1_tess-mdwarf_targets_v4, already candidate; verdict on survey_v4)
+    - KIC 7900695 (koi_fp_v1, null with no detection flag; verdict on regen_v1_koi-fp-rescue_koi_fp_targets_v1)
+    - **Question:** did "reopen" mean supersede the OTHER run's verdict? That is a verdict withdrawal on a record the sheet did not name. **Recommendation:** no write on KIC 7900695 (nothing is detected on the named record). For the two already-candidate stars, a `dipper restore` on the named run would retire the stale "resolved" decision without touching any verdict. Matt's call.
+11. **NEW from DT — basis_stale_rulings 35 → 83.**
+    - Every new decision is star-level, and its basis is the regen record. The 63 original-run records of those stars (k2_survey_vN, kepler_survey_vN, ...) now read "RULED ON A DIFFERENT DETECTION".
+    - No outcome moved. Their rows are null or fp-resolved and stay so.
+    - **Options:** (a) affirm each original-run record (63 `dipper affirm` calls, one note each); (b) a rule like ruling 5: a decision taken on a regen copy is not stale on the retired original it re-ran (a code change for a later brief); (c) leave it.
+    - **Recommendation: (b).** The originals were retired by the regen and are not what anyone decides on.
+12. **NEW from DT — 2 R marks now contradict SIMBAD identity** (identity_contradictions 1 → 3):
+    - **KIC 5041847** (koi_fp_v6): R activity; SIMBAD EB* ZTF J195538.67+400634.7, 13 refs.
+    - **KIC 8906045** (koi_fp_v6): R pdc-artifact; SIMBAD EB* ZTF J195307.73+450748.4, 19 refs.
+    - Matt's SIMBAD-wins precedent (DJ-2) would supersede and then resolve eclipsing-binary. That is not done here.
+    - **Also FYI:** TIC 100103201's resolve routed its bundle to submissions/, because it matches cTOI 100103201.01/.02, both **PC** on ExoFOP. Its FP verdict reads as a proposed retirement of community PCs. It is held by FILING HOLD; nothing was sent.
+13. **NEW from DV — part (4), the defer policy, HELD.** Report: `scratchpad/briefDV/REPORT_briefDV.md` §(4).
+    - **(4a) The guard has no catalogue to read.**
+      - The 13 F310 wrong closes carry no stage-3 block and no ranking cross-match: stage 3 only runs on escalation, and they were auto-closed.
+      - So a stored-data-only guard refuses **0 of 13**, and 0 board closes. Stored stage-3 rows carry periods only for KOI `cumulative`; pscomppars and toi rows have no period.
+      - Options:
+        - (i) vendor a dated catalogue snapshot (KOI cumulative + pscomppars + toi + k2pandc, e.g. DU's 2026-10-15 downloads) under data/, with a provenance sidecar, as the guard's source.
+        - (ii) allow the guard a live query (it then needs could-not-query = refuse-the-auto-close semantics).
+        - (iii) guard only where stage 3 exists. That is what the brief literally said, and it catches nothing today.
+      - **Recommendation: (i).** It is deterministic, offline, and refreshable on purpose.
+    - **(4b) "pending-matt" standing reopens 1,017 board rows (675 stars): open list 141 → 1,158.**
+      - By door: vet 678, workup 339. Largest single group: kepler-active vet, 382.
+      - It is ruled, but it would land on the board unattended, and before the guard it is paired with exists.
+      - **Recommendation:** apply (4b) after (4a)'s source is chosen. Consider a ladder rung that does not count toward the open total (an "auto-close pending Matt" list), so the board's candidate count keeps meaning "not yet adjudicated by anything".
+    - (4c) waits on (4a).
+    - Parts (1), (2), (3) and (5) ARE applied, and the gate fingerprint is unchanged (e7bd874b1edd PASSED).
+14. **NEW from DV — 6 suite baselines moved by DT's Matt-ruled writes + the v18 survey.** Re-pin after v18 finishes: test_bc_populations, test_f109_provenance (and its mutation control), test_orphan_trigger, test_public_disclosure, test_skymap. Each attribution is in REPORT_briefDV.md § Suite. Also: serve is stale on dossier/integrity/ledger; restart via launchctl after v18.
+
+
+---
+## ANALYST RECOMMENDATIONS on items 9-14 (2026-10-26 21:40 PDT — Matt rules; nothing here is released)
+
+- **9 (7 held resolves, my error #189):** WITHDRAW all 7 R marks; keep the standing verdicts. EPIC 246494296 stays the project's EB discovery; TIC 374029463 stays the hand-verified blend; EPIC 212088560 keeps the alias Matt affirmed; the other 4 keep their earlier FP verdicts (a second FP label on the same star adds nothing). The regen records of these 7 then carry no verdict of their own — the star-level verdict on the other run governs. Rule going forward (for DT-2 and any sheet): a proposed close on a multi-record star is checked against every standing verdict of that star BEFORE it reaches a sheet, and the sheet shows the other run's verdict in its own column.
+- **10 (3 supersedes refused):** re-issue each on the run that carries the verdict (EPIC 245946528 → k2_survey_v2; TIC 402104884 → survey_v4; KIC 7900695 → regen_v1_koi-fp-rescue_koi_fp_targets_v1). Same mark, right door.
+- **11 (63 cross-run stale rows) and the Kepler-114 +2/+5:** option (b), generalised: a STAR-level ruling (decisions.STAR_LEVEL_DISPOSITIONS, or an adjudication whose holding is about the star's identity) is not basis-checked against the star's other records at all — "same detection?" is the wrong question for "this star is an EB". SIGNAL-level rulings (pdc-artifact, alias, flare-artifact …) keep the check, per record. Dry-run over the corpus first; expected: basis-stale 68 → ~5 and adjudicated-different-detection 5 → 0. This is the one change that stops the drawer refilling after every star-level mark.
+- **12 (KIC 5041847, KIC 8906045 contradict SIMBAD EB*):** apply the DJ-2 precedent — supersede Matt's R, resolve eclipsing-binary, note citing the SIMBAD type and refs. Both were pdc-artifact/activity on Opus's read of one record; the catalogue's EB is star-level and wins under the 10-14 18:16 ruling.
+- **13 (defer policy held):** (4a) option (i) — vendor a dated catalogue snapshot under data/catalogues/ (KOI cumulative, pscomppars, toi, k2pandc from DU's 2026-10-15 downloads), provenance sidecar, refreshed by a named command; the guard reads it offline, "could not read" = refuse the auto-close. (4b) land the standing change WITH a ladder list that does not count toward the open total — "auto-close pending Matt (1,017)" is a review queue, not 1,017 candidates — and apply it only after (4a) exists. Then (4c).
+- **14 (6 suite pins):** re-pin after v18 finishes; one brief, with each new literal's derivation.
+- **Also:** TIC 100103201 — our FP verdict against two community PCs sits in submissions/ under FILING HOLD. Nothing to do tonight; it is the kind of thing the hold exists for.
+15. **NEW from DW (b) — the fold-rung routing guard, measured and NOT applied.** Report: `scratchpad/briefDW/REPORT_briefDW.md` §(b).
+    - The 3 short-period trains (KIC 7700871 2.59 d / 522 epochs, KIC 2581191 1.99 d / 671, KIC 7025526 1.07 d / 1,258) separate cleanly from the rung's other 42 (2–4 epochs).
+    - **But they have 0 detector events and no pixel triage.** The workup battery that the brief would route them to refuses them (workup.py:4805), so the re-route would print a dead command.
+    - **Corpus-wide, the same shape (fold-only, ≥ 5 covered epochs) is 60 records, 54 of them truth-arm copies of CONFIRMED planets.** These are planet-shaped signals.
+    - **Options:**
+      - (i) leave them on the fold rung, where DQ's propose-on-fold now gives them a draft.
+      - (ii) build a fold-train battery (a folded-depth / odd-even / secondary / pixel-stack chain that does not need detector events) and route ≥ 5-epoch fold-only candidates to it.
+      - (iii) route them to `dipper vet` with fold-epoch difference imaging. That is bump mode's `fold_epoch_times` path, which dip mode lacks.
+    - **Recommendation: (i) now, (ii) as a brief.**
+16. **NEW from DW (a) — the truth gate is STALE.** archcheck.py (fingerprinted) changed for the ESO fix, so the key went e7bd874b1edd → 99641aafb348. `dipper next` and survey/serve launches refuse until `dipper checkpoint --truth` passes. Run it after v18 finishes; 0 differences are expected, since stage 5 is not on the decision path.
+17. **NEW from DX — the TESS needs-data re-entry path does not exist.** 10 TESS needs-data candidates are left OPEN; nothing was applied to them.
+    - Today a set-aside TESS star is never re-surveyed. `cli._surveyed_ids` (cli.py:52) excludes every star with any coverage row in its mission, whatever its outcome, from `dipper next`'s selection.
+    - The 30-day TESS sidecar expiry (`data.TESS_SIDECAR_MAX_AGE_D`, data.py:822) only refreshes a product search when a star is next LOADED. Nothing loads a set-aside star.
+    - **Options (from the brief):**
+      - (i) a `--include-set-aside` reconsideration pass keyed on sidecar expiry or a new sector count.
+      - (ii) leave TESS needs-data OPEN.
+    - **Recommendation: (ii) until (i) is built.** A set-aside with no way back reads as closed.
+18. **NEW from DX — 3 needs-data stars HELD out of the Kepler/K2 set-aside** (52 applied):
+    - **EPIC 246343004 / k2_survey_v9:** Matt's Sheet-3 X mark REOPENED this star tonight (DT). Its old record's needs-data proposal would set it aside again within hours.
+    - **KIC 7109675 / regen_v1_kepler-ttv_kepler_ttv_targets_v2** and **KIC 7434875 / regen_v1_kepler-ttv_kepler_ttv_targets_v3:** TRUTH-ARM planet-stratum members (truth_targets_v2_s0 / _s3; catalogued P 33.60 d / 9.44 d). The brief requires none of the population to be a truth member. A star-level set-aside would also attach to their truth_v1-3 copies.
+
+19. **NEW from DZ (C3) — KIC 5041847: "SIMBAD wins" rests on a NEIGHBOUR's type.**
+    - SIMBAD's on-target object is KOI-4085 (0.03″, types *, NIR; 6 refs): **no binary type**.
+    - The EB* is ZTF J195538.67+400634.7 at **6.34″**. That is past `archcheck.TARGET_MATCH_ARCSEC` (2″), so it is a neighbour about 1.6 Kepler pixels away. This is the KIC 6836871 / KIC 7293937 neighbour-artifact shape.
+    - KIC 8906045 IS on-target (KOI-3789 EB*, 0.04″) and was applied.
+    - **Options:**
+      - (i) resolve `blend`: the neighbour EB is the likely source of our signal.
+      - (ii) leave the activity verdict and adjudicate "neighbour artifact, verdict stands".
+      - (iii) resolve eclipsing-binary as ruled anyway.
+    - **Recommendation: (ii)** unless pixel triage puts the loss on the neighbour, in which case (i).
+20. **NEW from DZ (C4) — KIC 7109675 / KIC 7434875** (truth-set planet hosts open as candidates). Measured:
+    - Their regen kepler-ttv records detect RESIDUAL signals at **608.20 d** and **209.72 d**. The catalogued planets (K00872.01/.02: 33.60 / 6.77 d; K00884.01-.03: 9.44 / 20.48 / 3.34 d) are masked by design in kepler-ttv, and no 1:1 match exists.
+    - The one door that closes "this is a catalogued object" is `ledger._outcome`'s known-recovered via `is_recovery` (needs a period match). It correctly says False for both.
+    - So these are genuine residual candidates: possible additional bodies, the campaign's purpose. They are not the known planets.
+    - **Options:**
+      - (i) keep OPEN as TTV-residual candidates. Both proposals are needs-data.
+      - (ii) set aside under DX's "mission complete" rule like the 52. The star-level set-aside also attaches to their truth copies, which are now exempt from the drawer.
+    - **Recommendation: (i).** A residual on a confirmed multi is what kepler-ttv exists to find.
+21. **NEW from DZ (G1) — KIC 9108455's TARS files are NOT corrupt.**
+    - All six `hlsp_tars_tess_ffi_s00{14,15,41,54,55,74}-0000000273583475` files open cleanly in astropy (PRIMARY + LIGHTCURVE, TIME/FLUX, sizes exact multiples of 2880).
+    - Lightkurve cannot read the TARS HLSP format and prints its generic "may be corrupt" message. Deleting and re-downloading would reproduce the same failure, so **nothing was deleted**.
+    - The fix is in archcheck stage 4 (skip, or read via astropy, products lightkurve does not support). archcheck.py is FINGERPRINTED, so this is a later brief that ends with a gate run. Stage 4 stays STALE on this one record.
+22. **NEW from DZ — FYI, two consequences of the rulings, stated so they are not discovered later:**
+    - (a) **EPIC 245946528:** RN 9 withdrew Matt's R mark because "the standing verdict governs", and RN 10 then superseded that very verdict (roll-systematics on k2_survey_v2). Both were applied. The star now has NO verdict; it is open on its regen copy, and its original row is retired by ruling 2.
+    - (b) **KIC 7678434**, the case the "ruled on a different detection" state was built from (an orphan-vs-family adjudication), is now silent on its 17-dip re-run under RN 11. That adjudication upholds a star-level activity verdict on an identity question.
+      - In the live store a second adjudication already covers that record, so nothing visible moved.
+      - The frozen test (test_basis_match (d)) asserts both the ruled silence and, with the exemption off, the original numbers.
+23. **NEW from EA (F3) — does a PENDING auto-close count as adjudicated in the KOI-rescue record?**
+    - Today `koirescue.compare` scores `auto-closed-pending` exactly as fp-resolved, so `results/koi_rescue.csv` is byte-identical before and after EA (measured).
+    - The defer policy says these closes are "not final". Strictly, then, they should be UNSCOREABLE: neither agreement nor dispute, and the agreement-rate denominator would shrink.
+    - **Options:**
+      - (i) keep as-is: an FP verdict is an FP verdict until Matt says otherwise.
+      - (ii) a new unscoreable comparison state, `auto-closed-pending`.
+    - **Recommendation: (ii) once Matt's review sheet exists (EB).** Until then (i), so the record does not churn twice.
+24. **NEW from EA (F1) — the catalogue snapshot is in a gitignored directory.**
+    - `data/` is gitignored (`.gitignore:8`), so `data/catalogues/` (4 files + PROVENANCE.json, **1.40 MB**) will NOT be committed as things stand.
+    - **Recommendation:** add `!data/catalogues/` (and its contents) to `.gitignore`. 1.4 MB is small, and a vendored source that is not versioned cannot be reproduced. Not done here, since it changes what Matt commits.
+25. **NEW from EA (F2) — the "F80 ladder rule-pass close" door does not exist in code.**
+    - `decisions.close_null` has no caller in `dipper/`: the F80 closes were applied by a scratchpad script (2026-08-14).
+    - The guard therefore sits in front of the TWO auto-close doors that exist: the `pixelvet.vet` verdict write (all three of its verdict paths) and workup's auto-dispose.
+    - A future rule-pass door must call `decisions.catalogue_planet_at_period` first. That is stated in its docstring's spirit; no code exists to attach it to.
+26. **NEW from EA (E4) — FYI.** Setting TIC 402104884 aside (star-level) also moved its ORIGINAL survey_v4 row superseded-by-regen → set-aside. The decision applies before the regen retirement.
+    - Harmless: the row is not open either way.
+    - The re-entry pass now examines each star ONCE, on its regen record. Measured: 10 examined, not 11.
+
+
+## ANALYST RECOMMENDATIONS, clean-up wakeup A (2026-10-27 18:45 PDT)
+- **EC's k (F325):** (i) reopen the 66 DISAGREE rows as candidates — the decider admits what the door closed; that conflict is the human rung by definition; (ii) close-by-concurrence only where C4 AGREES and C1 has no hit (398 rows), standing concurrence(2) labelled "decider + catalogue"; (iii) the 558 C4-could-not-run stay pending until C5 exists for them (a DK-3: ~558 Opus calls, ~3.7 h) and C2 learns non-binary types; (iv) C1 alone never counts. Caveat on the record: C4 and the door saw the same detection — this is decider-vs-door, not two independent eyes; the null (0 of 20 planets closed at any k) is what earns it standing.
+- **RN 19:** (ii) adjudicate "neighbour EB*, verdict stands" unless pixel triage puts the loss on the 6.3″ neighbour → blend.
+- **RN 20:** (i) keep open as residual-on-known-host candidates; ED labels them planet-candidate / residual-on-known-host / engine.
+- **RN 23:** (i) a pending auto-close does NOT count as adjudicated until confirmed or closed by concurrence.
+- **RN 24:** add `!data/catalogues/` (and `!data/catalogues/**`) to .gitignore; 1.4 MB versioned beats an unreproducible guard.
+- **RN 25:** note only; any future rule-pass door calls the guard.
+
+27. **NEW from ED — TIC 231279823's true standing is FILED, and the hold forbids recording it.**
+    - The brief did not name it, so it was NOT backfilled. Its bundle carries `submissions/tic231279823/FILED`: the one star this project has ever filed.
+    - `record_finding` refuses standing `filed` while `decisions.FILING_HOLD` is active, so the drawer cannot show it truthfully.
+    - **Options:**
+      - (i) a FILED marker on the bundle permits standing `filed`, because it records a past event rather than a new filing. The hold doc already calls FILED "the legitimate exception".
+      - (ii) record it `filed-held` with a note. This misstates the outside world.
+      - (iii) leave it out.
+    - **Recommendation: (i).**
+28. **NEW from ED — TIC 308794367: no finding written.**
+    - ExoFOP already disposes cTOI 308794367.01 as FP, and our blended-EB verdict agrees with that disposition.
+    - The record does not carry ExoFOP's stated mechanism, so "new information vs ExoFOP's FP" cannot be told.
+    - **Options:**
+      - (i) blended-eb / known / ruled (ExoFOP FP agrees).
+      - (ii) contradicts-catalogue, if ExoFOP's comment names another mechanism.
+      - (iii) none.
+    - **Recommendation: (i)** after reading ExoFOP's comment.
+29. **NEW from ED — EPIC 246494296 is written eclipsing-binary / new / filed-held as the brief ruled, but the novelty rests on SIMBAD alone.**
+    - Its record ran archive stages 1-2 only. VSX (stage 3) never ran.
+    - `novelty_detail.not_checked` says so, and the VSX draft's checklist re-verifies absence on the day.
+    - The door-(b) rule built here would REFUSE "new" on that evidence (P2).
+    - **Recommendation:** run `dipper archcheck "EPIC 246494296" --stages 3` (network) before the hold lifts. The finding's novelty stands or changes on that answer.
+30. **NEW from EE (4) — five EB-arm truth rows are CONFIRMED planet hosts at the EB's own listed period.**
+    - Measured over the 40 EB-arm rows of truth_targets_v2_all.csv (mtime 2026-09-21) against data/catalogues/cumulative_2026-10-15.csv.
+    - The EB catalogue (Kirk+2016, J/AJ/151/68; scratchpad/truthsurvey/kepler_eb_kirk2016.tsv) absorbed these planets. Each row's `_truth_period_d` is 1:1 with a CONFIRMED KOI:
+
+      | KIC | EB period | CONFIRMED KOI at 1:1 |
+      |---|---|---|
+      | KIC 5880320 | 12.1096 d | K01060.01 |
+      | KIC 6041734 | 24.3400 d | K02167.01 |
+      | KIC 10925104 (Kepler-114) | 8.0413 d | K00156.01 = planet c |
+      | KIC 5965819 | 8.2401 d | K03319.02 |
+      | KIC 9758089 | 92.7291 d | K01871.01 |
+
+    - Also KIC 6678383: EB 103.51 d = 2:1 of K00111.03 (51.76 d). That is an alias, listed rather than counted.
+    - The gate scores these rows as EBs, so a planet recovery on them is invisible to the planet arm and to DU's scorecard.
+    - **The truth table was NOT edited** (frozen; the gate's roster).
+    - **Options:**
+      - (i) re-arm them as planet hosts in a truth_v4 roster (a re-baseline of the gate).
+      - (ii) keep the arm and add a "planet-host" flag the scorer reads.
+    - **Recommendation: (ii) now, (i) at the next re-arm.** (ii) changes no gate decision and stops the five reading as EB misses or EB hits.
+31. **NEW from EF (4) — truth labels vs the catalogue snapshot (list only; the roster did not move).** Table: scratchpad/briefEF/truth_labels.csv.
+    - Measured over the 113 rows of truth_targets_v2_all.csv (mtime 2026-09-21) against data/catalogues/cumulative_2026-10-15.csv: 79 rows disagree in at least one way.
+    - **EB arm, is a planet host (1:1 at the EB period): 5 rows.**
+      - KIC 5880320 (K01060.01)
+      - KIC 6041734 (K02167.01)
+      - KIC 10925104 / Kepler-114 (K00156.01 = c)
+      - KIC 5965819 (K03319.02)
+      - KIC 9758089 (K01871.01)
+      - The same five as RN 30.
+    - **EB arm, planet at an alias of the EB period: 1 row.** KIC 6678383 (EB 103.51 d = 2× K00111.03).
+    - **Planet arm, period unmatched: 0.** Every planet-arm period is a catalogued CONFIRMED planet at 1:1.
+    - **More planets known: all 73 planet-arm rows.** The roster lists one period; the catalogue lists 2 (41 rows), 3 (20), 4 (7), 5 (4) or 7 (1).
+      - Per EE (1), the blind truth runs re-find 152 of those 214 planets. The gate's `planet_recovered` field scores only the ONE listed period.
+    - **Options:**
+      - (a) a truth_v4 roster re-armed: a re-baseline, i.e. a new gate baseline run.
+      - (b) keep v2/v3 frozen and add a `planet_host` flag (plus the full catalogue planet list) that the scorer reads.
+    - Recommendation withheld to the analyst, per the brief.
+
+## ANALYST RECOMMENDATIONS, clean-up wakeup B (2026-10-27 20:50 PDT)
+- **RN 27 (TIC 231279823 is FILED):** (i) — a FILED marker on the bundle permits standing "filed"; it records history, not a new filing.
+- **RN 28 (TIC 308794367):** (i) blended-eb / known / ruled, after reading ExoFOP's comment (one lookup, daytime).
+- **RN 29 (EPIC 246494296 "new" rests on SIMBAD alone):** run `dipper archcheck --stages 3` on it (network) before any VSX filing; novelty stands or moves on that answer.
+- **RN 30 (five EB-arm truth rows are planet hosts):** truth_v4 re-arm as planet hosts = a re-baseline brief, after EF's full truth-label table (RN 31) so it is done once.
+- **EE's second residual pass (12 known planets recoverable; 4 unpriced long-period tops):** price it on the signal-free arm FIRST (brief EG: false-alarm rate of a second masked pass at the row floors), then rule whether it ships. Not before.
+
+
+## 32 — three committed archive bundles regenerated with less information (F329), 2026-10-28
+KIC 7220322 lost its VSX/KOI-3775.01 evidence note; KIC 7456521 depth 4.06% → 8.67%; EPIC 211495551 depth 0.735% → 0.886%. Not committed. Options: (a) restore HEAD versions (`git restore archive/false_positives/{kic7220322,kic7456521,epic211495551}`) and brief a fix so resolve never rebuilds a bundle that already exists in git — it writes a NEW dated bundle beside it; (b) accept the regenerated versions.
+Analyst recommendation: (a). The HEAD versions were hand-reviewed and carry catalogue context the regen dropped; a bundle is a record, and records don't get overwritten (monotonicity).
+
+RULED 2026-10-28 08:55 — Matt: (a). HEAD versions restored (verified: git diff -- archive empty; KIC 7220322 note carries KOI-3775.01 again). Fix brief (resolve writes a new dated bundle beside an existing one, never over it) owed — not yet written.
+
+## RULINGS 2026-10-28 09:05-09:15 PDT — Matt (via analyst AskUserQuestion; all "(Recommended)")
+- **EC's k:** split three ways. (i) REOPEN the 66 C4-DISAGREE rows as candidates (decider admits what the door closed). (ii) CLOSE the 398 C4-AGREE / C1-no-hit rows at standing concurrence(2), labelled "decider + catalogue agree" — caveat on the record: C4 and the door saw the same detection; the 0/20 known-planet null is what earns it standing. (iii) The 558 C4-could-not-run stay pending until C5 exists for them. (iv) C1 alone never counts.
+- **RN 19 KIC 5041847:** activity verdict STANDS; adjudicate "neighbour EB* ZTF J195538.67+400634.7 at 6.34″, verdict stands". Switch to blend only if pixel triage puts the loss on the neighbour.
+- **RN 20 KIC 7109675 / 7434875:** keep OPEN as planet-candidate / residual-on-known-host / engine.
+- **RN 23:** a pending auto-close is UNSCOREABLE in the KOI-rescue record (new comparison state auto-closed-pending) until confirmed or closed by concurrence.
+- **RN 24:** DONE by Matt in c4d291dd (.gitignore `data/*` + `!data/catalogues/`).
+- **RN 27 TIC 231279823:** standing `filed` permitted by the FILED marker (records a past event, not a new filing).
+- **RN 28 TIC 308794367:** blended-eb / known / ruled now; if ExoFOP's observing note names another mechanism → contradicts-catalogue.
+- **RN 29 EPIC 246494296:** run `dipper archcheck "EPIC 246494296" --stages 3` (network, read-only, submits nothing); novelty stands or moves on the answer.
+- **RN 30/31:** add a `planet_host` flag + full catalogue planet list the scorer reads (no gate decision changes); truth_v4 re-arm deferred to the next planned re-baseline.
+- **EG:** MEASURE FIRST — second masked residual pass on the 79 signal-free stars only; report false alarms vs row floors; Matt rules after. Engine unchanged.
+- **Order after EH:** EG → UX (findings drawer, display only) → v19 batch.
+- **RN 25, 26, 22:** notes only; nothing to rule.
+- **ExoFOP (09:09):** Matt asked about API access; analyst: public read endpoints need no account; never give the engine an ExoFOP login (FILING HOLD).
+- **RN 28 confirmed 09:15:** Matt read ExoFOP's target page — disposition FP, no other mechanism stated. Stays blended-eb / known / ruled (agrees with ExoFOP; not contradicts-catalogue). Context line: "ExoFOP: FP (read by Matt 2026-10-28)".
+
+## 33 — EI item 2 STOPPED: the ExoFOP bulk tables exceed the brief's 5 MB line (Code, 2026-10-28 12:51 PDT)
+Brief EI (2): "report the added size; if > 5 MB, STOP and ask (RULING_NEEDED) before writing." **Nothing has been written to data/catalogues/.** Measured with HEAD and a download into a session scratch dir at 12:50 PDT; ExoFOP's own Last-Modified is 2026-10-28 19:04 UTC:
+
+| file | rows | full size | gzip -9 | column subset (below) |
+|---|---|---|---|---|
+| https://exofop.ipac.caltech.edu/tess/json/tois.csv | 8,151 | 3,659,803 B | 1,394,863 B | 1,194,433 B |
+| https://exofop.ipac.caltech.edu/tess/json/ctois.csv | 5,139 | 1,740,891 B | 553,676 B | 789,265 B |
+| **total** | | **5.40 MB** | **1.95 MB** | **1.98 MB** |
+
+For scale: data/catalogues/ today is 1.4 MB, and its four NASA files are already COLUMN SUBSETS (toi_2026-10-15.csv is 284 KB).
+
+The column subset measured:
+- TOI: TIC ID, TOI, Previous CTOI, TESS Disposition, TFOPWG Disposition, Epoch (BJD), Period (days), Duration (hours), Depth (ppm), Comments, Date TOI Alerted/Updated (UTC), Date Modified.
+- CTOI: TIC ID, CTOI, Promoted to TOI, User Disposition, TFOPWG Disposition, Transit Epoch (BJD), Period (days), Duration (hrs), Depth ppm, Notes, CTOI Lastmod, CTOI Created, User, Group.
+- Every value would be copied byte-for-byte; only columns are dropped.
+
+Options:
+- (a) **column subset, uncompressed** (1.98 MB, the NASA-snapshot precedent); PROVENANCE records the source URL, the FULL file's sha256 and its column list, plus the subset's sha256.
+- (b) the full files gzip'd (1.95 MB; byte-exact; sha256 of the uncompressed bytes recorded).
+- (c) the full files uncompressed (5.40 MB, over the line).
+
+**Rec (a):** it is the precedent the NASA tables already follow, it is diffable in git, and it keeps every field EI (4) reads (disposition, comment/notes, ids, ephemeris, dates).
+
+EI items 3-10 wait on this ruling; item 1 (endpoints) is done.
+
+- **RN 28 flag (from the scratch download, 12:50 PDT):** TIC 308794367 has no TOI row. Its one ExoFOP entry is CTOI 308794367.01: `User Disposition: FP`, `TFOPWG Disposition:` blank, Notes empty, P 1.95 d, lastmod 2026-03-06.
+  - So the "FP" Matt read is the SUBMITTER's disposition, not TFOPWG's.
+  - The context line "ExoFOP: FP" is accurate. If it should name its source, it would read "ExoFOP CTOI user disposition: FP".
+  - Rec: name the column, for every CTOI-sourced disposition in EI (4).
+
+## 34 — EJ: the board has no `<meta name="viewport">`, so no phone ever sees its narrow layout (Code, 2026-10-28 13:25 PDT)
+Measured with Chrome's mobile emulation, the DevTools `mobile: true` flag at 390×844, on http://127.0.0.1:8787/findings:
+- The page lays out at **980 CSS px**, and the ≤700 px and ≤900 px rules never apply.
+- `results/status.html`'s `<head>` carries a charset meta but no viewport meta, so a real phone renders the desktop layout zoomed out.
+
+EJ's phone-width design is built and verified at a true 390 px and 375 px viewport (no horizontal scroll: scrollWidth = 390 and 375). But it only reaches a phone once that tag exists.
+
+**Not added by EJ.** Adding it changes EVERY drawer's phone rendering, not the Findings drawer's alone. The before shot at 390 px already shows the Stars drawer's header strip cut off.
+
+**Rec:** add `<meta name="viewport" content="width=device-width, initial-scale=1">` as the first item of the phone-dashboard brief, with a 375 px pass over all seven drawers in the same brief.
+- **RULED 2026-10-28 13:18 — Matt, RN 33: (a)** column subset, uncompressed (~1.98 MB), values byte-for-byte; PROVENANCE records source URL, FULL file sha256 + full column list, and the subset sha256. EI resumes at item 2.
+- **RULED 2026-10-28 13:18 — Matt, RN 28 follow-up:** name the column. Every ExoFOP-sourced disposition in context states its column ("ExoFOP CTOI user disposition: FP", "ExoFOP TFOPWG disposition: …"). TIC 308794367's context reads "ExoFOP CTOI 308794367.01 user disposition: FP (TFOPWG blank, no notes)". Our blended-eb / known / ruled finding is unchanged.
+
+## 35 — EI (5)/(6): ExoFOP disagreements and the RN 28 notes (Code, 2026-10-28 14:15 PDT) — LIST ONLY, nothing changed
+Measured over the 6,070 board records (coverage.csv md5 c3418aba6f95bf0064072103707585b9, unchanged by the write), against the ExoFOP snapshot of 2026-10-28 (exofop_toi/ctoi_2026-10-28.csv; notes in exofop_obsnotes_2026-10-28/).
+- 770 records are TIC-keyed; 12 have an ExoFOP row. All 12 are CTOIs in tess-mdwarf; no board TIC has a TOI row.
+
+**Disagreements (ours vs ExoFOP's disposition, column named): 4 rows on 2 stars.**
+
+| star | run | ours | ExoFOP |
+|---|---|---|---|
+| TIC 231279823 | survey | fp-resolved (blended background EB) | CTOI 231279823.01 user disposition: PC (TFOPWG blank) |
+| TIC 231279823 | regen_v1_tess-mdwarf_targets | auto-closed-pending (off-target signal) | same |
+| TIC 100103201 | regen_v1_tess-mdwarf_targets_v4 | fp-resolved (PDC cotrending artifact) | CTOI 100103201.01 user disposition: PC (TFOPWG blank) |
+| TIC 100103201 | regen_v1_tess-mdwarf_targets_v4 | fp-resolved | CTOI 100103201.02 user disposition: PC (TFOPWG blank) |
+
+- **Both stars are already recorded as disagreements, so neither is new.**
+  - TIC 231279823 is our FILED retirement proposal. Its 3 ExoFOP observing notes are Matt's own filings (user "jarrell", 2026-07-27 / 07-28 / 08-04). The PC is the original submitter's 2019 disposition.
+  - TIC 100103201 already carries the finding instrumental / contradicts-catalogue / filed-held. EI (7) added the two ExoFOP lines to its context (one history line).
+- **Not counted as disagreements, but listed: 5 board rows read `null` (searched, nothing found) on a star with a PC CTOI.** TIC 100103200 (survey_v3, regen v3), TIC 100103201 (survey_v4), TIC 206660104 (survey_v5; its regen v5 row is set-aside), TIC 333136751 (survey_v7, regen v7). These say we did not re-detect a community candidate; they are not opposed dispositions.
+  - The one ExoFOP note on TIC 100103201 (2021, user "spencer") says it and TIC 100103200 are a wide binary close enough to contaminate each other, with the PCs seen in Cycle 1 only.
+
+**RN 28 (TIC 308794367) — the snapshot confirms Matt's FP, and an observing note names a DIFFERENT mechanism.**
+- Snapshot: no TOI row. `ExoFOP CTOI 308794367.01 user disposition: FP (TFOPWG blank, no notes)` — "no notes" is the CTOI table's Notes column.
+- ExoFOP holds 2 observing notes (data/catalogues/exofop_obsnotes_2026-10-28/308794367.json), both by user "ghall":
+  - 2026-03-06: "FP/NEB — Nearby Eclipsing Binary", signal source Gaia DR3 5340857051680287104, about 55″ from the target.
+  - 2026-06-12: an epoch correction, FP disposition unchanged, with the SPOC difference-image centroid 48″ S on that Gaia source.
+- NEB is the registry's **nearby-eb** (sg1 NEB), not our **blended-eb** (sg1 BEB). The 09:05 ruling said: "if ExoFOP's observing note names another mechanism → contradicts-catalogue". This note does.
+- Nothing was changed. Options:
+  - (a) re-file our finding as nearby-eb / known (we would then agree with ExoFOP);
+  - (b) keep blended-eb and mark it contradicts-catalogue, per the ruling's literal text;
+  - (c) keep it as is, with the note in context only.
+- **Rec (a), after one look at our own pixel triage.** A 48-55″ centroid offset onto a separate Gaia EB is a nearby EB in the registry's own definition. Our "blended-eb" was set before this note was read.
+- **RULED 2026-10-28 ~13:50 — Matt, EG:** ship the second masked residual pass for the QUIET band only, all four controls + empty-data guard; mid/active unchanged until their null is measured → brief EK (flag default OFF; turning it on + gate re-baseline is a later ruling on EK's by-name dry run).
+- **RULED 2026-10-28 ~13:50 — Matt, RN 34:** viewport meta tag = FIRST item of the phone-dashboard brief, with a 375 px pass over all seven drawers. Not before.
+- **RULED 2026-10-28 ~14:45 — Matt, RN 35:** (a) re-file TIC 308794367 as nearby-eb / known / ruled (agrees with ExoFOP observer note + SPOC centroid); old label blended-eb kept in history → brief EL part 1. TIC 231279823 / TIC 100103201 disagreements: already recorded, no action. Also ruled: MEASURE how often TESS pixel triage's "incoherent offset → on-target" hides a real neighbour → brief EL part 2 (measure only).
+
+## 36 — EL (2): TIC 308794367's STAR VERDICT — no nearby-EB disposition exists; STOPPED as the brief says (Code, 2026-10-28 15:05 PDT)
+- **The finding is re-filed** (EL 1): `findings/tic308794367__nearby-eb__known__2026-10-28.json`, nature nearby-eb, novelty known, standing ruled; external sg1 NEB, tfopwg FP. Its history line names RN 35 and the previous label blended-eb.
+- **The verdict is untouched.** `results/regen_v1_tess-mdwarf_targets_v8/tic308794367.json` still reads FALSE POSITIVE, disposition `blend`, "blended eclipsing binary (manual review)", by `dipper resolve`, 2026-10-26.
+- **`decisions.DISPOSITIONS` has no nearby-EB key.** Its keys are activity, blend, eclipsing-binary, saturation, pdc-artifact, roll-systematics, data-artifact, flare-artifact, stellar-flare, instrumental, alias. The brief says not to invent one. Worth knowing: `blend`'s own definition already describes this case — "The eclipse belongs to a resolved neighbour, diluted into the target aperture — settled by difference imaging or Gaia dilution arithmetic."
+- **`decisions.supersede_verdict` (:1808) exists but cannot carry the change.**
+  - It calls `withdraw_verdict`, which POPS `verdict` into `prior_verdict` with the reason.
+  - It appends a `supersede` entry to `decision.history`.
+  - It returns the star to the OPEN candidate list (`_outcome` falls through to `candidate`).
+  - It refuses a star with a FILED bundle. `submissions/tic308794367` has no FILED marker, so it would run.
+  - Re-resolving afterwards could only write `blend` again, so a supersede would only re-open the star.
+- **Not run.** Options:
+  - (a) keep the verdict as `blend`, since its definition covers a resolved neighbour, and let the FINDING carry the NEB/BEB distinction (sg1 NEB);
+  - (b) add a `nearby-eb` disposition to `decisions.DISPOSITIONS` (a vocabulary ruling; decisions.py is fingerprinted, so it ends with the gate), then supersede and re-resolve;
+  - (c) supersede now, and leave the star open until (b).
+- **Rec (a).** The two vocabularies split differently by design: the verdict says WHAT KIND of false positive, and the finding's nature says WHERE the eclipsing pair is. `blend`'s definition is already the nearby-neighbour case.
+
+- **Also from EL (1), recorded rather than hidden — a DK validator change (ledger.py, not fingerprinted).**
+  - The DK check refused the brief's ruled context sentence ("~48″" was not on the record or in the NASA periods). The DK rule's text admits "the catalogue snapshot", but its validator read only the four NASA tables' periods.
+  - `ledger._exofop_pool` now adds the ExoFOP part of the snapshot for the finding's OWN TIC: row values, and numbers in the cached notes with HTML entities decoded.
+  - Dry run (`scratchpad/briefEL/dk_rule_dryrun.json`), all 26 stored findings re-validated with and without it: **newly blocked 0, newly admitted 0.** Only the new TIC 308794367 finding needed it. Negative control: 49 is not in that TIC's pool; a KIC's pool is empty.
+  - Reversible by deleting the one call. Matt may prefer the sentence without the two note numbers instead.
+
+## 37 — EL (part 2): a could-not-run blend scan is reported as "no neighbour" on the pixel-triage dilution line (Code, 2026-10-28 15:20 PDT) — pixelvet.py is fingerprinted, NOT changed
+- `pixelvet._dilution_parts` reads `auto_vetting.blend.feasible_blends`. When the blend scan ABSTAINED (F133, counterpart mismatch) that list is absent, and `dilution_lines` / `dilution_summary` print "no Gaia neighbor bright enough to fake half the observed depth within the scan radius" — a negative where the check never ran (P2).
+- Measured over the 8 TESS ON-TARGET/INCONCLUSIVE records with an offset ≥ 1.5 px: **4 of 4 abstained scans carry that sentence.** They are TIC 101534291 (regen v2), TIC 22395594 (regen v3), **TIC 308794367** (regen v8, whose ExoFOP-named NEB sits at about 48″, INSIDE the 105″ radius) and TIC 370955883 (regen v6).
+- Not yet measured: how many records corpus-wide carry the sentence on an abstained or flag-None scan.
+- **Rec:** a brief that makes `_dilution_parts` return the scan's state, so the line reads "blend scan did not run (<reason>)". That needs the gate, since pixelvet is fingerprinted. A corpus count of affected records comes first.
+- **Also from part 2, listed for Matt: every "incoherent offset → on-target" call (4 records / 3 stars) has independent neighbour evidence.**
+  - Two of those stars were auto-closed with an on-target mechanism: **TIC 383218397 (activity)** and **TIC 246975019 (flare-artifact)**. Each has a Gaia neighbour at the offset that could fake the full depth.
+  - Both are auto-closed-pending, so they are on Matt's review list already.
+  - TIC 374029463's regen record (1.7 px, open candidate) has 2 such neighbours, and its survey_v2 record is the hand-verified off-target blend.
+- Measurement only; no threshold or rule change. Report: scratchpad/briefEL/REPORT_briefEL.md.
+- **RULED 2026-10-28 15:30 — Matt:** RN 36 (a) keep the `blend` verdict on TIC 308794367 (its definition covers a resolved neighbour; the finding carries nearby-eb). RN 37: count, then fix → brief EN. Reopen TIC 383218397 + TIC 246975019 → brief EM item 2. Keep EL's DK-validator change (ExoFOP snapshot numbers count as sourced, for the finding's own TIC).
+- **RULED 2026-10-28 16:35 — Matt:** the 13 withdrawn findings (confirmed KOI planets wrongly auto-closed as activity, F310) leave the Findings drawer and are filed on each star's page with the accurate note → brief EO. Supersedes the 15:23 withdrawn-toggle item.
+- **RULED 2026-10-28 17:35 — Matt (supersedes 16:35):** "if they're confirmed planets they need to be filed accordingly" — the 13 are re-instated as planet / known / ruled findings, listed normally under "A planet"; the closer's wrong activity label stated in context (F310). Frozen truth/study records unchanged. → brief EO part 1 (rewritten).
+- **RULED 2026-10-28 17:45 — Matt (supersedes 16:35 and 17:35 on placement):** build an 8th drawer "Known planets" (every confirmed planet on every searched star, by how the engine did; blind vs assisted apart) → brief EP. The 13 wrongly-closed confirmed planets and Kepler-114's truth-run finding live there; Findings shows board (survey) discoveries only → brief EO part 1 (rewritten).
+
+## 38 — EK (5): "turn the second residual pass ON (quiet) + re-baseline the gate on these rows" — Matt's call; the code is shipped OFF (Code, 2026-10-28 18:10 PDT)
+Dry run, switch ON for the quiet band, offline, no record written. Measured over the 192 truth-gate stars (truth 113 + signal-free 79) at c4d291dd + working tree; `scratchpad/briefEK/dryrun/RESULT.json`, 18:0x PDT.
+- 0 errors; **26 gate-field differences on 26 stars**.
+
+**The gate rows that would move, by name:**
+- `planet_recovered` False → True (3 truth stars): **KIC 6037581** (pass-2 top 20.678 d, mes 19.07), **KIC 10426656** (10.937 d, 11.35), **KIC 5301750** (27.434 d, 14.06). All three are accepted as extra signals.
+- `duo.admitted` None → **True** (1 truth star): **KIC 6528464**. Its pass-2 top is **578.69 d, mes 25.98**, which clears even the long-P floor (15.65) and matches NO catalogued planet. It is one of EE's 4 unmatched truth-host tops. The duo row admits it as `residual-pass-2`.
+- `duo.admitted` None → False (22 stars: 15 truth, 7 signal-free). The pass-2 nominee joins the nominee list BEFORE the duo criterion, exactly where the existing residual-search peak sits, so the duo row now adjudicates a 2-covered-epoch pass-2 top it never saw before, and REFUSES it. The value moves from "not asked" to "asked, refused".
+  - Truth: KIC 10252275, 4633570, 4833421, 7109675, 7515212, 8222813, 9775938, 6152974, 8008067, 8355239, 5113822, 8806123, 10005758, 4275721, 7434875.
+  - Signal-free: KIC 9601150, 6103918, 5780304, 9159012, 8143021, 5880077, 7533646.
+
+**What the pass does across the arms (`scratchpad/briefEK/dryrun_second_pass.csv`):**
+
+| arm | ran | skipped-band (not quiet) | could-not-run (all masked) | admitted (1:1 catalogue planet / none) | refused: decide / alias / long-P floor |
+|---|---|---|---|---|---|
+| signal-free 79 | 74 | 0 | 5 | **0** | 74 / 0 / 0 |
+| truth 113 | 76 | 36 | 1 (KIC 8285970) | 20 (**18** / **2**: KIC 6528464 578.7 d, KIC 11499757 197.0 d at mes 974.9) | 48 / 6 / 2 |
+
+**EE's 12 planets with the FULL controls:**
+- **10 admitted:** K00351.03, K00401.03, K00490.03, K00829.02, K00834.03, K00564.03, K00070.03, K00880.04, K00907.04, K00137.03.
+- **K00152.03 (KIC 8394721) refused by the low-order alias control.** It sits at 13.485 d, half of the accepted 27.40 d signal: a real planet blocked by the rule as written.
+- **K00941.03 (KIC 9480189) skipped:** the star is mid band.
+
+**Two things a ruling should cover, beyond the switch:**
+- (i) **The duo door.** EG priced the residual-search chain, not the duo row. Turning the switch on also feeds pass-2 tops to the duo row: 22 new duo adjudications, 1 admission (KIC 6528464, uncatalogued) and 0 on signal-free. Options: keep this, the same as residual-search today; or exclude `residual-pass-2` from the duo candidates. Rec: decide it explicitly. Excluding it would mean a pipeline edit plus a gate.
+- (ii) **The re-baseline.** Turning it on moves the 26 rows above, so the gate needs a re-baseline at the ON key: **e9382a7e045f, the measured fingerprint with the switch ON**.
+- **RULED 2026-10-28 18:02-18:10 — Matt, board architecture:** 13 pills (Campaigns, Candidates, Known planets, Known EBs, Variable stars, Neighbour's signal, False positives, Quiet stars, Unclassified, Findings, Index, Report card, Sky map); no star in more than one drawer (Index excepted), precedence Candidates → Known planets → Known EBs → Unclassified → Neighbour's signal → False positives → Variable stars → Quiet stars; Evidence gaps dissolved (housekeeping → Report card › Record health; data-waiting shelves → Candidates); Findings kept as its own pill (lists findings, not stars) with Filed & disputes inside. → brief EQ (phase A stops for Matt's review of counts + mapping).
+- **RULED 2026-10-28 21:40 — Matt, RN 38:** switch the second residual pass ON (quiet band) and re-baseline the gate on EK's 26 named rows; keep the duo door in the loop (same as residual-search); open KIC 6528464 (578.69 d) and KIC 11499757 (197.0 d) as findings + a follow-up board run → brief ER (after EM, EN).
+
+## 39 — EM: two items STOPPED for a door / a ruling (Code, 2026-10-28 22:05 PDT)
+**(a) EM 1(ii) — "close the 398 C4-AGREE / C1-no-hit rows at standing concurrence(2)": there is NO door for it in code.**
+- A pending auto-close becomes final only through `decisions.verdict_standing`, which reads a stored `standing: "final"`.
+- Nothing in `dipper/` writes a verdict's standing: no confirm, finalise or concurrence door, and `dipper concur` measures only ("writes nothing").
+- `standing concurrence(k)` exists only on FINDINGS (`ledger._parse_standing`), not on verdicts. Per the brief and RN 25, no script door was built.
+- Measured today: `dipper concur --dry-run` re-scored all 1,022 pending rows with output byte-identical to EC's CSV, giving **398 rows at k=2 with C1 counted, 11 without**. Population and numbers are unchanged since EC.
+- **Rec:** a brief adding `decisions.close_by_concurrence(target, run, k, checks)`. It would write `verdict.standing = "concurrence(2)"`, with the caveat text on the verdict and a dossier ruling. `verdict_standing` must learn to read it (a fingerprinted decisions.py edit, so it ends with the gate), and it should call the catalogue guard first.
+
+**(b) EM 3 / RN 19 — KIC 5041847: the ruled condition is now in question, so nothing was written.**
+- The ruling: activity STANDS ("neighbour EB* at 6.34″"); "switch to blend only if pixel triage puts the loss on the neighbour".
+- **Pixel triage's DISPOSITION** is ON-TARGET (median offset 1.2 px, under the 2 px cut).
+- **Its MEASUREMENT points at the neighbour.** In the Q5 stamp's own WCS:
+  - the neighbour ZTF J195538.67+400634.7 sits at (+1.53, −0.46) px, 1.60 px, angle −16.7°;
+  - the 8 loss-centroid offsets all lie at −20° to −32°, mean (+1.10, −0.55) px, 1.23 px;
+  - that is **9.7° from the neighbour's direction and 76% of the way to it**, and directionally coherent on all 8 events.
+- A blend centroid shifts PART-way toward the source, so this is the signature a blend would give. It is also what the 2 px cut is blind to at 1.6 px separation.
+- Options:
+  - (i) adjudicate "verdict stands" as ruled (literal reading: the disposition says on-target);
+  - (ii) treat the measurement as "loss on the neighbour" and resolve **blend** (needs a supersede, then a resolve);
+  - (iii) hold until EN's pixel-triage fix lands.
+- **Rec (ii).** The ruling's own test, read on the numbers, is met.
+
+## 40 — ER (3a): KIC 11499757's "uncatalogued" 197.0 d signal is 16.000× its own eclipsing binary's period — finding HELD (Code, 2026-10-28 23:20 PDT)
+RN 38 ruled (21:40): open KIC 6528464 and KIC 11499757 as planet-candidate / residual-on-known-host / engine findings. Measured since, from EK's dry run (`scratchpad/briefEK/dryrun/records.jsonl`) and the roster:
+- **KIC 11499757 is the truth_v2 EB-arm star** (`_arm` eb, stratum detached, truth period 12.3143985 d). Its board record (koi_fp_v6) is already resolved FALSE POSITIVE, "on-target eclipsing binary (manual review)".
+- The pass ran after masking **two families both at 12.31419 d** (the EB's eclipses) plus bls_resid 589.346 d. Its top is **197.03396 d**: depth 0.0216 (2.16%), mes_epoch 974.94, 5 covered epochs.
+- **197.03396 / 12.3143985 = 16.0003.** A 16:1 harmonic of the star's own EB. `koirescue.low_order_alias` covers only p/q ≤ 3, so the alias control cannot see it. EK's "no catalogue match" checked only CONFIRMED planets, never the EB.
+- **Held, not written:** a planet-candidate finding would state a claim this measurement contradicts. The follow-up board run (ER 3b) still includes it, as a measurement.
+- Options:
+  - (a) write it as ruled, with the 16.0003 ratio in context;
+  - (b) write it as eclipsing-binary / known (its own EB, re-found at a harmonic);
+  - (c) no finding — a residual of a known EB is not a finding.
+- **Rec (c).** Also consider whether the low-order alias control should test high harmonics of an accepted signal's period: a threshold/rule question, so Matt's.
+- KIC 6528464 is unaffected: 578.692 d is 17.19× its 33.673 d truth period, not near an integer. Its finding goes ahead as ruled.
+
+## 41 — ER (3b): the follow-up board run let door (a) write a "known planet re-found" finding for a TRUTH star (Code, 2026-10-29 05:30 PDT)
+- `followup_v1` (registered under kepler-duotransit, STUDY.json "follow-up of a truth-run signal — never a blind discovery") surveyed KIC 6528464 and KIC 11499757.
+- KIC 6528464's board record reads **known-recovered**: its decider winner is KOI K00270.01 (Kepler-449 b, 12.58 d).
+- During the ledger rebuild, door (a) (`ledger._findings_door_a`) therefore wrote **`findings/kic6528464__planet__known__2026-10-29.json`** (planet / known / engine, by "ledger._outcome known-recovered (door a)").
+- ED's rule keeps truth-run recoveries OUT of Findings (they are the Validation drawer's). This star is a truth-roster star re-surveyed BECAUSE a truth measurement flagged it, so its recovery is assisted, not a board discovery. Door (a) reads only "known-recovered on a board run" and cannot see the STUDY label.
+- **Not changed** (the findings store is append-only). Options:
+  - (a) withdraw it through `record_finding`'s history (standing withdrawn, note "assisted follow-up of a truth star");
+  - (b) keep it, since the board did re-find Kepler-449 b;
+  - (c) teach door (a) to skip runs whose STUDY.json says assisted (a ledger.py edit; not fingerprinted).
+- **Rec (a) + (c).** The ER (3a) finding written for the 578.69 d signal, `kic6528464__planet-candidate__residual-on-known-host__2026-10-29.json`, is the one RN 38 asked for and is unaffected.
+
+## 42 — ER: the first board `known-recovered` star has no drawer home; test_at_one_home is RED by design until Matt rules (Code, 2026-10-29 06:00 PDT)
+- `followup_v1`'s KIC 6528464 reads **known-recovered** (it re-found Kepler-449 b). It is the board's FIRST known-recovered star.
+- `ledger`'s home model (`HOME_PRECEDENCE`, `TERMINAL_FOR_OUTCOME`) gives known-recovered NO home, so `tests/test_at_one_home.py` fails: "ZERO stars with no home (got 1: {'known-recovered': 1})", sum 3232 vs 3233 distinct.
+  - Its three mutant checks fail with it only because the unplaced set now holds this star beside the set-aside ones.
+- This is the DORMANT ruling the gate's own STUDY.json names: "known-recovered — which has no single home, so test_at_one_home would go red (brief BI part c, still Matt's ruling and still dormant)".
+- **Not mapped by Code** (a home is a ruling). Options:
+  - (a) EP's new "Known planets" drawer (queue item 12) becomes known-recovered's home;
+  - (b) map it to an existing home now;
+  - (c) withdraw the followup_v1 registration's effect (not possible append-only; it would need a ruling on how).
+- **Rec (a):** it is exactly what EP builds. The test stays red, with this note, until EP lands.
+
+## 43 — EQ PHASE A: the board's new architecture classified and counted; STOPPED for Matt before any UI (Code, 2026-10-29 08:46 PDT — corrected from "09:10", which was ahead of the clock)
+
+Report: `scratchpad/briefEQ/REPORT_briefEQ_phaseA.md`. Mapping table: `scratchpad/briefEQ/MAPPING_EQ.md`. Every star: `scratchpad/briefEQ/classify_dryrun.csv`.
+
+**Measured over 5,364 distinct stars with a record (board 3,233 + study/truth-only 2,131), coverage.csv and records as of 08:40 on 10-29: 5,364 placed, 0 with no drawer.**
+
+| drawer | stars | shelves |
+|---|---|---|
+| Candidates | 706 | closed by automation, awaiting Matt 494 · **set aside 121 (NO SHELF in the layout)** · open 52 · single/two-transit 34 · extra signal on a known host 5 |
+| Known planets | 940 | found blind 403 · not yet checked 312 · not searched by design 191 · alias 33 · couldn't test 1 |
+| Known EBs | 66 | found blind 35 · alias 18 · couldn't test 8 · missed 5 |
+| Unclassified | 751 | **see (b)** |
+| Neighbour's signal | 3 | blended EB 2 · nearby EB 1 |
+| False positives | 86 | NT › activity 41 · PDC 21 · flare 11 · roll 4 · saturation 2 · alias 1 · instrumental 1 · SS (EB on target) 5 |
+| Variable stars | 136 | spotted/rotating 105 · other 30 · pulsating 1 |
+| Quiet stars | 2,676 | searched, nothing found 2,676 |
+
+**1,304 stars had two or more classes and precedence decided.** The top pairs:
+
+| precedence decided | stars |
+|---|---|
+| Known planets > Quiet | 443 |
+| Candidates > Variable | 440 |
+| Variable > Quiet | 136 |
+| Known planets > Variable > Quiet | 68 |
+
+**Questions, each with a recommendation:**
+- **(a) SET-ASIDE (121 stars) has no shelf in the layout.** Brief BI ruled it its own home ("stars that deserve another look, but not right now").
+  - **Rec:** a 7th Candidates shelf, "Set aside (held)". Undecided-first puts them there anyway.
+- **(b) "Unclassified" = 751, ALL of them study/truth-only stars whose records hold a detection with no verdict.** 749 are study-run stars (k2p5_sf 285, tess1 family 370, phase2 94 — signal-free / null-test arms, where a "detection" is a measured false alarm by design). 2 are quiet1 truth-arm stars: KIC 10470042 and KIC 7218086.
+  - Filing them fourth in precedence would put 749 null-test stars ahead of real classes.
+  - **Rec:** a study/truth-only star never files as Unclassified or as a Candidate. With no catalogue class it is Quiet stars › "Signal-free test star (study run)".
+  - Unclassified then holds board stars whose verdict could not be normalised: 0 today.
+- **(c) An EB catalogue lists a confirmed planet's own period on 27 stars** — your RN 30 five, KIC 6678383 (2:1), and 21 more, incl. Kepler-114 (Kirk P 8.04134 = K00156.01) and 5 TESS TOIs in Prša+2022.
+  - The layout's Known-EBs shelf "Catalogued as EB but actually a planet host" CONFLICTS with precedence (Known planets first).
+  - **Rec:** keep them in Known planets, with an "EB catalogue lists this planet's period" badge; the Known-EBs shelf lists them as a pointer, not a home.
+- **(d) A neighbour verdict vs an EB catalogue on the target:** KIC 2970804 (Kirk) and KIC 5816811 (VSX EA). Our difference imaging put the signal on a NEIGHBOUR, yet Known EBs (precedence 3) outranks Neighbour's signal (5).
+  - **Rec:** a `blend` verdict outranks an EB-catalogue listing of the target (the catalogue inherited the neighbour's eclipse); file both under Neighbour's signal.
+- **(e) Filed/ruled stars land in Candidates when their canonical record's verdict is automated.** TIC 231279823 is filed as a blended EB, yet reads "closed by automation, awaiting Matt", as does Kepler-114.
+  - **Rec:** a finding with standing filed/ruled on the star takes it out of "awaiting Matt" into its class.
+- **(f) `blend` → Nearby EB or Blended EB?** Our blend is a RESOLVED neighbour (RN 36), which is SG1's NEB.
+  - **Rec:** Nearby EB by default (affects KIC 5352687, KIC 5796186).
+- **(g) "Searched, too noisy to tell" (A4): NO stored field says it.** Proposed rules, with counts over board Quiet stars:
+  - (i) raw_amp_pct above the active null's maximum, 18.85% (F293): 5 — EPIC 246131463, 246348877, 246408553, 246415687 (raw_amp ≈ 100% — a measurement pathology, not noise) and KIC 12365015 (20.4%);
+  - (ii) dip_gate band "unknown" ("no raw_amp_pct available — gated conservatively"): 44.
+  - **Rec:** (i) only, and look at the four 100% K2 stars separately.
+- **(h) "Can't settle: mission complete" / "Awaiting new TESS sectors" have NO stored source.** The Evidence-gaps census holds 12 archive-stage rows: stage 3 catalog-sweep failed ×6, stage 4 reader:tars blocked ×6.
+  - Those 12 are housekeeping → Report card › Record health.
+  - Open candidates by mission, if mission alone decided it: KIC 58 · EPIC 28 · TIC 5.
+  - **Rec:** define the shelves by a recorded "needs new data" field on the escalation dossier before filing anything there.
+- **(i) Mapping-table "not 1:1" rows** (`flare-artifact`, `instrumental`, `alias` ≠ KOI EC, `blend` NEB/BEB): see MAPPING_EQ.md §1.
+  - **Rec:** as proposed there.
+- **(j) The 13 F310 planets: 11 sit in Known planets › Found blind.** Two are in Candidates by precedence, because their BOARD canonical row is undecided:
+  - KIC 10864531: closed by automation, awaiting Matt;
+  - KIC 9909735: extra signal on a known host.
+  - Kepler-114 is also in Candidates (auto-closed, awaiting Matt). Ruling (e) would not move any of the three: none carries a filed/ruled finding.
+
+Code built nothing in the UI. Added (not fingerprinted):
+- `catalogues.load_eb` / `eb_periods`;
+- `ledger.star_homes` / `star_home` + EQ tables;
+- the two EB snapshots + PROVENANCE `eb_catalogues`.
+
+**Phase B waits for these rulings.**
+- **RULED 2026-10-29 09:05-09:15 — Matt:**
+  - RN 39a: BUILD decisions.close_by_concurrence (standing concurrence(2), caveat, dossier ruling, catalogue guard first; fingerprinted → gate), then apply to the 398 → brief ES.
+  - RN 39b KIC 5041847: BLEND — the ruled test is met on the measurements (8/8 loss centroids 76% toward the 1.6 px neighbour, within 10°); supersede activity → resolve blend → brief ES.
+  - RN 40 KIC 11499757: NO finding (197.034 d = 16.0003 × its own EB period). Queue a MEASUREMENT of high-harmonic aliases (p/q > 3) of accepted signals; the rule stays Matt's → brief ES.
+  - RN 41: withdraw findings/kic6528464__planet__known__2026-10-29.json via record_finding (note "assisted follow-up of a truth star") AND teach door (a) to skip runs whose STUDY.json says assisted/follow-up → brief ES.
+  - RN 42: known-recovered's home = Known planets (EP's drawer) → test_at_one_home goes green → brief ES.
+  - RN 43 (EQ phase B may proceed): (a)+(h) Candidates gets a "Set aside (held)" shelf; the mission-complete / awaiting-TESS shelves fill ONLY from a recorded "needs new data" field on the escalation record (add it; never inferred from mission); (b) study/truth-only stars never file as Unclassified or Candidate → Quiet stars › "Signal-free test star (study run)"; Unclassified = board only; (c) EB-catalogue-at-planet-period stars home in Known planets with a badge, Known EBs shows them as pointers only; (d) our blend verdict outranks an EB-catalogue listing of the target → Neighbour's signal; (e) a ruled/filed finding on a star moves it out of "awaiting Matt" into its class; (f) blend → Nearby EB by default; (g) "too noisy to tell" = raw_amp_pct above the active null's max (18.85%, F293) only — the four ~100% K2 stars get a separate look; (i) MAPPING_EQ.md §1 accepted as proposed; (j) noted, no change (precedence: undecided first).
+- **RULED 2026-10-29 23:52 — Matt:** RN 40 → ship the integer-harmonic alias check OFF with a by-name dry run (brief ET); perpetual server → design first, Matt rules caps (brief EV phase A). Queue: ET → EU (v19) → EV → EW (phone). Commit b4291fd6 pushed 23:48.
+
+## 44 — ET: the integer-harmonic alias check, by-name dry run (shipped OFF; Code, 2026-10-29 23:55 PDT)
+**Built OFF.** `koirescue.INTEGER_HARMONIC_ALIAS = False`, with tolerance 0.1% and 3 < n ≤ 32 (ES (3)'s values). It is applied only by survey's residual-nominee alias control (`low_order_alias(..., harmonics=True)`). Gate key with the switch OFF: ee2d08e6e99f.
+
+**Dry run ON vs OFF**, offline, nothing written (`scratchpad/briefET/dryrun.py` → `dryrun.json`, `dryrun_refused.csv`). It re-runs `survey.analyze_star` on deep copies of stored records.
+- **Population:** the 192 gate records (results/gate/9277679c15fa) and 5,929 board records with ≥ 1 accepted signal.
+- **OFF control:** OFF reproduces all 192 gate records exactly. (2,141 board records re-vet differently from what they store today — pre-existing drift from later code; ON and OFF are compared on the same re-vet, so it does not affect this list.)
+
+**Newly refused when ON — 5 nominees on 3 stars, 0 detection-flag changes:**
+
+| population | star | channel | nominee | harmonic of | n | what it is |
+|---|---|---|---|---|---|---|
+| truth | KIC 11499757 (truth_s1) | residual-pass-2 | 197.034 d | its own EB, 12.314 d | 16 | the RN 40 case; a correct refusal |
+| board | KIC 11499757 (followup_v1) | residual-pass-2 | 197.034 d | 12.314 d | 16 | same; RN 40 already ruled "no finding" |
+| truth | KIC 9028474 (truth_s2, EB arm, detached) | residual-search | 499.736 d | its own EB, 124.935 d | 4 | a correct refusal |
+| board | KIC 9028474 (regen_v1 kepler_targets_v13) | residual-search | 499.736 d | 124.935 d | 4 | same; the star is already fp-resolved (EB) |
+| truth | KIC 6850504 (truth_s1) | residual-pass-2 | **77.6114 d = Kepler-20 d (CONFIRMED)** | Kepler-20 b, 3.696 d | 21 | **the measured cost: a real planet refused** |
+
+**By channel, observed vs ES's chance expectation (integer-only, 0.1%):**
+- **residual-search:** board 1 refused (KIC 9028474) vs ES chance 5 (1.0% of 518); truth 1 vs ES chance 4 (1.8% of 224).
+- **residual-pass-2:** board 1 (KIC 11499757) and truth 2 (KIC 11499757, Kepler-20 d); ES measured only 2 board pass-2 nominees, so there is no chance figure.
+- **duo:** 0 by construction. The duotransit path does not call the alias control (duo.py has no low_order_alias), so the switch cannot act there.
+
+**Second-pass reasons only:** the `refused_by` text changes on 5 records with no outcome change, e.g. KIC 9775938's 504.3 d moves from "long-P floor" to "alias of 33.653 d" (n = 15).
+
+**Catalogued planets the check would refuse if nominated beside the record's other accepted signals (EE's 214):** 2.
+- **Kepler-20 d** (KIC 6850504, 77.611 d = 21 × 3.696 d). The engine did find it as the pass-2 top on truth_s1, and ON refuses it (above).
+- **Kepler-148 b** (KIC 9946525, 1.7294 d = 51.846 d / 30). Never nominated by the engine (EE: not found), so no record changes.
+
+**Ruling needed:** flip ON or keep OFF.
+- **Rec: keep OFF.** On today's records ON refuses 2 EB self-harmonics, both already settled by verdict or ruling, and 1 confirmed planet (Kepler-20 d). It moves no open candidate and no detection flag on the board. Its benefit is already delivered by RN 40's "no finding" and the EB verdicts, and its cost lands on resonant multi-planet systems.
+- If Matt wants it ON, a narrower variant that tests only against a record's EB-family accepted signal (e.g. an `eclipsing-binary` disposition or EB-catalogue period) would spare Kepler-20 d, whose base is a planet. Both EB refusals would stay. That is a rule change, so it is Matt's.
+
+## 45 — EV phase A: the perpetual survey server — caps and choices (Code, 2026-10-30 00:29 PDT) — STOPPED for Matt, nothing built
+Design: `scratchpad/briefEV/DESIGN_EV.md`. Measurements: `scratchpad/briefEV/measure.json`, over v15–v18 at 00:28.
+
+**Measured:**
+- 3.6–7.7 h per 50-star batch;
+- ~0.8 GB disk per batch (0.74 GB MAST cache), with 105 GB free;
+- **0 Anthropic API calls from the survey loop** — only `dipper propose` calls the API, run separately, at 2–6 proposals per batch;
+- 0 error rows in v15–v18; 3–7 healed MAST timeouts per batch.
+
+**Proposed caps (Matt sets each):**
+
+| cap | proposed |
+|---|---|
+| batches/day | 2 |
+| API calls/day | 0 (propose stays OFF in the loop) |
+| min free disk | 30 GB |
+| stop after bad batches | 1 |
+| MAST slots | 3 (unchanged) |
+| quiet hours | none |
+| campaigns | ("kepler-duotransit",) |
+
+**Choices:**
+- (a) the caps above;
+- (b) whether the loop may ever call `propose` (rec: no, not in phase B);
+- (c) a loop-only `STOP_SURVEY` file beside the global `STOP` (rec: yes);
+- (d) whether a deploy (any dipper/*.py newer than the loop's start) stops it (rec: yes).
+
+Phase B (launchd job + `dipper/surveyloop.py` + tests + Report-card block) waits for this.
+
+## 46 — EU: v19 "everything in its place" — one star out of place, one network gap (Code, 2026-10-30 07:17 PDT)
+v19 was surveyed (kepler_survey_v19, launched 02:54 at gate ee2d08e6e99f, finished ~07:03, 50 stars, 0 error rows). Report: `scratchpad/briefEU/REPORT_briefEU.md`; check data: `check_v19.json`.
+
+**(a) KIC 8288404 — a catalogued EB, found blind, sits as an OPEN candidate.**
+- Its periodic candidate is P 519.806 d (depth 5.94%, auto-vet clean). It is in **Kirk+2016's Kepler EB catalogue at 519.7989 d** (1:1, 0.001%), and it hosts **KOI K05498.01 (FALSE POSITIVE)**.
+- The board files it **Candidates › Open candidates**: Candidates comes first by precedence, and nothing in RN 43 moves a candidate out for an EB-catalogue 1:1 match. Its Known EBs class (Found blind) is kept on its Index page.
+- It is a fold-recovered candidate with no detector events, so pixel triage and the workup battery could not run. It escalated directly with a `scorer_escalation` dossier — the designed DB fold-only path, not a skipped door.
+- Options:
+  - (i) leave it for a human (a candidate is open until someone decides);
+  - (ii) Matt resolves it `eclipsing-binary` citing Kirk+2016 + KOI K05498.01 (a human verdict);
+  - (iii) a new precedence rule: an open candidate whose period matches an EB catalogue 1:1 files under Known EBs › Found blind.
+- **Rec (ii)** — the evidence is two catalogues agreeing at 1:1. (iii) is a rule change and would need its own dry run.
+
+**(b) SIMBAD (archive stage 1) failed on all 11 v19 records with a detection.**
+- The error was curl rc=28, TCP connect never completed. CDS was still unreachable at 07:17 (simbad.cds.unistra.fr and simbad.u-strasbg.fr, 20 s connect timeout — the same CDS outage VizieR showed on 10-29).
+- KIC 10529366 also lost stage 2 (Gaia).
+- The 10 auto-closes carry the "ARCHIVE CHECK INCOMPLETE" note in their verdicts, as designed: evidence absent, not negative.
+- **Not a ruling — a follow-up:** re-run `dipper archcheck` on the 11 once CDS answers (it repairs the stage and notes it). Code will do it when CDS is reachable unless Matt says otherwise.
+- **RULED 2026-10-30 09:30 — Matt:** RN 44 keep the integer-harmonic check OFF. RN 45 accept all proposed caps and choices (2 batches/day; 0 API calls — propose stays out of the loop; min free disk 30 GB; stop after 1 bad batch; MAST slots 3; no quiet hours; campaigns ("kepler-duotransit",); STOP_SURVEY file yes; deploy-stop yes) → EV PHASE B. RN 46a: resolve KIC 8288404 eclipsing-binary (Matt's verdict) citing Kirk+2016 519.7989 d at 1:1 and KOI K05498.01 FALSE POSITIVE. RN 46b: re-run archcheck on the 11 v19 detections when CDS answers (Code's follow-up; no ruling).
+- **RULED 2026-10-30 12:43 — Matt:** bring the out-of-date board records up to date ("if [a 2,100-star rerun] that's fine"), then classify and organise everything → brief EY (measure first; cheapest level per record; proceeds unless a protection/cost tripwire fires).
+
+## 47 — EY: bring the board up to date — PHASE A tripwire (i) fired; phase B NOT started (Code, 2026-10-30 14:46 PDT)
+Report so far: `scratchpad/briefEY/REPORT_briefEY.md`. Data: `phaseA_records.json` and `phaseA_summary.json` (every board row), `sampleL2.json` + `sampleL2_rerun.json` (the measured sample). Nothing written to any record.
+
+**Measured** over 6,122 board rows at b4291fd6 + working tree, phaseA_records.json 13:47. One canonical record per star, 3,283 canonical; the other 2,839 rows are originals superseded by regen_v1 plus 3 two-campaign duplicates, made current through their canonical record.
+- **L0** 226 · **L1** 1 (KIC 7678493) · **L2** 2,691 · **L3** 365 (all TESS: the seeded sidecar is advisory, so a live MAST search is needed).
+- **L2 outcome effect, measured on a seeded, campaign-stratified sample of 90 canonical L2 stars,** re-searched offline through survey.star_gate + decide_star with each campaign's current flags. Wall 2,974 + 454 s:
+  - **detection class flipped on 0/90**;
+  - decision fields changed on 13/90 (`duo.admitted` 9, `periodic_candidate` 2, winning period/source 2, signals 1);
+  - **0/90 outcome changes from detection.**
+- **Cost:** 33 s/star effective at 6 processes, so ~28 h for the 3,056 L2+L3 canonical stars (+ TESS MAST searches). **Under the 3-day limit.**
+- **(v) >5% outcomes:** not tripped on the evidence. 0/90 detection flips, plus L1's 8 outcome moves: 7 null→candidate on the old saturated list (L2 anyway) and KIC 4555954 set-aside→null.
+
+**(i) TRIPPED — a re-search would CONTRADICT a ruling, not carry it.**
+- The 397 concurrence closes are DETECTION-scoped rulings ("concur", RN 39a).
+- In the sample, **2 of the 18 concurrence-closed stars' detections change under re-search:**
+  - **KIC 7416432** (regen_v1_kepler-duotransit_kepler_targets_v13, fp-resolved concurrence(2)) becomes periodic with an admitted duo;
+  - **KIC 7123092** (regen_v1_kepler-active_kepler_active_targets_v7, fp-resolved concurrence(2)) loses its 398.31 d winning period.
+- A regen_v2 record carries no verdict of its own, and the ruling's scope no longer matches its detection. So the star would REOPEN against Matt's RN 39a close (or the close would sit on a different detection). Scaled: ~40 of the 357 concurrence-closed L2 stars (wide interval).
+- Star-scoped rulings carry fine. Example: KIC 5953596's star-level supersede (reopened by Matt) stays reopened while its winning period moves 374.01 → 321.08 d.
+
+**Running now (read-only, ~6 h from 14:46):** every one of the **668 protected canonical L2 stars** re-searched offline (`protectedL2.json`). This gives the exact by-name list.
+- The 4 protected L3 stars need MAST and are named, not run: TIC 231279823 (FILED), TIC 383218397, TIC 246975019, TIC 471015557.
+- The 2 filed/filed-held L2 stars (TIC 100103201, EPIC 246494296) are in it, which answers (ii).
+
+**Also needed before phase B, either way (a rule extension, dry run attached when built):**
+- `ledger.retire_superseded_originals` only knows regen_ vs non-regen. A regen_v2 record beside its regen_v1 original would leave BOTH open.
+- The fix applies the same ruling (regen supersedes its original) by version: the newest regen_vN wins.
+- Today it changes nothing, because no regen_v2 exists. That will be shown by name.
+
+**Choices:**
+- (a) **Hold every protected star out of regen_v2:** human/final verdicts, concurrence closes, dossier rulings, findings, filed. That is 672 stars. Re-search the other 2,384 now. Protected stars get the offline by-name list for per-star rulings.
+- (b) Regen all 3,056. Every protected star whose detection changes is listed and its old ruling is held on the original record (star stays closed) until Matt re-rules.
+- (c) Regen all. Concurrence closes whose detection changed reopen into the concurrence verifier (re-run `dipper concur` on them).
+- **Rec (a):** nothing Matt ruled moves without him; 78% of the board (2,384 stars) goes current now. The protected list arrives tonight with each star's old vs new detection.
+- **RN 47 ADDENDUM (Code, 21:14 PDT 10-30) — the full by-name list, measured.** All 668 protected canonical L2 stars were re-searched offline: 668/668 ok, 0 errors, 23,258 s wall. Data: `scratchpad/briefEY/protectedL2.json`; every changed star in `protected_changes.csv` (114 rows).
+  - **(ii) filed — NOT tripped:** TIC 100103201 and EPIC 246494296 are unchanged in every gate field and signal. TIC 231279823 (L3) is not measurable offline.
+  - **The ruled detection MOVES on 29 stars** (winning period changes or vanishes, detection flips, the periodic flag or duo admission turns on):
+    - **13 concurrence closes (RN 39a, detection-scoped):** EPIC 246011959, EPIC 246659882, KIC 10065429, KIC 12366495 (candidate→null), KIC 3328203, KIC 5183039, KIC 5981636, KIC 6278992 (duo admitted), KIC 6437993, KIC 7123092, KIC 7416432 (periodic + duo admitted), KIC 7664485, KIC 8442720.
+    - **6 human resolves:** EPIC 220170525, EPIC 245946528, EPIC 246028351, KIC 7670485 (duo admitted), KIC 8324612 (manual review; 711.14 d residual-search winner gone), KIC 8414845 (candidate→null).
+    - **10 with dossier rulings / set-aside / open:** EPIC 211089624, EPIC 246290613, EPIC 246484535, EPIC 248440739, EPIC 248465175, KIC 3233234 (duo admitted), KIC 4555954 (set-aside, candidate→null), KIC 5953596, KIC 5984359 (duo admitted), KIC 9898159.
+  - **10 more gain an accepted signal beside the ruled one** (winning detection unchanged): EPIC 201730880, EPIC 246266737, EPIC 246295029, EPIC 246297720, KIC 12736892, KIC 5905768, KIC 6426507, KIC 9704269, KIC 9909735, KIC 8509781.
+  - **No detection change on the rest:** 76 only gain a `duo.admitted` False where the old record had none (a field older records lack); KIC 8331675 has a criterion label only; TIC 224270730 has n_resid_dips 32→33. **The other 554 protected stars are unchanged.**
+  - **Detection class over all 668:** 3 flips, all candidate→null (KIC 12366495, KIC 4555954, KIC 8414845); 0 null→candidate.
+  - **Rec (a) unchanged.** The 2,384 unprotected stars carry no ruling to contradict, and the 39 named stars above are the per-star rulings (a) leaves for Matt.
+- **RULED 2026-10-31 09:05 — Matt, RN 47: (a).** Hold all 672 protected stars (human/final verdicts, concurrence closes, dossier rulings, findings, filed) OUT of regen_v2; re-search the 2,384 unprotected canonical stars now (L1 1 + L2/L3 unprotected). The 29 moved-detection stars + 10 side-signal stars (RN 47 addendum) become a per-star sheet for Matt (old vs new detection, the ruling, Code's rec) — nothing on them changes until he marks it. The supersession-by-version rule extension (newest regen_vN wins) is built and dry-run (by name; expected: 0 changes today) BEFORE any regen_v2 record is written.
+- **RULED 2026-10-31 09:03 — Matt, RN 47 sheet:** "flag and use Code's recommendations" — for the 39 protected stars (29 moved detection + 10 side signal), Code fills the MARK column with its own rec and APPLIES it, flagging each applied row (dossier note "applied Code's rec under Matt's 09:03 ruling; RN 47"). Exceptions that still STOP for Matt: a rec that contradicts one of Matt's OWN human resolves (the 6) or touches a filed star — those rows are marked, listed, and left for Matt.
+- **RULED 2026-10-31 09:04-09:10 — Matt, the six alerts → brief EZ:** (a) 91 open candidates: propose door on all, Code marks AND applies its own recs with HOLD guards (other-run verdict conflict, catalogue hit, low confidence, DK flags, Matt's own rulings, filed); (b) 566 pending: re-run concur after EY and close/reopen per EC's k=2 rule; then build C5 (Opus review) with a measured null (20 known planets + 30 signal-free) before it counts; nothing closes on C5 alone.
+
+## 48 — EY phase B: at max 2 concurrent the regen projects past the 3-day tripwire (Code, 18:32 PDT 10-31) — still RUNNING at 2, per the analyst's 17:35 instruction
+Details and measurements: `scratchpad/briefEY/REPORT_briefEY_phaseB.md`.
+
+**Measured:**
+- **17:31 (6-wide):** swap 12.6 / 14.3 GB, load 98.6. Two causes outside the survey width: six Beacon python workers at ~70% CPU each (still 7 processes at 17:50), and our per-candidate `build_coverage` (up to 56 min per call, now deferred to one rebuild at the end).
+- **Since 17:47 (2-wide, deferred ledger, load ~10):** kepler-active completes a star every **8–9 min per process**: v1 at 17:56/18:05/18:15/18:23/18:30, v10 at 17:55/18:03/18:12/18:25. That is **~13 stars/h** overall, against ~25–30/h at 6-wide even with the tails.
+- **Progress:** 748 / 2,390 stars, 0 errors.
+
+**Projection at 2-wide** (other campaigns at the gate's ~4.2 min/star median, TTV ~5, TESS ~3):
+
+| campaign | stars left | ~hours at 2-wide |
+|---|---|---|
+| kepler-active | ~260 | ~20 |
+| kepler-duotransit | 551 | ~19 |
+| kepler-ttv | 306 | ~13 |
+| tess-mdwarf | 364 | ~9 |
+| koi-fp-rescue | 168 | ~6 |
+
+That is **~67 h more** (around 13:00 11-03), **~76 h in total**, over the brief's 3-day tripwire (A5 iv).
+
+**Choices:**
+- (a) Stay at 2 (no memory risk; finishes ~11-03 afternoon).
+- (b) **4 concurrent, still one campaign at a time, ledger still deferred** (~34 h more, ~11-02 05:00). The deferral removed the 56-min tails, which were the main per-slot waste.
+- (c) 6 concurrent, as before but with the deferral.
+
+**Rec (b).** At 17:50, with 2 surveys and 7 Beacon processes running, memory free was 67%. I'd recheck `memory_pressure` and `vm.swapusage` after the step up, and drop back to 2 if swap is still filling.
+
+- **RN 48 addendum, 07:11 11-01 (Code):** the Beacon `.venv` workers have left the process list. The load average was 3.4 at 06:50 and 3.8 at 07:11, down from about 10 overnight, against 12 logical cores. Measured over regen_v2 rows between 06:50 and 07:11: 13 stars in 21 min (~37/h), up from 12–17/h overnight; `memory_pressure` shows 62% free and swap is 10.1 of 11.3 GB. Still running 2-wide pending your ruling. The rec stays (b) 4-wide. The headroom (b) needs is now measured, not projected. At ~37/h, 2-wide finishes the 1,418 remaining stars in ~38 h.
+- **RN 48 correction, 07:53 11-01 (Code):** the ~37/h above was a 21-minute burst, not a rate. Measured over regen_v2 rows between 06:50 and 07:53 (load ~2): 25 stars in 63 min, **~24/h**. The 2-wide finish is ~59 h, not ~38 h. kepler-active still takes ~8 min per star per process with the machine idle, so the per-slot cost is intrinsic. More slots is the only lever, and the rec stays (b).
+- **RULED 2026-11-01 14:25 — Matt, RN 48: (b) 4-wide**, one campaign at a time, ledger rebuild still deferred to the end; recheck `memory_pressure` and `vm.swapusage` after the step; drop to 2 if swap keeps filling. Also ruled: a SHARED MACHINE LOCK between Dipper and Beacon — one lock file outside both repos (e.g. ~/.dipper_beacon_busy, holder + since + pid), taken for any long run (regen, survey batch, truth gate, the survey server's batches) and refused if the other engine holds it; add "other engine holds the machine lock" to the survey server's stop/wait list and a free-memory floor (from EY's measurements) to its caps → brief FA (Dipper side); the Beacon side is briefed in the Beacon chat.
+- **RN 48 note, 14:41 11-01 (Code):** stepped to 4-wide per the ruling. New driver pid 99835 at 14:33:10; kepler-duotransit v11–v14 live. At 14:41: memory free 63% (59% before), swap 11,680 / 12,288 MB (9,960 / 11,264 before), load 9.4. Staying at 4; I recheck every poll and drop to 2 if swap keeps filling while free % falls. Details: REPORT_briefEY_phaseB.md.
+
+## 49 — EY phase B: the regen moved six live-corpus test baselines; one is the F89 "may not grow" invariant (Code, 10:51 PST 11-02) — tests NOT edited
+
+The regen finished at 09:58:33 (68/68 runs, 2,390/2,390 stars, 0 errors). The sequential suite (`scratchpad/suite/2026-11-02`, 10:02–10:49, serve stopped) is **150 passed, 6 failed** of 156. The runner's sha check reports every `dipper/*.py` CLEAN. All six failures passed in `scratchpad/suite/2026-10-30ev`, the last suite before phase B. Each is a count over the live corpus that the regen moved. I have not edited any test: F207 needs the delta named, and one of the six is an invariant the test itself calls a finding rather than an update.
+
+Measured over the live corpus at b4291fd6 + working tree, coverage.csv mtime 2026-11-02 09:59:04, public build 10:42:20:
+
+| test | quantity | pinned | now | delta and source |
+|---|---|---|---|---|
+| test_bc_populations | ledger-rows / view-rows / command-rows | 6,162 / 6,122 / 6,162 | 8,552 / 8,512 / 8,552 | +2,390 each = exactly the regen_v2 rows |
+| test_ep_known_planets | board runs found-blind / by-design / not-yet-checked | 28 / 1,744 / — | 51 / 2,503 / 1 | +23 and +759, every one on a regen_v2 run (0 on any other run); **Gliese 48 b on `regen_v2_tess-mdwarf_targets` reads not-yet-checked** (a new state, not just a count) |
+| test_f109_provenance | pre-F109 population / corrected population | 259 / 64 | 303 / 67 | +44 / +3; corpus grew in phase B (not yet attributed by name) |
+| test_f109_mutations | control | — | fails | void only because its control is test_f109_provenance; follows that baseline |
+| test_orphan_trigger | old rule's / shipped rule's record count | 1,460 / 1,037 | 1,744 / 1,115 | +284 / +78; corpus grew in phase B (not yet attributed by name) |
+| test_public_disclosure | open-outcome stars | 252 | 281 | +29; NEW includes EPIC 206201551, 211477194, 211909301, 212565474, 220211407, 246030736 (the log truncates the list); MISSING none |
+| test_public_disclosure | **F56 hits in the public build (INVARIANT: may not grow)** / of which record data | 73 / 72 | **77 / 76** | +4, all from `skymap_view.py:511`'s generic "rotation period is not measurable on this baseline (F56)" note on 4 regen_v2 k2-orphan records with `period_measurable` False: **EPIC 213715867** (k2_targets_v10), **EPIC 246030736** (k2_targets_v13), **EPIC 206156337** (k2_targets_v9), **EPIC 246011959** (rn47_reexamine). Target names stay redacted in the public payload; the leak is the F-number in the note text. |
+
+**Precedent:** BI(e), 2026-09-20, raised the same F56 baseline 27 → 73 when regen_v1 wrote the same note into more records ("Nothing about F89 changed; the corpus grew"). This is the same mechanism.
+
+**Choices:**
+- (a) Update all six baselines to the measured values, with these deltas named in each test's comment and in this RN. The F56 invariant goes 73 → 77 (data 72 → 76) under the BI(e) precedent.
+- (b) As (a) for the five plain baselines, but hold the F56 invariant at 73 and fix the leak instead: change the note text in `skymap_view.py` so no F-number reaches the public payload. `skymap_view` is not one of the 25 fingerprinted modules, so this would not re-arm the truth gate. It is a code change I'd make only under a brief.
+- (c) Leave all six red until EZ's re-classify settles the corpus, then re-pin once.
+
+**Rec (b).** The five plain baselines are regen deltas with the regen as their stated cause. The F56 debt has now grown twice through the same template string, and removing the F-number from the note ends the growth instead of re-pinning it again. **Gliese 48 b's not-yet-checked** is worth a look whichever you choose: it is a new state on a known planet, not a count.
+
+21b continues meanwhile: the truth gate is running now, then serve restarts and the report is finished. 21b is marked DONE with the suite stated as 150/156 and pointing here, not as a pass.
+
+## 50 — EZ item 2: the 159 "ruled on a different detection" rows are rulings written on regen_v1 copies and read against the star's ORIGINAL run (Code, 13:14 PST 11-02) — nothing applied
+
+Measured over `integrity.basis_stale_rulings` against coverage.csv (09:59:04 11-02), b4291fd6 + working tree. Result: 159 rows on 156 stars. By name: `scratchpad/briefEZ/item2_rows_by_name.csv`. Detail: REPORT_briefEZ.md, item 2.
+
+**The rows:**
+- **131 are the 10-29 ES concurrence closes** (RN 39a, `concur`, detection-scoped). This is the whole 28 → 159 jump.
+- **28 are older:** signal-level resolves (18 pdc-artifact, 7 flare-artifact, 1 alias) plus 2 supersedes.
+- **159/159 rulings still match the regen_v1 record they were written on.** The "different detection" is always the star's older original-run copy (126 ledger originals, plus 5 unregistered `kepler_blind_v1` study-dir copies).
+- **EY phase B resolved 0.** Regen_v2 skipped these stars, and the supersession extension only retires candidate originals.
+
+**Why nothing was applied:**
+- DZ A (star-level skip) covers 0 rows: `concur` is detection-scoped by RN 39a's design, and the resolves are signal-level.
+- DZ B ("regen supersedes original") is ruled for the OPEN LIST only. Reading it into this alert would be a new rule, and the brief says none.
+
+**Choices:**
+- **(a) Extend DZ B to the alert.** A ruling whose basis is a strictly newer regen of the SAME campaign than the served record is not a question on that record. It goes in `dossier.ruling_basis_stale`, the one home, so `decisions.affirm` follows.
+  - Dry run: clears 154 of 159 and newly flags 0.
+  - It hides those 154 from the drawer by name; the rulings stay readable.
+  - Leaves 5: the kepler_blind_v1 copies.
+  - Fingerprinted? `dossier.py` is NOT one of the 25 (checked: not in the gate's module list), so no gate is needed.
+- **(b) As (a), plus exempt unregistered study-dir copies.** These are records under a run the ledger does not register for that star, the same reasoning as RULING 5's truth-arm exemption. Clears all 159.
+- **(c) Leave as is.** 159 stays on the board as a standing "already known" count.
+
+**Rec (b).**
+- On every row the person's ruling sits on the live result; the flagged record is an older copy the board already treats as non-live.
+- A drawer row nobody can answer is noise. RULING 5 says so about truth copies, and the same holds here.
+- None of the 159 is a filed or held star (checked 13:15 against submissions/*/FILED — TIC 231279823 only — and the three held stars EPIC 246494296, EPIC 248779118, TIC 231279823: 0 matches).
+
+## 51 — EZ item 3: 24 open candidates where Code's rec is a close but a Matt-side reopen sits on the star (Code, 13:48 PST 11-02) — HELD, nothing written
+
+Context: the brief HOLDs "any star carrying one of Matt's own rulings". The 24 below would otherwise be applied: R at medium confidence, catalogue no-match, no DK flag i/iii/v, no other-run verdict. Full rows: `scratchpad/briefEZ/SHEET_open91.md`; list: `scratchpad/briefEZ/item3/holds.txt` (first group).
+
+**Which ruling holds them:**
+- **23 are EM's reopens under EC k (i)** (10-28 09:05): "the decider admits what the door closed; that conflict is the human rung by definition". The propose door now says close. The decider (C4) still admits the detection, so this is the same disagreement that sent them to a human.
+- **1, TIC 383218397**, is Matt's own reopen (EM (2), 10-28 15:30; the 2.2 px "incoherent" offset). The door again proposes pdc-artifact.
+
+**Choices:**
+- **(a)** Keep holding; Matt marks them from the sheet.
+- **(b)** Apply Code's recs on the 23 EC (i) rows, treating the proposal as the human-rung read EC (i) asked for. Keep TIC 383218397 held.
+- **(c)** Apply all 24.
+
+**Rec (a).** EC (i) sent these to a human because two machine reads disagreed; a third machine read is not the human rung. TIC 383218397 is Matt's own reopen.
+
+## 52 — EZ item 5: the blind C5 review fails its null on known planets (Code, 14:02 PST 11-02) — STOPPED before concur, nothing written
+
+Measured over the 50 null records (EC pop (a), 20 known-planet records the doors closed; EF's 30 signal-free stars on quiet1_s*), at b4291fd6 + working tree, sidecar `results/c5_reviews.json` (14:00). Built `dipper/review.py`, which is NOT fingerprinted: it shows the reviewer measurements only (no verdict, proposal, ruling, catalogue or archive; checked by grep over all 50 materials).
+
+**Result:**
+
+| truth | C5 AGREE (FP) | C5 DISAGREE (stands) | abstain (needs-data) |
+|---|---|---|---|
+| known planet (20) | **18** | 2 | 0 |
+| signal-free (30) | 13 | 0 | 17 |
+
+**Why it fails:** blind to the door's verdict, C5 still reads the same stored measurements, and on these 18 planets those measurements say non-transit. Examples (verbatim from the stored blocks): KIC 9480189's merged structure is 68.7 h, which is 19.8x its ceiling, and KIC 10265898's raw-truth is absent in SAP. So C5 is independent of the door's *reasoning* but not of its *measurements*, and the measurements are where the DU/F310 wrong closes come from. The finding stands on its own: an independent reader reproduces 18 of the 20 wrong closes from the numbers alone.
+
+**What the k=2 rule would do with C5 counted** (C1 AGREE + (C4 or C5) AGREE + 0 DISAGREE, dry run): pop (a) closes 0/20. That protection comes from C1, which DISAGREEs on all 20 (they are catalogued) — C5 contributes nothing to it. On the 648 pending rows C4 could not run, so C5 would be the second vote, and an uncatalogued planet (C1 no-hit) would close on C1 + C5 alone. That is 1 weak check plus a check that agreed with 18/20 wrong closes.
+
+**Cost so far:** 50 calls, 109,308 input / 28,814 output tokens, 112 s wall at 4 workers. The 648-row run is NOT done; projected about 1.42M in / 0.37M out and about 25 min.
+
+**Choices:**
+- **(a)** C5 never counts toward k. It only blocks: signal-stands = DISAGREE. Wire `concur.c5` to the blind review on that basis, and run the 648 only if you want the blocker populated.
+- **(b)** Drop C5 from the k=2 rule entirely, and leave concur's C5 as the old proposal reading (unchanged today).
+- **(c)** Count C5 as C4's stand-in, as the brief reads.
+
+**Rec (a), and no 648-row spend until ruled.** On the null C5's DISAGREE never fired on noise (0/30 signal-free) and fired on 2/20 planets, so as a blocker it can only help. As a vote it is the door's measurements again.
+
+## 53 — FA item 3: the 35% free-memory floor would not have caught the 10-31 thrash (Code, 14:56 PST 11-02) — floor set as briefed, nothing else gated
+
+**Premise correction.** The brief says "the 10-31 thrash began below ~35% free". No measurement in the repo supports that. The one reading taken during the thrash was `REPORT_briefEY_phaseB.md`, 17:31 10-31, at load 98.63 and throughput 186 → 12 stars/h:
+- `memory_pressure` free: **58%**
+- swap: **12,596.5 of 14,336 MB used** (1,739.5 MB free, 88% used)
+
+The "~35%" first appears in HANDOFF_2026-11-01 §103, without a source. Every later 4-wide reading was 56–67% free with swap 10–12.7 GB used. **On this machine, free % stayed high while swap filled.**
+
+**What landed.** `machinelock.MIN_FREE_MEM_PCT = 35`, as the brief says, with this correction written into its source note. Swap used/total is measured and shown beside it on Report card › Server, and gates nothing.
+
+**Choices:**
+- **(a)** Keep 35% free only.
+- **(b)** Also add a swap floor: a new batch waits while swap free < 2,048 MB. The 17:31 thrash had 1,739.5 MB free; the 4-wide readings that ran fine had about 600–2,100 MB free, so this would also have paused some healthy readings.
+- **(c)** Replace both with a load-average ceiling (17:31 load 98; healthy 4-wide 4–9).
+
+**Rec (a) for now, plus one measured night.** No candidate threshold separates the one thrash reading from the healthy ones cleanly enough to rule on one sample, and the lock itself already prevents the 10-31 cause: both engines at once.
+- **DECIDED 2026-11-02 19:30 by the analyst under Matt's standing rule ("per your recommendations", 11-01) — reversible by Matt; each logged here:**
+  - RN 49 → (b): re-pin the five plain baselines with deltas named; HOLD the F56 invariant at 73/72 and remove the F-number from skymap_view.py:511's public note (not fingerprinted). Look into Gliese 48 b reading not-yet-checked on regen_v2.
+  - RN 50 → (b): extend dossier.ruling_basis_stale (one home) so a ruling whose basis is a strictly newer regen of the same campaign is not stale on the older copy, AND exempt unregistered study-dir copies (RULING 5 reasoning); dry run by name first (expected 159 cleared, 0 newly flagged).
+  - RN 51 → (a): keep the 24 HELD; Matt marks them from SHEET_open91.md.
+  - RN 52 → (a): C5 never counts toward k; it only BLOCKS (C5 DISAGREE = signal stands). Do NOT run the 648-row review now (no spend until Matt asks).
+  - RN 53 → (a): keep MIN_FREE_MEM_PCT 35; log free %, swap used/total and load per batch so the first survey-loop night gives the measured basis for a better guard.
+  Also authorized (an existing door, its normal next step): run the workup battery on the 32 candidates at the "run the workup battery" rung.
+- **RULED 2026-11-02 19:29 — Matt:** (1) brief an independent second check that doesn't reuse the door's measurements → FC (pass rule set in advance; vote only if it passes). (2) a LESSONS ledger — every star in every test that disagrees with the accepted classification + every failed check, kept as a list (not a star drawer) under Report Card, to learn from and to find patterns that become gates → FD; standing rule added to PROTOCOL.md.
+
+## 54 — FC A3/A4: C6 run 2 PASSES, but run 2 is a second look (Code, 07:16 PST 11-03) — Phase B HELD
+
+**Measured over the 70 FC null records (RN 52's 20 wrongly-closed planets + 30 signal-free + 20 correctly-closed FPs) at b4291fd6 + working tree, `scratchpad/briefFC/a3_summary_run2_v2.json` (07:13):**
+
+| population | stands | not transit-like | could-not-run | AGREE |
+|---|---|---|---|---|
+| planet (20) | **19** | 1 | 0 | **1** (KIC 7515679, LEO `invalid_transits`) |
+| signal-free (30) | **0** | 9 | 21 | 9 |
+| correctly-closed FP (20) | 0 | 11 | 9 | 11 |
+
+- **Run 2 PASSES the A4 rule** (planet stands ≥ 18/20, planet AGREE ≤ 2/20, signal-free stands ≤ 3/30). It passes under both readings, so the reading question from my run-1 draft no longer changes the answer.
+- **Run 1 FAILED** (C6 v1: planet stands 3/20, 17 could-not-run; L0488).
+- **Run 2 is a second look.** After seeing run 1, I changed C6's INPUT COVERAGE ONLY: R*/M*/Teff from the FITS header when the record lacks them, and `bls_full` as the fold fallback. The verdict mapping, the voting set and the LEO thresholds are unchanged.
+  - 0 of run 1's calls changed.
+  - All 16 new planet "stands" came through those fallbacks (15 header stellar parameters, 2 `bls_full` folds).
+  - So the pass rests entirely on changes made after the first null was seen.
+- **C6 is blind below 3 covered transits by construction** (LEO's minimum): 21/30 signal-free stars and 8/20 FPs could not run for that reason (L0489). On the 648 pending rows, C6 would give NO answer on duotransits and orphans. How many of the 648 those are is not measured.
+- Full table and per-row reasons: `scratchpad/briefFC/REPORT_briefFC.md`.
+
+**Choices:**
+- **(a)** Run 2 counts. Add C6 to `concur.CHECKS`/`COUNTED` as a vote and run Phase B (re-score the 648 under the machine lock).
+- **(b)** Run 2 does not count yet. Fix C6 v2 as-is and pre-register a FRESH confirmatory null: new known-planet records the doors closed wrongly, plus new signal-free stars, chosen before C6 sees them, under the same A4 rule. Phase B runs only if that passes.
+- **(c)** C6 is a blocker only (like C5): C6 DISAGREE = signal stands, never a vote. Phase B re-scores with C6 as a blocker.
+
+**Rec (b).** C6 has never disagreed wrongly in either run, so as a blocker it is already safe. But a pass that appeared only after the inputs were changed with the first result in view is weaker evidence than a pass on stars it has not seen. A fresh null costs about 15 min of machine-lock time (about 13 s per record).
+
+**Nothing has been written.** C6 is out of CHECKS/COUNTED, no close has been written, and no Phase B work has started.
+- **DECIDED 2026-11-06 08:45 by the analyst under Matt's standing rule ("per your recommendations", 11-01) — reversible by Matt: RN 54 → (b).** Freeze C6 v2 as-is and pre-register a FRESH confirmatory null (new wrongly-closed known-planet records + new signal-free stars + new correctly-closed FPs, chosen and written to a file BEFORE C6 sees them), same A4 rule; Phase B (re-score the 648 with C6 as a vote) only if it passes; if it fails, C6 becomes a blocker only. → brief FE.
+
+## 55 — FE item 2: the brief's planet arm for the fresh C6 null is EMPTY (Code, 09:02 PST 11-06) — FE HELD before item 3; C6 has run on nothing
+
+**Measured over every results/*/ record (gate dirs excluded) at 5c85b7cc, `scratchpad/briefFE/scan_planets.json` (09:01):** 559 records find a catalogued planet at our period 1:1 (C1 DISAGREE). Of those, 20 were closed by a door (vet 8, workup 12) and ALL 20 are FC/RN 52's 20; 167 were examined by the workup battery and ESCALATED; 372 no door has run on. DU's door_scores.csv and the Lessons ledger's 13 wrong-close lines name the same 20. No record has a stored door state that would close (0 workup auto-dispose / pixelvet auto-disposition without a verdict). Lessons missed-known (124) are not usable: the engine admitted another signal or none, so the record's fold is not at the planet.
+
+- **So brief FE's arm (a) — "known-planet records an automated door closed (or would close) not among FC's 20" — has n = 0.** With n = 0 the planet clause (stands ≥ 90% of n, AGREE ≤ 10% of n) is vacuous; a "pass" would let C6 vote without ever being tested on a planet (P2).
+- **Pre-registered anyway, before C6 saw anything** — `scratchpad/briefFE/PREREG.json` (09:02:08, sha256 0d32cfdc…77948, seed 20261106, every arm excludes all 70 FC stars by star):
+  - a (strict) 0; **a′** 20 drawn from 87 (catalogued planet, battery ESCALATED, no verdict); **a″** 20 drawn from 299 (catalogued planet, no door run, no verdict; includes TESS/K2 records);
+  - b signal-free 30 drawn from 49 (quiet1 signal-free arm);
+  - c FPs: EB 10 of 15; **non-EB only 4 exist** (manual-review activity/artifact closes not in FC's 20) — stated, reported-only arm.
+
+**Choices:**
+- **(i)** Planet arm stays empty → the null cannot pass → C6 = blocker only (item 5's fail branch); re-score the 648 with C6 as a blocker.
+- **(ii)** a′ counts as the planet arm (known planets an automated door examined and did not close). Run the null on a′ + b + c under the A4 rule; item 5 per the result.
+- **(iii)** a″ counts. **(iv)** a′ ∪ a″ (n = 40).
+
+**Rec (ii).** a′ is the closest available to "a door would close": the battery examined each one with the same evidence that closed the 20. The draw is fixed in PREREG.json, so C6 still sees a fresh, pre-registered set. (iv) doubles n for +~10 min of machine lock, if Matt prefers power.
+
+**Nothing written.** C6 out of CHECKS/COUNTED; no C6 run on any PREREG record; no close, no Phase B.
+- **DECIDED 2026-11-06 09:12 by the analyst under Matt's standing rule ("per your recommendations", 11-01) — reversible by Matt: RN 55 → (ii).** a′ (20 catalogued planets the workup battery examined and ESCALATED, no verdict) is the planet arm; b (30 signal-free) and c (10 EB + 4 non-EB FPs, reported only) as pre-registered. Same A4 rule, could-not-run never a pass. Analyst verified before deciding: PREREG.json 09:02:08 predates any C6 run (none has run); its 84 stars have 0 overlap with every FC null file. If Matt prefers power, (iv) a′ ∪ a″ (n = 40) is the reversal. → NEXT_BRIEF item 29.
+
+## 56 — NEXT_BRIEF item 30: all 23 C4-DISAGREE pending rows are PROTECTED, and are already a reopen → re-close loop (Code, 11:08 PST 11-08) — HELD after the dry run; nothing written
+
+**Measured over the 23 C4-DISAGREE pending rows (`scratchpad/briefFE/item5/scored.jsonl`), at 8eb4fc3d, in `scratchpad/briefFE/item30/dryrun.json`:**
+- **0 superseded.** No newer regen_vN exists for any of the 23. RN 47 (a) held protected stars out of regen_v2.
+- **23 protected:**
+  - 22 by the dossier ruling of their OWN earlier reopen under EC k (i): EM 10-28 for 21 of them, EZ 11-02 for KIC 11919894.
+  - KIC 7664485 is protected independently: a final concurrence(2) close on its regen_v1 v6 record, and 3 rulings.
+- **The loop:** each row was reopened once by this exact rule. FB item 6 (11-02) then ran the workup battery on the reopened rows, and the battery auto-disposed every one back to pending ("on-target activity"; KIC 7664485 "flare-artifact"). C4 still says DISAGREE. Reopening again would just hand them back to the same battery.
+- **What C4 admits:**
+  - the PRIMARY detection: 2 rows (KIC 8008585, KIC 12506434);
+  - a nominee: 7 rows;
+  - no passing detection at all: 14 rows. These 14 still read DISAGREE, which looks like a C4 scoring oddity.
+
+**Choices:**
+- **(i)** Leave all 23 pending for Matt (no reopen). The workup battery's close stands as pending-matt, and C4's DISAGREE keeps them out of any concurrence close.
+- **(ii)** Reopen only the 2 primary-admitted rows (KIC 8008585, KIC 12506434), and mark them so the auto-chain does NOT re-run the battery on them. They would go to human eyes, not back to the battery.
+- **(iii)** Treat the battery's 11-02 re-close as the answer to the reopen: the battery had the reopened star in front of it and closed it again. That ends the loop for all 23 and leaves them pending-matt.
+- **(iv)** Examine the 14 "no passing detection yet DISAGREE" rows as a possible C4 bug before deciding anything.
+
+**Rec: (iv), then (ii).**
+- 14 DISAGREEs with no admitted detection is a measurement question about C4 itself, and it should be answered first.
+- After that, only the 2 primary rows match "C4 admits the detection the door closed". Sending them back to the same battery would only repeat 11-02, so they should go to eyes instead.
+
+**Nothing written:** no supersede, no coverage change, no code change. Report: `scratchpad/briefFE/REPORT_item30.md`. Lesson L0491.
+- **DECIDED 2026-11-08 13:05 by the analyst under Matt's standing rule ("per your recommendations", 11-01) — reversible by Matt: RN 56 → (iv) then (ii).** First MEASURE the 14 rows that read C4 DISAGREE with no admitted detection (open concur's C4 scoring on those rows; say whether DISAGREE is earned or a scoring defect; fix only if it is a defect, named delta, test, no gate expected — concur is not fingerprinted — and re-score the 23). Then reopen ONLY the rows where C4 admits the PRIMARY detection the door closed (today KIC 8008585, KIC 12506434; re-derive after the fix), routed to human eyes with a marker so the auto-chain does NOT re-run the workup battery on them. The other rows stay pending-matt. Not a monotonicity event: no graded/truth verdict moves; these are robot closes on study rows. → NEXT_BRIEF item 31.
+
+
+## 57 — two C4 questions item 31 surfaced; the 2 named reopens do NOT wait on this (Code, 13:10 PST 11-08)
+
+**Measured over the 23 C4-DISAGREE pending rows, at 8eb4fc3d plus item 31's working tree, in `scratchpad/briefFE/item31/measure.json`:**
+- All 23 still read DISAGREE after item 31's evidence fix. No answer moved.
+- The 14 rows that looked like "no detection" are actually admitted by two other routes, 7 each (L0492):
+  - **7 duo-row admissions** (R-B 2026-09-25, pair_z 11.37–18.46 against 11.16): KIC 7678266, 9405346, 8110645, 7385442, 7691089, 7449924, 6779966. Their DISAGREE is earned.
+  - **7 duotransit CLASS flag only** (two residual dips ≥100 d apart with depth ratio ≤ 2; the band row declined): KIC 6224216, 5856143, 5773784, 2442551, 5181964, 12120933, 11568152.
+    - The duo row REFUSED 3 of these: KIC 6224216 (pair_z 3.06), KIC 5773784 (3.03) and KIC 5181964 (1.37, "every one of 30 ladder rungs refuted").
+    - The duo row never priced the other 4 (no duo block).
+
+**Question A.** EC's written clause counts the duotransit class flag as an admission. It does so even when the duo row, which decides 2-epoch pairs, refused that pair. C4's own docstring gives the meaning of DISAGREE as "the decider still says the detection stands", and on these 7 the decider does not say that.
+- **(A-i)** Keep the clause: a class flag is DISAGREE.
+- **(A-ii)** Treat a class flag the duo row REFUSED as AGREE, and one it never priced as COULD-NOT-RUN. This would change C4 on 7 rows, and C4 feeds concurrence closes.
+- **(A-iii)** As (A-ii), but a never-priced flag also reads AGREE (the band row declined).
+
+**Question B.** RN 56 (ii) reopens only where C4 admits "the PRIMARY detection".
+- On KIC 7678266 the duo row admitted the PRIMARY ephemeris itself (P = 726.765 d, n_covered 2).
+- On the other 6, the duo pair sits at 2× the primary period.
+- Choices:
+  - **(B-i)** Primary means the band row's primary winner only: 2 rows, already applied.
+  - **(B-ii)** Also reopen KIC 7678266 to the human rung.
+  - **(B-iii)** Also reopen all 7 duo-row rows.
+
+**Rec: (A-ii) and (B-ii).**
+- A refused pair is not "a detection that stands". A never-priced one can't be scored, so it is could-not-run, never a pass.
+- KIC 7678266's admission is the primary ephemeris, reached by the duo row instead of the band row.
+
+**Nothing in this block was written. The C4 scores and the coverage are unchanged.**
+- **DECIDED 2026-11-08 13:30 by the analyst under Matt's standing rule ("per your recommendations", 11-01) — reversible by Matt: RN 57 → (A-ii) and (B-ii).** (A-ii) is a change to how C4 scores, and C4 feeds concurrence closes, so under rule 7 it is DRY-RUN OVER THE WHOLE CONCUR POPULATION FIRST (every pending/closed row C4 has scored): report by name what newly reads AGREE / COULD-NOT-RUN / DISAGREE, and whether any existing concurrence(2) close or any row's k changes; apply only if no existing close flips (if one would, STOP → Matt by name: that is the monotonicity exception). (B-ii) KIC 7678266 joins the two primary rows for reopen to human eyes with the no-battery marker. → item 32.
+## 58 — survey loop daily cap: a resume of the same batch counted as the day's second launch (analyst, 20:45 PST 11-08)
+Measured (results/surveyloop/daily_2026-11-08.jsonl): launch 11:21:23 kepler_survey_v20 → stop 13:07:40 (deploy guard, 19/50) → launch 14:43:53 kepler_survey_v20 (resume, 31 remaining) → end 19:00:09 → "daily batch cap 2 reached, waiting until 00:00". `surveyloop.launches_on()` counts every "launch" event; the resume is a second launch event for the same run.
+- **RULED 2026-11-08 20:38 — Matt: keep 2/day, but a resume of an already-launched batch does NOT count** (the cap means two distinct batches, as RN 45 said). → brief FF item.
+## 59 — board redesign ("Campaign desk"), Matt's design decisions (analyst, 20:50 PST 11-08)
+Source: Matt's ChatGPT-drafted requirements (attached in the analyst chat 20:39) + three design-study screenshots (Campaign desk / Evidence bench / Overview, "observed snapshot 8 Nov 2026, preview only" — illustrative numbers, not engine data).
+- **RULED 2026-11-08 20:45 — Matt:** (1) the grouped sidebar in the mockup SUPERSEDES the 13-flat-pills ruling of 10-30 (q22); drawer labels stay Matt's exact words (e.g. "Known EB's"), Sky Map kept, Index becomes "All stars"; filing precedence (RN 43) unchanged. (2) New pages: Work ledger = queue + rulings + lessons + pending-for-Matt; Method = plain-words glossary + the gate + the concurrence rule + the findings registry. (3) The survey server is PAUSED for the redesign (STOP_SURVEY at the start of the brief, resumed when it lands). (4) Phase 1 = navigation + Campaign desk landing + compact warnings + provenance marks; Phase 2 = dense candidate table, Evidence bench, star-page restructure. Headline values = the mockup's five (indexed stars · star-runs · filed candidates · findings · campaigns) + engine/gate state. → brief FG (Phase 1), FH (Phase 2, later).
+## 60 — CDS Strasbourg offline for everyone since ~10-29 (reported cyber incident; "several weeks"); ~187 archive stages read failed (analyst, 13:45 PST 11-09, F344)
+- **RULED 2026-11-09 13:48 — Matt: fail over to CDS's official mirrors** (CfA Harvard etc.), Strasbourg first; record which host answered on every stage; raise the Gaia timeout from measurement; gate run (archcheck fingerprinted); then re-check every failed stage, evidence block only, outcome changes STOP for Matt. → brief FF (item 35). Not a block on Matt (F343's reading withdrawn).
+## 61 — the shared machine lock has no priority rule: a 300-star Beacon survey has held it 19 h+, so Dipper's 2.2 h truth gate (needed after FF's archcheck change) cannot run (analyst, 08:55 PST 11-10, F345/#196)
+Measured: lock holder beacon pid 59920 since 2026-11-09 13:05:07 "beacon survey sv3: 300 stars, 2 workers"; Dipper gate REFUSED 13:48:30 and waiting since; Dipper survey loop also waiting/paused. FA's lock is first-come-first-served with no expected end time and no hand-over between long runs.
+**Choices (a cross-engine rule — Beacon's side is briefed in Beacon's chat):**
+- (a) Long runs release the lock at batch boundaries (e.g. every ≤ 2 h or every N stars) and re-take it; a waiting gate/batch of the other engine gets in between. Both engines write an expected end time into the lock.
+- (b) Priority: a waiting truth gate (either engine) goes ahead of a survey batch at the next boundary.
+- (c) Status quo: first come, first served; humans arbitrate.
+**Rec: (a) + (b).** Today: Matt decides whether to pause Beacon sv3 at its next safe point so Dipper's gate can run, or let sv3 finish.
+- **RULED 2026-11-10 08:46 — Matt, RN 61: (a) + (b) — "adopt it".** Engines take turns: long runs hand over the lock at safe points about every 2 h when the other engine is waiting; a waiting truth gate goes first; nobody waiting → carry on. Dipper side → brief FI (item 36); Beacon side → pasted into Beacon's chat by Matt (same spec, MACHINE_LOCK_SPEC.md addendum). Today's stuck gate: Matt's call on pausing Beacon sv3 still open.
+
+
+## 62 — Beacon sv3 did NOT release the machine lock at ~08:57; FF's truth gate still cannot start (Dipper code session, 09:31 PST 11-10)
+Measured, 09:30:52 PST (`date`, `cat ~/.dipper_beacon_busy`, `ps`):
+- **The lock is still Beacon's.** It reads `{"holder": "beacon", "since": "2026-11-09T13:05:07", "pid": 59920, "what": "beacon survey sv3: 300 stars, 2 workers"}`. The file's mtime is 11-09 13:05, so it has not been rewritten.
+- **Beacon is still running.** pid 59920 `run_sv3.py 2` is alive (state S, up 20h25m), with its 2 spawn workers (59959/59960) and caffeinate (59921).
+- **The Dipper side was ready the whole time.**
+  - From 08:53:49 a runner polled the lock every 2 s, ready to start `dipper checkpoint --truth` the instant `~/.dipper_beacon_busy` was gone.
+  - The lock never cleared, so it stopped at the 09:30 deadline, as Matt's 08:5x instruction said. Nothing was deleted, and the gate never started.
+- **State held:**
+  - `dipper/archcheck.py` is kept AS BUILT (sha256 b2262bae…, NOT restored), per Matt's instruction superseding 35a.
+  - STOP_SURVEY and SURVEY_LOOP_STOPPED are in place.
+  - No record has changed since FF step 2.
+
+**Choices:**
+- (a) Matt confirms Beacon's pause in Beacon's chat. The code session keeps the runner armed; the gate starts when the lock clears, then FF steps 4–8 follow.
+- (b) Fall back to 35a's restore: shadow-copy FF's archcheck.py and test, write HEAD's archcheck.py, confirm all 25 modules hash to ee2d08e6e99f, run `dipper status`, restart serve, then rm STOP_SURVEY and kickstart the loop. The loop would then also wait on Beacon. Re-apply the shadow and gate when the lock frees.
+- (c) Let sv3 finish and gate after.
+
+**Rec: (a).** Under the RN 61 ruling a waiting truth gate goes first, and Beacon's sv3 apparently has not yet picked that up. The code session has re-armed the runner without restoring anything (gate on lock-free, deadline 12:00 PST per the 35a amendment). It will NOT do (b) unless Matt or the analyst rules it.
+- **Overtaken 10:03 PST (code session, measured):** Beacon released the lock at 09:48:18. The armed runner started `dipper checkpoint --truth`, which took the lock at 09:48:24 (pid 33828, new key dcbd41e44ab8). archcheck.py was not restored. No ruling is needed unless the gate fails.
+- **CLOSED 2026-11-10 11:32 (analyst): RN 62 moot** — Beacon released the lock at 09:48:18; the gate took it at 09:48:24.
+
+
+## 63 — FF step 4 stopped: Strasbourg now ANSWERS, with an HTTP 404 "Page unavailable — CDS" page on every data URL, so the failover (4xx = an answer) never reaches the mirrors; NASA Exoplanet Archive is also 503 "Under Maintenance" (Dipper code session, 12:02 PST 11-10)
+Measured 11:58–12:00 PST (curl, one request each; page saved at `scratchpad/briefFF/probe_raw/cds_maintenance_404_2026-11-10.html`):
+- **Strasbourg's failure has changed shape.** At the 11-09 13:39 probe nothing connected (rc=28). Now `vizier.cds.unistra.fr/viz-bin/asu-tsv` and `simbad.cds.unistra.fr/simbad/sim-tap/sync` both resolve to 130.79.129.14 and connect in 0.18 s. Both return **HTTP 404**, served by Apache/2.4.69 (Debian), with an HTML page that reads "Page unavailable — CDS … 404 This page is currently unavailable. For information on how to access CDS services, please visit this page". This is a maintenance placeholder, not the data service.
+- **The mirrors still answer normally.** `vizier.cfa.harvard.edu` returned HTTP 200 with real ASU-TSV in 0.45 s.
+- **FF's rule does what it was told and gets it wrong here.** Brief FF step 2 says "HTTP 4xx/5xx is an answer"; only no-connection or timeout fails over. So every CDS leg now raises on Strasbourg's 404 and never asks a mirror. In the re-check, the first record (EPIC 246494296, k2_survey, stage 3) came back failed.
+- **NASA is down too.** `exoplanetarchive.ipac.caltech.edu/TAP/sync` returns **HTTP 503 "NASA ExoPlanet Archive | Under Maintenance"**. That fails stage 3's pscomppars/toi/k2pandc/cumulative legs whatever CDS does. NASA is not a CDS service, so it has no mirror.
+- **Stopped and nothing written.** The code session stopped the step-4 run at 11:58:46 after 1 of 139 records, computed in memory only. No record, coverage row or star JSON changed. The truth gate PASSED earlier at dcbd41e44ab8 (192/192, 0 differences, 0 network, 11:52). STOP_SURVEY is still in place.
+
+**Choices (any change to archcheck.py is fingerprinted → a new gate run, about 2 h, needing the machine lock):**
+- (a) **Treat the maintenance page as no answer.** A CDS **primary** host returns 404 with an HTML body on a data endpoint (VizieR ASU-TSV, or SIMBAD TAP with FORMAT=csv) → fail over to the mirrors. A real 4xx (a data-format body, or any mirror's 4xx) stays an answer. Narrow, and keeps the rule's intent. Re-gate, then re-run step 4.
+- (b) **Mirror-first while known down.** While `CDS_PRIMARY_KNOWN_DOWN` is set, skip Strasbourg entirely; `dipper archcheck` would ask Strasbourg again only after that flag is cleared by hand. Simpler, but Strasbourg recovering would not be noticed by itself (brief step 8 already makes that manual). Re-gate, then re-run step 4.
+- (c) **Wait.** Make no code change and re-run step 4 once Strasbourg serves data again or stops connecting.
+- **Separately:** step 4 is only worth running once NASA's archive is back, or stage 3 stays failed for a non-CDS reason. A measured option is to run stages 1, 2, 4 and 5 now and stage 3 later. The catch is that `run_archive_check` replaces the whole block, so splitting would need a per-stage merge the brief does not name.
+- **Meanwhile:** the survey loop has been paused since step 0 (11-09). Should it resume now (FF step 7 early)? The gate key is current, so `next` and `survey` are allowed. A later archcheck edit would pause it again.
+
+**Rec: (a), then wait for NASA's archive and run step 4 whole; resume the survey loop now.** The code session waits for this ruling. It will NOT edit archcheck.py, re-run the re-check, or resume the loop until ruled.
+- **DECIDED 2026-11-10 12:35 by the analyst under Matt's standing rule ("per your recommendations", 11-01) — reversible by Matt: RN 63 → (a), wait for NASA, resume the loop now.** (a) a CDS PRIMARY host answering 404/5xx with an HTML body on a data endpoint = no answer → fail over; any mirror 4xx or a data-format body stays an answer. Built and tested in a SHADOW copy (PROTOCOL 11-10 rule 1: Beacon sv3 holds the lock again since 11:52:59); swapped into dipper/ only when the gate can take the lock straight away (STOP_SURVEY first, then gate). Step 4 re-check runs WHOLE once NASA's archive answers again (no per-stage split). Survey loop: resume now (gate dcbd41e44ab8 is current). → item 37.
+
+
+## 64 — FF step 4: two re-checked records now carry a DECISIVE SIMBAD binary identity the outage had hidden; not applied (Dipper code session, 21:48 PST 11-10)
+Measured (`scratchpad/briefFF/recheck_results.json`, `recheck_apply_plan.json`, coverage.csv). FF step 4 re-ran 139/139 from 19:17 to 21:43 with 0 errors and applied **106** eligible records at 21:46. Two records would move `decisive` and `short_circuited_at`. Before the re-check, stage 1 on both was `STALE: curl rc=28` (Strasbourg offline). Via simbad.cfa.harvard.edu it now answers `ok` with a decisive binary type:
+- **KIC 8288404** (kepler_survey_v19): stage 1 = **KOI-5498, EB***.
+  - Ledger: `fp-resolved`, verdict FALSE POSITIVE "on-target eclipsing binary (manual review)".
+  - The catalogue AGREES with our verdict. Applying would add the citation and mark stage 1 decisive; no outcome change is expected.
+- **KIC 8559863** (kepler_survey_v20): stage 1 = **KOI-7058, EB***.
+  - Ledger: **`candidate`, periodic**, with NO verdict. The workup battery escalated it on 11-08 (raw-truth etc.); it is an OPEN candidate.
+  - Applying is what the auto-vet chain does when stage 1 is decisive: an FP short-circuit with the citation. That would move it candidate → fp-resolved. **This is an outcome move.**
+
+Per FF step 4 ("do NOT apply … list it by name and STOP that part for Matt"), neither block was written. Their pre-outage blocks stand, and the new blocks are kept in recheck_results.json.
+
+**Choices:**
+- (a) Apply both through the normal path (`recheck_apply.py` with a named override), and let KIC 8559863 take the stage-1 short-circuit verdict with the KOI-7058 citation. Then check the KOI disposition (KOI-7058 FP? EB?) against our periodic signal before the verdict stands, per the KOI-FP re-examination gate.
+- (b) Apply the evidence block only, and leave KIC 8559863 open for a human with the EB* identity shown in its dossier.
+- (c) Leave both as they are.
+
+**Rec: (b) for KIC 8559863, (a) for KIC 8288404.** 8288404's catalogue identity agrees with a decision already made by hand. 8559863 is an open candidate, and a catalogue identity should reach a human there rather than close it silently.
+
+**Also from step 4, for the record (no ruling asked):**
+- **29 records kept their old block** because a stage that answered before failed this time. 28 of them were Gaia ESA returning HTTP 503 during the run.
+  - A second pass on those 29 alone is cheap (≤1 req/s, about 1 h).
+  - It is NOT run unless briefed: the brief named one re-check of the 139.
+- **Stage 3's VizieR ALL-catalog catch-all does not finish on either mirror** within its 90 s timeout, so stage 3 stays failed on 20 records.
+  - Raising that timeout is a threshold change, for Matt.
+- **DECIDED 2026-11-11 08:55 by the analyst under Matt's standing rule — reversible: RN 64 → (a) for KIC 8288404 (evidence block + KOI-5498 EB* citation; agrees with Matt's own RN 46a resolve — no outcome move), (b) for KIC 8559863 (evidence block only; stays OPEN; the EB* identity + KOI-7058 shown in its dossier for MATT's mark — a catalogue identity reaches a human, it does not close a candidate silently).** → item 38.
+
+
+## 65 — a star whose ONLY attempt errored has no home; test_at_one_home is correctly red after v23 (Dipper code session, 17:21 PST 11-11)
+Measured: full suite after v23 (`scratchpad/briefFJ/suite_after_v23`, ended 17:18:32). The result was 167/168, `dipper/` all CLEAN. The one failure is **test_at_one_home**: "ZERO stars with no home (got 1)" and "sum(counts) == distinct stars (3482 vs 3483)". Its three mutant checks fail only as a consequence.
+
+- **The star:** KIC 3748095. It is v23's single error row: error-retryable, a MAST `RemoteServiceError` ("Request failed").
+  - It is its only coverage row, and it has no star JSON anywhere.
+  - So `starindex.canonical()` returns `(None, "0 study record(s), no campaign run")`, and `ledger.homes()` finds no row and no outcome.
+  - `TERMINAL_FOR_OUTCOME` has no `error` key, by design. The comment says an unmapped outcome "has NO home, which the invariant test reports as a failure rather than papering over".
+- **Why it is new:** v21's three error stars (KIC 6442540, 6362157, 10338360) were retried successfully inside their batch. Each has a v21 JSON and a `null` row, so all three got homes. KIC 3748095 is the first star whose batch ENDED on a failed first attempt.
+- **The loop is stopped:** its bad-batch guard (cap 1) fired at 16:20:57 on that same row, so no resume will retry the star. **This is a real red, not a live-count baseline.** It is the case item 40 exists to keep visible, so I did NOT edit the test.
+
+**Choices (each is an engine change in ledger.py or starindex.py, neither fingerprinted):**
+- (a) A new home, e.g. "TO RE-CHECK" with a reason `error-retryable` naming the run and the error text, for a star whose canonical run is None and whose rows are all error. The star then sits where a human or the next resume sees it.
+- (b) `canonical()` falls back to the coverage row when a registered run holds only an error row and no JSON. The star's home then follows `outcome=error`, which needs (a) or a new terminal home anyway.
+- (c) No engine change. Leave it red until the loop resumes and retries KIC 3748095 (which writes a JSON). The suite carries a known red until then, which is what L0498 warns against.
+
+**Rec: (a).** An errored star is genuinely "re-check": the integrity board already routes other could-not-run states there, and the reason carries the retry. Resuming the loop is a separate decision. Its guard stopped on this one transient MAST error.
+
+**Item 40 status:**
+- The test rewrites are done.
+- Runs 2-3 went 166/168, then 168/168 (12:47).
+- After v23: 167/168 on this finding.
+- The after-v24 rerun cannot happen while the loop is stopped.
+
+The code session waits for this ruling. It will not edit ledger.py, edit starindex.py or resume the loop until ruled.
+- **DECIDED 2026-11-11 19:05 by the analyst under Matt's standing rule (Matt asked "re-check or leave it red?" — answer: re-check) — reversible: RN 65 → (a), placed as a SHELF, not a new drawer.** A star whose only attempts are error rows and which has no star JSON is homed in the existing UNCLASSIFIED drawer (RN 43 precedence unchanged; "Unclassified" = the engine has no classification for it), on a new shelf "Search errored — re-check owed", each row naming the run, the error text and the attempt count. Not a classification (field vocabulary: no KOI/TFOPWG/VSX term applies — it is an operational state, labelled as such). The shelf is counted in Report Card › Record health and on the Campaign desk's Attention list. The star LEAVES the shelf automatically when any later attempt writes a JSON. test_at_one_home stays as written (it now passes because the star HAS a home, not because the check was loosened). → item 41.
+## 66 — survey loop: "stop after 1 bad batch" has stopped the loop twice on transient MAST errors (v21 3 stars, v23 1 star) (analyst, 19:05 PST 11-11)
+- **RULED 2026-11-11 19:04 — Matt: before judging a batch "bad", the loop retries its error-retryable stars once** (the engine's existing retry path: re-running the same batch command resumes from its CSV and retries error-retryable rows). The batch is bad only if errors survive that retry. The retry is a resume of the same run — not a new launch (RN 58), not counted against the daily cap. RN 45's "stop after 1 bad batch" otherwise unchanged. → item 42; then resume the loop.
+
+- **RULED 2026-11-11 ~19:03 — Matt (in the code session's chat): RN 65 → (a) TO RE-CHECK.** Applied in ledger.py, which is not fingerprinted, so no gate is needed. `homes()` now gives every star whose coverage rows are ALL `error` and that has no registered record (`starindex.canonical` returns None) the reason `error_only` ("Only attempt errored — no record yet"). That reason homes the star in TO RE-CHECK. It names the run and the error text, and its action is `dipper next --campaign <c>`, which hands back the batch's resume command; resuming retries an error-retryable star. KIC 3748095 is now TO RE-CHECK. test_at_one_home gained §6b, which re-derives these stars independently and passes. serve was restarted 19:07:13-19:08:56 (pid 85036 → 23541) with stale_modules []. The survey loop stays STOPPED on its own bad-batch guard: resuming it was not part of this ruling.
+## 67 — clearing the campaign cards' "failed / blocked archive stages" (analyst, 16:05 PST 11-13)
+- **RULED 2026-11-13 15:59 — Matt:** (1) VizieR catch-all timeout 90 s → **300 s, routed to IDIA** for that query (measured: CfA cuts it off at 115-130 s; IDIA completes 175-245 s). (2) Records whose archive data exists but cannot be read (TARS products, "no readable product") are **marked answered: "data exists, unreadable"** via the existing accept-gap path, with a note naming the format — visible on the star page, out of the failed count. → brief FK (item 43); Gaia 503/timeouts retried when Gaia is healthy.
+
+
+## 68 — five VizieR catch-alls still fail after RN 67's 300 s / IDIA route: IDIA streams past 300 s and a truncated HTTP 200 never fails over (Dipper code session, 22:55 PST 11-13)
+
+**What happened.** Brief FK cleared 40 of the 45 catch-all records.
+- **Still failing:**
+  - EPIC 246030736 and EPIC 212565474 (k2-orphan regen_v2)
+  - TIC 374029463, TIC 142086813 and TIC 206327797 (tess-mdwarf regen_v2)
+- **Measured cause (one query, TIC 142086813, 22:42:25).** IDIA answered **HTTP 200 with its first byte at 0.86 s** and was still streaming when curl stopped at **300.01 s** (rc=28).
+  - The status arrived, so `_http_once` raises RuntimeError — an answer.
+  - Strasbourg, second in the route, is never asked.
+- **Nothing is wrong on these records.**
+  - Their other stages answer.
+  - The stage says `STALE: vizier-catchall: RuntimeError` honestly.
+  - They show as 5 failed on the tess-mdwarf (3) and k2-orphan (2) cards.
+
+**Choices**
+- (a) Raise `VIZIER_CATCHALL_TIMEOUT_S` for these five only, by re-running them once at 600 s. No code change. If they answer, apply through the same dry-run-then-apply rule.
+- (b) Code change in archcheck.py (fingerprinted → gate): treat a timed-out transfer that had begun as no-answer, so the route fails over to Strasbourg.
+- (c) Accept them via cabinet.accept_gap with a note: "catch-all exceeds 300 s at this position (IDIA streaming); explicit legs answered". They then leave the count.
+
+**Rec: (a), then (c) for any that still fail.**
+- (a) costs at most 5 × 10 min of network and no gate.
+- (b) changes failover semantics for every CDS query, for 5 records.
+
+Nothing waits on this. Item 43 is DONE.
+- **DECIDED 2026-11-14 11:55 by the analyst under Matt's standing rule — reversible: RN 68 → (a) then (c).** Re-run the five failing catch-alls once at 600 s (no code change, no gate; dry-run-then-apply, outcome moves STOP for Matt); any still failing → accept_gap with the note "catch-all exceeds the timeout at this position (IDIA streaming); the explicit catalogue legs answered". (b) rejected for now: it changes failover for every CDS query to fix 5 records. → item 45.
+
+
+## 69 — after a STOP_SURVEY restart, a YIELDED batch cannot resume the same day: the daily cap is checked before `dipper next` hands back the resume (Dipper code session, 18:15:13 PST 11-14)
+
+**What happened.**
+- kepler_survey_v29 launched at 13:45:43 and yielded at about 15:46 at a star boundary (20/50 rows on disk) to Beacon waiters.
+- The loop (pid 2047) was then waiting, inside the yield-resume path, for the lock to come back. STOP_SURVEY was set for the FH and item 49 deploys, and the loop stopped at 15:56:16.
+- It was kickstarted at 18:13:56 (pid 33008). It logged "waiting until 2026-11-15T00:00:00: daily batch cap 2 reached" (~/Library/Logs/dipper-surveyloop.log).
+
+**Cause.** `run()` calls `pacing()` before `dipper next`. pacing counts distinct batches launched today (`launches_on`, RN 58): v28 and v29 make 2, which equals the cap. Had it got that far, `dipper next` would have handed back v29's resume. Under RN 58 that is the SAME batch and does not count again, but the cap has already said wait. The pre-restart process resumed in-process (`_wait_then_acquire`), so it never met this check. Only a restart does.
+
+**Cost.**
+- v29 sits at 20/50 until 00:00.
+- At 00:00 it resumes as an 11-15 launch and takes one of 11-15's two slots.
+- Item 47's batch-memory sampling and item 45(2) ("suite once after v29") wait with it.
+- It costs no science and no records.
+
+**Choices**
+- (a) Leave it. v29 resumes at 00:00. No change.
+- (b) surveyloop.py (NOT fingerprinted, no gate): before applying the cap, ask `ledger.next_batch` whether the next batch resumes a run already launched today. If it does, do not wait. This is RN 58's own rule ("a resume does not count again") applied at the decision as well as at the count. It needs a dipper/ edit with the STOP_SURVEY protocol, a test and the suite.
+- (c) As (b), but only when that run's last event is a yield or a deploy/STOP stop, not an error or failure.
+
+**Rec: (c).** It closes the gap without letting a failed batch retry past the cap. Until this is ruled, (a) applies: I have changed nothing.
+
+- **RULED 2026-11-15 09:31 — Matt (in the code session's chat): RN 69 → "YES".** Code reads this as the recommendation, **(c)**: a batch already launched today may resume past the daily cap only when its last event is a yield or a deliberate stop (STOP_SURVEY, STOP, a deploy, or SIGTERM), never after an error or failure. Applied in surveyloop.py, which is not fingerprinted, so no gate run is needed. It is deployed by the STOP_SURVEY protocol (touched 09:30:57; the loop stops after v30 ends). Report: scratchpad/queue/REPORT_rn69.md.
+## 71 — brief FL tier 1: no catalogue-agreement bundle passes its planet-arm null, so Code recommends none; accept or reject per bundle (Dipper code session, 18:23 PST 11-15; rewritten 18:34:26 after three fixes)
+
+(70 is left free: item 52(e) reserves it for a second MAST pause cycle.)
+
+**What was measured.** The dry run is `scratchpad/briefFL/tier1.py`, read-only with no network. Output: `scratchpad/briefFL/tier1_bundles.md` + `.json` (mtimes 18:34:01 / 18:33:59, HEAD ef8c1155).
+- **Population:** the 750 auto-closed-pending coverage rows over 568 stars. That is up from FH's 738/556 because v28–v30 finished.
+- **Robot closes:** activity 704, flare-artifact 31, off-target 15. There are **no EB closes**, so no "robot EB + catalogue EB" bundle exists.
+
+**The bundles and their nulls.** The planet union has 403 stars: the truth roster's 79 hosts, the quiet1 planet arm (80), FC planets, FE a′, and briefFE's 1:1 catalogued-planet scan. "Measured" means that star has a stored SIMBAD stage-1 / VSX stage-3 answer; unmeasured is could-not-run, not a pass, so each hit count is a floor.
+
+| bundle | rows (stars) | free after holds | planet-arm null | Code's rec |
+|---|---|---|---|---|
+| B1 activity + VSX variable (non-EB) ≤ 2" | 55 (42) | 27 rows / 15 stars | **37** of 92 measured. 35 are VSX "EP+ROT" (VSX's own transiting-planet entries); excluding EP still leaves **2**: Kepler-396 = KIC 11253827 (ROT+UV), Kepler-258 = KIC 9775938 (ROT) | **sheet** |
+| B2 activity + SIMBAD Ro*/BY*/RS*/V* ≤ 2" (no VSX) | 452 (371) | 221 rows / 155 stars | **82** of 138 measured, Ro* | **sheet** |
+| B3 flare-artifact + SIMBAD Fl* / VSX UV ≤ 2" | 0 | 0 | 1 of 92 (KIC 11253827) | sheet (empty) |
+| B4 off-target + KOI FP with CO flag | 0 | 0 | 2 of 403 (KIC 10019708, KIC 7021681) | sheet (empty) |
+
+- 243 rows meet no bundle condition.
+
+**Why.** Known-planet hosts are spotted stars too. A catalogue rotation or variable tag at ≤ 2" is true on 59% of the measured planet hosts (82/138) in SIMBAD. It cannot separate a spotted false positive from a planet host, so a bundle built on it would close real planets.
+
+**Held, never bundled** (by name in the .md/.json):
+- Any human ruling in the dossier store (`stars/`): 308 rows.
+- Other-run verdict conflicts: 23.
+- C4/C6 DISAGREE: 17. Also, 82 rows pending since 11-08 have no C4/C6 score at all: stated, not passed.
+- RN 51: 10 rows.
+- Neighbour-only tag: 7.
+- RN 56/57 reopens: 3.
+- Filed: 1.
+
+**Three fixes to the first (18:19) run, all in FL's own script; none touches dipper/:**
+1. **Human-ruling hold.** It tested `'matt' in by` and missed 17 rows whose `by` is just `cli` while the ruling text records Matt's ruling. It now holds on any dossier ruling, which is the safe direction.
+2. **VSX denominators.** archcheck stores VSX objects only when VSX returned some, so a stage 3 that ran with an empty VSX answer read as unmeasured. VSX-measured planet hosts went 81 → 92; no hit moved.
+3. **SIMBAD merge.** When two records of a star held the same SIMBAD object, a position-less copy overwrote the positioned one, so the separation read as unknown. That hid **101 B2 rows** (351 → 452) and 1 planet-host hit (81 → 82). This was found on KIC 9704269, whose 0.0" Ro* was missed.
+
+**Catalogue-vs-our-verdict disagreements (5 rows, all already carrying a human ruling).** Recorded as lessons:
+- KIC 7678434: SIMBAD EB* (Kepler-716) and VSX E, against an activity close.
+- KIC 10924400: KOI K07388.01 FP with the SS flag at P = 0.75074 d, against an activity close.
+- KIC 7303287, 9518318, 9839821: Kepler-289/346/1052 carry VSX EP+ROT, against an activity close in a TTV campaign. Here the known planets are masked, so the close is on a residual, and that may be no conflict.
+
+**Choices**
+- (a) Accept Code's rec. No bundle is applied, and the rows go to tier 2 sheets and ordinary review.
+- (b) Accept B1 restricted to non-EP VSX types. Its null is still 2, so Code advises against.
+- (c) Name a stricter catalogue condition for a new dry run. For example, VSX ROT with a measured period that matches our signal's period or its harmonic is a test planets should fail.
+
+**Rec: (a), and (c) is worth a dry run** if Matt wants a bundle at all. Until this is ruled, nothing is applied; this is a dry run only.
+
+**DECIDED 2026-11-17 18:10 PST by Matt** ("750 ... auto-closed ... This has my okay"), with the analyst's guards; NEXT_BRIEF item 59 (a)-(e). Recorded by the Dipper code session at 18:59 PST 11-17. Not applied yet: the writer is RN 73, and the reading of "no C4/C6 score" is open (V2 literal 0 rows / V1 330 / V1b 218). See scratchpad/queue/REPORT_item59.md.
+
+## 72 — item 53 git catch-up: 321 older untracked scratchpad files left out (Dipper code session, 11-15, after the catch-up commit's rule-2 check)
+The catch-up commit took the tracked changes and everything written since ef8c1155 (290 files, 29.4 MB). It left out 321 untracked files (≈ 166 MB) that earlier commits also left out. They date from 09-15 to 11-14: briefAE2, briefCY/CZ 12 MB JSON snapshots, item45 status_cold, _fragments_2026-09-18, advance logs, HANDOFF_2026-09-1x, and others. None is over 50 MB.
+
+One file matches the rule-2 name pattern *key*: scratchpad/item45/status_cold/sample_statuskey.txt. It stays out regardless.
+
+Choices:
+- (a) leave them untracked (status quo);
+- (b) add a .gitignore entry for them;
+- (c) commit them in one "backlog" commit, minus the *key* file.
+
+**Code's rec: (a) or (b).** They are bulky working snapshots, and nothing else references them. Not blocking.
+
+## 73 — item 56 rows 18–20, item 56 row 6 and item 59 (a) need two writers the engine does not have: "Matt accepts an automation close" and "a flag on a kept star" (Dipper code session, 18:47 PST 11-17)
+
+**What is missing, measured in the code at HEAD 3b95da6b:**
+
+1. **Accepting a pending auto-close.**
+   - `decisions.verdict_standing` reads a stored `verdict.standing == "final"` as "a human confirmation", and it wins over the pending-matt default.
+   - **Nothing in `dipper/` writes it.** A grep for writers of `"final"` finds only that reader.
+   - Across every `results/*/*.json`, stored standings are `concurrence(2)` ×410 and nothing else.
+   - `close_by_concurrence` is the only writer of a standing. It records a MACHINE concurrence (C1–C6 checks), not Matt.
+   - `dipper resolve` refuses any star that already has a verdict, and every pending row has one: the robot's.
+2. **A flag on a kept star** (row 6, KIC 10425070: "likely instrumental — ~yearly period").
+   - No flag or annotation writer exists.
+   - Every dossier decision action (submit / set-aside / restore / resolve / close / concur / supersede / affirm) moves or re-asserts a state.
+
+**Choices:**
+- **(a) Add `decisions.accept_auto_close(target, run, by, note)` plus `dipper accept`, and a `note` dossier action for the flag.**
+  - `accept_auto_close` writes `standing "final"`, `standing_by` and `standing_date` under the star lock, keeps the robot's verdict block untouched, and appends one detection-scoped dossier ruling.
+  - The flag goes through the new `note` action.
+  - `decisions` is fingerprinted, so this is shadow-build + truth gate per PROTOCOL 11-10. The gate needs the machine lock: today Beacon (sv4) and then v32 hold or queue for it.
+- **(b) No code: `dipper supersede` then `dipper resolve` with the robot's own disposition.**
+  - It works with existing paths and keeps the old block in `verdict_history`.
+  - But the supersede writes a ruling saying the verdict "no longer stands", which is the opposite of an accept.
+  - Each resolve costs one bundle and one `_rebuild`, measured at ~10 min on KIC 8559863 tonight. Item 59's bulk would take days.
+- **(c) A script writing `standing "final"` directly under `decisions._star_lock`.** Fast, but it is not "the engine's normal verdict-writing path", which items 56 and 59 both require.
+
+**Code's rec: (a).** It is the writer `verdict_standing` was designed for, it records Matt and not a machine, and one gated change serves items 56 and 59 at bulk speed.
+
+**Not blocked meanwhile:**
+- Item 56's seven CLOSE rows (1, 2, 3, 4, 5, 7, 10) have a path, `dipper resolve`, and are being applied now.
+- Rows 6, 18, 19, 20 wait on this ruling.
+- Item 59's dry-run list and SHEET_02 are read-only and proceed; its APPLY waits.
+- The KEEP rows need no write.
+
+---------------------------------------------------------------------
+## ANALYST DECISIONS 2026-11-17 21:00 PST (Matt's standing rule: recommendation → decided, logged, reversible; monotonic items NOT decided — listed for Matt by name)
+- RN 73: DECIDED (a) — add decisions.accept_auto_close(target, run, by, note) + `dipper accept` + a `note` dossier action; shadow-build + truth gate per PROTOCOL 11-10 (decisions is fingerprinted); gate takes its normal lock turn.
+- Item 59 reading: DECIDED V1b — accept only rows where at least one of C4/C6 AGREEs (218 rows / 96 stars: activity 212, flare-artifact 3, off-target 3), all other guards unchanged; COULD-NOT-RUN is never a pass (PROTOCOL). Applied with the RN 73 writer, provenance "Matt bulk OK 2026-11-17 18:10, V1b (item 59)".
+- RN 51: DECIDED (a) — keep holding the 24; Matt marks them from a review sheet later.
+- RN 72: DECIDED (b) — add a .gitignore entry for the 321 old untracked scratchpad snapshots; never commit the *key*-named file.
+- Old items 1, 2, 3, 8, 9, 11, 15, 17, 18, 21 (RN_DIGEST "no ruling found"): DECIDED as recommended in RN_DIGEST_2026-11-17.md (the non-monotonic rec in each case).
+- Item 58 door: DECIDED build it (period within 3% of a Kepler-year alias AND every in-coverage epoch within 2 d of a quarter edge; window must stay ≤ 3% — Kepler-452b protection) as a fingerprinted change via shadow + gate. Its first run only PROPOSES: the 15 candidate/set-aside hits go to Matt by name (monotonic); the 36 auto-closed-pending hits are recorded as a second opinion on those rows.
+- Matt's 308 early rulings: item 59(e) found NO authoritative classification at our period that agrees with closing (0 of 308) — his rulings stand; the premise didn't hold. 1 says planet: KIC 9839821.
+- KIC 9839821 (kepler_ttv_v5, P 547.8 d = 3:1 of CONFIRMED K02012.02): engine-improvement item — check the TTV mask width at its epochs (possible mask leak).
+### FOR MATT BY NAME: SHEET_02a/b/c (77 rows / 57 stars; Code's recs D 47, L 23, A 7); RN_DIGEST item 4's re-read, item 5's marks, item 10's two withdrawals (EPIC 245946528 k2_survey_v2, TIC 402104884 survey_v4); item 58's 15 door hits once built.
+
+---------------------------------------------------------------------
+## 74 — item 60 (1)+(3) gate wait over 1 h: Beacon holds the machine lock (PROTOCOL 11-10 rule 2 notice; Dipper code session, 20:58 PST 11-17)
+
+**State.** Built and tested in `scratchpad/item60/shadow/`; nothing fingerprinted is in `dipper/`.
+- RN 73 (a) writer (`decisions.accept_auto_close`, `decisions.add_note`, dossier actions `accept`/`note`, `dipper accept`/`dipper note`): `tests/test_rn73_accept.py` 30/30 PASS.
+- Item 58 door (`vetting.kepler_year_alias_test`, quarter table in `data.MISSIONS["Kepler"]`, propose-only `dipper yeardoor`): `tests/test_item58_yeardoor.py` PASS. Its first run reproduces item 58 exactly: 15 for Matt, 36 second-opinion, the same rows.
+- 17 related existing tests PASS on the shadow, after two census tests got their named delta (writers 8 → 10; ACTIONS gains "accept", "note").
+- Read-only dry run of the applies (`scratchpad/item60/dryrun60.json`): 3/3 SHEET_01 accepts, the row-6 note and 218/218 V1b accepts would all write; 0 refusals.
+
+**The wait.**
+- Holder: Beacon, pid 33256, "beacon survey sv4: 759 stars, 1 workers", since 20:30:27, yields every 7200 s → about **22:30**.
+- v32 is yielded and waiting too.
+
+**Plan, unless told otherwise.** At ~22:25:
+1. touch STOP_SURVEY and wait for SURVEY_LOOP_STOPPED;
+2. run `scratchpad/item60/swap60.sh` (backs up into `pre_swap/`);
+3. start `dipper checkpoint --truth` at once (a gate waiter goes first among waiters, so it takes the lock at Beacon's yield);
+4. run the sequential suite alongside it;
+5. apply (`scratchpad/item60/apply60.py`) only after both pass;
+6. rm STOP_SURVEY.
+
+The gate takes about 2.2 h, so applies land around 01:00.
+
+**Code's rec:** proceed as above. No decision is needed unless the analyst wants a different slot.
+
+## 75 — item 60: 8 of 218 V1b accepts refused because a SIBLING run's accept is now served on them; and 14 run records gained a "decision about a different detection" banner (Dipper code session, 01:11 PST 11-18)
+
+**What happened (measured, scratchpad/item60/apply60.jsonl + banner_audit.json, coverage.csv rebuilt 01:09:57).** The item 60 apply wrote everything on the list except 8 rows:
+- A (item 56 rows 18/19/20): 3/3 accepted, auto-closed-pending → fp-resolved.
+- B (item 56 row 6, KIC 10425070 / koi_fp_v5): note written, stays candidate.
+- C (item 59 V1b): **210/218 accepted** (auto-closed-pending → fp-resolved); **8 refused**, nothing written on them.
+- D (item 58 door second-opinion): 36/36 notes written, outcomes unchanged.
+- Tally: auto-closed-pending 778 → 565 (−213), fp-resolved 626 → 839 (+213); every other outcome unchanged; 9199 rows before and after.
+
+**Why the 8 refused.** Each is a star with more than one run record, where the accept on its OTHER run landed earlier in the same batch. An accept ruling is detection-scoped (the RN 73 writer follows close_by_concurrence), so on the sibling record it is served as "a decision written about a different detection". accept/note refuse there by design, so as not to silently answer that banner. The per-row dry run could not see this, because nothing had been written yet (lesson L0541).
+
+| star | refused run | accepted sibling run (basis) |
+|---|---|---|
+| TIC 231017428 | regen_v1_tess-mdwarf_targets_v6 | survey_v6 |
+| TIC 231017428 | regen_v2_tess-mdwarf_targets_v6 | survey_v6 |
+| TIC 290970527 | regen_v1_tess-mdwarf_targets_v7 | survey_v7 |
+| TIC 290970527 | regen_v2_tess-mdwarf_targets_v7 | survey_v7 |
+| TIC 122506840 | regen_v2_tess-mdwarf_targets_v5 | regen_v1_tess-mdwarf_targets_v5 |
+| TIC 77957301 | regen_v2_tess-mdwarf_targets_v6 | regen_v1_tess-mdwarf_targets_v6 |
+| TIC 246897668 | regen_v2_tess-mdwarf_targets_v7 | regen_v1_tess-mdwarf_targets_v7 |
+| TIC 206605718 | regen_v2_tess-mdwarf_targets_v7 | regen_v1_tess-mdwarf_targets_v7 |
+
+**The side effect (no outcome moved).** 14 run records now carry that banner and did not before. None of them is a record I wrote:
+- the 8 refused rows above;
+- KIC 11296561 / kepler_survey_v8 (auto-closed-pending, NOT in V1b; sibling kepler_active_v4 was accepted);
+- 5 null regen copies:
+  - KIC 11296561 / regen_v1_kepler-duotransit_kepler_targets_v8 (accept);
+  - KIC 4352328 × 2 regen copies (door note on kepler_active_v3);
+  - KIC 11190713 × 2 regen copies (door note on kepler_active_v5).
+
+**The question.**
+- (a) Accept the 8 by name. Run `dipper affirm` on each sibling record first, so the served accept is acknowledged, then `dipper accept`, all under Matt's 18:10 V1b OK.
+- (b) Or decide that an accept/note about one run's detection should NOT be served on the star's other run records. That would be a code change (dossier serving or ruling scope), with its own shadow and gate. It would also clear the 14 banners.
+- (c) Or both.
+
+**Code's recommendation:** (a) for the 8 now, since they're Matt's V1b rows and the refusal is only about acknowledging the sibling. Then (b), because a note-only ruling (D) putting a "decision" banner on null regen copies is noise rather than information. Until a ruling, nothing more is written on these 8, and the 14 banners stay as they are.
+
+## 76 — item 57 (b): how a set-aside revisit re-run may touch the board (Dipper code session, 02:07 PST 11-18)
+
+**Status of item 57:**
+- **(a) is built.** The Campaign desk has a "Set aside (held)" section: 116 stars in 13 reason groups, each with its verbatim reason and the new-data sources for its mission. It was swapped 02:04:20 and the suite is running.
+- **The count is 116, not 121.** The census's 121 was taken 18:59 11-17, before Matt's item 56 closes moved 5 stars off the shelf. Coverage now holds 121 set-aside rows over those 116 stars.
+- **(b) needs one ruling before any re-run is wired.**
+
+**What I measured.** `starindex.canonical` makes the NEWEST REGISTERED run the record a star page shows, and the board's shelf follows the canonical outcome. A normal registered batch also runs the survey auto-vet chain (pixelvet → workup → archcheck), and that chain can write a FALSE POSITIVE verdict into the new run record. So a revisit registered as an ordinary campaign would:
+1. make its run canonical for every revisited star (new numbers on the star page);
+2. move any star the chain auto-disposes from "Set aside (held)" to fp-resolved, with nobody deciding.
+
+That second effect contradicts the brief: the revisit only reports, and proposed changes go to Matt by name.
+
+**A second, smaller conflict.** The existing TESS re-entry (`dipper next --reconsider`, Matt 2026-10-27 12:13, brief EA) RESTORES a set-aside star the moment a new sector appears, then re-runs it. It applies to the 10 `[awaiting-sectors]` stars, and it is an opened decision, not a report.
+
+**Options:**
+- **(A) Unregistered revisit runs.** Write to `results/revisit_<stamp>/` as study dirs, the same standing as `truth_v1_s*`.
+  - Never canonical, no coverage row, nothing on the board moves.
+  - `dipper revisit --report` compares each new record with the held decision's basis. It writes "new data, verdict unchanged" or "new evidence → proposed change (star, run, what changed)" for Matt by name.
+  - The desk card shows the last check and report. It is not a campaign card with a progress bar.
+- **(B) Registered campaign, with its runs excluded** from canonical selection, coverage outcomes and star_homes. This is a new campaign status read by starindex + ledger + every view. It means more readers to reconcile; it is the "every reader needs it" class this project keeps paying for.
+- **(C) Registered and ordinary.** The board moves on its own. Not compatible with "only reports".
+- **For the 10 `[awaiting-sectors]` stars:**
+  - **(i)** leave EA's restore path as Matt ruled, with the revisit skipping them;
+  - **(ii)** fold them into the revisit (report only, no restore), and retire EA's restore.
+
+**Code's recommendation: (A) + (i).** (A) is the only one where "only reports" is true by construction rather than by a filter every reader must remember. (i) is because EA is an explicit Matt ruling that this brief doesn't mention.
+
+**What I am doing meanwhile (report-only, no records written):**
+- Building `dipper revisit --check`. Per held star it says what new data now exists against what the record holds:
+  - TESS sectors from the existing sidecar / archcheck stage-4 products, plus one capped `data._search` per star whose sidecar has expired (the brief names new TESS sectors as the trigger);
+  - catalogue snapshots newer than the set-aside date (`data/catalogues` provenance; the current KOI/TOI/K2/pscomppars snapshot is 2026-10-15, ExoFOP TOI/cTOI 2026-10-28);
+  - Gaia DR4: not on disk, reported as not yet available.
+- `--batch` and `--report` wait for this ruling.
+
+## ANALYST DECISIONS 2026-11-18 07:40 PST (standing rule; reversible)
+- RN 74: noted (informational; plan carried out — gate c8e3e313ef20 passed, applies landed ~01:00).
+- RN 75: DECIDED (a) then (b) as recommended — affirm the sibling records and accept the 8 refused V1b rows under Matt's 18:10 V1b OK; then, in its own shadow + gate cycle, scope accept/note rulings to their own run's detection so they are not served as banners on sibling/regen records (clears the 14 banners).
+- RN 76: DECIDED (A) + (i) as recommended — revisit runs are UNREGISTERED study dirs (results/revisit_<stamp>/), never canonical, nothing on the board moves; `dipper revisit --report` proposes changes to Matt by name; EA's TESS restore path for the 10 [awaiting-sectors] stars stays as Matt ruled 10-27.
+
+## 77 — DEAD machine lock after the 17:34 reboot (Dipper code session, 18:13 PST 11-18)
+
+**Facts (date / ps / `last reboot` / `machinelock.read_lock()`, read-only):**
+- The Mac rebooted at 17:34 (`last reboot`: Wed Nov 18 17:34; `uptime` 34 min at 18:08). Before that, a 90 s-capped curl to serve took 873 s (17:18 -> 17:32) and serve gained ~2 s CPU in 14 min, so the machine was stalled. I don't know what triggered the reboot.
+- `~/.dipper_beacon_busy` (mtime 16:15:12) names holder `dipper`, pid **77208** (the pre-reboot surveyloop, running kepler_survey_v33). `read_lock()` returns `dead`; `machine_busy()` returns `dipper (DEAD pid 77208)`.
+- `~/.dipper_beacon_wait` (mtime 16:15:12) holds one waiter: beacon pid **33256** ("beacon survey sv4: 759 stars"). That pid is also gone. Beacon's serve is back (pid 737); the sv4 survey is not running.
+- launchd restarted com.dipper.serve (pid 732, answering /status 200 in 6.3 s) and com.dipper.surveyloop (pid 736). The loop's last state at 17:35:38: "daily batch cap 2 reached", waiting until 2026-11-19T00:00:00.
+- kepler_survey_v33 was cut off mid-run: 41 rows, all ok. Its progress.json stopped at star 5/14 "vetting", 16:58:10. It resumes from its CSV, and the truncated-download self-heal covers any partial FITS file.
+- MAST: 120 error rows in 13486 total, the same 120 since 07:15. The item 52 watch was re-armed at 18:08:09.
+
+**Why I stopped:** the standing rule is that a DEAD lock means stop for a human, and I must never clear `~/.dipper_beacon_busy` or the wait file by hand. I have not touched either file, nor Beacon. I have not run a survey, a gate or a suite.
+
+**Question:** how should the dead lock (and the dead Beacon waiter) be cleared before the loop's midnight attempt?
+- **(a)** Matt or Beacon's side clears both files.
+- **(b)** Authorise a named `machinelock.prune_dead()` call (or whatever the lock module provides for this), dry-run first, then apply.
+- **(c)** Leave them, and let the loop's own dead-lock handling act at 00:00 (if it has any; I have not verified whether it does).
+
+**Code's recommendation: (a).** The only file Code could clear would be Dipper's own stale entry, but the wait file also carries Beacon's dead waiter, and Beacon's state is Matt's.
+- RN 77: DECIDED (a) by the analyst 19:22 PST 11-18 — MATT clears the dead Dipper lock himself with the engine's human-only command (`dipper machinelock --status`, then `--clear --force`, which refuses a live lock). The dead Beacon waiter line (pid 33256) is ignored by machinelock (dead pids don't count) and is Beacon's to tidy — not touched by Dipper. v33 resumes from its CSV at the loop's 00:00 attempt.
+
+**DECIDED 19:20 PST 11-18 by Matt in chat: (a)** ("I'll clear it"). Matt clears both lock files himself; Code does not touch them, and watches for the lock to read free before the loop's 00:00 attempt.
+
+## 70 — item 52 (e): second MAST pause today; the loop stays stopped (Dipper code session, 17:07 PST 11-21)
+
+**Facts (from `date`, the survey CSVs, `logs/kepler_survey_v36_*.log`, `state.jsonl`, `ps`):**
+- **Pause 1 (16:39):** 3 new MAST error rows had landed while nothing was watching (row 234 covers the ~27.5 h gap). I touched STOP_SURVEY and probed MAST twice: 16:39:08 PASS 2.20 s, 16:44:16 PASS 1.91 s. I resumed at 16:44:30 per Amendment 4 (rm STOP_SURVEY; `launchctl kickstart`, no -k).
+- **Pause 2 (17:05):** the loop (pid 90607) took the machine lock from Beacon at 16:54:40 and re-ran kepler_survey_v36 for its last errored star. At 17:05:20 the watch saw a new error row: **KIC 12169787, attempt 3/3, `error-permanent`, RemoteServiceError**. I touched STOP_SURVEY at 17:05:33.
+- **Counts:** 124 error rows out of 13648 total rows across `results/*/survey_results.csv`. At the 16:39 baseline it was 123 of 13647. Since 11-18 07:15 it was 120: the 4 new rows are KIC 8211660 attempt 1, then KIC 12169787 attempts 1, 2 and 3.
+- **kepler_survey_v36 now reads 49 ok + 1 permanent error, 0 unsearched.** KIC 8211660 errored once on 11-20 and was ok on retry. KIC 12169787 has used all 3 attempts and will not be offered again.
+- **Which call fails:** every failing attempt dies in `lk.search_lightcurve` -> `Observations.get_product_list` (Portal API products). The pattern is the same each time: 300 s ReadTimeout, 300 s ReadTimeout, then `RemoteServiceError: Request failed. If this problem persists, please notify archive[at]stsci.edu.` KIC 12169787's three attempts were at 11-20 20:39–22:12, 11-21 00:17–00:37 and 11-21 16:54–17:05.
+- **The item 52 probe uses `Observations.query_criteria`, not `get_product_list`.** That is why it passed in ~2 s while this star's product-list call kept failing. A passing probe does not show that the failing call works.
+- **What I did not do:** no timeout, retry, endpoint or pacing change; no hand re-run of either star; no probe change; Beacon untouched. `scratchpad/queue/MAST_NOTE.md` is a DRAFT to archive@stsci.edu and is **not sent**.
+
+**Question:** how should the loop restart?
+- **(a)** It stays stopped until Matt reads the note and decides.
+- **(b)** Resume tomorrow (11-22) under item 52 as written. This failure looks star-specific: one target's product list, while other searches answer, and that star is now permanent so it won't be retried. The next new error row would start a new pause cycle.
+- **(c)** As (b), but first add a second probe that exercises `get_product_list` on a known-good Kepler target, so "MAST back" tests the call that actually fails. That changes the probe, so it needs a ruling.
+
+**Code's recommendation: (b), with (c) as a follow-up brief.** One star's product list failing three times over two days, while everything else works, is a weak case for keeping the whole survey stopped. The permanent status already stops the loop retrying it. I have not verified whether the loop will call v36 a "bad batch" again on restart because of its permanent row; that should be checked before (b).
+- **Update 17:15 (state.jsonl):** the loop stopped at 17:15:08 on BOTH stop-survey-file and bad-batch. v36 finished as '49/50 ok, 1 error, 0 unsearched', so the permanent row counts as a bad batch. Whether a restarted loop hands back v36 or moves on to v37 is still unverified.
+
+**DECIDED 09:19:11 PST 11-22 by Matt in chat: (b)** ("(b) Resume now"). Code re-probes MAST twice per Amendment 4 (the last passes were 11-21), then resumes under item 52 as written. MAST_NOTE.md stays an unsent draft. — HELD 09:19:48: item 61 (NEXT_BRIEF 09:18) requires the survey loop to stay stopped on both machines, so the resume waits until item 61 lifts that; re-probe twice then.
+- RN 70: RULED by Matt 21:38 PST 11-22 — "when Dipper restarts on the Mini, resume the survey under the same rules as before" (stop at the first MAST error row, hold 1 h, max 2 pause cycles/day, the both-engines MAST etiquette with Beacon). MAST_NOTE not sent.
+
+## 78 — item 63 (E): board alerts that are Matt's (Dipper code session, Mac mini #1, 22:55 PST 11-22)
+
+Inventory: `scratchpad/item63/ALERTS_2253.md` (10 board rows; 4 integrity, 5 workable, 1 expected-blocking). These five are the ones only Matt can close. None blocks the survey; none is touched by Code.
+
+- **78a — KIC 12169787 search-errored (integrity, 1).** kepler_survey_v36, 3/3 attempts, `error-permanent`, all three `get_product_list` failures on 11-21 inside Beacon's 17:15–20:55 MAST-failure window (RN 70). The loop will never offer it again and Code never re-runs errored stars by hand. **Options:** (a) leave it; the row stays on the bell; (b) Matt authorises ONE re-search of this star as a single MAST request between batches (after v37 finishes), under item 52 etiquette; an ok row then retires the alert; (c) accept it as a recorded gap (no re-run). **Code's recommendation: (b)** — the failure dates from a measured MAST outage, not from the star; one request between batches costs one search.
+- **78b — 2 archive-identity contradictions (integrity, 2).** KIC 7024222 (verdict: on-target rotational activity, auto) and KIC 7024511 (verdict: off-target signal); SIMBAD types both EB* (KOI-3922 has 10 refs). Down from 7 since 11-18. **Recommendation:** Matt reviews both; the likely outcome is a mechanism correction to eclipsing-binary (FP either way, no disposition flips to planet), applied dry-run-then-apply with the prior verdict preserved.
+- **78c — 585 auto-closes pending review (workable; 526 stars).** k2-orphan 47, kepler-active 256, kepler-duotransit 198, kepler-ttv 15, koi-fp-rescue 12, tess-mdwarf 57. **Recommendation:** no bulk action; if Matt wants the count to move, a sampled review (e.g. 20 per campaign) with an accept-all-by-campaign ruling is the cheapest honest route.
+- **78d — 74 candidates at the 'verdict' rung wait on `dipper propose`** (Anthropic API calls via `zsh -ic`, spend). **Recommendation:** Matt says yes/no and a batch size; Code runs proposals only on his word. Proposals do not move verdicts until Matt accepts.
+- **78e — 92 review prompts** (60 escalation dossiers + 32 FOLD-RECOVERED scorer escalations). Human review only; listed so the count has an owner.
+
+- **78f — when may the item 63 code-fix deploy?** `dipper/integrity.py` (orphan bundle explained by a regen copy's verdict; reporting-only, not fingerprinted, gate key unchanged) is built and tested in `scratchpad/item63/shadow/`. Any dipper/*.py change makes the survey loop deploy-stop, which needs your resume. **Options:** (a) Code deploys at the end of the batch running when you say so: touch STOP_SURVEY on the Mini so the loop stops at the boundary, deploy, suite + gate status, then you resume; (b) wait for the next natural stop (MAST pause, your own stop). **Code's recommendation: (b)** — it moves one integrity alert to the superseded section and is not worth a stop on its own.
+- **78g — Google Chrome is not installed on the Mini, so the test suite cannot pass there (blocks every Mini deploy).** Measured 23:4x: `/Applications/Google Chrome.app` is absent on Mac mini #1. 7 suite files drive headless Chrome (test_eq_board, test_fh_board, test_fg_board, test_eo_board_layout, test_ew_phone, test_ej_findings_ux, test_ep_known_planets, via tests/_cdp.py) and count "could not measure" as FAIL (P2), so `tests/run_suite.sh` on the Mini will report ≥7 failures whatever the change. Item 62's suite ran on the MacBook, which is why this did not show before. Seen live: test_fh_board's only failure in the shadow root was "headless Chrome is available over CDP". **Options:** (a) Matt installs Google Chrome on the Mini (a download + install — Matt's to do); (b) Matt rules the Mini's suite may run with the browser files reported as could-not-run (never as pass), deploys gated on the rest. **Code's recommendation: (a)** — the browser files are the only check of what the board actually renders.
+MAST-class, queued behind the survey (Code runs them between batches, one request at a time, unless Matt says otherwise): the 25 stale archive stages (`dipper archcheck`, canaried) and KIC 8984453 pixel triage (`dipper vet`, TPF downloads). Code-fix, deploy between batches: orphan-bundle check follows superseded-by-regen (KIC 4586482, item 56).
+
+### Analyst decisions 00:45 PST 11-23 (overnight hub; Matt's standing rule — reversible, logged)
+- 78a → (b) per Code's recommendation: ONE re-search of KIC 12169787 as a single MAST request BETWEEN batches (after v37 ends), item 52 etiquette (Beacon holds its own 1 slot; never 2 Dipper requests in flight). An ok row retires the alert; an error row leaves it and is reported, not retried.
+- 78f → (b): no stop for this alone. Deploy at the next natural stop — planned: Matt's Mini restart test (morning 11-23), which stops the loop anyway. Use DEPLOY.md steps 1–7 then (needs 78g first).
+- 78g → (a) per Code's recommendation: Matt installs Google Chrome on the Mini (his action; analyst gives him the command at the 07:41 review). Until then NO deploy on the Mini; never count could-not-run as pass.
+- 78b (verdict mechanism on graded stars = monotonicity), 78c (bulk review), 78d (API spend), 78e (human review) → Matt, not decided here. Raised in the morning review.
+
+- **78h — 19 candidates have no Gaia blend scan because ESA's Gaia archive is down (Code, 05:55 PST 11-23).** Measured: `gea.esac.esa.int` TAP returns an "ESDC Archives downtime" page (HTTP 200, HTML); since 02:45 every new candidate's `auto_vetting.blend` is `flag: None, scan unavailable (E19)` — KIC 3548372, 10515282, 3241761, 11509051, 3634755, 10598354, 9812964, 3854052, 8871757, 10080239, 7131359, 9408440, 6613006, 9943180, 7970717, 3119250, 7834663, 8521842, 8803762 (v38 + v39). Correctly recorded as could-not-run; nothing claims "no neighbour". No command re-runs the blend scan alone (the survey writes it once), so these stay blank. **Options:** (a) once a Gaia canary answers, Code adds a `blend-scan backfill` (new code in vetting/cli, dry-run-then-apply, fingerprinted → truth gate), one Gaia request at a time; (b) leave them — pixel triage / workup / a human see "did not run" and the dilution check is absent for these 19; (c) a partner-centre fallback for Gaia (e.g. a VizieR I/355 mirror, the way archcheck already falls back for SIMBAD/VizieR) — larger, fingerprinted. **Code's recommendation: (a)** after ESA is back (and (c) only if the outage proves long). Meanwhile the 25 queued archcheck re-runs also wait on a Gaia canary.
+- RN 45 amended by Matt 09:32 PST 11-23: survey loop batches/day 2 → 6 ("keep an eye on it … maximising run time"). Deployed in item 64; utilisation watch standing.
+- Matt 09:31 PST 11-23: KEEP Mac mini #1 (8 GB); set up a backup (MacBook-delete gate criteria 3 MET, 4 in progress).
+
+### Matt's rulings 09:35 PST 11-23 on RN 78b–e
+- 78b → ACCEPTED BY NAME (monotonicity): KIC 7024222 and KIC 7024511 → mechanism corrected to ECLIPSING BINARY (both stay false positives; no disposition flips to planet). Dry-run first, then apply; prior verdicts preserved in the record with this ruling cited.
+- 78c → SAMPLE IT: 5 random rows per campaign (6 campaigns, 30 rows) with Code's checks shown, on a sheet for Matt; if the sample holds, Matt accepts each campaign in one go.
+- 78d → TRIAL BATCH OF 10 `dipper propose` (Anthropic API spend approved for 10 only). Report cost (tokens/$) and a quality read on each. Proposals move no verdicts until Matt accepts them.
+- 78e → NOT TODAY: Code ranks the 92 strongest first; top 10 go on a SHEET_01-style sheet, walked with Matt after SHEET_02.
+
+## RN 79 — Code 10:35 PST 11-23 (item 65 a + the archcheck queue)
+
+### 79a — RN 78b HELD: the dry-run shows both "EB*" identities are ~12″ NEIGHBOURS, not the targets (premise correction; nothing applied)
+The 78b recommendation (Code's, 11-22) read "SIMBAD types both EB*". The dry-run (`scratchpad/item65/dry78b.py`, temp copies only, live JSONs verified unchanged; output `scratchpad/item65/dry78b_out.txt`) measured the separations, and the premise does not hold for either star:
+
+| star | SIMBAD at the target (sep) | the EB* in the 15″ cone (sep) | our pixels | what `resolve --disposition eclipsing-binary` would write |
+|---|---|---|---|---|
+| KIC 7024222 (kepler_survey_v24) | **KOI-309, otype Er\* (eruptive variable), 23 refs — 0.07″** | 2MASS J19151820+4232437, EB\*, 1 ref — **12.3″** | ON-target, 0.63 px, diffuse; event 46.9 h = 4.1x the density ceiling | "**on-target** eclipsing binary" — contradicts our on-target activity evidence and SIMBAD's own type for the target |
+| KIC 7024511 (kepler_survey_v24) | LEDA 2200781 (galaxy), 0.28″ | **KOI-3922**, EB\*, 10 refs — **12.7″** | DECISIVE OFF-target: 3.1 px = **13″**, vector mean 2.7 px, 8 events | "**on-target** eclipsing binary" — contradicts the decisive off-target centroid |
+
+The two stars are 275″ apart (not one system). For KIC 7024511 the two measurements agree with each other: our centroid points 13″ off-target, and the catalogued EB KOI-3922 sits 12.7″ away. That is the `blend` mechanism in `decisions.DISPOSITIONS` ("blended eclipsing binary — the eclipse belongs to a resolved neighbour"), which is still an eclipsing binary. KIC 7024222 matches the 2026-08-03 sweep's neighbour-artifact class (KIC 6836871 / KIC 7293937: "the EB entry is a neighbour, verdicts stand").
+
+**Code's recommendation (Matt by name, monotonicity):**
+- **KIC 7024511 →** `blend` (blended eclipsing binary, neighbour KOI-3922 at 12.7″). Same gated path: `dipper supersede` (prior verdict kept in verdict_history), then `dipper resolve --disposition blend`. Stays FALSE POSITIVE.
+- **KIC 7024222 →** keep the current verdict (on-target activity; the target is SIMBAD Er\*). Record a note that the EB\* is a 12.3″ neighbour.
+- **Code-fix (separate, for a deploy window):** `archcheck.identity_contradiction` has no separation test, so a cone neighbour raises the integrity banner. Proposal: count a decisive type only within ~2″ (the SHEET_01 rule), and list wider hits as notes. Both banners would then clear without a record change.
+
+Alternative if Matt keeps 78b as ruled: apply `eclipsing-binary` to both. Code advises against it, because it writes "on-target" over measured off-target pixels on KIC 7024511.
+
+### 79b — archcheck re-runs: 10 records where the VizieR catch-all still times out (RN 68 pattern)
+The 08:24 re-run (`scratchpad/item63/arch_rerun.py`, canaried, one at a time) re-ran 38 of the 45 stale records; Gaia, SIMBAD and KOA legs answered. The VizieR all-catalog catch-all (stage 3, IDIA then Strasbourg, 300 s) still fails on **KIC 10471167, 4156032, 11092572, 3742855, 4681152, 9823931, 8095110, 3854052, 6366770, 6613006**. 7 records are not yet re-run: KIC 7131359, 7834663, 7970717, 8521842, 8803762, 8871757, 9943180. They were paused by ARCH_PAUSE for item 64 and will resume after Matt resumes.
+
+RN 68 (11-14) ruled for 5 such records: re-run once at 600 s, then `accept_gap` for any still failing. That ruling was scoped to those 5.
+
+**Code's recommendation:** extend RN 68 to these 10 (one 600 s re-run each, then `accept_gap`, recorded as could-not-run, never as absent). The catch-all is the least decisive leg of stage 3. 8 of the 10 are open candidates, where a catch-all hit could add a caution but cannot close the star. The other 2 (KIC 10471167, 6613006) are fp-resolved on other evidence. This needs Matt or the analyst.
+
+## RN 80 — Code 11:54 PST 11-23 (item 65 c / 78d: the API key is not on the Mini)
+
+Your ruling was to run the 78d proposals on the Mini only if the key is available there via `zsh -ic`, and otherwise to stop. **It is not available**: a yes/no test on the Mini's `zsh -ic` at 11:52 answered unset, with no value printed. I stopped there: $0 spent and no credentials moved or copied. The 10 prompts are sized (≈41k input tokens; ≈$0.6 realistic, ≤$2.30 ceiling at claude-opus-5 pricing — see REPORT_item65 §c).
+
+**Needs, from Matt only:**
+- **(i)** Make `ANTHROPIC_API_KEY` available to the Mini's interactive zsh, by whatever route you choose; I will not touch it. Then say "go 78d" and I run the 10 one at a time.
+- **(ii)** Five of the 10 already carry a proposal (KIC 6949607, TIC 206327797, TIC 415008568, EPIC 246030736, EPIC 212744376). Should they re-run with `--force` (all 10 fresh, inside the same approval), or be left as they are (5 new proposals)?
+
+- Matt 11:56 PST 11-23 — RN 79 / 78b REVISED BY NAME (monotonicity): KIC 7024511 → BLEND (signal from the ~12–13″ neighbouring eclipsing binary KOI-3922, EB*); KIC 7024222 → UNCHANGED (on-target rotational activity). Supersedes the 09:35 "both EB" ruling, which rested on the analyst's wrong reading (the EB* identity is the neighbour, not either target). Dry-run → apply; prior verdict preserved.
+- Matt 12:39 PST 11-23 — RN 78c RULED from SHEET_78c (seed 20261123): ACCEPT whole campaigns koi-fp-rescue (12), tess-mdwarf (57), k2-orphan (47; mechanism word stays tentative — "activity or K2 roll systematics", FP either way). For kepler-active (256), kepler-duotransit (217), kepler-ttv (15): ACCEPT only rows whose deciding evidence clears its cut by ≥ 1.2x AND whose deciding test has not been recalibrated since it ran (and strictly periodic rows accept as FP with mechanism "EB/blend not excluded"). Marginal rows (< 1.2x or stale) are NOT accepted: Code re-runs the current workup on cached data (no MAST) and returns any that still read as activity to Matt.
+- Matt 12:40 PST 11-23 — SHEET_02 (item 59, 77 rows / 57 stars) RULED BY NAME (monotonicity): ACCEPT the robot close for KIC 9704269 (kepler_active_v4, P 4.164), TIC 206327797 ×2 (regen_v1_tess-mdwarf_targets_v8 P 152.731; survey_v8 P 1.007), TIC 246975019 (survey_v4, off-target P 27.299), KIC 5181964 (regen_v1 …v9, P 364.763), KIC 5773784 (regen_v1 …v5, P 284.149), KIC 6224216 (regen_v1 …v2, P 339.106) — EACH SUBJECT TO the 78c test (deciding evidence ≥ 1.2x its cut AND deciding test not recalibrated since); any that fail join the item 66 re-run instead. All 47 D rows stay pending. All 23 L rows join the item 66 cached-data re-run and return to Matt with fresh results.
+
+## RN 81 — Code 14:53 PST 11-23 (item 66: does RN 78c cover auto-closes from LATER batches?)
+
+RN 78c ruled on the rows pending at 12:39. kepler_survey_v40 finished at 13:45 and added **5 new auto-closed-pending rows**, all kepler-duotransit. I have not applied anything to them: your ruling named a population, and these were not in it.
+
+Dry-run (`scratchpad/item66/dry66_v40.py` → `dry66_v40.json`, the same classifier as item 66, on coverage sha b3725a317fdf1aa4): **all 5 read STRONG under the 78c test**, the writer's guards pass, and none is monotonic or on SHEET_02.
+
+| star | P (d) | deciding evidence |
+|---|---|---|
+| KIC 7419157 | 699.06 | fast path: duration 3.00x ceiling |
+| KIC 6631491 | 528.25 | workup: duration 5.11 vs 1.5 (3.41x) |
+| KIC 2835746 | 514.27 | fast path: duration 2.90x ceiling |
+| KIC 10922247 | 384.42 | fast path: duration 2.00x ceiling |
+| KIC 9710336 | 4.43 | fast path: duration 5.90x ceiling |
+
+**Needs, from Matt:**
+- **(i)** Accept these 5 under RN 78c? I would apply them while the loop is stopped or waiting, never mid-batch (lesson L0548).
+- **(ii)** Should RN 78c be a **standing rule** for every future batch's auto-closes? Code would apply the same test after each batch, between batches only, and report the counts at each check-in. MARGINAL rows would still come back to you.
+
+## RN 79a addendum — Code 15:23 PST 11-23 (the identity-banner code fix, measured as a shadow; nothing deployed)
+
+The fix proposed in RN 79a turns out to be one line, and it reuses rules the code already has. After `decisive_identity` finds a hit, `archcheck.identity_contradiction` would return None when `decisive_on_neighbour(found, ac.ra, ac.dec)` fires. That is the same >2″ neighbour rule (brief BJ, 2026-09-20) that `premise_failure` and the stage-1 short-circuit already apply. Stage 1 already recorded KIC 7024222's EB\* as "a NEIGHBOUR … caution, not a short-circuit". Only this banner never asked.
+
+**Shadow measurement** (`scratchpad/item65/shadow79a.py` → `shadow79a.json`). The patch was applied as a wrapper in one process; `dipper/` was not edited. Run at 15:22:49 on coverage sha b3725a317fdf1aa4, over 9,602 rows; 1 row could not load (EPIC 245998565 / k2_survey_v13: it has a ledger error row and no star JSON):
+- identity contradictions: **1 → 0**. The only record cleared is KIC 7024222 / kepler_survey_v24 (EB\* 2MASS J19151820+4232437 at 12.3″; the target is KOI-309, Er\*, at 0.07″).
+- Nothing else moves. The third-state branches ("adjudicated on a different detection") are untouched by construction.
+- Known limit, the same one the short-circuit already has: a high-proper-motion target whose SIMBAD position sits more than 2″ from the catalogue coordinate would read its own binary type as a neighbour's. That fails toward silence, so the banner would miss it rather than raise a false alarm.
+
+**Deploy path, if ruled:** `archcheck` is in TRUTH_FINGERPRINT_MODULES. So the edit goes in only between batches (the loop is stopped now), then the full suite (sequential) and `checkpoint --truth` must pass before the loop resumes. **Needs:** Matt "go 79a" (or no).
+
+## RN 82 — Code 20:39 PST 11-23 — dashboard builds and /status starve: `dipper serve` runs as a launchd BACKGROUND job
+
+**One-line ask:** may Code change `com.dipper.serve` from `ProcessType Background` to `Standard`, the same as the survey loop? Say **"go 82a"** for the persistent fix, **"go 82b"** for the interim runtime fix only, or **"no"**.
+
+**What the board shows.** Since about 19:00, every dashboard build has been killed by serve's own 300 s limit. Measured:
+- **55 kills** in `~/Library/Logs/dipper-serve.log` ("build: killed after 300s"), the last three in a row: pids 22973, 23356, 23646.
+- `results/status.html` was last written at 19:57:46.
+- `/status` served a body computed at 19:57:41 until 20:28. That body still offered the v41 survey command and the blocking alert "A survey owns results/", well after v41 finished at 19:58 and while no claim was held.
+- I restarted serve at 20:28–20:30 (`launchctl stop/start`). Its first `/status` body had still not landed at 20:38, so the board is answering 503 "still being computed" instead of the stale body. That is a step worse than before the restart, and it is Code's restart.
+
+**Cause, measured.**
+- The installed plist has `ProcessType Background` (`launchctl print`: spawn type = background (5)). It came from `install_launchagent.sh` in the initial commit (2026-07-29), with no stated reason.
+- macOS applies idle-work resource limits to Background jobs and keeps them on the efficiency cores. Serve and its build children run at scheduling priority **4**; the survey loop (Standard) runs at **20**.
+- The same `/status` computation (`ledger.status_json` over the live coverage.csv), run once from an ssh shell, took **38.5 s** (fingerprint 0.2 s, rows 1.5 s, status_json 38.5 s) and gave the right answer: kepler-duotransit's next step is "generate", with no blocking alert (`scratchpad/item63/statusprobe.py`).
+- Inside serve, the same computation ran **>6 min** without landing.
+- The machine is not saturated: load 6.3 on 8 cores (4 performance + 4 efficiency).
+- `scripts/com.dipper.surveyloop.plist` already gives the rule: "ProcessType Standard, not Background: Background applies resource limits meant for idle work". Serve was given Background when it did almost no computing; it now runs the dashboard build (a child process) and the `/status` computation.
+
+**Options.**
+- **82a, persistent (recommended).**
+  - Edit `install_launchagent.sh` so `ProcessType` is `Standard`, and edit the installed plist to match.
+  - Reload serve with `launchctl bootout gui/$(id -u)/com.dipper.serve` then `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.dipper.serve.plist`, using the install script's retry loop for the documented bootout/bootstrap EIO race. Never `kickstart -k`.
+  - This is outside the standing "serve restarts only via launchctl stop/start", because a ProcessType change is read only at load. That is why it needs your name.
+  - The survey loop is not touched, and serve restarts never affect a running survey.
+- **82b, interim (no reload, lost on the next serve restart).** Run `taskpolicy -B -p <serve pid>`, which moves the running serve out of PRIO_DARWIN_BG. Builds spawned after that would inherit normal priority.
+- **No.** Then the board stays stale or 503 whenever a build exceeds 300 s under load, which is the condition now.
+
+**Cost of either fix.** Serve will compete with the survey for performance cores, but serve's work is bounded: one ~20–40 s build when the inputs change (with a cooldown after failures) and one ~40 s `/status` computation per data change, single-flight. The survey loop is already Standard.
+
+**After it lands, verify:**
+- serve's scheduling priority is 20 (`ps -o pri`);
+- the next build finishes inside 300 s ("build: pid N exited 0", status.html mtime moves);
+- `/status` shows fresh within about a minute, and kepler-duotransit's next_batch kind matches the loop.
+
+**Related, already queued:** the `/status` one-slot cache fix (`scratchpad/item63/cachefix/DEPLOY.md`, tested, deploys at the daily-cap wait). It stops 8787 from being served 8788's body, but it cannot make a starved computation finish. This ruling is the other half.
+
+### RN 82 addendum — Code 21:03 PST 11-23 — the clamp, measured directly
+
+The same probe (`scratchpad/item63/statusprobe.py`, one `ledger.status_json` over the live coverage.csv) was run twice from an ssh shell, changing only the scheduling class:
+
+| run | priority | status_json | wall (real) |
+|---|---|---|---|
+| 20:24, normal shell | 20 | **38.5 s** | ~41 s |
+| 20:53, `taskpolicy -b` (what launchd's Background gives serve) | 4 | **520.4 s** | 533 s (user 316 s, sys 115 s) |
+
+**13.5x slower at the priority serve runs at.** The output is in `scratchpad/item63/statusstall/probe_bg.txt`.
+
+That is the whole gap between a 300 s build limit that should never bind (a build is about 20 s standalone) and builds that hit it 55 times.
+
+The serve log records the same cost from serve's own start-up warm-up, which its comment expects to take about 9 s: "caches warm in 1166.5s" (line 2251, an earlier start today).
+
+A second, smaller factor: after a restart, the start-up warm-up (`_warm`) and the first `/status` computation both run `status_json` in the same process at once. That gave two CPU-bound threads at about 10 min of CPU each (20:52). Single-flight covers requests but not `_warm`. This is worth a small serve.py change later: warm through `cached_status_text` so the warm-up IS the first computation. It is not needed for 82a/82b, and nothing has been edited.
+
+**State now (21:02).** A build finished at 20:59:06, the first since 19:57. `/status` has a body again and it matches the Mini: kepler_survey_v42 is running and its claim is held. But each new build or recompute still runs at priority 4, so the board will go stale again the next time the inputs change under survey load. The ask stands: **go 82a** or **go 82b**.
+
+### RN 81 addendum — Code 22:53 PST 11-23 — v41 and v42 added 15 more auto-closes
+
+Since RN 81 was written, two more batches finished: kepler_survey_v41 at 19:58 and v42 at 22:32. They added **15 auto-closed-pending rows**, all kepler-duotransit. Nothing has been applied to any of them.
+
+I ran the same dry-run, read-only, with the same classifier as `dry66_v40.py`, only parametrised by run (`scratchpad/item66/dry66_run.py <run>` → `dry66_<run>.json`). It used coverage sha 6ed3f456abf13eea, mtime 22:28:52. Result: **all 15 would be accepted under the 78c test.** That is 14 STRONG plus 1 PERIODIC, which the classifier accepts. The writer's guards pass on all 15, none is monotonic, and none is on a SHEET_02 page.
+
+| run | star | P (d) | deciding evidence |
+|---|---|---|---|
+| v41 | KIC 8720292 | 604.21 | workup: duration 6.5 vs 1.5 (4.33x) |
+| v41 | KIC 6516588 | 406.26 | fast path: duration 1.60x ceiling |
+| v41 | KIC 8378805 | 493.58 | fast path: duration 2.20x ceiling |
+| v41 | KIC 8495491 | 484.18 | fast path: duration 1.70x ceiling |
+| v41 | KIC 11037499 | 404.40 | fast path: duration 4.00x ceiling |
+| v41 | KIC 11910377 | 499.79 | workup: rotation 0.102 vs 0.05 (2.04x) |
+| v41 | KIC 4645634 | 493.60 | fast path: duration 3.80x ceiling |
+| v41 | KIC 5093932 | 631.62 | fast path: duration 2.90x ceiling |
+| v41 | KIC 5896387 | 684.52 | fast path: duration 2.40x ceiling |
+| v42 | KIC 8108667 | 663.52 | fast path: duration 3.60x ceiling |
+| v42 | KIC 8429583 | 503.26 | fast path: duration 3.00x ceiling |
+| v42 | KIC 8364115 | 340.76 | fast path: duration 2.30x ceiling |
+| v42 | KIC 12070731 | 411.35 | fast path: duration 1.70x ceiling |
+| v42 | KIC 9827094 | 569.06 | workup: duration 1.89x, rotation 9.62x, raw-truth 1.33x |
+| v42 | KIC 6290974 | 1.88 | PERIODIC: 1002 dips at BLS P = 1.877 d |
+
+**RN 81 now covers 20 rows**: v40's 5 plus these 15. Each new batch adds a few more. That is the practical weight of question (ii), whether 78c becomes a standing rule. A "yes" would let Code apply the test after every batch, in the gap between batches. MARGINAL rows would still come to you.
+
+Nothing is applied until you rule. Any accept runs only while the loop is stopped or waiting, never mid-batch.
+
+### RN 82 addendum 2 — Code 23:22 PST 11-23 — how old the board is at each check-in
+
+These ages are read from `/status`'s own `status_cache.why` and recorded by heartbeat63 on the health line:
+
+| check-in | body computed at | age |
+|---|---|---|
+| 21:22 | 20:58 | 24 min |
+| 21:52 | 21:24 | 29 min |
+| 22:22 | 22:05 | 17 min |
+| 22:52 | 22:25 | 28 min |
+| 23:22 | 22:25 | **57 min** |
+
+At 23:22 one recompute had been running for 1809 s, and v43 was running alongside it at 14/50. Serve pid 23923 was at priority 4 and 52.6% CPU. No rebuild has been killed since the 20:29 restart, so the builds are fine; the board is late only because the /status recompute takes about 30 min at background priority. The trend is getting worse, not better. **The ask stands: go 82a or go 82b.**
+
+### RN 81 addendum 2 — Code 00:24 PST 11-24 — one of the 20 must come out: KIC 8364115 is a catalogued KOI with an EB type
+
+The integrity check "ARCHIVE IDENTITY CONTRADICTS THE STANDING VERDICT" went from 1 to 2 records. The new record is **KIC 8364115** (kepler_survey_v42). It is one of the 15 rows addendum 1 listed as accept-class (fast path: duration 2.30x ceiling, P = 340.76 d).
+
+What its own star JSON records (`archive_check`, read-only):
+- **Stage 1 SIMBAD:** KOI-6056 at the target position, types `*, EB*, NIR, Ro*`, 17 references. The note reads "RECORDED as a citation, not disposed on — re-examination target".
+- **Stage 3, NASA cumulative:** K06056.01, **FALSE POSITIVE**, P = 7.7359 d, flags ss=1, **co=1, ec=1**. DR25 itself put the 7.74 d eclipse down to a centroid offset and an ephemeris match, i.e. light from another star.
+- **Stage 3, VSX:** KIC 8364115 is type **ROT**, P = 7.865 d, 0.011 mag.
+- **Standing verdict:** FALSE POSITIVE, "on-target rotational activity (auto-disposition)", dipper vet, 11-23.
+
+My reading, which is not a ruling: the activity verdict on a 340 d structure is plausibly consistent with VSX's ROT. The SIMBAD EB* type probably comes from the contaminated KOI signal. But that is exactly the judgement RN 79 says is not a lookup, and the record is flagged crit. **So it must not go through a blanket 78c accept.**
+
+**Change to the RN 81 ask:**
+- **(i)** now covers **19 rows**: the 20 minus KIC 8364115.
+- **(iii) new:** KIC 8364115 goes to you separately, beside KIC 7024222 (RN 79a), as an identity contradiction.
+- If 78c becomes a **standing rule** (ii), I propose it skips any row on the identity-contradiction list. The 78c classifier and the writer's guards do not look at that list today, and both passed this row.
+
+The other 19 rows are not on the identity list. The whole list today is these two stars.
+
+Also seen at this read: **stale archive stages are 24** (22 → 24 since 11-23). By stage: 18 VizieR catch-all RuntimeError (the RN 79b family), 7 Gaia close-pair answered with an HTML page instead of a table, 2 SDSS no-answer, 1 KOA. One record can carry more than one failed stage. New batches keep adding to them (v41 3, v42 1, v43 2). The re-runs wait for a window when the loop is waiting.
+
+**Cross-check, Code 00:53 PST 11-24 (applying L0551).** I checked all 179 auto-closed-pending rows, including RN 81, SHEET_66c and the human-review rows, against every integrity list, not only identity. KIC 8364115 is the only pending row on any list (identity contradiction and a stale archive stage). The other 19 RN 81 rows, and the other 178 pending rows, are on none. The lists checked: identity 2, different-detection 0, stale verdict basis 0, stale short-circuit premises 0, stale archive stages 25, stale-basis rulings 0.
+
+### RN 81 addendum 3 — Code 01:29 PST 11-24 — v43 adds 2
+
+kepler_survey_v43 finished at 01:28:23: 50/50 ok, 0 error rows. Its outcomes are 43 null, 4 candidate, 1 fp-resolved and **2 auto-closed-pending**. I ran the same dry-run (`dry66_run.py kepler_survey_v43`, coverage sha bcb7bc35b7011507, mtime 01:24:48) and then the L0551 integrity cross-check (`integrity_xcheck.py`). **Both rows are accept-class (STRONG), the writer guards pass, and neither is on any integrity list:**
+
+| run | star | P (d) | deciding evidence |
+|---|---|---|---|
+| v43 | KIC 5387905 | 706.59 | fast path: duration 2.60x ceiling |
+| v43 | KIC 8056853 | 581.11 | fast path: duration 2.30x ceiling |
+
+**RN 81 (i) is now 21 rows**, all accept-class and clear of every integrity list: v40 5, v41 9, v42 5, v43 2. KIC 8364115 is still separate (iii). Nothing is applied.
+
+v43's 4 candidates (KIC 11612611, 8360838, 6878203, 5389540) sit at the "write the proposal" rung, now with the rest of the queue. Two of them, KIC 11612611 and KIC 8360838, also carry a stale VizieR catch-all stage. The stale-archive-stage list is 27.
+
+### RN 78h addendum — Code 01:52 PST 11-24 — Gaia answers again, and it has a scheduled outage
+
+- **Gaia answers now.** At 01:52, a TOP 1 query against gaiadr3.gaia_source on `gea.esac.esa.int` TAP returned HTTP 200, text/csv, with one source_id. That makes option (a), the canary-gated backfill, possible again. It is still unbuilt and still needs your ruling, and as new fingerprinted code it would need the truth gate.
+- **The outage is scheduled.** The v44 survey log (`logs/kepler_survey_v44_2026-11-24T01-43-54.log`) carries ESA's notice: the archive goes down at **25 November 12:00 CET (03:00 PST 11-25)** "for preparation of the Gaia DR4 release on 2 December". The notice gives no return time. From 03:00 PST 11-25, expect every new candidate's `auto_vetting.blend` and archcheck stage 2 (gaia-close-pair) to record could-not-run, as on 11-23. Those blanks are honest, but they add to the RN 78h list and to the stale-archive-stage list, which is 27 now. That could last up to a week.
+- **No v43 or v44 candidate so far** lacks a blend scan, because the archive was up when they ran.
+- **The choice runs out at 03:00 PST 11-25.** If you want (a), the backfill has to run before then, or wait until the archive returns. Nothing has changed on any record.
+
+### RN 81 addendum 4 — Code 04:54 PST 11-24 — v44 adds 6; one label caveat
+
+kepler_survey_v44 finished at 04:46:53 with 50/50 ok and 0 error rows. Outcomes: 37 null, 6 candidate, 1 fp-resolved, **6 auto-closed-pending**. I ran `dry66_run.py kepler_survey_v44` (coverage sha f03d36731f0f096e, mtime 04:43:13), then `integrity_xcheck.py`. All 6 rows are STRONG, all pass the writer guards, and none is on an integrity list:
+
+| run | star | P (d) | deciding evidence |
+|---|---|---|---|
+| v44 | KIC 9521209 | 739.86 | fast path: duration 2.80x ceiling |
+| v44 | KIC 3640967 | 722.33 | raw-truth **PDC-INJECTED** (see caveat) |
+| v44 | KIC 3543814 | 655.05 | fast path: duration 3.40x ceiling |
+| v44 | KIC 8873894 | 448.54 | fast path: duration 2.30x ceiling |
+| v44 | KIC 3236302 | 558.37 | duration 1.9 vs 1.5 (1.27x) |
+| v44 | KIC 7919867 | 640.38 | duration 2.0 vs 1.5 (1.33x); rotation 0.186 vs 0.05 (3.72x) |
+
+**Caveat, KIC 3640967.** The deciding vote is raw-truth's SAP-injection check (version 5), and I read the stored detail directly. Two of three events are absent or inverted in raw SAP: 200.356 shows SAP +0.02% vs PDC +0.17%, and 203.196 shows SAP −0.23% vs PDC +0.17%. The third, 228.39, is present in both, at SAP +0.35% vs PDC +0.26%. This is the KIC 8324612 family, and it is a legitimate STRONG vote. Two things in the record do not match it:
+- **The "1.70x" margin is not real.** The 78c classifier computed |−0.51| / 0.3, but −0.51 is not a ratio against that cut. The vote stands on the injection finding, not on a margin.
+- **The verdict's label is the wrong mechanism.** It reads "on-target activity (workup battery)" while the evidence says PDC-injected. CLAUDE.md's GJ 887 rule says to use the mechanism's own key, because the wrong key teaches the next triage the wrong lesson.
+
+The false-positive status would not change either way. If you accept this row, I'd suggest also ruling the label: **pdc-artifact**, or **instrumental**, since one event is present in both columns. Nothing is applied.
+
+**RN 81 (i) is now 27 rows**: v40 5, v41 9, v42 5, v43 2, v44 6. Of those, 26 are clean accept-class, and KIC 3640967 accepts only with the label ruling above. KIC 8364115 is still separate (iii).
+
+v44 also leaves **6 candidates** at the proposal rung: KIC 10280079, 8352555, 8075482, 2709773, 6851708 and 5305072. The stale-archive-stage list grew from 27 to **33**.
+
+### Analyst decisions 07:50 PST 11-24 (Matt's standing rule — per recommendation, reversible, logged)
+- RN 82 → 82a (Code's recommendation): com.dipper.serve ProcessType Background → Standard, in install_launchagent.sh and the installed plist, reloaded with bootout/bootstrap (retry loop, never kickstart -k). Serve restart does not need a loop stop.
+- RN 81 (i) → ACCEPT the 26 clean accept-class rows under Matt's 78c rule, BETWEEN batches only (stop/write/resume rule of 16:45 11-23).
+- RN 81 KIC 3640967 → accept as FP with mechanism INSTRUMENTAL (PDC-injected: 2 of 3 events absent/inverted in SAP; one present in both), replacing the "on-target activity" label. It is a pending auto-close, not a graded star.
+- RN 81 (ii) → YES, 78c becomes a STANDING rule for each new batch's auto-closes: same STRONG/PERIODIC/MARGINAL test, applied only between batches. It skips any row on ANY integrity list. MARGINAL and skipped rows go to Matt's sheet, and counts go in each check-in.
+- RN 81 (iii) KIC 8364115 → NOT accepted. It goes to Matt beside KIC 7024222 as an identity contradiction.
+- NEW, from Code's own KIC 3640967 caveat: the 78c classifier computed a "margin" for raw-truth votes that is not a ratio against the cut (|−0.51|/0.3). AUDIT the 439 rows accepted at 13:xx 11-23 plus these 26. List every row whose STRONG class came from that raw-truth pseudo-margin, or any other vote without a true value/threshold ratio. Report the count, and re-class them on the real evidence (an injection finding is a legitimate STRONG vote, but say so explicitly). Fix the classifier before the standing rule runs. Nothing is reversed without Matt; this is a report first.
+- RN 78h → (a) IF it can be done safely in time: build the canary-gated Gaia blend backfill, pass suite + truth gate, and run it between batches before 01:00 PST 11-25 (ESA's Gaia archive goes down 03:00 PST for DR4 prep). If it isn't ready and gated by 01:00, drop it and backfill after the archive returns. Record could-not-run, never absent.
+
+### RN 81 addendum 5 — Code 08:13 PST 11-24 — 07:50 decisions done; the margin audit
+
+**Done** in a Code-placed STOP_SURVEY window (stopped 08:02:14, resumed 08:09:16, no -k):
+- 32 accepts written, 0 refused: the 26, plus v45's 6 under the standing 78c rule (RN 81 (ii)). v45's seventh, KIC 7630200, is MARGINAL and goes to the sheet. None of the 32 sat on an integrity list.
+- KIC 3640967 → FALSE POSITIVE, instrumental. Done via supersede then resolve; the prior verdict is kept and the bundle is in the archive.
+- RN 82a is live: serve priority 4 → Standard. /status answered in 30.4 s (was 520 s).
+
+**Audit** (full report in REPORT_rn81_audit.md):
+- 13 rows (10 stars) had a STRONG class resting only on a pseudo-margin.
+- Only 3 graded rows were accepted *because* of it: KIC 10728719 (v9), KIC 11193107 (kepler_active_v2) and KIC 7131359 (v39).
+- 9 tess-mdwarf rows (5 TIC stars) carry it too, but came in under the whole-campaign accept.
+- None of the 32 applied today rests on it.
+- The classifier is fixed for the standing rule. Old vs new over all 474 rows: exactly those 12 rows change, STRONG → MARGINAL.
+
+**For Matt — these rows are graded, so they need your name:**
+- **(a) KIC 7131359:** 3 of 3 events are PDC-injected. Recommend keeping it as FP but relabelling to *instrumental*, the same as KIC 3640967.
+- **(b) KIC 10728719 and KIC 11193107:** no current, valid strong vote. Recommend re-running the battery from cached data (writes nothing, like item 66c) and putting both on your sheet with the current numbers. Standing stays final until you say otherwise.
+- **(c) The 9 TIC rows (TIC 298164374, 370955883, 409858786 ×3, 421911620):** the FP stands under the campaign rule, but the label says activity while the vote measured PDC injection. Recommend relabelling to instrumental between batches.
+- **(d) Code bug:** `workup.stale_tests` misses an older all-mission recalibration when the newest one is scoped to K2, so v1 raw-truth readings on Kepler/TESS never show as stale. Recommend drafting the fix in scratchpad, then suite + truth gate, deployed between batches.
+
+### RN 78h addendum 2 — Code 08:35 PST 11-24 — backfill DONE, 16 h before the Gaia outage
+
+- **Built as a scratchpad tool, not new dipper/ code.** The tool is `scratchpad/item63/blendfill78h/blendfill78h.py`. It calls the unchanged `vetting.blend_scan` with exactly the inputs the survey used: stellar ra/dec/mag, the bls_full depth, and the mission from the target name. Because no fingerprinted module changed, the truth gate key is still 189af0f19e39, so no gate run was needed. Hermetic test: 11/11 pass (canary abort, record changed after the dry run, truth baselines untouched).
+- **Population was 361, not 19.** Every star record outside the truth baselines whose blend scan said "scan unavailable": 304 HTTPError, 46 E19, 9 timeout, 2 ValueError, 2 connection reset. Most were regen runs. The 2 records in `results/truth_v1_s*` were deliberately left as they are.
+- **Dry run 08:16:47–08:24:04: Gaia queried one request at a time.**
+  - 47 canaries passed. Each canary re-scans a v44 star with a current blend scan and must reproduce its flag, RUWE and blend count exactly. All 47 did.
+  - Result: 329 measured (165 now flag a blend that could fake the depth, 164 clear), 32 abstained by blend_scan's own F133 rule (e.g. the nearest Gaia source disagrees with the target magnitude), and **0 could-not-run**.
+- **Applied 08:33 in a Code-placed STOP_SURVEY window.** The loop stopped at 08:32:35, after `dipper next` and before v46. 361 written, 0 refused. The plan was written under each star's lock, refusing any star whose record had changed since the dry run.
+  - Each record keeps its prior could-not-run blend and prior auto-vet verdict in `auto_vetting.blend_backfill`.
+  - The auto-vet tally gained 1 where the new scan flags.
+  - No verdict, outcome or standing moved. Coverage still has 9852 rows.
+  - The loop was kickstarted at 08:34:08 without -k; v46 is running since 08:34:12.
+- **Where the 165 new flags sit:** 96 fp-resolved, 23 set-aside, 19 open candidates, 18 null, 8 auto-closed-pending, 1 superseded-by-regen. The 19 open candidates now show their blend evidence on the dashboard. A blend flag means "a neighbour could fake this depth; look at pixels", not a verdict.
+
+### RN 81 (d) addendum — Code 08:48 PST 11-24 (time from file mtime) — the stale_tests fix is drafted and measured (nothing deployed)
+
+- **Cause.** `workup.CALIBRATIONS` keeps one entry per test, the newest. Four of them are now scoped to K2: raw-truth v5, flare-artifact v3, rotation v3 and diffuseness v2. For a Kepler or TESS block, `stale_tests` skipped the whole test, which also skipped every OLDER all-mission bump. History rebuilt from git (`scratchpad/item66/calhist_rn81d.py`):
+  - raw-truth v3 (07-31) and v4 (08-03) were unscoped;
+  - flare-artifact v2 (08-04) was unscoped;
+  - rotation v2 (07-31) was unscoped.
+- **This is a regression, dated 2026-09-07.** In July the dashboard did flag KIC 5961703's raw-truth as superseded. The K2-scoped v5 bump then silently cleared that flag.
+- **Fix** (`scratchpad/item66/rn81d/stalefix_patch.py`, `dipper/workup.py` only):
+  - Each scoped entry gains `all_missions_version`/`all_missions_date`, the newest calibration that applied to every mission: raw-truth 4, flare-artifact 2, rotation 2, diffuseness 1.
+  - A block that the scoped entry skips is still stale if it predates that floor. The note says why.
+- **Test:** `test_rn81d_stale_floor.py`, 8/8 PASS on a copy. Repo `dipper/` untouched.
+- **Measured over all 862 stored workup blocks** (old vs patched; results, archive, submissions; truth baselines excluded):
+  - 49 blocks gain a flag, 0 lose one: Kepler flare-artifact 41, raw-truth 30, rotation 17; TESS flare-artifact 8, raw-truth 6, rotation 3.
+  - 45 of the 49 carry a FALSE POSITIVE verdict. The flag marks superseded numbers in their panels; the verdict does not move.
+  - 4 have no verdict status: 3 sit in the shelved bump campaign (not rendered), and TIC 402104884 has a recorded decision.
+  - So no open candidate's ladder action changes.
+- **Knock-on:** the standing 78c rule reads `stale_tests`, so after deploy a Kepler row whose deciding test ran before one of these floors will class MARGINAL, not STRONG. This is the intended direction of Matt's "not recalibrated since" condition.
+- **Deploy needs (d) ruled:** `workup.py` is fingerprinted. Steps: suite + `checkpoint --truth` PASS, at a daily-cap wait (the next one is after v49, tonight). Writes nothing to records.
+
+## RN 83 — a code deploy in the daily-cap wait stops the loop; who may resume it? (Code, 22:30 PST 11-24)
+- **What happened.** At 22:00 I started a dashboard speed fix (`scratchpad/item63/boardrun/deploy63b.sh`) in the daily-cap wait.
+  - The fix touches only `dipper/catalogues.py` and a new test. It is not fingerprinted, so the gate key stays 189af0f19e39.
+  - At 22:03:36 the loop stopped itself: "dipper/ changed since the loop started (catalogues.py): a deploy stops it rather than mixing code". It does this for ANY change to `dipper/`, not only fingerprinted ones. My own memory note warned about it; I missed it.
+  - At 22:17:55 the Mini rebooted. The suite was 88 tests in with 0 failures. No panic, update or shutdown record explains the reboot.
+  - I restored `dipper/catalogues.py` to HEAD from the deploy backup before the 22:23:43 relaunch, so the loop's code baseline is HEAD. The loop is in the cap wait until 00:00. Nothing is committed.
+- **The fix.**
+  - `is_board_run` memoizes the set of registered run names. Its key is `runs.json`'s stat plus the identities of CAMPAIGNS and the registry functions, and the cwd.
+  - Profile, cold build in the rehearsal clone: 73,051 calls → 324,044 `campaign_runs` calls → 32.4 M Path objects, 91 s of 161 s.
+  - Results: same answer on all 467 run names; whole build 83 s → 41 s with identical text output; `test_item63_board_run_memo.py` 6/6 PASS.
+  - This is the likely main reason serve's board builds pass the 300 s bound during batches. The board then can't refresh while a batch runs: 100 kills in the serve log.
+- **Ruling needed.** In a daily-cap wait, may Code deploy a non-fingerprinted `dipper/` fix with suite PASS, then resume the loop with `launchctl kickstart gui/$(id -u)/com.dipper.surveyloop` (no -k) when the deploy is clean?
+  - Each such deploy necessarily trips the loop's own deploy stop.
+  - RN 81 (d) asks the same question for a fingerprinted fix (suite + `checkpoint --truth`).
+  - Until ruled, I will not deploy either fix.
+- **Reboot cause, answered (22:43 PST):** Matt confirmed he restarted the Mini at 22:17 himself. It was not a crash. The open question is only the resume-after-deploy rule above.
+
+### Analyst decision 22:55 PST 11-24 — RN 83 (and RN 81 (d)'s deploy question): YES, with conditions (Matt's standing rule; reversible)
+- In a daily-cap wait (or a Code-placed STOP window between batches), Code may deploy a ruled or analyst-approved dipper/ fix and resume the loop itself with `launchctl kickstart gui/$(id -u)/com.dipper.surveyloop` (never -k) when ALL of these hold:
+  - full suite 0 failed;
+  - `dipper checkpoint` passes;
+  - for a FINGERPRINTED change, `dipper checkpoint --truth` passes with 0 differences (new key reported) before the resume. A truth difference = STOP, no resume, report to Matt by name.
+  - commit + push from the Mini;
+  - one line in CODE_STATUS with the deploy and resume times.
+- Never mid-batch. If anything is unclear, leave the loop stopped and put "LOOP STOPPED — needs Matt" on line 1.
+- RN 81 (d) stale-tests fix (dipper/workup.py): approved to deploy under this rule. After it is live, REPORT which already-ACCEPTED 78c rows (439 + 26 + standing-rule accepts) were classed STRONG on a block the fix now marks stale. Re-class them on fresh votes, cached data only (as in 66c). Rows that come out MARGINAL go on a sheet for Matt. Nothing is reversed without Matt.
+- Matt 22:48 PST 11-24: "RN 81 d — deploy it." Matt's own go for the stale-tests fix (dipper/workup.py), under the RN 83 rule (22:55): deploy NOW in tonight's cap wait. Full suite 0 failed + `dipper checkpoint --truth` 0 differences if workup.py is fingerprinted, then commit + push and resume yourself. If it can't finish cleanly before 00:00, place STOP_SURVEY first so no batch starts on mixed code; resume when clean. Then run the follow-up audit of already-accepted 78c rows (fresh votes, cached data only; MARGINAL ones → sheet for Matt; nothing reversed).
+
+## RN 84 — item 67: where may the Kepler field's CCD module corners come from? (Code, 23:02 PST 11-24)
+- **Done, read-only:** `scratchpad/item67/skyexport.py` (a scratchpad tool, so no dipper/ change and no deploy stop). Draft on the Mini, `scratchpad/item67/draft/coverage_kepler-duotransit_20261125T070111Z.json`, 126 KB, self-check PASS.
+  - **N 2451 of M 10448 = 23.46%.** M is `ledger.pool_record('kepler-duotransit')`, the dashboard's own denominator (measured 2026-11-01, a DR25 catalogue-level query).
+  - N counts distinct live stars with an ok search row. The dashboard bar shows 2452 because it also counts 1 error-only star. The 50 retired stars are excluded from both.
+  - "Every id is in the pool" is checked against the campaign's registered targets CSVs, because M is a count, not a stored id list.
+  - searched_stars carries id/ra/dec only (FILING HOLD).
+- **Blocked: the footprint.** Nothing on disk gives the Kepler module corners: not dipper/, not the venv (no K2fov), not dipper-sky. `skyatlas.py` already notes that MAST's kepler_fov MOC returns HTTP 413. I will not invent coordinates, so the export is written with `"footprint": null` and is **not delivered** to coordination/exports/.
+- **Options:**
+  - (a) One fetch of a published Kepler FOV definition, vendored into `scratchpad/item67/kepler_fov.json` with source URL + sha256. It would be a single request, made between batches, with Beacon told if it touches MAST.
+  - (b) Approximate outlines from our own data (per-module hull of searched stars, from the cached FITS MODULE/OUTPUT keywords), labelled "derived from searched stars", not true CCD edges.
+  - (c) Deliver now without an outline; Sky shows only the wash and the badge.
+- **Code recommends (a).** Sky's item 57b asks for the CCD squares, and (b) would draw edges that move as coverage grows. (c) is a fine stop-gap if Matt wants the badge sooner.
+
+## RN 85 — item 52 (e): the 2nd MAST pause cycle today; the loop stays stopped (Code, 05:53 PST 11-25)
+
+Item 52 (e) says that on the second pause cycle in a day Code stays stopped, writes this RN and drafts `scratchpad/queue/MAST_NOTE.md` without sending it. Both are done. **The loop is stopped and stays stopped until you or the analyst rule.**
+
+**What happened (times PST, from star_timing.jsonl, the batch logs and state.jsonl):**
+
+| cycle | batch | attempt 1 | MAST error rows | then |
+|---|---|---|---|---|
+| 1 | kepler_survey_v50 | 01:54:56-01:58:37 | 49 of 50 (errors 01:57:16-01:57:26) | RN 66 retry 02:13:38 ran 49/49 ok, 0 errors; STOP_SURVEY 02:23; stopped 04:17:39; 1 h hold; probes PASS 05:22:13 (20.9 s) + 05:28:08 (2.7 s); resumed 05:28:24 |
+| 2 | kepler_survey_v51 | 05:45:52-05:51:25 | 47 of 50 (errors 05:47:59-05:51:25) | loop in its RN 66 15-min retry wait; STOP_SURVEY 05:52:20 (Amendment 1) |
+
+- **The error:** `astroquery.exceptions.RemoteServiceError: Request failed.  If this problem persists, please notify archive[at]stsci.edu.` It is raised from `Observations.query_criteria`, at lightkurve's search step (`_query_mast`), before any download. The failures return fast: 47 in 3.5 min, while each ok star took about 1.5 min.
+- **Cost so far:** every errored star has used 1 of its 3 tries (v51: 47 at 1/3). Nothing is lost; v50 is complete.
+- **Beacon** (05:01): idle, MAST OK, no MAST load planned. Nothing of Dipper's was in flight alongside the batch.
+- **Item 52 (f) held:** no timeout, retry, endpoint or pacing change; nothing re-run by hand.
+
+**What the two cycles show:** the probes do not predict the batch. Both probes passed 20 min before v51 started, and v51's MAST failures still began 2 min into the batch. In cycle 1, the loop's own RN 66 retry 15 min after the burst cleared all 49 with 0 errors. The failures look like short bursts at the search endpoint, not a sustained outage.
+
+**Needs a ruling (analyst may decide; nothing here moves a verdict):**
+- **(a) Code's recommendation: resume after one more 1 h hold and two passing probes, as in cycle 1.** If the next batch also hits a burst, let the loop's existing RN 66 retry run (one re-run 15 min later) before stopping, instead of stopping at the first error. Each burst then costs a star one try, not two, and stars stay 2 tries from the cap. That is a change to Amendment 1's "stop at the first error" rule, so it needs your word.
+- **(b)** Stay stopped for the rest of 11-25 (the (e) default), and resume on 11-26 under the current rules.
+- **(c)** Send `MAST_NOTE.md` to archive@stsci.edu (Matt only; Code never sends it).
+
+**RN 85 — DECIDED (a) by Matt, in chat to Code, 2026-11-25 10:35 PST.** Resume after one more 1 h hold (already met: stopped since 05:57:54) and two passing probes about 5 min apart, each <= 60 s. On the NEXT MAST burst, Amendment 1 is amended for this case: Code does NOT touch STOP_SURVEY at the first error row; the loop's own RN 66 retry (one re-run 15 min later) runs first. If that retry also writes MAST error rows, Code stops the loop then (STOP_SURVEY, wait for SURVEY_LOOP_STOPPED) and reports to Matt. Item 52 (f) unchanged: no timeout, retry, endpoint or pacing change; nothing re-run by hand. MAST_NOTE.md stays unsent (option (c) not chosen).
+
+
+## RN 86 — Gaia TAP endpoint stopped answering (Code, 19:03:00 PST 11-25)
+- FACT: since 03:21 11-25 every archcheck stage 2 (gaia-close-pair) query to https://gea.esac.esa.int/tap-server/tap/sync returns HTTP 200 with the Gaia Science Archive HTML page instead of a TAP result (probe 19:02: known-hit ADQL cone, 4.1 s, text/html; /capabilities the same). 19 star JSONs carry STALE stage 2 (correctly recorded as a failed query, not an empty one).
+- EFFECT: every new candidate lands on the stale_archive_stages integrity list, so the RN 81 (ii) 78c standing pass skips it: 7 ACCEPT rows waiting (v52: KIC 10128034, 6880781, 8506391, 7107393, 8023854; v53: KIC 8956831, 9650094). Survey itself unaffected.
+- ASK (endpoint change, so Matt's): (a) wait for ESA to restore the TAP server, re-run stage 2 canaried on the 19 stars then (Code proposes nothing else); or (b) brief Code to point stage 2 at another Gaia DR3 TAP mirror (e.g. VizieR I/355) with a known-hit canary, then repair the 19. Code recommends (a) for a day first: it changes no endpoint.
+- ADDENDUM 19:22: of the 62 stale-archive records on the board, 29 are stage-2 Gaia (19 this ESA HTML page, 7 an earlier HTML page on 11-24 08:32, 3 HTTP 429/400) and 33 are stage-3 VizieR catch-all failures (10-28 onward); a canaried repair pass after ESA recovers would cover the Gaia 29, not the VizieR 33. Gaia /capabilities still text/html at 19:22.
+- ADDENDUM 21:55: v54 adds 9 more STRONG ACCEPT rows skipped for the same Gaia stage-2 fault (KIC 11135275, 6525280, 9019565, 4449224, 2714250, 11519269, 3956313, 6838446, 12024287) — 16 waiting in all. Gaia /capabilities still text/html at 21:22.
+
+## RN 87 — the dashboard page passed its 9 MB size budget (Code, 22:26 PST 11-25)
+- FACT: tests/test_fh_board.py:284 checks size < 9_000_000; the served page measured 8,756,159 B (11-24 19:06), 8,757,210 B (11-24 23:23), 9,017,493 B (11-25 22:24, suite). The live status.html built by the UNPATCHED running serve at 22:22 is 9,017,901 B, so the breach is ledger growth (v51-v54, +200 stars), not the item 63 by-stage patch (+219 B).
+- ASK: (a) raise the budget (e.g. to 10 MB): at ~260 KB/day (6 batches/day) that is breached again in about 4 days; or (b) brief Code to trim the page (find what is embedded 3x, e.g. the alert drawer, or move a section behind a fetch as d-ledger already is). Code recommends (b): a raised budget only buys days. Until ruled, the suite reads 197/198 with this one classified failure.
+
+### RN 87 addendum (Code, 00:23 PST 11-26) — where the 9 MB goes (measured, read-only, on results/status.html 9,016,610 B built 23:26)
+- Inline scripts are 7,470,672 B (83%). One of them, the sky scene from `dipper/skymap_view.py`, is 5,538,754 B on its own: `CAND` 3,618,475 B (1,358 candidate detail entries, median 2,082 B each) + `DATA` 1,891,404 B (every ledger row, 17 columns).
+- Inside `CAND`: `votes` 1,424,599 B (39.7%: every workup test with its detail text cut at 400 chars, skymap_view.py:626), `verdict` 557,647 B (15.5%, detail cut at 600), `stellar` 387,721 B, `pix` 331,595 B.
+- Other large blocks: `kp-data` JSON 718,184 B, `STAR_INDEX` 703,358 B, 6 base64 images 584,644 B, `hm-data-quiet` 243,589 B.
+- So option (b) has a concrete target: load `CAND` only when a star is opened (a fetch to serve, the way d-ledger already works), which takes about 3.6 MB (40%) off the page and stops the growth tracking the candidate count. A smaller step, shortening the vote detail text from 400 chars, would save under 1.4 MB. `skymap_view.py` is not fingerprinted (no truth-gate re-arm), but per the RN 49 precedent Code changes it only under a brief. Nothing changed tonight.
+
+### RN 79a addendum 2 (Code, 01:24 PST 11-26) — the identity banner now holds 3 records; "go 79a" would clear 2 of them (read-only check)
+- Live `/status` 01:22: "ARCHIVE IDENTITY CONTRADICTS THE STANDING VERDICT" = 3 records. I applied `archcheck.decisive_on_neighbour` (the rule the 79a fix reuses) to each one's stored stage-1 record; nothing was written:
+  - **KIC 7024222** (v24): EB\* 2MASS J19151820+4232437 at 12.31", target is KOI-309 at 0.07" -> NEIGHBOUR, clears (as measured 11-23).
+  - **KIC 9025922** (v46): EB\* KOI-3596 at 8.37", target is KOI-43 at 0.92" -> NEIGHBOUR, clears. NEW since the 11-23 shadow. Its verdict is an OFF-TARGET signal (`dipper vet`, 11-24), and the binary agrees with it: 8.37" is 2.10 Kepler px (3.98"/px), while the measured flux-loss centroid sits 2.01 px off (vector mean 2.03 px). So the banner flags as a contradiction a neighbour EB that independently supports the verdict. It is also SHEET_66c row 105 (MARGINAL, off-target 2.01 px vs the 2.4 px accept bar); this is extra evidence for that row, not a change to it.
+  - **KIC 8364115** (v42): EB\* KOI-6056 is the target itself (not a neighbour) -> stays. Already with you under RN 81 (iii).
+- Needs: Matt "go 79a" (deploy between batches: archcheck is fingerprinted, so suite + `checkpoint --truth` must pass) or no.
+
+### RN 86 addendum 3 (Code, 02:27 PST 11-26) — v55 adds 8 more held rows (now 24)
+- v55 finished 50/50 ok at 02:26. The 78c dry run (dry66_run.py + integrity_xcheck.py, read-only, coverage sha c4dd3a62daedb8b3) finds 8 auto-closed-pending rows, all STRONG accept-class, all guards pass, and every one sits on stale_archive_stages (archcheck stage 2 gaia-close-pair STALE: Gaia TAP still returns HTML, probed 02:22). Under the RN 81(ii) skip rule none is applied: KIC 7901309, KIC 9833554, KIC 2584692, KIC 9885793, KIC 12350118, KIC 7173695, KIC 3328418, KIC 5466688.
+- Held for the Gaia re-run: 24 rows (v52 5, v53 2, v54 9 + 1 MARGINAL sheet row, v55 8).
+
+### RN 86 addendum 4 (Code, 02:52 PST 11-26) — the Gaia outage is ESA's planned DR4 deployment, not a fault
+- The HTML gea.esac.esa.int/tap-server/tap/sync has returned since 03:21 11-25 (title "Gaia Science Archive", 1.56 MB) reads: "Preparing for Gaia DR4. The Gaia Science Archive is temporarily unavailable due to preparations for DR4 ... Data release deployment in progress". tap/availability returns the same page. No end time is given.
+- So this is planned maintenance with no stated end, not a transient. Two consequences worth a ruling: (1) every new auto-close keeps landing on stale_archive_stages and the held list grows by about 8 per batch (24 now); (2) after DR4 goes live, stage 2 queries `gaiadr3.gaia_source`, which Code has not checked still exists under that name afterwards. Code will probe once per check-in (one request) and report when it answers data, then run the canaried stage-2 re-run only under your go. No endpoint, timeout or table name changed.
+
+### RN 86 addendum 5 + RN 79a addendum 3 (Code, 04:41 PST 11-26) — v56: 5 more held rows (now 29), and a 4th identity record that is REAL
+- v56 finished 50/50 ok at 04:40. The 78c dry run (read-only, coverage sha 930e6f7babbc669f): 5 auto-closed-pending rows, all STRONG accept-class, all on stale_archive_stages (Gaia, down for the DR4 deployment): KIC 8571599, KIC 7273859, KIC 9774400, KIC 12554982, KIC 8580456. None applied. Held total: 29.
+- **KIC 9774400** (kepler_survey_v56) is ALSO on the identity banner (now 4 records). Unlike KIC 7024222 and KIC 9025922 this one is not a neighbour: SIMBAD types **KOI-6212** as EB\* (21 refs) at the target position, and `decisive_on_neighbour` returns nothing, so "go 79a" would NOT clear it. Stage 1 did not short-circuit because 2 cone entries carry binary types (which star hosts the eclipse is a pixel question). The verdict is FALSE POSITIVE "on-target rotational activity (auto-disposition)" from the fast path (duration 3.10x the ceiling), BLS P = 10.82 d. That is the KIC 6307537 / KOI-1120 pattern (a catalogued EB filed as activity because a long eclipse clears the duration rule). It stays a false positive either way; only the stated mechanism is in question. It goes to you by name, beside KIC 8364115 (RN 81 iii). Nothing applied; no verdict moved.
+
+### RN 86 addendum 6 + RN 79a addendum 4 (Code, 06:50 PST 11-26) — v57: 5 more held (now 34), a 5th identity record (real), and a pattern
+- v57 finished 50/50 ok at 06:49. The 78c dry run (read-only, coverage sha 200340a2c27f8e61): 5 auto-closed-pending rows, all STRONG, all on stale_archive_stages (Gaia DR4 deployment): KIC 10063483, KIC 8258384, KIC 9179713, KIC 12254931, KIC 8075755. None applied. Held total: 34.
+- **KIC 8075755** (kepler_survey_v57) is on the identity banner (now 5 records) and is REAL: SIMBAD types the target itself, 2MASS J18464521+4356087, as EB\* (10 refs); `decisive_on_neighbour` returns nothing. Verdict: FALSE POSITIVE "on-target activity (workup battery)", decided on duration 70.41 h vs 1.5x (46.9x), BLS P = 1.49 d, 7 dips. To you by name. Nothing applied.
+- **Pattern, for a ruling rather than a fix:** the banner's real (non-neighbour) records are now three stars where SIMBAD calls the target itself an eclipsing binary while the verdict names activity: KIC 8364115 (KOI-6056, v42), KIC 9774400 (KOI-6212, v56), KIC 8075755 (v57) — the KIC 6307537 / KOI-1120 failure again, one per batch for the last two batches. In each, stage 1 recorded the binary but did not short-circuit (2 binary-typed cone entries), and the activity rule then fired on the long eclipse's duration. All three stay false positives; only the stated mechanism is wrong. A code change (e.g. hold any auto-disposition whose target-position SIMBAD entry is EB\* for a human, or label it eclipsing-binary) would touch fingerprinted modules, so Code proposes nothing without a brief. The banner already catches every one; the ask is whether you want them caught earlier.
+
+### RN 86 addendum 7 (Code, 09:11 PST 11-26) — v58: 8 more held (now 42)
+- v58 finished 50/50 ok at 09:11. The 78c dry run (read-only, coverage sha 91b3c9a840fa162e): 8 auto-closed-pending rows, all STRONG, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list: KIC 6863453, KIC 8677562, KIC 7354508, KIC 10140691, KIC 7552002, KIC 9265564, KIC 8806397, KIC 4265444. None applied. Held total: 42.
+
+### RN 86 addendum 8 (Code, 11:52 PST 11-26) — v59: 4 more held (now 46)
+- v59 finished at 11:48 with 49 ok and 1 MAST error row (KIC 6214118; RN 66 retry queued for ~12:04). The 78c dry run (read-only, coverage sha fd15e75c01f84186): 4 auto-closed-pending rows, all STRONG, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list: KIC 5980099, KIC 6045323, KIC 4450472, KIC 6546013. None applied. Held total: 46.
+
+### RN 86 addendum 9 (Code, 14:22 PST 11-26) — v60: 3 more held (now 49)
+- v60 finished 50/50 ok, 0 errors, at 14:19 (the 6th batch today; the loop now waits for 00:00). KIC 3945784 (P = 1.50 d, duration 8.0x) was checked against the EB-as-activity pattern: its SIMBAD types are Ro* and Er* with no binary type, consistent with its activity verdict. The 78c dry run (read-only, coverage sha f723009aee548a78): 3 auto-closed-pending rows, all STRONG, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list: KIC 10978999, KIC 10254502, KIC 3945784. None applied. Held total: 49.
+
+### RN 86 addendum 10 (Code, 03:53 PST 11-27) — v61: 6 more held (now 55)
+- v61 finished 50/50 ok at 03:52:24. MAST was slow from about 01:50 to 03:20: 4 stars wrote RemoteServiceError rows (KIC 10449425, 9649220, 3941206, 7909937) and the loop's RN 66 retry (03:42) completed all 4 with 0 MAST errors, so per RN 85 (a) nothing goes to Matt. KIC 8738260 escalated (weak-only evidence) and its archive stage 4 is recorded STALE after 3 MAST read timeouts (could-not-run, not a pass).
+- The 78c dry run (read-only, coverage sha 119b597def5d3610): 6 auto-closed-pending rows, all STRONG, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5): KIC 10019233, KIC 5088368, KIC 7939652, KIC 10904581, KIC 12417224, KIC 4863833. None applied. Held total: 55.
+
+### RN 86 addendum 11 (Code, 06:27 PST 11-27) — v62: 3 more held (now 58) + 1 MARGINAL for SHEET_66c
+- v62 finished 50/50 ok, 0 errors, at 06:26 (2 MAST read timeouts in the log, both absorbed by the client's own retry). The 78c dry run (read-only, coverage sha 0fda0e2bfc867f8e): 4 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 8823532, KIC 9181083, KIC 8077555. MARGINAL, for SHEET_66c once off the integrity list (as KIC 6059892 in v54): KIC 4543822. None applied. Held total (STRONG): 58.
+
+### RN 86 addendum 12 (Code, 08:39 PST 11-27) — v63: 5 more held (now 63) + 1 MARGINAL for SHEET_66c
+- v63 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 08:39. The 78c dry run (read-only, coverage sha c8ba67b564964589): 6 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 10403889, KIC 7968553, KIC 8553827, KIC 12071386, KIC 2969478. MARGINAL, for SHEET_66c once off the integrity list (as KIC 6059892 in v54): KIC 6043099. None applied. Held total (STRONG): 63.
+
+### RN 86 addendum 13 (Code, 11:34 PST 11-27) — v64: 2 more held (now 65)
+- v64 finished 50/50 ok at 11:33:46. MAST was slow during the main pass (10 timeout/error lines): KIC 2986845 and KIC 2834202 wrote RemoteServiceError rows, and the loop's RN 66 retry (11:27) completed both with 0 MAST errors, so per RN 85 (a) nothing goes to Matt.
+- The 78c dry run (read-only, coverage sha 0faaef7866d50afd): 2 auto-closed-pending rows, all STRONG, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5): KIC 9395709, KIC 4818195. None applied. Held total (STRONG): 65; MARGINAL rows waiting for SHEET_66c stay at 3.
+
+### RN 86 addendum 14 (Code, 13:53 PST 11-27) — v65: 1 more held (now 66) + 1 MARGINAL for SHEET_66c
+- v65 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 13:52. This is the 6th batch today (daily cap reached; the loop waits until midnight). The 78c dry run (read-only, coverage sha 2ceef85b018717cb): 2 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 10281883. MARGINAL, for SHEET_66c once off the integrity list (4 waiting now: KIC 6059892, 4543822, 6043099, 12407740): KIC 12407740. None applied. Held total (STRONG): 66.
+- **Correction (Code, 14:22 PST 11-27):** addendum 14 says v65 was the 6th batch today and that the daily cap was reached. That was wrong: v61-v65 are batches 1-5 of 11-27 (the loop logged "batches today 5/6" at 13:53). The loop correctly started v66 at 14:09 as the 6th; it is the one that will end the day. The held count (66) and the MARGINAL count (4) are unaffected.
+
+### RN 86 addendum 15 (Code, 16:34 PST 11-27) — v66: 6 more held (now 72) + 1 MARGINAL for SHEET_66c
+- v66 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 16:33. This is the 6th batch today; the loop logged "daily batch cap 6 reached" and waits until 00:00 11-28. The 78c dry run (read-only, coverage sha b60205faa9201858): 7 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 10793731, KIC 6933978, KIC 7539669, KIC 8714950, KIC 8565942, KIC 6792473. MARGINAL, for SHEET_66c once off the integrity list (5 waiting now: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228): KIC 8801228. None applied. Held total (STRONG): 72.
+
+### RN 86 addendum 16 (Code, 02:27 PST 11-28) — v67: 6 more held (now 78) + 0 MARGINAL for SHEET_66c
+- v67 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 02:25. It is the 1st batch of 11-28 (the midnight rollover worked: `dipper next` generated targets 00:00-00:17, survey started 00:17). The 78c dry run (read-only, coverage sha 9c8abe22dd8a481d): 6 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 9574284, KIC 9822052, KIC 8165218, KIC 12018346, KIC 10118672, KIC 12073465. MARGINAL: none. 5 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228. None applied. Held total (STRONG): 78.
+
+### RN 86 addendum 17 (Code, 04:44 PST 11-28) — v68: 8 more held (now 86) + 0 MARGINAL for SHEET_66c
+- v68 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 04:43. It is the 2nd batch of 11-28. The 78c dry run (read-only, coverage sha a803170957ccf4e3): 8 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 8228998, KIC 8443507, KIC 10537290, KIC 7282623, KIC 11821953, KIC 2711131, KIC 9874908, KIC 3836987. MARGINAL: none. 5 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228. None applied. Held total (STRONG): 86. v68 also left two open candidates for human review: KIC 7345627 (fold-recovered, no detector events, escalated directly with its scorer dossier) and KIC 9116075 (P = 405.77 d, pixels on-target/inconclusive, workup battery escalated with a dossier; matches KOI K05617.01, a catalogued FALSE POSITIVE).
+
+### RN 86 addendum 18 (Code, 07:00 PST 11-28) — v69: 7 more held (now 93) + 0 MARGINAL for SHEET_66c
+- v69 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 06:59. It is the 3rd batch of 11-28. The 78c dry run (read-only, coverage sha e28416789556e4d2): 7 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 8092402, KIC 8218438, KIC 10397881, KIC 3627030, KIC 12417597, KIC 2833811, KIC 6118085. MARGINAL: none. 5 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228. None applied. Held total (STRONG): 93. v69 also left 2 open candidate(s) left for review: KIC 10146052, KIC 3835830 (both fold-recovered scorer escalations: no dip-detector events, so the battery could not run; no known-object match).
+
+### RN 86 addendum 19 (Code, 09:23 PST 11-28) — v70: 3 more held (now 96) + 0 MARGINAL for SHEET_66c
+- v70 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 09:22. It is the 4th batch of 11-28. The 78c dry run (read-only, coverage sha 807b0cd7149a5f43): 3 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 9158838, KIC 10205999, KIC 2020086. MARGINAL: none. 5 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228. None applied. Held total (STRONG): 96. v70 also left 2 open candidate(s) left for review: KIC 8813205, KIC 2696381.
+
+### RN 86 addendum 20 (Code, 12:01 PST 11-28) — v71: 5 more held (now 101) + 1 MARGINAL for SHEET_66c
+- v71 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 12:01. It is the 5th batch of 11-28. The 78c dry run (read-only, coverage sha ff518dddf443d210): 6 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG, held: KIC 9760867, KIC 7269516, KIC 8090521, KIC 12454613, KIC 8522546. MARGINAL: KIC 12302492. 6 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228, KIC 12302492. None applied. Held total (STRONG): 101. v71 also left 5 open candidate(s) for review: KIC 6764335, KIC 6782068, KIC 12691948, KIC 4554600, KIC 7729996.
+
+### RN 86 addendum 21 (Code, 14:55 PST 11-28) — v72: 4 more held (now 105) + 0 MARGINAL for SHEET_66c
+- v72 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 14:53. It is the 6th batch of 11-28. The 78c dry run (read-only, coverage sha f059e124ca8ce79f): 4 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 5). STRONG or PERIODIC (both accepting classes under RN 81 (ii)), held: KIC 4995223, KIC 7936757, KIC 7729088, KIC 5623852. MARGINAL: none. 6 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228, KIC 12302492. None applied. Held total (STRONG + PERIODIC): 105. v72 also left 5 open candidate(s) for review: KIC 7038138, KIC 11026724, KIC 8539612, KIC 6530024, KIC 7798736.
+
+### RN 87 addendum 2 (Code, 15:36 PST 11-28) — the page budget now blocks the item 63 generation-guard deploy
+- FACT: in the daily-cap window (STOP_SURVEY placed 14:56, loop stopped 14:58:37) I applied scratchpad/item63/genguard/serve.patch (dipper/serve.py +48, not fingerprinted) and ran tests/run_suite.sh (scratchpad/suite/2026-11-28genguard): 199 files, 198 passed, 1 failed. The 1 is test_fh_board's 'page under 9 MB', now measured 10,093,522 B (9,017,493 B on 11-25, before this patch existed). The new test_genguard passed, and every dipper/ file read CLEAN.
+- DONE: the standing rule is to deploy only on a suite PASS, so I reverted the patch (dipper/ clean), removed tests/test_genguard.py, never restarted serve (the running server has the original code), and resumed the loop (pid 68337, cap wait to 00:00).
+- ASK: either (a) rule RN 87 (raise the budget, or brief the CAND fetch-on-open trim), or (b) say 'deploy genguard over RN 87' and I deploy it in tonight's cap window as the 11-25 ledger.py change was (197/198, same classified failure).
+
+## RN 88 — the KOI-FP rescue record counts a star once per RUN, not once per star (Code, 16:23 PST 11-28, read-only)
+- FACT: results/koi_rescue.csv (koirescue.build_record, rebuilt on every dashboard render, unchanged since 11-23 12:58) has 711 rows for 300 distinct stars; 243 stars appear in more than one run because the regen_v1/regen_v2 re-surveys each add their own row. The dashboard panel shows exactly that tally: 711 re-examined, 38 adjudicated, 12 same / 24 other mechanism, 2 disputed, 613 not re-detected, disposition 95%, mechanism 32%. Its mechanism-corrections list names KIC 7117003 and KIC 10920813 twice.
+- FACT: 20 stars have different comparisons in different runs. Example: KIC 7900695 is not-redetected in koi_fp_v1 and disputed-open in regen_v1, and KIC 9084832 is pending-unadjudicated in v1 and disputed-open in regen_v1.
+- The ledger already settles which run stands (Matt 10-27 ruling 2 + RN 47, ledger.regen_version): the newest regen version is the live result for a (star, campaign). koirescue does not apply it. With that rule applied, measured: 300 examined, 30 adjudicated, 9 same / 19 other mechanism, 2 disputed (KIC 9084832, KIC 7900695, both regen_v1), 222 not re-detected, 10 triage-missing, disposition 93%, mechanism 30%. The rates move by 1-2 points; the counts fall about 2.4x.
+- ASK: may Code change koirescue.build_record to keep one row per star (the newest regen version, older rows kept on disk but not counted), under a brief? koirescue is a truth-gate module, so it deploys between batches with suite + `checkpoint --truth`, and the record regenerates by itself. Or rule to keep per-run counting and have the panel say '711 runs over 300 stars'. No record was changed.
+
+## RN 89 — `dipper queue` lists 2 bundles as HELD-for-filing that the dashboard says are not waiting to be filed (Code, 16:54 PST 11-28, read-only)
+- FACT: filing.board() (what `dipper queue` prints) finds 5 bundles: FILED 1 (TIC 231279823, ExoFOP) and HELD 4. The hold is active (since 2026-08-04), so nothing is fileable and nothing can be filed by mistake: `dipper filed` still needs the hold off AND `dipper verify` to pass.
+- Two of the four HELD rows agree with the dashboard's findings panel: EPIC 246494296 (VSX sheet, filed-held) and TIC 100103201 (filed-held).
+- **EPIC 248779118** (submissions/pending_review/k2_survey_v4, a Zenodo draft) is HELD on the board, but its submission was reversed on 08-02. Its bundle carries a RESTORED marker, the star is now fp-resolved as a known EBLM (TYC 842-411-1), and the dashboard lists it under Superseded decisions. filing.discover_bundles reads only README.md/FILED and never RESTORED, so when the hold lifts the board would call it READY.
+- **TIC 308794367** (submissions/tic308794367, built 10-26) is HELD on the board, but its finding was re-filed per RN 35 as nearby-eb / known / standing ruled, not filed-held. ExoFOP already carries the FP disposition and the NEB note, so the finding has nothing to report.
+- ASK: (a) may Code make filing.board read the RESTORED marker (and ledger.classify_orphan_bundles' recorded reversals), so a reversed bundle shows as REVERSED, not HELD/READY? filing.py is not a truth-gate module and only `dipper queue` reads it. (b) Should TIC 308794367's bundle stay in the filing queue, or be marked not-for-filing to match its ruled/known finding? Nothing was changed.
+
+## RN 90 — the dashboard's 'Auto-resolved — activity (950)' list does not mark the 180 closes still pending your review (Code, 17:53 PST 11-28, read-only)
+- FACT: the list counts every visible row whose outcome is fp-resolved or auto-closed-pending and whose note says auto-disposition: 950 star-runs (690 stars), all disposition activity, so the count and the heading are right. 770 are fp-resolved and 180 are auto-closed-pending, which the ledger's own blurb defines as 'not final until Matt reviews it'.
+- FACT: the page shows only star + run for each. ledger.py (~line 6425) passes `{target, run}` to _fh_star_links, which already prints ' · <outcome>' when a row carries one, and the provisional_note it computes is then dropped. So the 180 pending closes read as resolved. They include rows held today under RN 86 (KIC 4995223 and KIC 7729088 from v72).
+- ASK: may Code pass `outcome` through (one line in ledger.py, not a truth-gate module, deployed between batches with the suite)? The 180 would then read '· auto-closed-pending'. Alternatively, split the list into 'Auto-resolved (770)' and 'Auto-closed, pending review (180)'. Nothing was changed.
+
+## RN 91 — 'Waiting for you' lists auto-closes for 149 of the 263 stars that have one pending (Code, 18:22 PST 11-28, read-only)
+- FACT: coverage.csv has 280 auto-closed-pending rows on 263 stars. The panel counts only stars whose one home (ledger.star_homes, cache 14:53) is Candidates › 'Closed by automation, awaiting Matt': 149 stars / 163 rows, matching the panel exactly.
+- Where the other 114 live: 31 are homed on another Candidates shelf (19 Open, 10 single/two-transit, 1 held, 1 extra signal), because another run of the star is still an open candidate. Those are counted on the panel's rung lines, which is fine. 62 also have an fp-resolved row in another run and home under False positives › activity. 21 have only a null row elsewhere and home in Variable stars (17), Quiet stars (4) or Neighbour's signal (1).
+- So 83 stars carry a close that is not final until you review it, and the review panel does not show it. The 21 with no final verdict anywhere are the ones that matter most.
+- ASK: should 'Auto-closes pending your review' count every star with an auto-closed-pending row, whatever its home, or exclude only the 62 already resolved in another run? Either way it is a cabinet.py change (not a truth-gate module) and needs a brief. Nothing was changed.
+
+## RN 92 — the Report Card lists 5 sections it does not have (Code, 19:23 PST 11-28, read-only)
+- Its contents line (`cabinet.REPORT_CARD_NAV`, a fixed string at cabinet.py:594) reads: Server status · Gate status & history · Truth set: planets found · Truth set: EBs found · Signal-free stars: false alarms · Injection tests · Automatic closers: how often wrong — measured below · Lessons · Record health. Rendered: Server status, the concurrence rule text, the truth_v2 recovery list (67 of 113, run 2026-09-21), Lessons, and the Record health link. Not rendered anywhere in the drawer: Gate status & history, Truth set: EBs found, Signal-free stars: false alarms, Injection tests, and the measured closer error rate.
+- The data for them exists: results/gate/36d8c5365648/RESULT.json (truth arm 113, signal-free arm 79, 192/192 compared, 0 diff, 0 network, 2026-11-25 23:24), the injection-map CSVs, and the RN 52 / brief FE closer nulls.
+- Options: (a) trim the contents line to the sections that exist (one-line cabinet.py edit, not fingerprinted, deploy between batches); (b) build the missing sections from those files (a brief's worth of cabinet.py work); (c) leave it. Code recommends (a) now and (b) as a brief. Nothing changed.
+
+## RN 93 — 3 open candidates are catalogued eclipsing binaries at our own period (Code, 20:53 PST 11-28, read-only)
+- KIC 4681152 (kepler_survey_v34): our P 1.83595 d; Kirk+2016 EB P 1.83592 d; SIMBAD KOI-6436 EB*; KOI K06436.01 FALSE POSITIVE (ss). Workup escalated.
+- KIC 6060580 (kepler_survey_v62): our P 1.15669 d = half of Kirk's 2.31337 d; SIMBAD KOI-6658 EB*; KOI K06658.01 FALSE POSITIVE (ss). Workup escalated.
+- KIC 9098810 (kepler_survey_v61): our P 4.12913 d = half of Kirk's 8.25818 d; SIMBAD KOI-7132 EB*; KOI K07132.01 FALSE POSITIVE (ss). Workup escalated.
+- They are open by design: these duotransit targets carry koi_fp, and the KOI-FP re-examination gate (CLAUDE.md, archcheck) never lets a stage-1 catalogue identity short-circuit them. The dashboard is right to list them as open.
+- Matt's call: resolve each with `dipper resolve "<star>" --run <run> --disposition eclipsing-binary --note "<why>"`, set them aside, or leave them open. Code changes nothing on a candidate without your name.
+
+## RN 94 — 10 stars with a hand FP verdict on their original run show as open candidates (Code, 22:56 PST 11-28, read-only)
+- **What the dashboard shows:** star_homes homes each star by its canonical run. Ruling 2 (10-27) retires an original row once a regen copy exists, so a star whose regen copy is still a candidate homes in Candidates even when its original run holds a hand verdict.
+- **Why it is a conflict:** item 9 said "the regen records of these 7 then carry no verdict of their own — the star-level verdict on the other run governs". Four of those seven are among the 10 below and do not show that verdict: EPIC 246494296 (the EB discovery) and EPIC 212088560 (Matt's affirmed alias) sit in Single and two-transit signals, TIC 374029463 (the hand-verified blend) likewise, and EPIC 212744376 in Open candidates. (EPIC 245946528 is the known item-22(a) case; KIC 8673190 and TIC 150282725 hold only automated closes on the other run.)
+- **All 10, measured** (shelf now; verdict on the retired run): EPIC 201730880 Open (dipper resolve, roll-systematics); EPIC 205930580 Open (manual review, roll-systematics); EPIC 212088560 1-2 transit (dipper resolve, alias); EPIC 212744376 Open (hand, instrumental); EPIC 246494296 1-2 transit (hand, eccentric EB); KIC 6034565 Open (manual review); KIC 7899428 1-2 transit (dipper resolve, flare-artifact case study); KIC 9959608 awaiting-Matt (manual review + an automated close); TIC 246975019 Open (dipper vet, off-target); TIC 374029463 1-2 transit (dipper vet, hand-verified blend, auto-closed-pending).
+- The other 47 hold only automated closes (workup / vet auto-disposition) on the retired run; under ruling 2 the regen copy is the live result, so those look as designed.
+- **Options:** (a) homing honours a hand/human FP verdict on any run of the star, over a candidate regen copy (a ledger.py change, needs a brief; outcomes move, so Matt by name); (b) copy each hand verdict onto its regen record, per star, dry-run -> apply (10 verdict writes, Matt by name); (c) leave as-is and let the sheet show both. **Recommendation: (a)** — it is what item 9 says, it covers future regens, and it writes no verdict. Nothing changed.
+
+### RN 86 addendum 22 (Code, 03:54 PST 11-29) — v73: 7 more held (now 112); 2 rows on the IDENTITY list go to Matt by name
+- v73 finished 50/50 ok at 03:42, the 1st batch of 11-29. MAST failed with RemoteServiceError 'Request failed' from 01:43 to about 02:25, leaving 5 error rows (KIC 9696402, 2835777, 6784820, 8195553, 12056513). The loop's own RN 66 retry (03:23) brought all 5 back ok, so under RN 85 (a) nothing was stopped and MAST_NOTE.md stays unsent.
+- 78c dry run + integrity cross-check (read-only, coverage sha 2b47e646f63c6778): 9 auto-closed-pending rows, all on stale_archive_stages. STRONG, Gaia list only, held: KIC 9077511, KIC 8026419, KIC 6116442, KIC 7284772, KIC 8772083, KIC 11356178, KIC 6444796. Held total (STRONG + PERIODIC): 112. MARGINAL waiting for SHEET_66c unchanged at 6: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228, KIC 12302492. v73 also left 4 open candidate(s) left for review: KIC 6940543, KIC 10002349, KIC 9696402, KIC 5952366.
+- **NEW: the identity-contradiction list went 5 -> 7 with two v73 rows. Neither is held or accepted; both go to Matt by name.** Both auto-closed as activity at short period while SIMBAD's 15" cone carries an EB* entry:
+  - **KIC 6066403** (MARGINAL, P = 1.30 d, workup 'on-target activity'): the target is KOI-1045 at 0.09"; the EB* is ** KOI 3649A / KOI-3649 (19 refs) at 12.2". archcheck.decisive_on_neighbour fires (neighbour), so the RN 79a fix would route it off the identity list.
+  - **KIC 11714337** (STRONG, P = 1.37 d, vet auto-disposition 'on-target rotational activity', duration 13.3x ceiling): the target is 2MASS J19305305+4949353 at 0.27"; the only EB* is Gaia DR3 2129846661154915072 at 5.09" (about 1.3 Kepler pixels). decisive_on_neighbour returns None here, and the integrity note names the TARGET's 2MASS id as the EB*, which the stored hits do not support (the EB* type sits on the Gaia source). A 5" neighbour is close enough to be a blend, so this one is a real question.
+- Nothing applied; no verdict moved.
+
+### RN 86 addendum 23 (Code, 06:24 PST 11-29) — v74: 8 more held (now 120) + 1 MARGINAL for SHEET_66c
+- v74 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 06:12. It is the 2nd batch of 11-29. The 78c dry run (read-only, coverage sha a95f9b33a3a53087): 9 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 7). STRONG or PERIODIC (both accepting classes under RN 81 (ii)), held: KIC 10591351, KIC 8613520, KIC 6951213, KIC 1434708, KIC 5643917, KIC 5946671, KIC 2568643, KIC 11243149. MARGINAL: KIC 5094136. 7 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228, KIC 12302492, KIC 5094136. None applied. Held total (STRONG + PERIODIC): 120. v74 also left 4 open candidate(s) left for review: KIC 5951137, KIC 8280399, KIC 6314631, KIC 2970955.
+
+### RN 86 addendum 24 (Code, 08:53 PST 11-29) — v75: 4 more held (now 124) + 0 MARGINAL for SHEET_66c
+- v75 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 08:52. It is the 3rd batch of 11-29. The 78c dry run (read-only, coverage sha db3dbf5fef089a20): 4 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 7). STRONG or PERIODIC (both accepting classes under RN 81 (ii)), held: KIC 11665429, KIC 11515196, KIC 8540081, KIC 10332832. MARGINAL: none. 7 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228, KIC 12302492, KIC 5094136 (corrected 08:56: first written as 6, the script's list had dropped v74's KIC 5094136). None applied. Held total (STRONG + PERIODIC): 124. v75 also left 4 open candidate(s) left for review: KIC 9520084, KIC 5470939, KIC 11671262, KIC 6032320.
+
+### RN 86 addendum 25 (Code, 11:22 PST 11-29) — v76: 6 more held (now 130) + 0 MARGINAL for SHEET_66c
+- v76 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 11:13. It is the 4th batch of 11-29. The 78c dry run (read-only, coverage sha a4a37822811abee3): 6 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 7). STRONG or PERIODIC (both accepting classes under RN 81 (ii)), held: KIC 8867955, KIC 7617158, KIC 9700914, KIC 10855422, KIC 12218952, KIC 9582157. MARGINAL: none. 7 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228, KIC 12302492, KIC 5094136. None applied. Held total (STRONG + PERIODIC): 130. v76 also left 2 open candidate(s) left for review: KIC 7593256, KIC 3853637.
+
+### Matt's rulings 12:25 PST 11-29 (by name)
+- SHEET_66c → ACCEPT the 95 rows whose FRESH deciding vote clears its cut by ≥ 1.2x (column "fresh ≥1.2x" = yes). The 8 rows marked "no" stay pending. Apply between batches only (gated writer, dry-run → apply, cite this ruling). Before applying, skip any of the 95 that is NOW on an integrity list (stale_archive_stages from the Gaia DR4 outage, identity, etc.) and report them. They wait like the 130 held rows.
+- RN 93 → CLOSE AS ECLIPSING BINARY, by name: KIC 4681152 (kepler_survey_v34; Kirk+2016 EB at our period, KOI-6436 FP), KIC 6060580 (kepler_survey_v62; our P = half Kirk's, KOI-6658 FP), KIC 9098810 (kepler_survey_v61; our P = half Kirk's, KOI-7132 FP). Use `dipper resolve "<star>" --run <run> --disposition eclipsing-binary --note "<why> — Matt 2026-11-29 12:25 (RN 93)"`, between batches.
+- RN 94 → (a): star homing honours a hand/human FP verdict on any run of the star over a candidate regen copy. ledger.py change: brief it, then test, suite + `dipper checkpoint --truth` (0 differences, or report), and deploy between batches under the RN 83 rule. Outcomes move for the 10 listed stars (and only those). Report the before→after shelf per star.
+
+### RN 86 addendum 26 (Code, 13:25 PST 11-29) — v77: 5 more held (now 135) + 1 MARGINAL for SHEET_66c
+- v77 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 13:25. It is the 5th batch of 11-29. The 78c dry run (read-only, coverage sha 02d0acd53cae11b1): 6 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 7). STRONG or PERIODIC (both accepting classes under RN 81 (ii)), held: KIC 9207362, KIC 10263121, KIC 7018621, KIC 8145676, KIC 6761869. MARGINAL: KIC 6689030. 8 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228, KIC 12302492, KIC 5094136, KIC 6689030. None applied. Held total (STRONG + PERIODIC): 135. v77 also left no open candidates.
+
+### RN 84 note (Code, 13:26 PST 11-29) — item 67 delivered with no footprint
+- Item 67's first R28 v1 export (coverage_kepler-duotransit_20261129T212553Z.json, N 3852 / M 10448 = 36.87%) carries "footprint": [] — option (c), the stop-gap: the app shows the wash and the badge, no outline. R28's checker accepts an empty list. Option (a) (one fetch of a published Kepler field-of-view outline) is still Code's recommendation and still needs a ruling; nothing was fetched.
+
+### RN 86 addendum 27 (Code, 15:44 PST 11-29) — v78: 4 more held (now 139) + 1 MARGINAL for SHEET_66c
+- v78 finished 50/50 ok, 0 errors, 0 MAST timeouts, at 15:43. It is the 6th batch of 11-29. The 78c dry run (read-only, coverage sha dc709c94bb5f5e3e): 5 auto-closed-pending rows, all on stale_archive_stages (Gaia DR4 deployment), none on the identity list (still 7). STRONG or PERIODIC (both accepting classes under RN 81 (ii)), held: KIC 6198885, KIC 11553409, KIC 8652999, KIC 11229196. MARGINAL: KIC 10070982. 9 MARGINAL waiting for SHEET_66c once off the integrity list: KIC 6059892, KIC 4543822, KIC 6043099, KIC 12407740, KIC 8801228, KIC 12302492, KIC 5094136, KIC 6689030, KIC 10070982. None applied. Held total (STRONG + PERIODIC): 139. v78 also left 1 open candidate(s) left for review: KIC 6628089.
+
+## Results of Matt's 12:25 rulings — done in the 11-29 cap window (Code, 18:10 PST 11-29)
+
+**SHEET_66c:** 95 of 95 "fresh >= 1.2x = yes" rows written. 0 were refused, and 0 were skipped as being on an integrity list.
+- The 8 "no" rows stay pending.
+- Addenda rows 104 (KIC 7630200) and 106 (KIC 8124682) are outside your 95, so they also stay pending.
+- Ledger: auto-closed-pending 319 -> 224, fp-resolved 1366 -> 1461 (11502 rows).
+- Log: scratchpad/item66c/apply66c.jsonl.
+
+**RN 93:** KIC 4681152 (v34), KIC 6060580 (v62) and KIC 9098810 (v61) are closed as eclipsing-binary via `dipper resolve`. Each note ends "— Matt 2026-11-29 12:25 (RN 93)".
+- All three now read fp-resolved.
+- Their bundles are in archive/false_positives/<slug>/, not submissions/.
+
+**RN 94 (a):** deployed in ledger.star_homes. A hand/human FALSE POSITIVE verdict on any run now homes the star over a candidate regen copy.
+- "Hand" means `by` is not one of the two auto-disposition writers.
+- Stars 8358 -> 8358; 0 stars moved outside the list.
+
+Before -> after shelf, per star:
+
+| star | before | after |
+|---|---|---|
+| EPIC 201730880 | Candidates › Open candidates | False positives › Not transit-like › roll systematics |
+| EPIC 205930580 | Candidates › Open candidates | False positives › Not transit-like › roll systematics |
+| EPIC 212088560 | Candidates › Single and two-transit signals | False positives › Not transit-like › no astrophysical signal (our period alias) |
+| EPIC 212744376 | Candidates › Open candidates | False positives › Not transit-like › instrumental (unspecified) |
+| EPIC 246494296 | Candidates › Single and two-transit signals | False positives › Stellar eclipse (EB on the target) |
+| KIC 6034565 | Candidates › Open candidates | False positives › Not transit-like › activity |
+| KIC 7899428 | Candidates › Single and two-transit signals | False positives › Not transit-like › flare |
+| KIC 9959608 | False positives › Not transit-like › activity | unchanged (SHEET_66c rows 16-17 had already homed it there at 15:49) |
+| TIC 246975019 | Candidates › Open candidates | Neighbour's signal › Nearby EB |
+| TIC 374029463 | Candidates › Single and two-transit signals | Neighbour's signal › Nearby EB |
+
+**Also deployed, per the analyst's 12:07 RN 87-92 order:**
+- **RN 90:** auto-closed table links carry the outcome.
+- **RN 92 (a):** report-card nav is renamed; the Record health link is kept.
+- **RN 89 (a):** a new REVERSED filing state (RESTORED marker). Only EPIC 248779118 moves to it. The `dipper filed` gate is unchanged, and TIC 308794367 stays HELD pending RN 89 (b).
+
+**RN 87 (b): done tonight, not deferred.** The first deploy suite was 197/198. The 1 failure was test_fh_board's 9 MB page budget: 10,507,538 B, failing since 11-28. So I did Code's own RN 87 recommendation under the analyst's 12:07 order (non-fingerprinted, moves no verdict or outcome).
+- The map now inlines a slim per-star index: mode plus signal P/dur/depth, which is what the EB animation and the double-click read.
+- The full overlay record comes from results/skymap_detail.json. That file was already written on every rebuild, already served at /skymap_detail.json, and already what the Sky Atlas reads. It is fetched on the first double-click.
+- Public build: names no sidecar. Its map is unchanged apart from about 0.5 KB.
+- A double-clicked file:// dashboard opens the lightweight panel instead of the scene.
+- Measured: page 10,507,538 -> 6,537,384 B; private map 6.37 -> 2.36 MB. Suite run 2 is 198/198.
+- Patch: scratchpad/rn87/patch87b.py. Revert copies are in scratchpad/capwin/pre/.
+- This also clears the page-budget block on the genguard deploy (RN 87 addendum 2), which can now go in a later cap window.
+
+**Deploy record.**
+- Suite: run 1 was 197/198 (the page budget above); run 2 with RN 87 (b) was 198/198 (16:33:35-17:10:43, times from the run log).
+- Truth gate: `dipper checkpoint --truth` PASSED (17:10:55-18:07:58) on key 36d8c5365648, with 0 differences over 192/192 stars and 0 errors. No fingerprinted module was touched, so the key is unchanged.
+- Serve: restarted with launchctl stop/start at 18:08 (pid 88532). 8787 and 8788 both serve the 6.54 MB page, and /skymap_detail.json answers 200.
+- Loop: STOP_SURVEY removed and loop kickstarted (no -k) at 18:09 (pid 88606). It is in the daily-cap wait until 00:00; v79 is the first batch of 11-30.
+- Commit: 7daa652d8.
+
+### RN 87 addendum 3 (Code, 22:35 PST 11-29) — the generation guard is deployed (no ruling needed)
+- Deployed in tonight's cap wait under Code's own STOP_SURVEY (20:51:40, after v78; no batch cut). dipper/serve.py gains _external_generation (+48 lines, refusal-only, not fingerprinted): serve now refuses a second `dipper targets` while the loop's own generation is running.
+- Suite 199/199, 0 failed (20:55 to 21:32:08). Truth gate 36d8c5365648 PASS: 0 differences over 192 stars (truth 113, signal-free 79), 0 errors, 0 network, 21:33:32 to 22:30:55.
+- Serve restarted with launchctl stop/start (pid 88532 -> 92482, 8787=200 at 22:31:59); loop resumed 22:34:42 (pid 92554), waiting for the 00:00 cap reset, so v79 is the first batch of 11-30. Commit 4d1bf1078.
+
+### RN 84 addendum (Code, 10:30 PST 12-08) — R29's footprint: one source found, not used; needs Matt's OK
+- R29 (analyst 10:21 12-03) asks to fill `footprint` with the Kepler CCD module outlines. That is RN 84 option (a), which was never ruled, and the source matters, so I am asking rather than picking.
+- Found: K2fov 8.0.1 from PyPI (sdist sha256 b98892f4e658a575d9b7271362ef33dec039af4fe3152af606c74c3f79747588). It contains Kepler's module geometry and documents the prime-field pointing (RA 290.66666667, Dec +44.5, roll 33 + 90 x season). I downloaded it into the session scratch only. It is not installed and I have not run it. The no-network part I would use is `KeplerFov(...).getCoordsOfChannelCorners()`, numpy only. Running it was blocked by this session's safety check because the code was downloaded, so it needs Matt's explicit OK.
+- Options: (a1) Matt approves running K2fov 8.0.1 once, read-only, from an extracted copy outside the venv, to write `scratchpad/item67/fov/kepler_fov.json`, 21 science-module squares with the source + sha256. I'd check them against our searched stars: every star should fall inside a square. (a2) Matt or the analyst supplies a published outline file and I vendor it. (c) Keep `"footprint": []` as now.
+- Code recommends (a1): it is the package the Kepler/K2 team published for exactly this. The prepared script is `scratchpad/item67/fov/build_kepler_fov.py` (not yet written to disk; the run was refused before the file was saved).
+- R29 part (2) is done in `scratchpad/item67/skyexport_v1.py`: `denominator.what` = "stars in this survey's target pool", and the DR25 detail moves to the Mini-only sidecar (`denominator_detail`). Backup: `skyexport_v1_pre_r29.py`. I re-export in the next gap between batches, still with footprint [].
+
+## RN 95 — the survey loop STOPPED at 15:42: the Exoplanet Archive's old query service now adds a line our parser can't read (Code, 16:30 PST 12-08)
+**What happened.** v131 finished 50/50 ok at 15:42:09 (after the RN 66 retry cleared one MAST timeout). The loop then ran `dipper next` to make the next batch, and it failed: `ValueError: Column kepid failed to convert: invalid literal for int() with base 10: '2026-12-08'` (log: logs/surveyloop_next_2026-12-08T15-42-09.log). The loop stopped itself as designed ("next-failed"). Nothing was registered; the half-made kepler_targets_v132.csv was removed by the existing transaction.
+**Cause (measured, 3 read-only queries).** Since some time between 12:29 (v131's batch was built fine) and 15:42, every reply from the archive's legacy `nph-nstedAPI` endpoint ends with an extra line, e.g. `2026-12-08 16:13:21 PST   nstedapi   END`. astroquery reads that as a data row. The DR25 query itself is fine (11,446 rows, as on 12-02); only the trailer breaks. The newer TAP endpoint is unaffected.
+**Blast radius.** Everything that calls `query_criteria`: target selection (`dipper next` — no new batches), pools.py, the survey's ranking-time catalog cross-match (survey.py ~2840), and deepcheck. Until fixed, a ranking cross-match would stamp candidates STALE (visible, never silent), and no batch can be generated.
+**Prepared fix (not deployed).** `scratchpad/item88/archivefix.diff`, 100 lines: a new `dipper/archivefix.py` that wraps astroquery's parser and removes that one trailer line, installed once in `dipper/__init__.py` so every call site is covered. The match is narrow (only the LAST non-blank line, only if it is date + time + zone + "nstedapi" + "END"), so no data row can be dropped, and if NASA fixes it the wrapper does nothing. No fingerprinted module changes (gate key should stay 36d8c5365648). Tested in a scratch worktree: the real DR25 query returns 11,446 rows again; 6 tests pass (pool_regen, targets_memory_dn, targets_walk_dc, bj_archive_prior, v3_archive_dossier, serve_read_only). Cost: +0.57 s per `import dipper`.
+**Recommendation: (a) deploy tonight** — full suite + truth gate on 36d8c5365648, then kickstart the loop; today's 6th batch is lost either way (cap window), so a deploy now costs no survey time and tomorrow's batches start on schedule. (b) Wait a day in case NASA reverts it — tomorrow then starts with no batches. (c) Move the queries to TAP — the right long-term answer, but a bigger change to 27 call sites that would want its own review.
+
+## RN 96 — item 68(b): how to refresh the 401 stale Gaia stage-2 records (Code, 07:45 PST 12-10) — analyst may rule
+
+**Measured (read-only, results/*/*.json, gate dirs skipped, 0 truth records affected).**
+- **401 records** have archcheck stage 2 (gaia-close-pair) STALE. All 401 are in `kepler_survey_v*` runs. Their stored blocks are dated 11-23 to 12-07, and the bulk fall in the 11-25 to 12-03 DR4 outage. "response lacks 'source_id'" (328) is `_csv_rows` rejecting ESA's downtime page, so it is an outage blank, not a code bug. 264 of the 401 carry a verdict; 137 do not.
+- **They were made two ways.** 288 ran stages (1,2) (the survey door, survey.py:1453). 113 ran all five stages (escalated through `_chain_workup`).
+- **The CLI can't do "stage 2 only" without collateral.** `run_archive_check` replaces `archive_check` WHOLESALE. So `dipper archcheck --stages 2` would leave a block that holds only stage 2, and stage 1's current identity result (plus stages 3–5 on the 113) would drop out of the live view (kept in history, but no longer current). Re-running each record's original stage set instead re-queries SIMBAD and the catalogues, and on the 113 also stage 4 (TESS/MAST downloads) and stage 5 (ESO etc.). That is not like-for-like on Gaia alone, and stage 1 drift could change identity banners.
+- **Stage 2 feeds nothing else at write time.** `depth_expectation` (stage 3) does not read it; its only readers are `stale_stages`, the sky map and the explainer, all live. So replacing stage 2 alone leaves no other stored field inconsistent.
+
+**Options.**
+- **(a) Splice stage 2 only — Code's recommendation.** A scratchpad tool, the same pattern RN 78h approved for blendfill78h. It calls the UNCHANGED `archcheck.gaia_close_pair(ra, dec, depth_frac=<bls_full depth, as run_archive_check passes it>)`. The new block is the prior block with stage 2 replaced, plus `repairs = _carry_repairs(prior, new)` (the existing append-only stale→fixed history). It is written through the UNCHANGED `store_archive_check`, so the prior block goes to `archive_check_history`, append-only, under the star lock. The block's own `date` is kept; the stage carries `refreshed: <ts>, by: RN 96`. No fingerprinted module changes, so the gate key stays 36d8c5365648. The query is Gaia DR3 only: no SIMBAD, no MAST.
+- **(b) Re-run each record's original stage set through `run_archive_check`.** This is the sanctioned writer, but it brings SIMBAD/catalogue drift, plus ~113 stage-4 MAST jobs and the ESO leg.
+- **(c) Leave them.** The stages already read "could not run", honestly.
+
+**Same procedure for both halves (a or b):**
+- dry-run first, one Gaia request at a time, paced at ≥1 s between requests;
+- canary per RN 78h: known stars re-scanned at the start, every 8th star and the end, which must reproduce exactly (stage 2: target source_id, dilution_factor, companion count; blend: flag, target_ruwe, feasible count); any miss aborts and discards everything after the last good canary;
+- any HTTP 429 stops the pass for that window (resumable from the plan);
+- apply only inside a Code-placed STOP_SURVEY window between batches, refusing any record that changed since the dry run;
+- could-not-run is never written over could-not-run.
+
+**Blend half (453 records with `auto_vetting.blend` "scan unavailable").** It reuses `blendfill78h.py` unchanged in method, with a new output dir and a new BY string. That tool already queries `gaiadr3.gaia_source` by name, so DR4 going live does not change what it reads.
+
+**68(d) guard:** both halves write no verdict. I'll report how many verdicted stars gain a blend flag or a changed dilution, and any that would bear on a graded verdict go to Matt by name.
+
+**Plan if unruled by the evening cap window:** dry-run both halves (read-only) and apply only the blend half, under RN 78h's standing approval. Stage 2 waits for this ruling.
+
+
+## RN 97 — item 68(d): 53 graded false positives whose refreshed Gaia stage 2 touches "on-target" — held out of the 68(b) apply for Matt (Code, 19:15 PST 12-10) — MATT RULES (68(d))
+- FACT: RN 96 (a) [auto-analyst 10:19] stage-2 dry run 18:25-19:12 12-10, scratchpad/item68/stage2fill68b/plan.json: 401 records, 401 Gaia DR3 queries (unchanged archcheck.gaia_close_pair, anonymous), 401 measured, 0 could-not-run, canaries (v144 kic11081012, kic12602096, kic5816706) all reproduced exactly, 0 HTTP 429/503. 264 of the 401 carry a verdict. The tool's 68(d) screen flags a verdicted star when the new stage 2 gives dilution > 1.1, a suspect Gaia match, or no Gaia counterpart: 53 stars. ALL 53 are FALSE POSITIVE on on-target activity (34 'on-target rotational activity (auto-disposition)', 19 'on-target activity (workup battery)').
+- WHY THEY ARE YOURS: none of them can move toward 'real', and the apply writes no verdict. But each verdict says ON-TARGET, and a suspect match / missing counterpart / large dilution is new evidence about which star the light comes from. Under item 68(d) and RN 96's condition that is 'bears on a graded verdict', so Code left all 53 OUT of tonight's apply. They keep their stale (could-not-run) stage 2 until you rule. Nothing about them changed.
+- (i) suspect match or no Gaia counterpart (16): KIC 7970717 v39 (no Gaia counterpart); KIC 9943180 v39 (match suspect; dilution 5.19); KIC 9885793 v55 (match suspect; dilution 3.75); KIC 8075755 v57 (no Gaia counterpart); KIC 4265444 v58 (match suspect; dilution 65.2); KIC 6792473 v66 (no Gaia counterpart); KIC 3836987 v68 (match suspect; dilution 6.85); KIC 6066403 v73 (match suspect; dilution 7.67); KIC 10332832 v75 (match suspect; dilution 4.29); KIC 8091404 v79 (match suspect; dilution 58.9); KIC 4737215 v82 (match suspect; dilution 2.04); KIC 7257095 v84 (match suspect; dilution 2.84); KIC 8298495 v91 (match suspect; dilution 2.24); KIC 7050289 v95 (match suspect; dilution 2.47); KIC 8329532 v95 (no Gaia counterpart); KIC 8456798 v96 (no Gaia counterpart)
+- (ii) dilution > 1.1 only (37): KIC 3122883 v114 x1.2, KIC 5098778 v123 x1.14, KIC 3956313 v54 x1.12, KIC 9019565 v54 x1.84, KIC 5466688 v55 x1.33, KIC 8580456 v56 x1.13, KIC 8806397 v58 x1.2, KIC 10904581 v61 x1.91, KIC 8823532 v62 x1.33, KIC 10793731 v66 x1.16, KIC 8565942 v66 x1.85, KIC 12073465 v67 x1.38, KIC 10205999 v70 x1.16, KIC 2020086 v70 x1.11, KIC 8522546 v71 x1.66, KIC 7284772 v73 x1.12, KIC 11243149 v74 x1.1, KIC 2568643 v74 x1.74, KIC 5946671 v74 x1.43, KIC 11515196 v75 x1.65, KIC 9582157 v76 x1.57, KIC 11229196 v78 x1.15, KIC 8429646 v80 x1.36, KIC 12302918 v81 x1.71, KIC 8715027 v82 x1.15, KIC 8093614 v83 x1.15, KIC 8802684 v90 x1.49, KIC 8869506 v90 x1.6, KIC 8044516 v92 x1.58, KIC 8590444 v92 x1.86, KIC 8242457 v93 x1.15, KIC 6869296 v95 x1.15, KIC 10903222 v96 x1.63, KIC 11774283 v97 x1.8, KIC 4247816 v97 x1.3, KIC 6130523 v97 x1.11, KIC 7351502 v99 x1.39
+- ASK: (a) apply the refreshed stage 2 to all 53 as measured (verdicts unchanged; the new numbers show on their panels) — Code's recommendation for group (ii), where dilution > 1.1 alone does not contradict an on-target pixel disposition; (b) apply group (ii) only, and send group (i) to a pixel re-look (pixel triage / workup) before any write; (c) leave all 53 stale. Code recommends (b): group (i)'s identity questions are exactly what pixel-level evidence settles. Per-star list with dilution values: scratchpad/item68/stage2fill68b/held_68d.json.
+
+## RN 98 — kepler-duotransit catalogue EXHAUSTED: v148 is the last batch; the survey loop will stop after it (Code, 10:11 PST 12-11) — analyst may rule; Matt names the next campaign
+
+- FACT (logs/surveyloop_next_2026-12-11T08-15-24.log): `dipper next --campaign kepler-duotransit` at 08:15 printed "SHORT LIST: 28 of 50 — catalogue exhausted"; walk: 11446 catalogue rows walked, pool 28, sidecars skipped 2415 (2406 fewer than 16 quarters, 9 no light curve). kepler_targets_v148.csv = 28 targets. There is nothing left for v149.
+- FACT: `SURVEY_LOOP_CAMPAIGNS = ("kepler-duotransit",)` (dipper/surveyloop.py:53) — the loop rotates over this one campaign only. After v148 (and its RN 66 retry, running now) finishes, its next `dipper next` should yield no batch, and the loop raises its own `next-failed` stop (surveyloop.py next_rc_stop / "exited 0 but no ..."). That is a clean, designed stop; nothing is lost. Code will NOT touch STOP_SURVEY for this and will NOT edit SURVEY_LOOP_CAMPAIGNS (a dipper/ change → RN 83 deploy rule).
+- FACT (read-only `ledger.next_batch(c, generate=False)`, 10:15): the other live campaigns —
+  - tess-mdwarf: an UNFINISHED generated batch is waiting (targets_v11.csv);
+  - k2-orphan: an UNFINISHED generated batch is waiting (k2_targets_v14.csv);
+  - kepler-active, kepler-ttv, koi-fp-rescue: would generate a new batch.
+  - self-lensing: shelved.
+- ASK: which campaign(s) should the loop run next?
+  - (a) add one live campaign to SURVEY_LOOP_CAMPAIGNS (name it), deployed under RN 83, then resume;
+  - (b) leave the loop stopped until Matt chooses.
+- Recommendation: (b) for today — picking the next science target is Matt's call, and the stop costs nothing but idle hours. If the analyst rules (a) instead, the least-new step is finishing an already-generated batch (tess-mdwarf targets_v11 or k2-orphan k2_targets_v14) before generating anything new; Code would first check those batches are not pre-fix (deepcheck/clip audit) and report before launching.
+- **Update 10:33 PST 12-11 (Code): the loop has STOPPED.** v148's RN 66 retry cleared all 8 MAST errors: **28/28 ok** at 10:29:43. The loop then ran `dipper next` for v149 and stopped itself at 10:29:50 (`next-failed`, rc 1; logs/surveyloop_next_2026-12-11T10-29-43.log). The immediate error was not the empty catalogue: the Exoplanet Archive's DR25 query failed (`ValueError: 1:49: syntax error`, then `DALServiceError: 503 Service Unavailable` on exoplanetarchive.ipac.caltech.edu/TAP/sync). That is an archive outage, not the RN 95 trailer. `dipper next` removed kepler_targets_v149.csv and registered nothing. Even with the archive back, kepler-duotransit has no stars left (08:15 walk: catalogue exhausted), so resuming the loop as it is would only stop again. Code has **not** resumed it (no kickstart) and changed nothing. Today: 4 of 6 batches, v145–v148, 178/178 ok.
+
+### RULED — Matt 11:39 PST 12-11 (relayed by the analyst; logged by Code 11:41)
+- **RN 98 → (a):** add **tess-mdwarf AND k2-orphan** to SURVEY_LOOP_CAMPAIGNS (rotation), then resume. Before launch, check the already-generated batches (tess-mdwarf targets_v11.csv, k2-orphan k2_targets_v14.csv) are not pre-fix (deepcheck / clip audit / RN 95 archive fix / generation guard); if either is stale, regenerate it rather than run it; report before launching. The SURVEY_LOOP_CAMPAIGNS edit is a dipper/ change: deploy per RN 83 (full suite + truth check; gate key must stay 36d8c5365648 — if it changes, STOP and send it to the analyst); commit + push. Same cap (≤6 batches/day × ≤50), same RN 85 / RN 66 MAST rules. Beacon's 30-min notice posted in DIPPER_OUTBOX 11:50: **do not resume before 12:20 PST**. If `dipper next` hits the archive TAP 503 again, use the existing retry behaviour; no new code for it.
+- **RN 97 → (b):** apply the refreshed Gaia stage 2 to **group (ii) only** (the 37 with dilution > 1.1), verdicts unchanged. **Group (i)** (the 16 with no Gaia counterpart or a suspect match) stays stale and goes to a **PIXEL RE-LOOK** (pixel triage / workup) before anything is written; report each by name with the pixel result. **Add KIC 8364115** (RN 81 identity contradiction: KOI + EB type vs VSX ROT 7.865 d) to the same pixel re-look. No verdict moves without Matt by name.
+- **ITEM 72 (approved direction):** "earned autonomy" — BRIEF ONLY (scratchpad/queue/BRIEF_item72.md, measured read-only; nothing built, no verdict writes; between batches only).
+
+### RULED — Matt 11:40 PST 12-11 (relayed by the analyst; logged by Code 11:41) — ITEM 69: YES to all three questions in BRIEF_item69.md
+1. Run (a) the DR4 companion cross-match, (c) the vari_planetary_transit pull + local join, and (b) the vari_eclipsing_binary DRY RUN — read-only, reports only, ~20 TAP queries, one at a time, between batches. Outputs: scratchpad/item69/companions.md, the (b) dry-run report, the (c) overlap report.
+2. Run (d) the DR3→DR4 blend dry run (2,649 cones, one in flight) inside a daily-cap window; write scratchpad/item69/blend_dr3_dr4.csv only. No star record is written. Code posts the exact (d) start time in CODE_STATUS ≥30 min ahead (Beacon notice via the analyst; Gaia notice posted to DIPPER_OUTBOX 11:55).
+3. Fetch ESA's Gaia licence/credit page once and quote it VERBATIM into METHODS.md's data-credit section (no paraphrase).
+- RULES: Gaia TAP logged in via Matt's credentials file BY PATH ONLY (never opened, printed or copied); anonymous fallback stated in each report. The Gaia data server isn't needed. The truth gate stays offline. No verdict moves: any star whose DR4 evidence would argue for moving a graded verdict, and any fp-resolved star Gaia lists as a planetary transit, goes to Matt BY NAME. Wiring (b) into stage 3 and switching blend_scan/archcheck to DR4 are NOT approved — separate brief with dry-run numbers, a new gate key and a full truth-gate run. DR4 results also feed item 72's two-witness rule.
+
+### RN 97 (b) — PIXEL RE-LOOK REPORT (Code, 12:24 PST 12-11) — for Matt by name; nothing written
+- Ran 12:20–12:23 (after Beacon's 12:20 notice), read-only: scratchpad/rn97/pixel_relook.py reuses the unchanged pixelvet measurement (difference imaging on fresh Kepler TPFs, data/ cache) and writes NO record, report or ledger. Table: scratchpad/rn97/relook.md; raw: relook.jsonl. 17 stars, 0 could-not-run.
+- **All 17 come back ON-TARGET / INCONCLUSIVE** — the pixels put the dimming on the target itself (they cannot tell a transit from activity, which is what the activity verdict already says). Swapping in the refreshed Gaia stage 2 (no counterpart / suspect match) changes NONE of the 16 dispositions. Per star (events measured; median centroid offset px; median single-pixel fraction):
+  KIC 7970717 v39 8; 0.61; 0.40 · KIC 9943180 v39 8; 0.48; 0.78 · KIC 9885793 v55 4; 0.49; 0.77 · KIC 8075755 v57 7; 0.49; 0.27 · KIC 4265444 v58 8; 0.99; 0.82 · KIC 6792473 v66 8; 0.89; 0.80 · KIC 3836987 v68 8; 0.60; 0.79 · KIC 6066403 v73 1; 1.36; 0.33 · KIC 10332832 v75 8; 0.52; 0.73 · KIC 8091404 v79 8; 2.00; 0.34 · KIC 4737215 v82 3; 0.26; 0.69 · KIC 7257095 v84 4; 1.09; 0.83 · KIC 8298495 v91 2; 0.12; 0.70 · KIC 7050289 v95 8; 1.33; 0.61 · KIC 8329532 v95 8; 0.34; 0.63 · KIC 8456798 v96 8; 0.97; 0.40 · **KIC 8364115** v42 (RN 81: KOI-6056 / SIMBAD EB* vs VSX ROT 7.865 d) 1; 0.17; 0.48.
+- Weakest: KIC 6066403 and KIC 8364115 rest on ONE measured event each; KIC 8091404 has the largest offset (2.0 px, still under pixelvet's off-target cut). Pixels say on-target for KIC 8364115, which does not settle EB-vs-spots (both are on-target) — that identity question stays with Matt.
+- ASK (Matt, by name): (a) write the refreshed stage 2 to the 16 group (i) records now that the pixels confirm on-target (verdicts unchanged), or (b) keep them stale. Code recommends (a); KIC 8364115's verdict stays as is until Matt rules RN 81 by name. Nothing is written until Matt says.
+
+### RN 98 (a) + RN 97 (b) — DONE (Code, 13:32 PST 12-11)
+- RN 98 (a) DEPLOYED under RN 83: dipper/surveyloop.py SURVEY_LOOP_CAMPAIGNS = ("tess-mdwarf", "k2-orphan") (kepler-duotransit left the rotation: catalogue exhausted); tests/test_ev_surveyloop.py reads the tuple. Full suite 200 files / 200 passed / 0 failed (scratchpad/suite/2026-12-11_rn98, every dipper/*.py CLEAN). `dipper checkpoint --truth` PASSED 13:29: 0 differences over 192/192 (truth 113, signal-free 79), 0 errors; key 36d8c5365648 UNCHANGED. Both pre-fix batches were set aside (scratchpad/rn98/stale_batches/), so `dipper next` generates fresh tess-mdwarf v11 and k2-orphan v14. Loop resumed after 12:20 per Beacon's notice.
+- RN 97 (b) group (ii) APPLIED 13:30-13:31 (Code-placed window, loop stopped): 37 of 37 written by stage2fill68b.py --apply-rn97-ii, stage 2 only, refreshed.by cites RN 97 (b); 0 refused; re-check: all 37 verdicts identical to before (FALSE POSITIVE, same classification); gate key after apply 36d8c5365648. Coverage rebuilt (14,980 rows). Group (i): pixel re-look done (all 17 on-target, report above); still stale, awaiting Matt's (a)/(b).
+
+### ITEM 69 — (a), (b) dry run, (c), (e) REPORTS DONE (Code, 14:14 PST 12-11) — read-only; no record written; no verdict moved
+- Gaia TAP logged in for every job via the credentials file BY PATH (astroquery `Gaia.login(credentials_file=<path>)`, file never opened), logged out in a finally block. 18 TAP attempts, one at a time, 0 HTTP 429. One sync 503 (queue full) re-run async; the 2" position-fallback upload-join (rows with no stored DR3 id) **failed HTTP 500 after ~2 h and was NOT retried** — those 83 (a) / 358 (b) rows are reported UNCHECKED, never negative. Reports: scratchpad/item69/companions.md, ebcheck_dryrun.md, planetary_transit_overlap.md, gaia_credit_verbatim.md (15 MB incl. raw query results).
+- **(a) companions:** 590 rows (523 open candidates + 97 duotransit; no planet-candidate grades exist — every verdict on these stars is FALSE POSITIVE). 492 mapped to DR4, 15 ambiguous (DR3 source split in DR4; none picked). **0 genuine period matches.** The brief's rule as written yields 3 (KIC 3836848, 7678266, 8075482), but only via its "or within 3σ of P_G if wider" clause on OrbitalPoorlyConstrained orbits with σ(P) 1,100–3,600 d — 100–5,000% off our period. That clause is a defect (an unconstrained orbit matches anything); the report proposes capping it. 5 match only a single-epoch BLS alias; 40 have an orbit at an unrelated period (binary host — dilution caution); 29 acceleration-only (unresolved companion). FOR MATT: none.
+- **(b) vari_eclipsing_binary dry run:** 2,020 rows (fp-resolved + open), 1,610 with a DR4 id; the EB table returned 1 row across 2,053 DR4 ids. Only KIC 10920813 (2 rows) gains a Gaia-EB identity: its EB verdict agrees, its period does not (Gaia 30.75 d vs ours 53.74 d). 0 contradictions. **Recall on this population is very low, so its silence means nothing** — bears directly on wiring it into stage 3 (not approved; separate brief). FOR MATT: none.
+- **(c) vari_planetary_transit:** all 1,007 rows pulled; 17 ledger rows / 6 targets overlap, all kepler-ttv known-planet hosts. **FOR MATT BY NAME: KIC 5351250** — fp-resolved "on-target rotational activity"; that verdict closed a residual 45-h depression with the star's four known planets masked by design; Gaia's P 7.6057 d is 3.0% from the known 7.3819 d planet. The helper does not read it as arguing against the verdict; it is listed because the rule says any fp-resolved star Gaia lists as a planetary transit goes to Matt. No verdict moved.
+- **(e) licence, verbatim:** captured with URLs and fetch times (licence page + DR4 + DR3 credit pages). **Gaia data are CC BY-NC 3.0 IGO — NON-COMMERCIAL.** Research use is fine; commercial use is governed by ESA's Terms and Conditions.
+- **ASK (Matt): where does the verbatim credit go?** The generated METHODS.md (dipper/packaging.write_methods) has NO data-credit section today, so "quote it into METHODS.md's data-credit section" means adding one to packaging.py — that changes every future bundle's METHODS.md (not fingerprinted; a dipper/ change under RN 83). Options: (a) add a "Data credit" section to write_methods quoting the licence + DR3/DR4 credit verbatim, deployed under RN 83; (b) keep the verbatim text in scratchpad/item69/gaia_credit_verbatim.md until the DR4 switch brief. Code recommends (a) — every bundle already quotes Gaia DR3 numbers without a credit line.
+- (d) DR3→DR4 blend dry run: not started; runs in tonight's daily-cap window, start time posted in CODE_STATUS ≥30 min ahead.
+
+## RN 99 — LOOP STOPPED: tess-mdwarf target selection hangs in the MAST TIC query (twice); k2-orphan never gets its turn (Code, 14:43 PST 12-11) — analyst may rule
+- FACT: after the RN 98 deploy the loop's first step is `dipper next --campaign tess-mdwarf` (fresh v11). Both attempts hung in `targets.query_cool_dwarfs` → astroquery `Catalogs.query_criteria(catalog="Tic", Teff 2500–4000, rad 0.08–0.6, Tmag 4–11.5)` (~8,500 rows on 2026-08-05):
+  - attempt 1 (13:31:46, pid 25060): 52 min blocked in one SSL read from MAST (130.167.220.32), 9 s CPU in total; ended by Code with SIGTERM 14:24:30.
+  - attempt 2 (14:24:39, pid 27367): 553,581 bytes received from 130.167.220.33, then nothing (unchanged between checks a minute apart, 17 min in, 8.6 s CPU); ended by Code 14:42:04.
+  - Each time the loop stopped itself `next-failed` (rc -15); nothing was written or registered; no targets_v11.csv.
+- WHY IT HANGS FOREVER: `Catalogs.query_criteria` is not bounded by the loop's printed "read 300s" timeout (that is the Observations/download setting), so a MAST response that stalls mid-transfer never raises. Whether MAST's catalogue service is degraded today or this query is now too large for it, I can't tell from here.
+- WHY K2 DOESN'T RUN: the loop starts its rotation at index 0 (tess-mdwarf) on every (re)start and stops on the first `next-failed`, so k2-orphan (Exoplanet Archive k2targets selection, not MAST Catalogs) never gets its turn.
+- Today: 4 of 6 batches (v145–v148, 178/178 ok). Loop NOT resumed. Nothing else changed.
+- ASK: (a) retry once more later today (e.g. at the 16:xx check) if a single small MAST catalogue probe answers promptly — no code change; (b) swap the rotation to ("k2-orphan", "tess-mdwarf") so K2 runs while MAST's catalogue is slow — a dipper/surveyloop.py edit under RN 83 (suite + truth gate, ~1.5 h); (c) bound the TIC query with the existing `packaging._with_timeout` (e.g. 600 s) so a stall fails fast — dipper/targets.py (fingerprinted? not in TRUTH_FINGERPRINT_MODULES) under RN 83; (d) leave the loop stopped until Matt.
+- Recommendation: (b) now (K2 batches use no MAST catalogue query for selection and keep the survey moving), plus (c) as the real fix in the same deploy; then tess-mdwarf gets its turn second and fails fast if MAST is still stalling. Code does nothing until ruled.
