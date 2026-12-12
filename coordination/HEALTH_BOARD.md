@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-12 07:47 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-12 08:46 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: STOPPED 03:36:50 12-12 — FALSE bad-batch stop (survey_v11 was 12/12 ok; the loop's batch check can't read TESS target lists); RN 102 (recommend a one-line fix under RN 83, then resume); RN 103 (K2 picker can't read split-campaign names C10/C11); 12-12: 1 of 6 (checked 07:47 12-12)
+- Loop: STOPPED 03:36:50 12-12 — FALSE bad-batch stop (survey_v11 was 12/12 ok; the loop's batch check can't read TESS target lists); RN 102 (recommend a one-line fix under RN 83, then resume); RN 103 (K2 picker can't read split-campaign names C10/C11); 12-12: 1 of 6 (checked 08:46 12-12)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
