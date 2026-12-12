@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-12 01:45 CS1-DAY11 — probe 2/3 ok 01:45:30; third ≥ 02:15:30.
 2026-12-12 01:15 CS1-DAY11 — MAST auto-pause 00:59:33 (pause 1 of day 11); probe 1/3 ok 01:15:22.
 2026-12-12 00:46 GAIA-ID3-RESUBMIT (b) split — STOPPED at part 1: ABORTED at 7,244 s, nothing fetched, logged out; question to Matt RULING_NEEDED §GAIA-ID3-SPLIT-ABORTED.
 2026-12-12 00:28 CS1-DAY11 — list frozen (cs1.csv 6cbf48685e67, OBSERVED line 3640); run started 00:27:59 (pid 28071).
