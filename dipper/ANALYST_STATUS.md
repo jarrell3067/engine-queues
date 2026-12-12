@@ -1,3 +1,9 @@
+## 2026-12-11 22:05 PST — Dipper analyst (repo-owned from queuesync v2)
+- Analyst now reads and writes ONLY via jarrell3067/engine-queues (pull, append, push). Rulings go to dipper/ANALYST_RULINGS.md (created tonight); RULING_NEEDED.md is Code's.
+- Engine: RN 99 deployed (suite 200/200/0, gate PASSED 21:09, key 36d8c5365648); resume 21:45 with k2-orphan, then tess-mdwarf.
+- Open for Matt: ITEM 72 review (14-planet finding → no auto-close until truth re-run closes zero); item 69 reports when they land; RN 97 pixel re-look results (16 + KIC 8364115).
+- No wakeup chain (the systems analyst runs the twice-daily rulings check).
+
 ## 2026-11-16 20:04 PST — OVERNIGHT (analyst)
 - Dipper v30 running in turns with Beacon (1 worker); 46/46 ok today, 0 MAST errors. Item 52 Amendment 1 still applies (stop at the first MAST error, hold 1 h, 2 pause cycles max).
 - Heartbeat rule (item 54): CODE_STATUS first line rewritten every check-in. Analyst checks it at 07:30; > 1 h stale = loop dead -> tell Matt.
