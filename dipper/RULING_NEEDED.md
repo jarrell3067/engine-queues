@@ -2070,3 +2070,4 @@ Before -> after shelf, per star:
   - None of targets/cli/surveyloop is in TRUTH_FINGERPRINT_MODULES, so the gate key should stay 36d8c5365648.
 - Deploy per RN 83: the full suite started 19:26 (scratchpad/suite/2026-12-11_rn99); the truth check follows. If the key changes: STOP and hold for the Dipper analyst.
 - Resume: start time posted in CODE_STATUS ≥30 min ahead, only after both pass. Today is 4 of 6 batches.
+- RN 99 DEPLOYED 21:10 PST 12-11: suite 200/200/0 (scratchpad/suite/2026-12-11_rn99); truth gate PASSED 21:09, 0 differences / 192, 0 errors, key 36d8c5365648 unchanged. Resume at 21:45 PST (posted 20:44 in CODE_STATUS), k2-orphan first.
