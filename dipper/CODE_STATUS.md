@@ -1,8 +1,9 @@
-# CODE_STATUS — 2026-12-11 23:58 PST — MINI: survey loop RUNNING (pid 34648) — k2_survey_v14 (k2-orphan) 34/50 ok since 23:08:08, batch 5 of 6 for 12-11. 78c PAUSED (RN 100). | gate 36d8c5365648 | git 0/0
+# CODE_STATUS — 2026-12-12 00:29 PST — MINI: survey loop RUNNING (pid 34648) — k2_survey_v14 (k2-orphan) 41/50 ok since 23:08:08 12-11 (batch 5 of 6 for 12-11; it started before midnight, so it counts for 12-11). 78c PAUSED (RN 100). | gate 36d8c5365648 | git 0/0
 FOR MATT: The survey is running again: K2 stars first, starting 21:46 PST. Up to 2 more batches today.
-HEALTH (item 63 F, 23:58): services serve 79138 / surveyloop pid 34648, survey child 36763 | 8787=200 8788=200 | swap 876 of 2048 MB | queuesync: last line "2026-12-11 23:56:01 OK no change" (2 min old) OK | 5 of 6 batches 12-11
+HEALTH (item 63 F, 00:29 12-12): services serve 79138 / surveyloop pid 34648, survey child 36763 | 8787=200 8788=200 | swap 812 of 2048 MB | queuesync: last line "2026-12-12 00:26:11 OK no change" (3 min old) OK | 12-12: 0 of 6 launched
 UTILISATION (09:39): batches today 3/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 00:29 12-12: heartbeat — k2_survey_v14 41/50 ok, 0 errors. No new rulings (ANALYST_RULINGS 22:00 12-11; ANALYST_AUTO_RULINGS 19:04 12-11); replaced/ unchanged.
 - 23:58 12-11: heartbeat — k2_survey_v14 34/50 ok, 0 errors. No new rulings (ANALYST_RULINGS 22:00; ANALYST_AUTO_RULINGS 19:04); replaced/ unchanged.
 - 23:27 12-11: k2-orphan v14 selection finished: 50 targets (pool full at 80); 172 failed stars not retried (ValueError mostly; 4 RemoteServiceError). The survey k2_survey_v14 launched 23:08:08 and is batch 5 of 6 for 12-11. The first RN 99 turn worked as designed. tess-mdwarf gets the next turn (TIC query bounded at 600 s). No new rulings.
 - 23:06 12-11: heartbeat — k2-orphan v14 selection sped up: 75 of 80 accepted (was 24 at 22:34), 171 failures, well short of the 300 cap. No new rulings (ANALYST_RULINGS 22:00; ANALYST_AUTO_RULINGS 19:04); replaced/ unchanged.
