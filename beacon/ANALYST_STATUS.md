@@ -1,3 +1,8 @@
+## 2026-12-11 21:57 PST — status (Beacon analyst)
+- Writing in the repo from now on (queuesync v2). ANALYST_RULINGS.md created.
+- CS1 constant survey running daily on Mini #2 (1 worker, 300/day); MAST auto-pauses self-resume (Matt 11:44 12-11). Gaia split campaign may start >= 22:12 12-11. AP1 autonomy plan queued (measure first). Held tripwires: 16+ for Matt.
+- Next analyst check: 08:00 PST 12-12 (wakeup is bound to the MacBook; may not fire if it sleeps).
+
 ## 2026-11-25 02:01 PST — wakeup #162
 - Item 134 done. IC2: 0/300 planets wrongly closed (all clauses; held-out half 0/165). CV1b held-out: 9/10 DNs vs CV1 3/10. Verified (list frozen before fetch). Both brought to Matt with recommendations; nothing applied. Code idle. (F259)
 - Next wakeup #163 ≈ 05:00.
