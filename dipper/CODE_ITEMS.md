@@ -4,6 +4,8 @@ Code stopped editing NEXT_BRIEF.md on 2026-12-11 at 21:56 PST (Matt, systems cha
 
 | Item | Finished (PST) | What / evidence | Commit |
 |---|---|---|---|
+| RN 102 (a) + RN 103 (a) — code + tests (deploy pending) | 2026-12-12 10:37 | batch_result uses survey._target_name; targets._segments_of → data.segments_of; +2 checks test_ev_surveyloop (76/0), +1 check test_search_sidecar_df; both fail on old code. RN 83 deploy running. | (this check-in) |
+| RN 101 (a) | 2026-12-12 10:37 | Ruled leave as is; no change made. | — |
 | K2 v14 selection ValueError cause (read-only look promised 12-11 23:27) | 2026-12-12 04:48 | All 169 are split-campaign labels ('K2 Campaign 11a/10b'): targets._segments_of int() parse vs data.segment_of. Read-only, 2 MAST searches. RN 103 posted. | (this check-in) |
 | ANALYST_RULINGS 22:05 ITEM 72 point 2 (78c shared-path listing) | 2026-12-11 22:08 | 78c shares both planet-closing paths; 78c paused; RN 100 posted. | (this check-in) |
 | RN 99 (b)+(c) | 2026-12-11 21:10 | Systems analyst ruling 19:04 [auto-analyst]: k2-orphan first; TIC query bounded at 600 s; `dipper next` rc 5 → skipped turn. Suite 200/200/0 (scratchpad/suite/2026-12-11_rn99); truth gate PASSED 21:09, 0 differences / 192, key 36d8c5365648. Loop resumed 21:46:13. | c47a92e76, e6f3bdab1 |
