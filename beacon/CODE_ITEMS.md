@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-12 10:48 AC1 — step 2 DONE under auto-ruling (a) 10:20: PREREGISTRATION_AC1.md 3c3bd5fd01d5 logged (OBSERVED 3693); offline draw ac1.csv a69d05d26f26 (1,288 rows). Scoring WAITS for the Beacon analyst's MAST notice.
 2026-12-12 09:16 CS1-DAY11 — pause 2: probe 3/3 ok 09:15:34; resumed 09:15:46 (pid 38918).
 2026-12-12 08:45 CS1-DAY11 — pause 2: probe 2/3 ok 08:45:29; third ≥ 09:15:29.
 2026-12-12 08:15 CS1-DAY11 — MAST auto-pause #2 07:56:43; probe 1/3 ok 08:15:22.
