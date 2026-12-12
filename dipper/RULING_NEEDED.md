@@ -2060,3 +2060,13 @@ Before -> after shelf, per star:
 - Today: 4 of 6 batches (v145–v148, 178/178 ok). Loop NOT resumed. Nothing else changed.
 - ASK: (a) retry once more later today (e.g. at the 16:xx check) if a single small MAST catalogue probe answers promptly — no code change; (b) swap the rotation to ("k2-orphan", "tess-mdwarf") so K2 runs while MAST's catalogue is slow — a dipper/surveyloop.py edit under RN 83 (suite + truth gate, ~1.5 h); (c) bound the TIC query with the existing `packaging._with_timeout` (e.g. 600 s) so a stall fails fast — dipper/targets.py (fingerprinted? not in TRUTH_FINGERPRINT_MODULES) under RN 83; (d) leave the loop stopped until Matt.
 - Recommendation: (b) now (K2 batches use no MAST catalogue query for selection and keep the survey moving), plus (c) as the real fix in the same deploy; then tess-mdwarf gets its turn second and fails fast if MAST is still stalling. Code does nothing until ruled.
+
+## RN 99 — RULED (b) + (c) by the systems analyst [auto-analyst] 2026-12-11 19:04 PT (ANALYST_AUTO_RULINGS.md, via com.matt.queuesync) — Code acting (19:26 PST)
+- Built in ONE change, not yet deployed:
+  - (b) dipper/surveyloop.py: SURVEY_LOOP_CAMPAIGNS = ("k2-orphan", "tess-mdwarf").
+  - (c) dipper/targets.py: query_cool_dwarfs wraps Catalogs.query_criteria in packaging._with_timeout, TIC_QUERY_TIMEOUT_S = 600.
+  - "fails fast for that turn and the rotation moves on": `dipper next` exits rc 5 (surveyloop.NEXT_RC_TIMEOUT) on packaging.NetworkTimeout (dipper/cli.py); the loop records state "skipped-turn" and moves to the next campaign, with no retry of the same campaign. If every campaign times out in a row with no batch between, the loop stops (next-failed), so there is never a tight loop against MAST.
+  - tests/test_ev_surveyloop.py: rotation order updated, plus 5 new RN 99 checks; 74 checks, 0 FAIL. A stand-alone check confirmed the timeout fires on a stalled query and `dipper next` exits 5.
+  - None of targets/cli/surveyloop is in TRUTH_FINGERPRINT_MODULES, so the gate key should stay 36d8c5365648.
+- Deploy per RN 83: the full suite started 19:26 (scratchpad/suite/2026-12-11_rn99); the truth check follows. If the key changes: STOP and hold for the Dipper analyst.
+- Resume: start time posted in CODE_STATUS ≥30 min ahead, only after both pass. Today is 4 of 6 batches.
