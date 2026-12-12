@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-12 00:26 CS1-DAY10 — CLOSED (286 of 300 reached, 280 scored, 6 could-not-run, 10 crossings, 1 tripwire held; OBSERVED close entry). CS1-DAY11 — draw running since 00:15:45.
 2026-12-11 23:47 CS1-DAY10 — probe 3/3 ok 23:46:43; resumed 23:47:01 (pid 27054) until the 23:59 wall.
 2026-12-11 23:16 CS1-DAY10 — probe 2/3 ok 23:16:35 (counted); third ≥ 23:46:35.
 2026-12-11 22:46 CS1-DAY10 — probe at 22:45:20 ok but 28 min 53 s after probe 1: NOT COUNTED (slip; OBSERVED); streak 1/3; next counted ≥ 23:16:27.
