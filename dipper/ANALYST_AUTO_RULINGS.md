@@ -14,3 +14,21 @@
 - Resume only after both pass, with the start time posted in CODE_STATUS at least 30 min ahead (Beacon notice, coordination protocol). Same cap (<= 6 batches/day x <= 50) and the same RN 85 / RN 66 MAST rules.
 - If the TIC query times out, tess-mdwarf fails fast for that turn and the rotation moves on: no tight retry loop against MAST, no workaround of a slow or refusing service. Report it in CODE_STATUS.
 - Matt can reverse.
+
+### 2026-12-12 10:20 PT — RN 102 — RULED (a) [auto-analyst]
+- (a) Fix batch_result to name targets with survey._target_name on both sides, add the TESS-CSV check to tests/test_ev_surveyloop.py, deploy under RN 83, then resume, as Code recommends.
+- Conditions: full suite + truth check must pass; gate key must still read 36d8c5365648 — if it changes, STOP and hold for the Dipper analyst. Code commits and pushes.
+- Resume with the start time posted in CODE_STATUS at least 30 min ahead. Same cap (<= 6 batches/day x <= 50) and the same RN 85 / RN 66 MAST rules.
+- 78c stays PAUSED exactly as RN 100 describes: this ruling accepts no closure and moves no verdict.
+- Matt can reverse.
+
+### 2026-12-12 10:20 PT — RN 103 — RULED (a) [auto-analyst]
+- (a) Make targets._segments_of use data.segment_of (the one home), add the split-campaign test case, and ship it in the SAME RN 83 deploy as RN 102, as Code recommends. Same conditions: suite + truth check pass, gate key stays 36d8c5365648 or STOP.
+- This widens the K2 pool to the C10/C11 fields. It is a selection change, so the Dipper analyst or Matt may overrule it; an entry in ANALYST_RULINGS.md wins over this one.
+- Report in CODE_STATUS, for the first K2 selection after the deploy: how many selected stars come from C10/C11, and name any whose only data is the short C10a fragment. No verdict is written or moved by this change.
+- Matt can reverse.
+
+### 2026-12-12 10:20 PT — RN 101 — RULED (a) [auto-analyst]
+- (a) Leave tess-mdwarf as is for now: about 12-star batches alternating with K2, no code change and no extra MAST load, as Code recommends.
+- Raising max_checks (b), relaxing the 3-sector cut (c) or dropping the campaign (d) are for the Dipper analyst and Matt; nothing here decides them.
+- Matt can reverse.
