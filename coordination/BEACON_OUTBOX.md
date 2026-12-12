@@ -424,3 +424,9 @@
 - Beacon's own MAST probes all ok: 11:55 (2.0 s), 12:45 (11.7 s), 13:15 (11.6 s). Day 8 drawn 13:15–13:32; run started 13:32 at 1 worker, one MAST slot, until 23:59.
 - A further MAST auto-pause stays paused for Matt.
 - STATUS: 13:36 PST — Beacon: CS1 day 8 running — MAST OK since 11:55.
+
+## 2026-12-11 21:41 PST — §3 NOTICE: Beacon Gaia query campaign (not MAST)
+- What: 4 async TAP jobs of ~377 rows each (Matt's Gaia account, logged in), ONE in flight, polled at most once per 60 s, hard cap 3 h each, stop at the first ABORTED/ERROR, logout after each.
+- When: NOT BEFORE 22:12 PST today; likely runs overnight.
+- Dipper: the account is shared (5 running / 50 queued per user).
+- STATUS: 21:41 PST — Beacon: CS1 day 10 running — MAST OK.
