@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-11 22:46 CS1-DAY10 — probe at 22:45:20 ok but 28 min 53 s after probe 1: NOT COUNTED (slip; OBSERVED); streak 1/3; next counted ≥ 23:16:27.
 2026-12-11 22:16 GAIA-ID3-RESUBMIT (b) split — RUNNING since 22:15 (pid 25140; part 1 job 73176d14-f5f3-11f1-8544-bc97e148b76b-O); OBSERVED.
 2026-12-11 22:16 CS1-DAY10 — second MAST auto-pause 22:08:07; self-resume rule; probe 1/3 ok 22:16:27.
 2026-12-11 21:57 NEXT_BRIEF-OWNERSHIP — from now Code reads NEXT_BRIEF.md only; finished items are recorded here.
