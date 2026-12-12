@@ -1,0 +1,13 @@
+# CODE_ITEMS — finished items, by item ID (Code-owned)
+
+Code stopped editing NEXT_BRIEF.md on 2026-12-11 at 21:56 PST (Matt, systems change, phase 2: NEXT_BRIEF changes owner). Items finished before that are marked DONE inside NEXT_BRIEF.md itself, up to its last Code edit (89bb45d7e, 12-08 09:39). From now on, finished items are recorded here, newest first: item ID, when, the evidence, and the commit.
+
+| Item | Finished (PST) | What / evidence | Commit |
+|---|---|---|---|
+| RN 99 (b)+(c) | 2026-12-11 21:10 | Systems analyst ruling 19:04 [auto-analyst]: k2-orphan first; TIC query bounded at 600 s; `dipper next` rc 5 → skipped turn. Suite 200/200/0 (scratchpad/suite/2026-12-11_rn99); truth gate PASSED 21:09, 0 differences / 192, key 36d8c5365648. Loop resumed 21:46:13. | c47a92e76, e6f3bdab1 |
+| Item 69 (a), (b) dry run, (c), (e) | 2026-12-11 14:14 | Read-only DR4 reports in scratchpad/item69/ (companions, ebcheck_dryrun, planetary_transit_overlap, gaia_credit_verbatim). (d), the DR3→DR4 blend dry run, is NOT done: it waits for a daily-cap window, with its start posted ≥30 min ahead. | 9b90aca71 |
+| RN 98 (a) | 2026-12-11 13:31 | Rotation tess-mdwarf + k2-orphan (order later changed by RN 99). Suite 200/200/0 (scratchpad/suite/2026-12-11_rn98); gate PASSED 0 diff/192, key unchanged. | 37c1e12af |
+| RN 97 (b) group (ii) | 2026-12-11 13:31 | Refreshed Gaia stage 2 applied to the 37 stars, verdicts unchanged (scratchpad/item68/stage2fill68b apply.jsonl). | 37c1e12af |
+| RN 97 (b) group (i) re-look | 2026-12-11 12:23 | Pixel re-look of 16 stars + KIC 8364115: all 17 on-target, nothing written (scratchpad/rn97/). The write awaits Matt. | 81c09e573 |
+| Item 72 brief | 2026-12-11 11:53 (DR4 rates 14:14) | scratchpad/queue/BRIEF_item72.md, read-only; asks are with Matt. | feb059c71, d9c29b292, 9b90aca71 |
+| Item 68 (b) | 2026-12-10 19:18 | Blend 445 written, stage 2 348 written, 53 held for Matt (RN 97), 0 refused; gate unchanged. | 3bd41d98f |
