@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-12 15:46 CS1-DAY11 — pause 3: probe 2/3 ok 15:45:57; third ≥ 16:15:57.
 2026-12-12 15:16 CS1-DAY11 — pause 3: probe ok 15:15:50; streak 1/3; next ≥ 15:45:50.
 2026-12-12 14:50 CS1-DAY11 — pause 3: probe FAILED 14:45:42 (ReadTimeout); streak 0/3; next ≥ 15:15:42.
 2026-12-12 14:16 CS1-DAY11 — pause 3: probe ok 14:15:34; streak 1/3; next ≥ 14:45:34.
