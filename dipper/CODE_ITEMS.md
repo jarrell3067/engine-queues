@@ -4,6 +4,7 @@ Code stopped editing NEXT_BRIEF.md on 2026-12-11 at 21:56 PST (Matt, systems cha
 
 | Item | Finished (PST) | What / evidence | Commit |
 |---|---|---|---|
+| ANALYST_RULINGS 22:05 ITEM 72 point 2 (78c shared-path listing) | 2026-12-11 22:08 | 78c shares both planet-closing paths; 78c paused; RN 100 posted. | (this check-in) |
 | RN 99 (b)+(c) | 2026-12-11 21:10 | Systems analyst ruling 19:04 [auto-analyst]: k2-orphan first; TIC query bounded at 600 s; `dipper next` rc 5 → skipped turn. Suite 200/200/0 (scratchpad/suite/2026-12-11_rn99); truth gate PASSED 21:09, 0 differences / 192, key 36d8c5365648. Loop resumed 21:46:13. | c47a92e76, e6f3bdab1 |
 | Item 69 (a), (b) dry run, (c), (e) | 2026-12-11 14:14 | Read-only DR4 reports in scratchpad/item69/ (companions, ebcheck_dryrun, planetary_transit_overlap, gaia_credit_verbatim). (d), the DR3→DR4 blend dry run, is NOT done: it waits for a daily-cap window, with its start posted ≥30 min ahead. | 9b90aca71 |
 | RN 98 (a) | 2026-12-11 13:31 | Rotation tess-mdwarf + k2-orphan (order later changed by RN 99). Suite 200/200/0 (scratchpad/suite/2026-12-11_rn98); gate PASSED 0 diff/192, key unchanged. | 37c1e12af |

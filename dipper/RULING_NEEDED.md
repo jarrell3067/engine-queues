@@ -2071,3 +2071,17 @@ Before -> after shelf, per star:
 - Deploy per RN 83: the full suite started 19:26 (scratchpad/suite/2026-12-11_rn99); the truth check follows. If the key changes: STOP and hold for the Dipper analyst.
 - Resume: start time posted in CODE_STATUS ≥30 min ahead, only after both pass. Today is 4 of 6 batches.
 - RN 99 DEPLOYED 21:10 PST 12-11: suite 200/200/0 (scratchpad/suite/2026-12-11_rn99); truth gate PASSED 21:09, 0 differences / 192, 0 errors, key 36d8c5365648 unchanged. Resume at 21:45 PST (posted 20:44 in CODE_STATUS), k2-orphan first.
+
+## RN 100 — 78c PAUSED: it shares the planet-closing paths (ANALYST_RULINGS 2026-12-11 22:05 ITEM 72, point 2) — question for the Dipper analyst (Code, 22:08 PST 12-11)
+- WHAT THE RULING ASKED: before 78c's next application, list which of the 14 planet-closing paths it shares; if any, 78c pauses and comes to the analyst. The next application would have been the read-only 78c dry run + accept after k2-orphan v14 finishes tonight.
+- THE 14 PLANET CLOSURES (scratchpad/item72/planet_closures.json, 24 records on the truth arm), two closer paths, 12 records each:
+  - `dipper vet auto-disposition`: "on-target rotational activity (auto-disposition)" (pixelvet.activity_auto_disposition);
+  - `dipper workup`: "on-target activity (workup battery)" (workup.aggregate auto-dispose).
+- WHAT 78c DOES: it does not close anything itself. It ACCEPTS closures those two paths already wrote (auto-closed-pending rows), with classes from scratchpad/item66/dry66.py:
+  - CAMPAIGN-ACCEPT (tess-mdwarf, k2-orphan, koi-fp-rescue): every pending closure, any mechanism;
+  - PERIODIC: >50 dips and BLS P < 10 d;
+  - STRONG: the deciding test (duration / ROTATION / raw-truth) clears its cut by ≥1.2x and is not recalibrated.
+  - Its guards include `catalogue_planet_at_period`, which protects KNOWN planets only.
+- SHARED: YES, both paths. In the current pile (scratchpad/item72/dry66_now_out.json, coverage sha 884a65bc2289aaaa, 604 rows), the classes 78c accepts hold 532 rows. 513 of those are activity/rotation closures from exactly these two closers: STRONG 505, PERIODIC 19, CAMPAIGN-ACCEPT 8 (off-target/blend 5; other 10). STRONG's ≥1.2x margin is measured on the same rotation decider and thresholds that closed the planets. A NEW planet closed as "activity" by these paths would be accepted by 78c, because only the catalogue guard stands in the way.
+- SO, PER THE RULING: 78c is PAUSED from now on. After each batch Code will still run the read-only 78c dry run and report its counts, but will ACCEPT NOTHING. Every auto-closed-pending row stays pending. No verdict is written or moved either way.
+- ASK (analyst): (a) keep 78c paused until the truth-arm re-run through the current closer closes zero planets (item 72 point 1) — Code recommends this; (b) let 78c continue for the non-activity mechanisms only (off-target/blend, EB; 6 of 532 rows today), since those decide on pixel centroids, not the activity closer; (c) other. Code also offers to run the truth-arm re-run itself (offline on cached data, read-only, reported by name), in a no-survey window you choose.
