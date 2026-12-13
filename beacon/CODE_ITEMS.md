@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-13 00:17 CS1-DAY12 — drawn (300, list f06e7595438f) and RUNNING since 00:17:27 (pid 63551).
 2026-12-12 23:44 COMMITS — be128e1d (rules), 0c12e664 (run_cs1 fix), a90cb39f (CS1 days 7-11 + queue files as received), 33059ab3 (ID3 tags); pushed a8a7f571..33059ab3.
 2026-12-12 23:44 CS1-DAY11 — CLOSED: 300/300 scored, 6 crossings, 0 tripwires.
 2026-12-12 21:57 TW-CLOSE-1..4 — DRY RUN done (scratchpad/briefTWCLOSE/dryrun/); apply waits for a book label change (by-name closures read 'standing' today) at the day-12 close after the suite.
