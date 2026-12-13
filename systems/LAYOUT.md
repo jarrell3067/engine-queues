@@ -20,7 +20,7 @@ Analyst-owned files (written in the repo, copied DOWN to the Mini, never uploade
 |---|---|
 | `dipper/ANALYST_RULINGS.md`, `dipper/ANALYST_STATUS.md`, `dipper/PROTOCOL.md`, `coordination/DIPPER_OUTBOX.md` | Dipper analyst |
 | `beacon/ANALYST_RULINGS.md`, `beacon/ANALYST_STATUS.md`, `beacon/MAST_GATE.json`, `beacon/analyst/*`, `coordination/BEACON_OUTBOX.md` | Beacon analyst |
-| `dipper/NEXT_BRIEF.md`, `beacon/NEXT_BRIEF.md` | Still the Mini's (PHASE 2: the engine analyst, once Code confirms it no longer edits the file) |
+| `dipper/NEXT_BRIEF.md`, `beacon/NEXT_BRIEF.md` | The engine analyst (phase 2 done 2026-12-12 21:08 PT; Codes stopped editing it 12-11) |
 
 `RULING_NEEDED.md` is Code-only (questions). Precedence of rulings: Matt, then the engine analyst's
 `ANALYST_RULINGS.md`, then the systems analyst's `ANALYST_AUTO_RULINGS.md`; within one question the earlier ruling wins.
