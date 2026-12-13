@@ -12,7 +12,7 @@ FILES
 
 CODE'S LOOP (one instruction, given once by Matt)
   1. If STOP exists: write CODE_STATUS.md "STOPPED by STOP file" and wait (poll every 5 min) until it is gone.
-  2. If NEXT_BRIEF.md exists: read all of it; write CODE_STATUS.md "running <letter>"; execute exactly as a pasted brief (same rules: git log/show/diff/ls-files/rev-parse/check-ignore only; NEVER status/add/commit/--cached/init/remote; never delete *.lock; NEVER write under dipper-engine; sequential; STOP conditions stop the brief). Write the report where the brief says. Then: if NEXT_BRIEF.md holds ONE brief, mv it to done/<letter>.md; if it holds a NUMBERED LIST, re-read it from disk after every item (the analyst appends to it between wakeups), prefix the finished item's line with "DONE ", and never mv the file — the analyst retires it. Write CODE_STATUS.md "done <letter>" after each item.
+  2. If NEXT_BRIEF.md exists: read all of it; write CODE_STATUS.md "running <letter>"; execute exactly as a pasted brief (same rules: git as in CLAUDE.md's git rule (read-only checks any time; add/commit/push only at a CS1 day close or after the full suite passes for code, named paths only, fast-forward push to origin; NEVER force-push, rebase, reset --hard, amend a pushed commit, delete branches or tags, init, or change remotes); never delete *.lock; NEVER write under dipper-engine; sequential; STOP conditions stop the brief). Write the report where the brief says. Then: if NEXT_BRIEF.md holds ONE brief, mv it to done/<letter>.md; if it holds a NUMBERED LIST, re-read it from disk after every item (the analyst appends to it between wakeups), prefix the finished item's line with "DONE ", and never mv the file — the analyst retires it. Write CODE_STATUS.md "done <letter>" after each item.
   3. Otherwise write CODE_STATUS.md "idle" (once) and poll every 5 min (a shell sleep loop is fine).
   4. A brief needing a decision Matt has not ruled: write RULING_NEEDED.md with the question and the recommendation, STOP that brief with its partial report, move the brief to done/<letter>_HELD.md, write CODE_STATUS.md "done <letter> (HELD)", resume polling.
   5. If you break a rule: say so in the report and in CODE_STATUS.md, and touch STOP.
@@ -28,11 +28,11 @@ NIGHT LIMITS (every brief in the queue carries them)
   Serve: serve v0 (brief Z) — read-only board http://127.0.0.1:8797/, launchd label com.beacon.serve, served ONLY via
   launchctl. After a beacon/serve.py change: launchctl kickstart -k gui/$(id -u)/com.beacon.serve
   Network: live MAST/archive queries only where the brief names them, through Beacon's own loader with BEACON_MAX_MAST_DOWNLOADS=1 (default 1); none otherwise.
-  No survey batch. No threshold change. No commit. Tests sequential.
+  No survey batch. No threshold change. Commits only under CLAUDE.md's git rule. Tests sequential.
   Numbers: "measured over <population> at <commit or 'no commit yet'>, <artifact path>: N".
 
 QUEUE: set by the analyst from BRIEF_A v2 §M (C identifier resolution + sidecar search → membership table → RULING_NEEDED; D clip-policy measurement; E signal-free draw; F family-2 statistic + three doors; G Beacon's gate). Thresholds, roster freeze and truth-set definitions wait for Matt.
-MORNING: Matt reads ANALYST_STATUS.md and OBSERVED.md's new entries, then commits (the analyst leaves copy-ready commit commands in ANALYST_STATUS.md) and rules on RULING_NEEDED.md.
+MORNING: Matt reads ANALYST_STATUS.md and OBSERVED.md's new entries, reads the commit hashes Code lists in CODE_STATUS.md, and rules on RULING_NEEDED.md.
 
 CONTROL PHRASES (inherited from Dipper, 2026-10-14 17:58 PDT)
   "turn on the loop"  -> the analyst removes STOP if present, writes/refreshes NEXT_BRIEF.md, schedules the wakeups, and gives Matt the one-line instruction for Code if Code's watcher is not running.
