@@ -4,6 +4,7 @@ Code stopped editing NEXT_BRIEF.md on 2026-12-11 at 21:56 PST (Matt, systems cha
 
 | Item | Finished (PST) | What / evidence | Commit |
 |---|---|---|---|
+| ANALYST_RULINGS 21:30 RN 103 checks (3a)(3b)(4) | 2026-12-12 21:22 | Both halves used (C11 baseline 74 d); 1,924 C10/C11 remain, catch-up ~1-3 K2 batches; blend FAIL ~3x and escalations 2-6x on C10/C11 batches (watch item reported). | (this check-in) |
 | RN 102 live verification | 2026-12-12 18:14 | survey_v12 (tess-mdwarf) finished 50/50 ok; loop counted all 50 tic_id targets, no false stop. | (this check-in) |
 | RN 103 report (first K2 selection after deploy) | 2026-12-12 14:39 | k2_targets_v15: 50/50 C10/C11 (24 C10b-only, 26 C11a+b), 0 C10a-only; 0 ValueErrors. | (this check-in) |
 | RN 102 (a) + RN 103 (a) — RN 83 deploy | 2026-12-12 12:21 | Suite 200/200; truth gate PASS 12:21, 0 diff over 192, key 36d8c5365648. scratchpad/suite/2026-12-12_rn102_103/. Code commit 69f241cd5. | (this check-in) |
