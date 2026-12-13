@@ -4,6 +4,7 @@ Code stopped editing NEXT_BRIEF.md on 2026-12-11 at 21:56 PST (Matt, systems cha
 
 | Item | Finished (PST) | What / evidence | Commit |
 |---|---|---|---|
+| RN 102 live verification | 2026-12-12 18:14 | survey_v12 (tess-mdwarf) finished 50/50 ok; loop counted all 50 tic_id targets, no false stop. | (this check-in) |
 | RN 103 report (first K2 selection after deploy) | 2026-12-12 14:39 | k2_targets_v15: 50/50 C10/C11 (24 C10b-only, 26 C11a+b), 0 C10a-only; 0 ValueErrors. | (this check-in) |
 | RN 102 (a) + RN 103 (a) — RN 83 deploy | 2026-12-12 12:21 | Suite 200/200; truth gate PASS 12:21, 0 diff over 192, key 36d8c5365648. scratchpad/suite/2026-12-12_rn102_103/. Code commit 69f241cd5. | (this check-in) |
 | RN 102 (a) + RN 103 (a) — code + tests (deploy pending) | 2026-12-12 10:37 | batch_result uses survey._target_name; targets._segments_of → data.segments_of; +2 checks test_ev_surveyloop (76/0), +1 check test_search_sidecar_df; both fail on old code. RN 83 deploy running. | (this check-in) |
