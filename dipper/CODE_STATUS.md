@@ -1,8 +1,9 @@
-# CODE_STATUS — 2026-12-13 07:08 PST — MINI: survey loop RUNNING (pid 56810). k2_survey_v18 (k2-orphan, 50 targets) running since 05:59:38, batch 2 of 6 for 12-13. survey_v14 finished 05:35 50/50 ok. 78c PAUSED (all classes): 50 held. | gate 36d8c5365648 | git 0/0
+# CODE_STATUS — 2026-12-13 07:39 PST — MINI: survey loop RUNNING (pid 56810). k2_survey_v18 (k2-orphan, 50 targets) running since 05:59:38, batch 2 of 6 for 12-13. survey_v14 finished 05:35 50/50 ok. 78c PAUSED (all classes): 50 held. | gate 36d8c5365648 | git 0/0
 FOR MATT: Sunday's second batch is running (K2 stars). All healthy.
-HEALTH (item 63 F, 07:08 12-13): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1468.25M of 2048 MB | queuesync: last line "2026-12-13 07:07:12 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6
+HEALTH (item 63 F, 07:39 12-13): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1468.25M of 2048 MB | queuesync: last line "2026-12-13 07:37:23 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6
 UTILISATION (09:39): batches today 3/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 07:39 12-13: k2_survey_v18 40/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 07:08 12-13: k2_survey_v18 34/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 06:37 12-13: k2_survey_v18 16/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 06:06 12-13: k2_survey_v18 9/50 ok, 0 errors. No new rulings; replaced/ unchanged.
