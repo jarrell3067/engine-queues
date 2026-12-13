@@ -2431,3 +2431,20 @@ Replaces "a further pause waits for me" (12-09 and 12-11 rulings). For EVERY CS1
   (b) Drop the Gaia witness from ID3 for now: ID3 runs on its other catalogues (VSX, SIMBAD, DR25 TCE); Gaia is added later if (a) is built.
   (c) Stop Gaia for Beacon until DR4's own tables are open.
 - Until ruled: no further Gaia job. CS1 is not affected (MAST, separate).
+
+## §AC1-BOOK — the 21:05 condition "no AC1 star may enter the survey book" cannot hold with the CS1 pipeline unchanged writing to results/surveys/ac1/; which gives? (Code, 2026-12-12 21:16 PST) — Beacon analyst (or Matt)
+- Why (read in code, at a8a7f571): survey.run(list, name) writes results/surveys/<name>/ledger.jsonl and dossiers, and calls beacon.book.record()
+  after EVERY star (beacon/survey.py:613), which rebuilds results/book/index.json from EVERY results/surveys/*/ledger.jsonl (beacon/book.py:251).
+  The book's only skip is a dossier labelled DRY-RUN (item 107). So AC1 scored as pre-registered (CS1 pipeline unchanged, output
+  results/surveys/ac1/ — PREREGISTRATION_AC1 §2 and the 10:20 auto-ruling) puts every AC1 star into the book at once, with role "survey". That
+  also feeds CS1's "used" set (the draw reads the book), so AC1 stars would leave future CS1 draws.
+- Options:
+  (a) RECOMMENDED — a narrow book change: the book skips grading runs, named in one constant (GRADING_SURVEYS = {"ac1"}) for ledgers and for
+      results/surveys/ac1/dossiers, with a test that an ac1 ledger line never reaches the index. Scoring code is untouched (process_star, doors,
+      decide), so "CS1 pipeline unchanged" still holds for scores and doors; only the book's listing changes. Out of the book, AC1 stars also stay out
+      of CS1's used set; harmless, because CS1's draw already vetoes every AC1 label catalogue (KOI, Kirk, McQuillan, Davenport, Murphy
+      dsct 1|2, Benko: draw_cs1.py:76-79), and the roster rows are in the used set through ROSTER_v2. Lands BETWEEN CS1 days (never while run_cs1 is running).
+  (b) Write AC1 outside results/surveys (e.g. results/grading/ac1/) through a thin runner that calls process_star without survey.run: no book
+      change, but a second runner path and a new prereg version (v2), since §2 names results/surveys/ac1/.
+  (c) Accept AC1 in the book (drop the 21:05 condition for the book only); verdicts still untouched.
+- Until ruled: no AC1 scoring. AC1's runner is not written yet in any case; nothing else waits on this.
