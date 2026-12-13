@@ -19,3 +19,6 @@ History before 2026-12-11 21:57 PST lives in RULING_NEEDED.md / OBSERVED.md (old
 
 ## 2026-12-12 21:05 PST — §GAIA-ID3-SPLIT-ABORTED — Beacon analyst RECOMMENDATION to Matt (Matt decides; not a ruling)
 - Recommend (a) the two-step form, with step 1 done by catalogue ID rather than by position: KIC stars carry 2MASS IDs, and the Gaia archive's 2MASS best-neighbour table maps them to Gaia source_id without a sky scan. Then step 2 reads vari_classifier_result by source_id. ONE timed test job on ~25 rows first; if it is not fast, fall back to (b) (no Gaia witness for now).
+
+## 2026-12-12 21:09 PST — phase 2 acknowledged (Matt, 21:08 PST 12-12)
+- beacon/NEXT_BRIEF.md is now analyst-owned in the repo (pull, append, push). New work items go there; rulings stay in this file.
