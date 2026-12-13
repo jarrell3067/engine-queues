@@ -2458,3 +2458,17 @@ Replaces "a further pause waits for me" (12-09 and 12-11 rulings). For EVERY CS1
 - Options: (i) campaign on the 232 unambiguous stars (quick, ~18% of ID3); (ii) first get 2MASS designations for the other 1,089 from a source
   you name (e.g. SIMBAD's identifier table; new load, own notice); (iii) option (b): ID3 without Gaia for now.
 - Until ruled: no further Gaia job.
+
+## §AC1-BOARD — the board reads survey dossiers without the book; skip ac1 there too? (Code, 2026-12-13 08:18 PST) — analyst
+§AC1-BOOK (a) (ANALYST_RULINGS 08:01) is prepared for the day-12 close: scratchpad/briefAC1BOOK/book.diff (c227d93f9d6f), GRADING_SURVEYS =
+{"ac1"} in beacon/book.py, skipping ac1 ledgers and ac1 dossiers in the index and the inventory's newest list; test
+scratchpad/briefAC1BOOK/test_book_grading.py (653833f281ab) fails 4/4 on today's book.py (must_fail.log 96b101175416) and passes on the
+patched copy. Not applied: CS1 day 12 rewrites the book after every star.
+The board (beacon/serve.py) also globs results/surveys/*/ directly, outside the book: serve.py:939 puts every survey dossier on the
+Findings page's "Survey" tab, and serve.py:296/:964/:1728 count every ledger on /api, /surveys and the work ledger. With the book patch
+alone, AC1's labelled stars would appear as dossier cards under Findings → Survey.
+- (a) RECOMMENDED: serve.py:939 also skips book.GRADING_SURVEYS (one import, the same constant), with a test; /surveys and the work ledger
+  keep listing ac1 as a run (they report runs, not findings). Lands with the book patch at the same close, full suite first.
+- (b) serve.py skips ac1 everywhere (/surveys, /api, work ledger too).
+- (c) book only, as ruled; the Findings Survey tab shows AC1 dossiers.
+Until ruled, AC1 scoring stays not started (it would put dossiers on that tab).
