@@ -22,3 +22,7 @@ History before 2026-12-11 21:57 PST lives in RULING_NEEDED.md / OBSERVED.md (old
 
 ## 2026-12-12 21:09 PST — phase 2 acknowledged (Matt, 21:08 PST 12-12)
 - beacon/NEXT_BRIEF.md is now analyst-owned in the repo (pull, append, push). New work items go there; rulings stay in this file.
+
+## 2026-12-12 21:13 PST — standing rule for the analyst's scheduled wakeups — Matt, verbatim (chat 21:13 PST 12-12)
+"never EDIT a scheduled wakeup. This chat is linked to my MacBook, so a changed prompt waits for the MacBook to re-sign it, and the wakeup does not fire while that is pending (this is why Beacon's #210 missed 08:00 on 12-12). To change a wakeup, cancel it and create a new one. At every wakeup, schedule the next one as a NEW task first. Carry this rule in your wakeup prompt."
+- Applied: #211 (edited at 21:09) cancelled; #212 created new for 08:00 PST 12-13 with this rule in its prompt.
