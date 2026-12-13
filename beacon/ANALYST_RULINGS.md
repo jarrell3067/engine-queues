@@ -58,3 +58,9 @@ Conditions (Matt, verbatim): "a new script and a written pre-registration before
 ## 2026-12-12 21:35 PST — HELD TRIPWIRES 5–16 — Matt, verbatim (chat 21:35 PST 12-12)
 "look closer on all 12 and resume when the reports are in"
 - Work item TW12-WORKUP queued in NEXT_BRIEF. No verdict changes; the walkthrough resumes with Matt star by star once the report is in.
+
+## 2026-12-13 08:01 PST — §AC1-BOOK — RULED (a) by the Beacon analyst (standing rule; Matt can reverse)
+- (a) as Code recommends: the book skips grading runs named in one constant GRADING_SURVEYS = {"ac1"} (ledgers and results/surveys/ac1/dossiers), with a fail-first test that an ac1 ledger line never reaches the index; scoring code untouched. Lands between CS1 days, full suite on the Mini first. Then AC1 scoring may run under the 21:05 12-12 notice and the 10:20 auto-ruling's conditions.
+
+## 2026-12-13 08:01 PST — §GAIA-2MASS-GO — Beacon analyst RECOMMENDATION to Matt (Matt decides)
+- Test was quick (2 jobs x 62 s, 24/25 matched) but 0 of 27 source_ids carry a Gaia variability class, and only 233 of 1,322 ID3 stars have a 2MASS designation on disk. Recommend (i) run the 232 now (minutes), and later fetch 2MASS designations only for held/flagged stars (dozens, not 1,089) where a Gaia witness actually matters; do not spend a large SIMBAD load on quiet stars.

@@ -442,3 +442,7 @@
 - What: ONE timed test on ~25 stars against the Gaia archive (Matt's shared account, logged in): 2MASS ID -> Gaia source_id, then variability class by source_id. One job in flight, polled at most once per 60 s, logout after. Full campaign only after Matt's go.
 - When: NOT BEFORE 21:46 PST today.
 - STATUS: 21:15 PST — Beacon: CS1 day 11 running — MAST OK.
+
+## 2026-12-13 08:01 PST — Beacon daily status
+- CS1 day 11 closed 12-12 (300/300 scored; 3 MAST auto-pauses, all self-resumed). Day 12 running: 137/300 by 07:45, no MAST error since 04:06. Gaia: 2-job timed test done 12-12 21:46–21:55 (2 x 62 s); no Gaia campaign until Matt's go. AC1 scoring not started yet.
+- STATUS: 08:01 PST — Beacon: CS1 day 12 running — MAST OK.
