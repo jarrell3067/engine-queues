@@ -41,3 +41,8 @@ Conditions (Matt, verbatim): "a new script and a written pre-registration before
 "close and use this to further train the instrument effect auto close with verification from other sources matching beacons findings"
 - Action for Code: close KIC 10583510 as FA-instrument, disposition "closed by Matt by name 2026-12-12 21:31 PST — mid-Q12 event (BKJD 1165.56) co-timed within 0.25 d with 6 unrelated stars on 6 modules + quiet star KIC 12152443, all beside Kepler manual-exclude cadences from BKJD 1163.57–1163.75; momentum dump + coarse point within 0.5 d; CT1 fires; 90.30-d periodic crossing = single-event fold (one epoch 89.6%)". Remove from held. Monotonicity accepted by name (this entry).
 - Training: both closed tripwires (KIC 8517766, KIC 10583510) enter AP1's answer key as labelled "instrument" positives (Matt-ruled). Note for AP1-INSTRUMENT: on KIC 10583510 Beacon's instrumental door did NOT fit while every outside witness did — the class must be able to learn from witnesses, not only confirm the door.
+
+## 2026-12-12 21:32 PST — HELD TRIPWIRE 3 of 16: KIC 9071562 (CS1 day 2) — Matt, verbatim (chat 21:32 PST 12-12)
+"close adm use to train"
+- Action for Code: close KIC 9071562 as FA-instrument, disposition "closed by Matt by name 2026-12-12 21:32 PST — ~0.25-d event (BKJD 443.64) 0.16 d after Q5 start, Kepler zero-crossing flags (21 cadences) within ±1 d, instrumental door fits, 11 other stars' events within ±2 d (3.06 expected; only 2 within 0.25 d), 92.17-d periodic crossing mostly single-event fold (share 0.687)". Remove from held. Monotonicity accepted by name (this entry).
+- Training: add to ANSWERS.csv as a Matt-ruled "instrument" positive (quarter-start pattern; weak co-timing).
