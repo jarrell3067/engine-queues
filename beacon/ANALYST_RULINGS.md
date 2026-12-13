@@ -51,3 +51,6 @@ Conditions (Matt, verbatim): "a new script and a written pre-registration before
 "close as a known eclipsing binary. use as a good training example for the eclipsing-binary class, marked "single eclipse, no period"."
 - Action for Code: close KIC 7875441 with disposition "known eclipsing binary — single eclipse, no period; closed by Matt by name 2026-12-12 21:33 PST — one symmetric ~9% eclipse, ~0.5 d (BKJD 702.45), present in SAP, not co-timed, no QUALITY flags; SIMBAD UCAC4 669-069170 otype EB* (no period); host Kp 15.55, R 0.845 Rsun (occulter ~0.25 Rsun if non-grazing); 98.02-d periodic crossing = single-event fold". Remove from held. Monotonicity accepted by name (this entry).
 - Training: ANSWERS.csv, class eclipsing-binary, label "single eclipse, no period" (Matt-ruled).
+
+## 2026-12-12 21:34 PST — HELD TRIPWIRE 4 follow-up
+- (no new ruling; 4 of 16 done: KIC 8517766, 10583510, 9071562 closed instrument; KIC 7875441 closed known EB — all by Matt by name)
