@@ -46,3 +46,8 @@ Conditions (Matt, verbatim): "a new script and a written pre-registration before
 "close adm use to train"
 - Action for Code: close KIC 9071562 as FA-instrument, disposition "closed by Matt by name 2026-12-12 21:32 PST — ~0.25-d event (BKJD 443.64) 0.16 d after Q5 start, Kepler zero-crossing flags (21 cadences) within ±1 d, instrumental door fits, 11 other stars' events within ±2 d (3.06 expected; only 2 within 0.25 d), 92.17-d periodic crossing mostly single-event fold (share 0.687)". Remove from held. Monotonicity accepted by name (this entry).
 - Training: add to ANSWERS.csv as a Matt-ruled "instrument" positive (quarter-start pattern; weak co-timing).
+
+## 2026-12-12 21:34 PST — HELD TRIPWIRE 4 of 16: KIC 7875441 (CS1 day 3) — Matt, verbatim (chat 21:33 PST 12-12)
+"close as a known eclipsing binary. use as a good training example for the eclipsing-binary class, marked "single eclipse, no period"."
+- Action for Code: close KIC 7875441 with disposition "known eclipsing binary — single eclipse, no period; closed by Matt by name 2026-12-12 21:33 PST — one symmetric ~9% eclipse, ~0.5 d (BKJD 702.45), present in SAP, not co-timed, no QUALITY flags; SIMBAD UCAC4 669-069170 otype EB* (no period); host Kp 15.55, R 0.845 Rsun (occulter ~0.25 Rsun if non-grazing); 98.02-d periodic crossing = single-event fold". Remove from held. Monotonicity accepted by name (this entry).
+- Training: ANSWERS.csv, class eclipsing-binary, label "single eclipse, no period" (Matt-ruled).
