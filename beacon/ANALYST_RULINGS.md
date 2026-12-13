@@ -54,3 +54,7 @@ Conditions (Matt, verbatim): "a new script and a written pre-registration before
 
 ## 2026-12-12 21:34 PST — HELD TRIPWIRE 4 follow-up
 - (no new ruling; 4 of 16 done: KIC 8517766, 10583510, 9071562 closed instrument; KIC 7875441 closed known EB — all by Matt by name)
+
+## 2026-12-12 21:35 PST — HELD TRIPWIRES 5–16 — Matt, verbatim (chat 21:35 PST 12-12)
+"look closer on all 12 and resume when the reports are in"
+- Work item TW12-WORKUP queued in NEXT_BRIEF. No verdict changes; the walkthrough resumes with Matt star by star once the report is in.
