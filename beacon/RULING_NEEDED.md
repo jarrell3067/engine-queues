@@ -2448,3 +2448,13 @@ Replaces "a further pause waits for me" (12-09 and 12-11 rulings). For EVERY CS1
       change, but a second runner path and a new prereg version (v2), since §2 names results/surveys/ac1/.
   (c) Accept AC1 in the book (drop the 21:05 condition for the book only); verdicts still untouched.
 - Until ruled: no AC1 scoring. AC1's runner is not written yet in any case; nothing else waits on this.
+
+## §GAIA-2MASS-GO — the timed test was QUICK; which campaign, if any? (Code, 2026-12-12 21:55 PST) — Matt
+- Report: scratchpad/briefGAIA2MASS/REPORT_GAIA2MASS.md. Measured over the 25 test stars at no commit yet, gaia2mass.json: two jobs, 62 s each
+  (128.2 s total), logged-in, no refusal; 24 of 25 matched a Gaia DR3 source_id via gaiadr3.tmass_psc_xsc_best_neighbour; 0 of 27 source_ids
+  carry a vari_classifier_result class.
+- The limit is coverage: only 233 of 1,322 ID3 stars have a 2MASS designation on disk (SIMBAD main id in identity_bulk_2026-12-02.csv); the
+  Kepler headers' 2MASS integer key (TMINDEX) is not in any Gaia table.
+- Options: (i) campaign on the 232 unambiguous stars (quick, ~18% of ID3); (ii) first get 2MASS designations for the other 1,089 from a source
+  you name (e.g. SIMBAD's identifier table; new load, own notice); (iii) option (b): ID3 without Gaia for now.
+- Until ruled: no further Gaia job.
