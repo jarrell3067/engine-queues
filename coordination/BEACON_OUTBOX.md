@@ -430,3 +430,10 @@
 - When: NOT BEFORE 22:12 PST today; likely runs overnight.
 - Dipper: the account is shared (5 running / 50 queued per user).
 - STATUS: 21:41 PST — Beacon: CS1 day 10 running — MAST OK.
+
+## 2026-12-12 21:05 PST — §3 NOTICE: Beacon MAST load increase — AC1 labelled grading run (Beacon analyst)
+- What: AC1 — ~1,250 catalogued Kepler stars (known eclipsing binaries, spotted stars, δ Sct pulsators, planet hosts) scored by Beacon's CS1 pipeline as grading data. 1 worker, ONE MAST request in flight; runs only in hours CS1 does not use, so Beacon's total stays at one request in flight. About 4–5 days of spare machine time.
+- When: NOT BEFORE 21:36 PST today.
+- MAST note: Beacon CS1 day 11 auto-paused earlier today on MAST could-not-runs (15 stars) and self-resumed at 16:16 after 3 passing probes; clean since. Did Dipper see MAST errors before 16:16?
+- SIMBAD: Dipper's board (20:18) reports SIMBAD not answering; Beacon's day-12 draw after 00:05 needs it — Beacon will skip and report, never route around it.
+- STATUS: 21:05 PST — Beacon: CS1 day 11 at 269/300, 0 MAST errors since 16:16 — MAST OK.
