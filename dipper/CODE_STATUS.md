@@ -1,8 +1,9 @@
-# CODE_STATUS — 2026-12-14 03:50 PST — MINI: survey loop RUNNING (pid 26486). survey_v17 (tess-mdwarf, 50 targets) running since 03:01:52, batch 2 of 6 for 12-14. RN 104 breaker on branch, NOT deployed (RN 105 awaiting ruling). 78c PAUSED (all classes): 103 held. | gate 36d8c5365648 | git 0/0
+# CODE_STATUS — 2026-12-14 04:21 PST — MINI: survey loop RUNNING (pid 26486). survey_v17 (tess-mdwarf, 50 targets) running since 03:01:52, batch 2 of 6 for 12-14. RN 104 breaker on branch, NOT deployed (RN 105 awaiting ruling). 78c PAUSED (all classes): 103 held. | gate 36d8c5365648 | git 0/0
 FOR MATT: Monday's second batch is running (TESS). Loop healthy. RN 105 is with the analyst.
-HEALTH (item 63 F, 03:50 12-14): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-14 03:49:52 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6
+HEALTH (item 63 F, 04:21 12-14): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-14 04:20:03 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6
 UTILISATION (09:39): batches today 3/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 04:21 12-14: survey_v17 45/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 03:50 12-14: survey_v17 39/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 03:19 12-14: survey_v17 22/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 03:02 12-14: survey_v17 (tess-mdwarf, targets_v17.csv 50 targets; selection 0 FAILED) 'running' 03:01:52, batch 2 of 6 for 12-14. RN 101 watch: tess v12-v17 all 50. No new rulings.
