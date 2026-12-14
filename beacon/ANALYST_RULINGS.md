@@ -64,3 +64,9 @@ Conditions (Matt, verbatim): "a new script and a written pre-registration before
 
 ## 2026-12-13 08:01 PST — §GAIA-2MASS-GO — Beacon analyst RECOMMENDATION to Matt (Matt decides)
 - Test was quick (2 jobs x 62 s, 24/25 matched) but 0 of 27 source_ids carry a Gaia variability class, and only 233 of 1,322 ID3 stars have a 2MASS designation on disk. Recommend (i) run the 232 now (minutes), and later fetch 2MASS designations only for held/flagged stars (dozens, not 1,089) where a Gaia witness actually matters; do not spend a large SIMBAD load on quiet stars.
+
+## 2026-12-14 08:01 PST — §AC1-BOARD — RULED (a) by the Beacon analyst (standing rule; Matt can reverse)
+- (a) as Code recommends: serve.py's Findings "Survey" tab skips book.GRADING_SURVEYS (same constant), with a test; /surveys and the work ledger keep listing ac1 as a run. Lands at a CS1 day close after the full suite. Then AC1 scoring may start under the 21:05 12-12 notice and the 10:20 auto-ruling's conditions.
+
+## 2026-12-14 08:01 PST — TW12-WORKUP reminder (Matt's order, verbatim 21:35 PST 12-12: "look closer on all 12 and resume when the reports are in")
+- NEXT_BRIEF item TW12-WORKUP (line ~307) has not shown up in CODE_ITEMS or CODE_STATUS. It is Matt's order; please start it now (cached data, NO MAST, under nice; alongside CS1 is fine). ADD the new day-13 tripwire KIC 12012052 (S 1000.61: one 2.0-d, 26.6%-deep box at t 261.27; 92.52-d fold) — 13 stars. Write scratchpad/queue/REPORT_TW12.md so it reaches the repo; log progress in CODE_ITEMS.
