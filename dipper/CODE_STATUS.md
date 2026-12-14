@@ -1,8 +1,9 @@
-# CODE_STATUS — 2026-12-13 18:29 PST — MINI: survey loop RUNNING (pid 56810). survey_v16 (tess-mdwarf, 50 targets) running since 17:05:24, batch 5 of 6 for 12-13. k2_survey_v19 finished 15:53 50/50 ok. 78c PAUSED (all classes): 75 held. | gate 36d8c5365648 | git 0/0
+# CODE_STATUS — 2026-12-13 18:59 PST — MINI: survey loop RUNNING (pid 56810). survey_v16 (tess-mdwarf, 50 targets) running since 17:05:24, batch 5 of 6 for 12-13. k2_survey_v19 finished 15:53 50/50 ok. 78c PAUSED (all classes): 75 held. | gate 36d8c5365648 | git 0/0
 FOR MATT: Sunday's fifth batch is running (TESS stars). All healthy.
-HEALTH (item 63 F, 18:29 12-13): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-13 18:26:19 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6
+HEALTH (item 63 F, 18:59 12-13): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-13 18:56:30 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6
 UTILISATION (09:39): batches today 3/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 18:59 12-13: survey_v16 44/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 18:29 12-13: survey_v16 39/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 17:58 12-13: survey_v16 34/50 ok, 0 errors. No new rulings; replaced/ unchanged.
 - 17:27 12-13: survey_v16 28/50 ok, 0 errors. No new rulings; replaced/ unchanged.
