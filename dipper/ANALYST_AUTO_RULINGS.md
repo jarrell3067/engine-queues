@@ -32,3 +32,10 @@
 - (a) Leave tess-mdwarf as is for now: about 12-star batches alternating with K2, no code change and no extra MAST load, as Code recommends.
 - Raising max_checks (b), relaxing the 3-sector cut (c) or dropping the campaign (d) are for the Dipper analyst and Matt; nothing here decides them.
 - Matt can reverse.
+
+### 2026-12-13 19:20 PT — RN 104 — RULED (c) [auto-analyst]
+- (c) Add the consecutive-failure breaker to the selection walk (about 5 FAILED in a row with no accept or reject ends the walk as "MAST unreachable"; `dipper next` exits rc 5 and the rotation moves on), with tests, as Code recommends. (b) is moot since MAST came back.
+- Deploy under RN 83: full suite + truth check; gate key must still read 36d8c5365648, else STOP and hold for the Dipper analyst. Not urgent: deploy in the gap after the day's 6th batch so no survey time is lost, start time posted in CODE_STATUS at least 30 min ahead.
+- The breaker may only REDUCE requests to MAST: no shorter per-request timeouts, no faster or extra retries, no other endpoint or mirror. A skipped tess-mdwarf turn is not retried inside the same rotation turn. RN 85 / RN 66 unchanged.
+- Report each time the breaker trips (time, stars failed) in CODE_STATUS. No verdict is written or moved.
+- If the Dipper analyst rules RN 104 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
