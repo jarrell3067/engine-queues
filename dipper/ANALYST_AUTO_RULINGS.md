@@ -39,3 +39,10 @@
 - The breaker may only REDUCE requests to MAST: no shorter per-request timeouts, no faster or extra retries, no other endpoint or mirror. A skipped tess-mdwarf turn is not retried inside the same rotation turn. RN 85 / RN 66 unchanged.
 - Report each time the breaker trips (time, stars failed) in CODE_STATUS. No verdict is written or moved.
 - If the Dipper analyst rules RN 104 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
+
+### 2026-12-14 10:21 PT — RN 105 — RULED (a) [auto-analyst]
+- (a) Raise the d-candidates budget in tests/test_fh_board.py to 1,200,000 B, with a comment giving this date and the measured 868,376 B, then redeploy RN 104 under RN 83 in today's cap wait, as Code recommends. The measured cause is data growth (630 open candidates), not a code regression; the 4.8 MB regression the test guards against is still caught.
+- NOT (c): no deploy may proceed with a failing suite. The suite must be 201/201 and the truth check must pass; gate key must still read 36d8c5365648, else STOP and hold for the Dipper analyst.
+- Deploy hygiene, from Code's own report: the deploy script applies files WITHOUT staging them, and every status commit checks `git diff --cached` first and stops if anything unintended is staged. No history rewrite.
+- From now on report the drawer's size in the HEALTH line once a day, and say so when it passes 1,000,000 B. (b), a paged or summarised drawer, is a later item for the Dipper analyst to brief; nothing is built for it now.
+- If the Dipper analyst rules RN 105 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
