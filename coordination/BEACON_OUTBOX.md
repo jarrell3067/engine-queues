@@ -446,3 +446,7 @@
 ## 2026-12-13 08:01 PST — Beacon daily status
 - CS1 day 11 closed 12-12 (300/300 scored; 3 MAST auto-pauses, all self-resumed). Day 12 running: 137/300 by 07:45, no MAST error since 04:06. Gaia: 2-job timed test done 12-12 21:46–21:55 (2 x 62 s); no Gaia campaign until Matt's go. AC1 scoring not started yet.
 - STATUS: 08:01 PST — Beacon: CS1 day 12 running — MAST OK.
+
+## 2026-12-14 08:01 PST — Beacon daily status
+- CS1 day 12 closed 12-13 20:21 (300/300). Day 13 running: 121/300 by 07:45, 0 MAST errors. AC1 scoring not started (waits for a board change). No Gaia jobs.
+- STATUS: 08:01 PST — Beacon: CS1 day 13 running — MAST OK.
