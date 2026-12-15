@@ -1,8 +1,21 @@
-# CODE_STATUS — 2026-12-15 05:18 PST — MINI: survey loop RUNNING (12-15 batch 3/6 k2_survey_v25 since 04:47:12; batches 1-2 100/100 ok), pid 66522, RN 104 breaker live, 0 trips. RN 104 breaker DEPLOYED 18:42 (1ff23d971): deploy 17:51 -> CLEAN 18:41:57, suite 201/201, launch gate passed on 36d8c5365648 (key unchanged). 12-15: 2/6 batches, 100/100 ok (12-14: 6/6, 300/300). 78c PAUSED (all classes): 172 held. | gate 36d8c5365648 | git 0/0
+# CODE_STATUS — 2026-12-15 06:47 PST — MINI: survey loop RUNNING (12-15 batch 3/6 k2_survey_v25 FINISHED 06:46:51 50/50 ok; next tess-mdwarf), pid 66522, RN 104 breaker live, 0 trips. RN 104 breaker DEPLOYED 18:42 (1ff23d971): deploy 17:51 -> CLEAN 18:41:57, suite 201/201, launch gate passed on 36d8c5365648 (key unchanged). 12-15: 3/6 batches, 150/150 ok (12-14: 6/6, 300/300). 78c PAUSED (all classes): 184 held. | gate 36d8c5365648 | git 0/0
 FOR MATT: RN 104 breaker is live (deployed 17:51, resumed 18:42). Monday 6/6 batches done. Loop restarts batches at midnight.
-HEALTH (item 63 F, 05:18 12-15): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-15 05:13:40 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6; drawer d-candidates 930,176 B (12-15 04:26, live results/status.html; budget 1,200,000; flag at >1,000,000)
+HEALTH (item 63 F, 06:47 12-15): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-15 06:44:08 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6; drawer d-candidates 939,617 B (12-15 06:47, live results/status.html; budget 1,200,000; flag at >1,000,000)
 UTILISATION (09:39): batches today 3/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 06:47 12-15: k2_survey_v25 (k2-orphan) FINISHED 06:46:51: 50/50 ok, 0 error, 0 unsearched, status rc 0.
+  - Selection 80/80 from 80 checked, FAILED 0, so 0 breaker trips. 0 ReadTimeouts; 0 'pixel-triage failed'.
+  - RN 103 K2 outcomes: null 28 / open 10 / held 12. Compare v21 33/9/8, v22 30/12/8, v23 33/10/7, v24 33/9/8.
+    - NOTE: held 12 is the highest of the run and null 28 the lowest; one batch, watching.
+    - Open: EPIC 201520541, 211616484, 201240623, 212434220, 205964482, 220689710, 211768304, 213569108, 223133976, 218597874.
+  - 78c dry run (read-only, dry66.json, ACCEPTED NOTHING): 788 rows. Held (k2 + tess ACCEPT) 172 -> 184. v25 adds 12 CAMPAIGN-ACCEPT, none periodic; monotonic [] on all 12.
+    - On-target activity (workup battery): EPIC 246508731, 206531228, 248469242, 220698368, 229051346, 216760771.
+      - EPIC 216760771 rests on duration alone (9.31x); its raw-truth is -0.05 (0.17x, i.e. not supporting).
+    - On-target rotational activity (auto-disposition fast path): EPIC 233927494 (3.50x), 205931564 (3.50x), 210683994 (9.60x).
+    - FLAGGED, not activity:
+      - EPIC 214332028, off-target signal (flux-loss centroid median 3.09 px, cut 2.0). Same class as EPIC 211307091 (v22) and TIC 241537483 (v18).
+      - EPIC 246470312 (flare-artifact 2.39x) and EPIC 211106743 (2.10x), flare-induced detrend artifact. Now 5 in this class: 206004663, 246280920, 201105931, plus these two.
+  - RN 105 drawer: 939,617 B (+9,441 since 04:25). Under the 1,000,000 flag; at about +15 KB per batch, the flag line is roughly 4 batches away.
 - 05:18 12-15: k2_survey_v25 (k2-orphan) RUNNING since 04:47:12, batch 3/6. Selection was clean: 80/80 accepted from 80 checked, no FAILED, so 0 breaker trips. 31 star JSONs so far; 0 ReadTimeouts.
 - 04:26 12-15: survey_v20 (tess-mdwarf) FINISHED 04:25:09: 50/50 ok, 0 error, 0 unsearched, status rc 0.
   - Selection had FAILED 0, so 0 breaker trips. 0 ReadTimeouts; 0 'pixel-triage failed'.
