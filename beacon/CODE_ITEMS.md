@@ -1,6 +1,9 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-14 18:18 COMMITS — e07b6e33 (AC1-BOARD serve + test), 83c8c746 (TW12-WORKUP + REPORT_TW12), aa5c0e6b (CS1 day 13 + queue files as received); pushed 5f087ee0..aa5c0e6b.
+2026-12-14 18:17 AC1-BOARD — APPLIED: serve.py 450c743e7f8e + tests/test_serve_grading.py; suite 401 passed (rerun after an order failure; OBSERVED); board restarted.
+2026-12-14 17:49 CS1-DAY13 — CLOSED: 300/300 scored (2 MAST could-not-runs re-scored on retry), 9 crossings, 1 tripwire (KIC 12012052).
 2026-12-14 17:15 LOOP — RENEWED: 89ab5776 → d8be5aec (same cron, same prompt).
 2026-12-14 08:25 AC1-BOARD — PREPARED (scratchpad/briefAC1BOARD/, diff c931d78369c9; must-fail 2/3, patched 3/3); applied at the day-13 close after the suite.
 2026-12-14 08:24 TW12-WORKUP — DONE: 13 stars (12 + KIC 12012052), cached data, no MAST, nice; report scratchpad/queue/REPORT_TW12.md 3c15dd8b6ef5; per-star scratchpad/briefWK/tw12/wk_<kic>.json; scripts tw12.py 34b4b114c785, tw12_extra.py 326eb66109b7. Nothing closed or moved; all HELD for Matt.
