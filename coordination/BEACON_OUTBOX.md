@@ -450,3 +450,7 @@
 ## 2026-12-14 08:01 PST — Beacon daily status
 - CS1 day 12 closed 12-13 20:21 (300/300). Day 13 running: 121/300 by 07:45, 0 MAST errors. AC1 scoring not started (waits for a board change). No Gaia jobs.
 - STATUS: 08:01 PST — Beacon: CS1 day 13 running — MAST OK.
+
+## 2026-12-15 08:00 PST — Beacon daily status
+- CS1 day 13 closed 12-14 (300/300; 1 tripwire held). Day 14 running: 120/300 by 07:50, 0 MAST errors. AC1 grading batch 1 ran 19:52–23:20 12-14 (38 scored) in CS1-idle hours, one MAST request in flight. No Gaia jobs.
+- STATUS: 08:00 PST — Beacon: CS1 day 14 running — MAST OK.
