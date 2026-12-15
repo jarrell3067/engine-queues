@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-14 19:52 AC1 — SCORING STARTED (step 3): batch 1, 60 stars round-robin over the 5 arms, runner run_ac1.py a421a7bf2a50 (pid 27623), stop clock 23:20; output results/surveys/ac1/; OBSERVED.
 2026-12-14 18:18 COMMITS — e07b6e33 (AC1-BOARD serve + test), 83c8c746 (TW12-WORKUP + REPORT_TW12), aa5c0e6b (CS1 day 13 + queue files as received); pushed 5f087ee0..aa5c0e6b.
 2026-12-14 18:17 AC1-BOARD — APPLIED: serve.py 450c743e7f8e + tests/test_serve_grading.py; suite 401 passed (rerun after an order failure; OBSERVED); board restarted.
 2026-12-14 17:49 CS1-DAY13 — CLOSED: 300/300 scored (2 MAST could-not-runs re-scored on retry), 9 crossings, 1 tripwire (KIC 12012052).
