@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-15 08:50 MASTF-CUTOVER notice (systems analyst 08:47): no AC1 scoring or full suite STARTED 15:30–16:45 PT today; memory pressure checked each check-in in that window, reported if yellow/red.
 2026-12-15 00:37 CS1-DAY14 — drawn (300, list f63327721fdc) and RUNNING since 00:36:51 (pid 35399).
 2026-12-14 23:22 AC1 — batch 1 ENDED at the 23:20 clock: 38/60 scored, 0 could-not-run, 7 crossings, 1 tripwire (EPIC 204137184, roster YSO dipper; listed, never closed); OBSERVED.
 2026-12-14 19:52 AC1 — SCORING STARTED (step 3): batch 1, 60 stars round-robin over the 5 arms, runner run_ac1.py a421a7bf2a50 (pid 27623), stop clock 23:20; output results/surveys/ac1/; OBSERVED.
