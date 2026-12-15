@@ -1,8 +1,30 @@
-# CODE_STATUS — 2026-12-14 16:38 PST — MINI: survey loop RUNNING (pid 26486). survey_v19 (tess-mdwarf, 50 targets) running since 14:29:54, batch 6 of 6 for 12-14. Then the cap wait, and in it the RN 104 deploy (RN 105 (a)): NOT before 15:30 PST, exact start posted 30+ min ahead. 78c PAUSED (all classes): 144 held. | gate 36d8c5365648 | git 0/0
-FOR MATT: Monday's sixth and last batch is running (TESS). After it, the RN 104 breaker deploys in the cap wait.
-HEALTH (item 63 F, 16:38 12-14): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-14 16:34:36 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6; drawer d-candidates 901,794 B (12-14 11:37, live results/status.html; budget 1,200,000; flag at >1,000,000)
+# CODE_STATUS — 2026-12-14 17:16 PST — MINI: survey loop WAITING (daily batch cap 6 reached 17:15:12, until 00:00 12-15; pid 26486). survey_v19 FINISHED 17:15:12, 50/50 ok (batch 6 of 6 for 12-14). DEPLOY NOTICE: RN 104 breaker deploy (deploy104.sh, RN 105 (a), RN 83) STARTS AT 17:50 PST 12-14. 78c PAUSED (all classes): 155 held. | gate 36d8c5365648 | git 0/0
+FOR MATT: All 6 Monday batches done (300 stars). The RN 104 breaker deploy starts at 17:50 PST in the cap wait; the loop resumes at midnight or right after a clean deploy.
+HEALTH (item 63 F, 17:15 12-14): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-14 17:14:50 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6; drawer d-candidates 901,794 B (12-14 11:37, live results/status.html; budget 1,200,000; flag at >1,000,000)
 UTILISATION (09:39): batches today 3/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 17:16 12-14: RN 100 TIER 1 RAN, in the cap wait (17:15:48-17:15:50), offline and read-only.
+  Command and outputs: `PYTHONPATH=$PWD .venv/bin/python scratchpad/item100/tier1.py`, rc 0. Outputs scratchpad/item100/TIER1.md + tier1.json + tier1_run_2026-12-14.log. Nothing patched; dipper/ and tests/ untouched.
+  RESULT, current deciders over stored truth/study-arm inputs: 547 records, 336 planet records; 187 evaluable for F (pixelvet.activity_auto_disposition), 179 for B (workup.aggregate).
+  - GUARD OFF (the decider alone): F would close 8 known-planet records and B 12. Examples: KIC 10864531/K02080.01 and KIC 8950568/K02038.01, F, duration 3.1-3.5x the density ceiling with on-target pixels; KIC 10265898/K00732.01, 7825899/K00896.01, 9909735/K01779.01, 9480189/K00941.01, B, 'strong discriminating evidence'.
+  - GUARD ON (catalogues.catalogue_planet_at_period also consulted, as the writers do): F 0, B 0. So today the catalogue guard is the ONLY thing between these deciders and closing known planets.
+  - INJECTIONS (250 stored trials, 2026-08-08): 25 closes now vs 25 stored, outcome changed 0, BUT inj_decisive_field_missing = 250/250. The stored trials lack the field that decides, so this half could NOT be evaluated. Read it as could-not-run, NOT as 'unchanged'.
+  For the analyst: tier 1 says the 78c CAMPAIGN-ACCEPT classes rest on the deciders, which close real planets about 4-7% of the time without the guard. The guard is coordinate/period-matched to catalogued planets, so it cannot protect a NEW planet. 78c stays PAUSED; nothing accepted. Tier 2 is not run; it needs a ruling.
+- 17:15 12-14: DEPLOY NOTICE, posted 35 min ahead per RN 104 (c): scratchpad/item104/deploy104.sh starts at 17:50 PST. Plan:
+  - Bring dipper/targets.py and tests/test_targets_breaker_rn104.py over from rn104-breaker (09f388734) with git show (no staging).
+  - Full suite: expect 201/201, about 50 min. Then dipper checkpoint, and the launch gate must pass on 36d8c5365648.
+  - If anything fails, roll back and HOLD for the Dipper analyst.
+  - If CLEAN: commit and push, then `launchctl kickstart` (never -k). Resume time posted in one line.
+  The deploy changes dipper/, so the loop's own deploy stop fires on its next check. The cap wait already holds batches until 00:00.
+  survey_v19 finished-batch 17:15:12: 50/50 ok, 0 errors. Ledger: 33 null / 6 candidate (TIC 178271163, 38759628, 300443029, 158917731, 3664898, 411248800) / 11 auto-closed-pending.
+  78c dry run (read-only, coverage sha f4ffbb9dbbbfe48d, mtime 17:11:21): 759 rows (CAMPAIGN-ACCEPT 154, CAMPAIGN-ACCEPT(periodic) 19, MARGINAL 57, STRONG 509, PERIODIC 20). v19 adds 11 rows, all activity:
+    - auto-disposition 'on-target rotational activity': TIC 247020159, 18998800, 154486130, 209451163, 165204611, 54003038, 309661100;
+    - workup battery 'on-target activity': TIC 290183777;
+    - CAMPAIGN-ACCEPT(periodic), the RN 100 class: TIC 155557995, 150188736 (rotational, auto) and 274127413 (workup).
+  NONE ACCEPTED; held total 155.
+  TIC 38759628 (pixel triage failed on a MAST ReadTimeout) is OPEN as a candidate, so its gap is visible on the board.
+  12-14 day total: 6/6 batches, 300/300 ok (one RN 66 retry on v18). 78c held 95 -> 155.
+  Next in this window: RN 100 tier1.py (offline, read-only) now, before the deploy.
 - 16:38 12-14: survey_v19 44/50 ok, 0 errors. No new rulings; replaced/ unchanged (10).
 - 16:12 12-14: survey_v19 40/50 ok, 0 errors; pace recovered (32 -> 40 in 31 min); 5 MAST ReadTimeout lines total so far. No new rulings; replaced/ unchanged (10).
 - 15:41 12-14: survey_v19 32/50 ok, 0 errors, but slow (30 -> 32 in 31 min). [31/50] TIC 38759628 (43 segments) hit 3 MAST ReadTimeouts (read 300 s), and its 'auto pixel-triage failed ... ReadTimeout' was logged. The star still counted ok; pixel triage did not run for it, so that is a gap to flag for the analyst, not a pass. [33/50] TIC 300443029 (32 segments) ESCALATED in the workup (raw-truth withheld its result for human confirmation); its full archive sweep (stages 3-5) is running. Watching only. The RN 104 deploy start waits for batch 6's finished-batch line. No new rulings; replaced/ unchanged (10).
