@@ -1,8 +1,28 @@
-# CODE_STATUS — 2026-12-15 12:40 PST — MINI: survey loop RUNNING (12-15 batch 6/6 survey_v22 tess-mdwarf since 12:08:52; batches 1-5 249/249 ok), pid 66522, RN 104 breaker live, 0 trips. RN 104 breaker DEPLOYED 18:42 (1ff23d971): deploy 17:51 -> CLEAN 18:41:57, suite 201/201, launch gate passed on 36d8c5365648 (key unchanged). 12-15: 5/6 batches, 249/249 ok (12-14: 6/6, 300/300). 78c PAUSED (all classes): 204 held. | gate 36d8c5365648 | git 0/0
-FOR MATT: RN 104 breaker is live (deployed 17:51, resumed 18:42). Monday 6/6 batches done. Loop restarts batches at midnight.
-HEALTH (item 63 F, 12:40 12-15): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-15 12:36:09 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6; drawer d-candidates 954,029 B (12-15 11:34, live results/status.html; budget 1,200,000; flag at >1,000,000)
+# CODE_STATUS — 2026-12-15 13:55 PST — MINI: survey loop WAITING (cap 6 reached 13:55:02; next batch 00:00 12-16), pid 66522, RN 104 breaker live, 0 trips. RN 104 breaker DEPLOYED 18:42 (1ff23d971): deploy 17:51 -> CLEAN 18:41:57, suite 201/201, launch gate passed on 36d8c5365648 (key unchanged). 12-15: 6/6 batches, 299/299 ok (300 slots; 1 duplicate in v26) (12-14: 6/6, 300/300). 78c PAUSED (all classes): 220 held. | gate 36d8c5365648 | git 0/0
+FOR MATT: Tuesday 6/6 batches done, 299 stars ok, RN 104 breaker 0 trips all day. One finding for the analyst: a duplicated K2 target (EPIC 210712484 in v26), a pre-existing selection dedupe gap, not RN 104. Loop waits until midnight.
+HEALTH (item 63 F, 13:55 12-15): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-15 13:51:33 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6; drawer d-candidates 961,913 B (12-15 13:55, live results/status.html; budget 1,200,000; flag at >1,000,000)
 UTILISATION (09:39): batches today 3/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 13:55 12-15: survey_v22 (tess-mdwarf) FINISHED 13:55:02: 50/50 ok, 0 error, 0 unsearched, status rc 0. Loop -> 'waiting', 'daily batch cap 6 reached', until 00:00 12-16.
+  - Selection FAILED 0, so 0 breaker trips. 0 ReadTimeouts; 0 pixel-triage failures. No duplicate TIC.
+  - Outcomes: null 33 / open 1 / auto-closed-pending 16. RN 101 TESS = 50.
+    - Open: TIC 293803474.
+    - TESS auto-closed-pending trend v12-v22: 0, 1, 6, 7, 12, 8, 18, 11, 9, 13, 16. The 16 is the second highest.
+  - 78c dry run (read-only, dry66.json, ACCEPTED NOTHING): 824 rows. Held (k2 + tess ACCEPT) 204 -> 220. v22 adds 16; monotonic [] on all 16.
+    - On-target rotational activity, auto-disposition fast path: TIC 309702890 (19.20x), 177308913 (2.80x), 311403944 (20.60x), 289265961 (17.40x), 121089579 (13.20x), 54272677 (15.00x), 255563650 (19.10x), 283816776 (23.00x).
+    - On-target activity (workup battery): TIC 159298763 (duration 4.32x), 441054737 (raw-truth 5.23x; duration 2.66x).
+    - RN 100 class (periodic): TIC 359251064 (55 dips, P 1.166 d), 234520515 (54 dips, 9.291 d), 7151484 (62 dips, 1.148 d), 229147927 (74 dips, 4.580 d), and 230200897 (100 dips, 1.066 d), which is also flagged below.
+    - FLAGGED, not activity:
+      - TIC 91354281, off-target signal (flux-loss centroid median 3.52 px, vector mean 2.70 px; cut 2.0). Off-target class now: TIC 241537483 (v18), EPIC 211307091 (v22 K2), EPIC 214332028 (v25 K2), TIC 91354281.
+      - TIC 230200897, flare-induced detrend artifact AND periodic (100 dips on P 1.066 d). Flare class now 7: K2 206004663, 246280920, 201105931, 246470312, 211106743; TESS 96202086, 230200897.
+  - RN 105 drawer: 961,913 B (+7,884 since 11:32). Under the 1,000,000 flag; about 38 KB of headroom, roughly 4-5 batches at today's rate.
+  - DAY 12-15 SUMMARY: 6/6 batches (k2 v24, v25, v26; tess v20, v21, v22). 299 distinct stars ok (v26 49, one duplicate). 0 errors, 0 breaker trips.
+    - MAST: 3 ReadTimeouts (2 on TIC 350708370, 1 on EPIC 212580416). 1 pixel-triage could-not-run: TIC 350708370, open and UNADJUDICATED.
+    - 78c held 155 -> 220 (+65), nothing accepted. Flags: 2 off-target (EPIC 214332028, TIC 91354281), 5 flare-artifact (EPIC 201105931, 246470312, 211106743; TIC 96202086, 230200897).
+    - Open for the analyst:
+      - the v26 duplicate-target finding and its recommendation;
+      - TIC 350708370 unadjudicated;
+      - EPIC 227257594 (stage 4 TESS ephemeris confirm, stage 3 STALE).
 - 12:40 12-15: survey_v22 (tess-mdwarf) RUNNING since 12:08:52, batch 6/6, at star 31/50. Selection was clean: accepted 80; rejected 109 (fewer than 3 sectors 89, no light curve 20); FAILED 0, so 0 breaker trips. targets_v22.csv has no duplicate TIC (checked after the v26 finding). 0 ReadTimeouts; 0 pixel-triage failures.
 - 11:34 12-15: k2_survey_v26 (k2-orphan) FINISHED 11:32:58: '49/49 ok, 0 error, 0 unsearched; status rc 0'. Selection FAILED 0, so 0 breaker trips. 1 ReadTimeout (EPIC 212580416, recovered); 0 pixel-triage failures.
   - FINDING FOR THE ANALYST: DUPLICATE TARGET IN A BATCH (pre-existing selection bug, NOT RN 104). k2_targets_v26.csv holds EPIC 210712484 twice. The selection walk accepted it at [48/80] and again at [52/80] (logs/surveyloop_next_2026-12-15T09-35-22.log). The survey ran it twice ([x/50] lines = 50) and counted 49 distinct stars.
