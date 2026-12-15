@@ -1,8 +1,18 @@
-# CODE_STATUS — 2026-12-15 03:23 PST — MINI: survey loop RUNNING (12-15 batch 2/6 survey_v20 tess-mdwarf since 02:52:24; batch 1 k2_survey_v24 50/50 ok), pid 66522, RN 104 breaker live, 0 trips. RN 104 breaker DEPLOYED 18:42 (1ff23d971): deploy 17:51 -> CLEAN 18:41:57, suite 201/201, launch gate passed on 36d8c5365648 (key unchanged). 12-15: 1/6 batches, 50/50 ok (12-14: 6/6, 300/300). 78c PAUSED (all classes): 163 held. | gate 36d8c5365648 | git 0/0
+# CODE_STATUS — 2026-12-15 04:26 PST — MINI: survey loop RUNNING (12-15 batch 2/6 survey_v20 FINISHED 04:25:09 50/50 ok; next k2-orphan), pid 66522, RN 104 breaker live, 0 trips. RN 104 breaker DEPLOYED 18:42 (1ff23d971): deploy 17:51 -> CLEAN 18:41:57, suite 201/201, launch gate passed on 36d8c5365648 (key unchanged). 12-15: 2/6 batches, 100/100 ok (12-14: 6/6, 300/300). 78c PAUSED (all classes): 172 held. | gate 36d8c5365648 | git 0/0
 FOR MATT: RN 104 breaker is live (deployed 17:51, resumed 18:42). Monday 6/6 batches done. Loop restarts batches at midnight.
-HEALTH (item 63 F, 03:23 12-15): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-15 03:23:05 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6; drawer d-candidates 924,458 B (12-15 01:59, live results/status.html; budget 1,200,000; flag at >1,000,000)
+HEALTH (item 63 F, 04:26 12-15): services serve 79138 / surveyloop 56810 (resumed 12:56:11) | 8787=200 8788=200 | swap 1428.25M of 2048 MB | queuesync: last line "2026-12-15 04:23:24 OK no change" OK | rulings: AUTO unchanged since 12-12 10:19; ANALYST changed 12-12 21:18 (5 new entries) | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-12: 6 of 6; drawer d-candidates 930,176 B (12-15 04:26, live results/status.html; budget 1,200,000; flag at >1,000,000)
 UTILISATION (09:39): batches today 3/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 04:26 12-15: survey_v20 (tess-mdwarf) FINISHED 04:25:09: 50/50 ok, 0 error, 0 unsearched, status rc 0.
+  - Selection had FAILED 0, so 0 breaker trips. 0 ReadTimeouts; 0 'pixel-triage failed'.
+  - Outcomes: null 39 / open 2 / auto-closed-pending 9. RN 101 TESS = 50.
+    - Open: TIC 145975853, 257398374.
+    - TESS trend watch: auto-closed-pending per batch v12-v20 = 0, 1, 6, 7, 12, 8, 18, 11, 9 (v19 null 33). Null rose back to 39.
+  - 78c dry run (read-only, dry66.json, ACCEPTED NOTHING): 776 rows. Held (k2 + tess ACCEPT) 163 -> 172; all 9 v20 rows have monotonic [].
+    - All 9 are on-target rotational activity (auto-disposition), so no non-activity flag in this batch.
+    - Fast path (duration x ceiling): TIC 201293938 (12.30x), 256097450 (3.60x), 238027971 (5.00x), 156495056 (1.70x), 60734281 (22.00x).
+    - RN 100 class (periodic): TIC 406857100 (813 dips, P 1.045 d), 95328477 (57, 2.609 d), 342888849 (85, 1.174 d), 8676350 (77, 1.834 d).
+  - RN 105 drawer: 930,176 B (+5,718 since 01:59). Under the 1,000,000 flag.
 - 03:23 12-15: survey_v20 (tess-mdwarf) RUNNING since 02:52:24, batch 2/6. Selection was clean: accepted 80; rejected 111 (fewer than 3 sectors 87, no light curve 24); FAILED 0, so the breaker could not trip and did not. 36 star JSONs so far; 0 ReadTimeouts.
 - 01:59 12-15: k2_survey_v24 (k2-orphan) FINISHED 01:59:07: 50/50 ok, 0 error, 0 unsearched, status rc 0. This was the FIRST batch on the RN 104 breaker.
   - Breaker: 0 trips; no MastUnreachable in the dipper next or survey logs. 0 ReadTimeouts. Selection 00:00 -> 00:20:52.
