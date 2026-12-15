@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-14 17:15 LOOP — RENEWED: 89ab5776 → d8be5aec (same cron, same prompt).
 2026-12-14 08:25 AC1-BOARD — PREPARED (scratchpad/briefAC1BOARD/, diff c931d78369c9; must-fail 2/3, patched 3/3); applied at the day-13 close after the suite.
 2026-12-14 08:24 TW12-WORKUP — DONE: 13 stars (12 + KIC 12012052), cached data, no MAST, nice; report scratchpad/queue/REPORT_TW12.md 3c15dd8b6ef5; per-star scratchpad/briefWK/tw12/wk_<kic>.json; scripts tw12.py 34b4b114c785, tw12_extra.py 326eb66109b7. Nothing closed or moved; all HELD for Matt.
 2026-12-14 08:15 AC1-BOARD — RULED (a) by the analyst 08:01; serve.py change + test to be prepared beside the run, applied at the day-13 close after the full suite.
