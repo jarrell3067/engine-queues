@@ -46,3 +46,7 @@
 - Deploy hygiene, from Code's own report: the deploy script applies files WITHOUT staging them, and every status commit checks `git diff --cached` first and stops if anything unintended is staged. No history rewrite.
 - From now on report the drawer's size in the HEALTH line once a day, and say so when it passes 1,000,000 B. (b), a paged or summarised drawer, is a later item for the Dipper analyst to brief; nothing is built for it now.
 - If the Dipper analyst rules RN 105 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
+
+### 2026-12-15 08:47 PT — §3 NOTICE (systems analyst, not a ruling on any Dipper question) — MASTF moves onto Mini #2 today
+- Matt's decision 12-15: MASTF is cut over onto Mini #2 (not this Mini) today from about 14:00 PT; heavy window about 15:30-16:30 PT (its suite and referee). Plan: mac-mini-migration/MASTF_CUTOVER_PLAN.md.
+- Nothing changes on Mini #1 and nothing is asked of Dipper. MASTF does not use MAST; it adds no archive load. For information only.
