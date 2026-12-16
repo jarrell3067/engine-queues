@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-16 05:20 TRIPWIRE KIC 10979733 (CS1 day 15) — both scores cross (S 193.5, P 176.2), no door fits, 3 doors could-not-run, no catalogue rows; HELD for Matt (OBSERVED).
 2026-12-16 00:32 CS1-DAY15 — drawn (300, list 877f889eace4) and RUNNING since 00:32:00 (pid 78252).
 2026-12-15 23:20 AC1 — batch 2 ENDED at 23:20: 52/80 scored, 0 could-not-run, 12 crossings, 2 AC1 tripwires (labelled EBs). AC1 to date 90 scored, 3 AC1 tripwires; grading data listed in OBSERVED.
 2026-12-15 08:50 MASTF-CUTOVER notice (systems analyst 08:47): no AC1 scoring or full suite STARTED 15:30–16:45 PT today; memory pressure checked each check-in in that window, reported if yellow/red.
