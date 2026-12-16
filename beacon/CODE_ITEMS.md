@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-16 08:20 TW-NEW-WORKUP — running: tw12.py on KIC 10979733 + KIC 5788332 (nice, cached, no MAST); extras + REPORT_TW_NEW.md next.
 2026-12-16 07:20 TRIPWIRE KIC 5788332 (CS1 day 15, #2) — both scores cross (S 220.9, P 139.3); instrumental door fits I1–I3 without standing; no catalogue rows; HELD for Matt (OBSERVED).
 2026-12-16 05:20 TRIPWIRE KIC 10979733 (CS1 day 15) — both scores cross (S 193.5, P 176.2), no door fits, 3 doors could-not-run, no catalogue rows; HELD for Matt (OBSERVED).
 2026-12-16 00:32 CS1-DAY15 — drawn (300, list 877f889eace4) and RUNNING since 00:32:00 (pid 78252).
