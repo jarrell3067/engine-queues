@@ -50,3 +50,10 @@
 ### 2026-12-15 08:47 PT — §3 NOTICE (systems analyst, not a ruling on any Dipper question) — MASTF moves onto Mini #2 today
 - Matt's decision 12-15: MASTF is cut over onto Mini #2 (not this Mini) today from about 14:00 PT; heavy window about 15:30-16:30 PT (its suite and referee). Plan: mac-mini-migration/MASTF_CUTOVER_PLAN.md.
 - Nothing changes on Mini #1 and nothing is asked of Dipper. MASTF does not use MAST; it adds no archive load. For information only.
+
+### 2026-12-16 10:20 PT — RN 106 — RULED (c) [auto-analyst]
+- (a) now: between batches, remove the second, byte-identical EPIC 210712484 line (line 34) from k2_targets_v26.csv, after saving the original file unchanged under scratchpad/item106/ with its sha256 noted. Before the edit, confirm lines 33 and 34 are identical; if they are not, change nothing and report. No dipper/ change, no deploy.
+- After the edit: v26 must read as surveyed (49 of 49) and the next K2 turn must generate v27; report both in CODE_STATUS. No star is re-searched and no verdict is written or moved by this.
+- (b) at the next cap wait, under RN 83: _batch_surveyed counts distinct targets, and select_targets_k2 dedupes on epic_number (check the TESS and Kepler selectors the same way), with tests. Full suite + truth check; gate key must still read 36d8c5365648, else STOP and hold for the Dipper analyst. Start time posted in CODE_STATUS at least 30 min ahead.
+- Check the other existing target lists for duplicates read-only and report the count; fix none of them without a new ruling.
+- If the Dipper analyst rules RN 106 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
