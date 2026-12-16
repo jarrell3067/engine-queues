@@ -2125,3 +2125,27 @@ Before -> after shelf, per star:
 - EFFECT: k2-orphan makes no progress until this changes. Under RN 58 the first v26 launch today counts as one of today's 6 batches; later v26 relaunches today are same-day resumes and do not count. So today is about 5 TESS batches and 0 K2 stars, and every later day loses 1 slot the same way. Each no-op relaunch still costs the summary/status rebuild time. Nothing wrong is written: no star is re-searched, no verdict changes. The loop is not at risk of stopping (49/49 ok, 0 unsearched).
 - ASK: (a) DATA ONLY, no code: between batches, delete the second, identical EPIC 210712484 line (line 34) from k2_targets_v26.csv, keeping a copy of the original under scratchpad/item106/. The CSV then says 49 targets, v26 reads surveyed, and the next K2 turn generates v27. No dipper/ change, no deploy, no gate key change. (b) CODE: make _batch_surveyed count distinct targets (survey._target_name over the CSV rows), and dedupe select_targets_k2 on epic_number (check the TESS/Kepler selectors the same way), with tests, deployed under RN 83 in a cap wait. (c) both: (a) now to unstick K2, (b) at the next deploy window so a duplicate can't stall a campaign again.
 - Recommendation: (c). (a) is a one-line data fix to a selection input, which is why Code is asking rather than doing it. Code does nothing until ruled. The loop keeps running as is; TESS batches are unaffected.
+
+## RN 107 — RN 106 (b) deploy ROLLED BACK: the suite fails 201/202 on test_fh_board's 9 MB budget for the WHOLE dashboard page, which data growth has pushed to 9.23 MB. Every RN 83 deploy is blocked until this is ruled. The analyst may rule (Code, 15:50 PST 12-16)
+
+- **FACT.** The deploy ran 14:46:18 to 15:40:14 in the cap wait. Files were applied from rn106-dedupe 3acda64e9 and the gate key was 36d8c5365648 before and after. The suite ended 201/202. The one failure is `tests/test_fh_board.py:284`, `check(size < 9_000_000, "page under 9 MB")`, which measured **9,231,522 B**. The script ROLLED BACK by design: `dipper/` and `tests/` are back at HEAD and the index is clean. Log: `scratchpad/item106/deploy106_2026-12-16T14-46-18.log`.
+- **NOT RN 106.** On HEAD code, without RN 106, the same test fails with the identical 9,231,522 B (`scratchpad/` run 15:42). The test renders the LIVE ledger rows, so it measures the data. This is the same shape as RN 105, which was about the candidates drawer.
+- **GROWTH**, page size measured by this test in past suite runs: 8,324,704 B (12-13 22:43), 8,722,620 B (12-14 17:51), 9,231,522 B (12-16 14:46). That is roughly 250 KB a day at 6 batches a day.
+- **WHERE**, live `results/status.html`, 9,231,574 B:
+
+  | Section | Size (B) | Note |
+  |---|---|---|
+  | d-sky | 3,350,747 | the sky map; one point per searched star, so it grows with coverage |
+  | d-gaps | 1,356,643 | |
+  | d-candidates | 1,003,569 | already flagged under RN 105 |
+  | d-known | 724,953 | |
+  | d-campaigns | 693,308 | |
+  | d-quiet | 465,484 | |
+
+  The test guards against the pre-FH 12,221,537 B regression (2026-11-14).
+- **LOOP.** The loop took its own deploy stop at 14:51 while the deploy changed `dipper/`. After the clean rollback, `dipper/` was byte-identical to the code it had run all day, so Code restarted it at 15:43:54 with `launchctl kickstart` (no -k), pid 46276. It is now waiting on the daily cap until 00:00. No batch was lost, and none ran on mixed code. **RN 106 is still undeployed**, but its data half (a) is done. With every current list duplicate-free, the loop is not exposed to the bug unless a new list repeats a star.
+- **ASK.**
+  - (a) Raise the page budget in `tests/test_fh_board.py` to 10,500,000 B, with a dated comment giving 9,231,522 B and its cause (data growth, mostly d-sky), as RN 105 (a) did for the drawer. Then redeploy RN 106 (b) under RN 83 in the next cap wait. That is about 5 days of headroom at today's rate, so this ruling would recur.
+  - (b) Raise it to 12,000,000 B. That is about 11 days of headroom, but it sits within 2% of the 12.2 MB regression the test exists to catch.
+  - (c) (a) now, plus a separate code item, which needs its own ruling: measure and lighten d-sky (the one section that grows with every star) so the page budget stops needing rulings.
+- **Code recommends (c).** (a) unblocks RN 106 tonight-or-tomorrow without weakening the regression guard. The real driver is d-sky, and only a page change fixes that.
