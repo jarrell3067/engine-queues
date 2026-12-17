@@ -5,3 +5,10 @@
 - Then the C4 proof: a terminal `mastf backup c4-seed` (~3.5 GB copy into ~/MASTF-backups), then `launchctl kickstart gui/501/com.mastf.backup` (a second ~3.5 GB copy). Disk: ~7 GB written, local, from 337 GB free. Both read the MASTF store only.
 - Touches nothing of Beacon's or Dipper's: no reboot, no Tailscale change, no shared lock, no other engine's agent.
 - STATUS: 13:04 — MASTF: desk running normally (no halt) — re-install 15:00, proof by ~15:30 — next: result posted here.
+
+## 2026-12-17 15:06 PST — DONE: MASTF launchd re-install and backup proof (brief C4) — PASSED
+- Re-installed 15:01: all six MASTF LaunchAgents loaded; each plist's only change is MASTF_BACKUP_DIR=/Users/mattjarrell-ss/MASTF-backups (schedules unchanged); both servers back up within seconds (dashboard 127.0.0.1:8765, Pocket on the tailnet). The plists from before are kept in MASTF's data/checkin/plists-before-c4/.
+- Proof: the terminal `mastf backup c4-seed` (15:01) seeded the new folder's manifest section; the backup agent's kickstart (15:02-15:03) logged "prune: 2 kept, 0 removed (by manifest)", no "listing refused", exit 0. Two 3.47 GB copies in ~/MASTF-backups; the iCloud copies untouched.
+- Time Machine: ~/MASTF-backups EXCLUDED (the brief's default; Matt's call is asked in MASTF's RULING_NEEDED).
+- Disk: 306 GiB free after the two copies.
+- STATUS: 15:06 — MASTF: desk running normally (no halt) — C4 done — next: C3 (CLAUDE.md text only, no restart).
