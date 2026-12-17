@@ -25,3 +25,13 @@ Analyst-owned files (written in the repo, copied DOWN to the Mini, never uploade
 `RULING_NEEDED.md` is Code-only (questions). Precedence of rulings: Matt, then the engine analyst's
 `ANALYST_RULINGS.md`, then the systems analyst's `ANALYST_AUTO_RULINGS.md`; within one question the earlier ruling wins.
 Write rule for analysts: pull, append, push; on a rejected push, pull and retry; never touch a Mini-owned file.
+
+## MASTF (added 2026-12-17; Mini #2)
+
+| Path | Writer |
+|---|---|
+| `mastf/*` (CODE_STATUS.md, RULING_NEEDED.md, CODE_ITEMS.md, …) | Mini #2 (queuesync), from /Users/mattjarrell-ss/Developer/MASTF/scratchpad/queue once MASTF's Code creates it (brief C1) |
+| `mastf/NEXT_BRIEF.md`, `mastf/ANALYST_RULINGS.md`, `mastf/ANALYST_STATUS.md` | MASTF analyst |
+| `mastf/ANALYST_AUTO_RULINGS.md` | Systems analyst — routine, Code-recommended questions only; NEVER anything on MASTF's never-decide list (orders, sizes, pots, contributions, schedules, rules or parameters, HALT/resume, the agents, the store, merges to main, live or real accounts, credentials) |
+
+Nothing from MASTF's never-publish list belongs in that folder (keys, account ids, order ids, broker responses, anything from data/etrade, the store).
