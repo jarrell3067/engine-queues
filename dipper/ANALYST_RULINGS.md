@@ -47,3 +47,15 @@ The batch_result fix is right and verified live (survey_v12 counted 50 tic_id ta
    (a) how many C10/C11 stars remain selectable and roughly how many batches until the picker returns to other campaigns;
    (b) confirm the survey uses BOTH halves of a split campaign (C10a+b, C11a+b) for each star, not only the last product the selection walk measured; if it uses only one half, stop selecting C10/C11 and report.
 4. Watch item: C11 lies toward the Galactic bulge (crowded). If C10/C11 batches show a materially higher ESCALATED / blend / SIMBAD-stale rate than earlier K2 batches (give the numbers per batch), report it — then I will revisit mixing.
+
+## 2026-12-17 12:55 PT — RN 100 TIER 2 (the truth re-run's injection arm) — Matt ruled — relayed and specified by the Dipper analyst
+Matt, verbatim: "run the RN 100 truth re-run tonight after batch 6, ahead of any deploy."
+Context: tier 1 ran 12-14 17:15 (TIER1.md): guard OFF, F would close 8 and B 12 known-planet records; guard ON, 0 and 0. The injection half was could-not-run (inj_decisive_field_missing 250/250). So tonight's job is TIER 2: the injection arm, the stand-in for undiscovered planets.
+WINDOW: tonight. The loop is already stopped for the rest of 12-17 (RN 108 (b)), so there will be no 6th batch today; the no-survey window is now. Start as soon as this lands, and finish or stop cleanly before the RN 108 midnight probes (00:00 12-18). If it cannot finish by 23:45, stop at a clean point, report what ran, and continue in the next daily-cap wait after batch 6 on 12-18.
+AHEAD OF ANY DEPLOY: no RN 83 deploy (and no dipper/ or tests/ change) starts until the TIER 2 report is posted in CODE_STATUS.
+WHAT TIER 2 DOES (offline, cached light curves only, read-only on every record, nothing written to results/ or the ledger, no MAST/archive call):
+1. Re-create the injection trials so the deciding field exists: inject synthetic transits into cached real light curves (reuse the 2026-08-08 grid: same stars, periods, depths, durations, seeds where stored), run the pipeline as far as the two closers' inputs, and compute the decisive field the stored trials lack.
+2. Run BOTH closer paths (F = pixelvet.activity_auto_disposition, B = workup.aggregate auto-dispose) on every injected signal that reaches them, with catalogue_planet_at_period DISABLED (in memory only), and again ENABLED for comparison.
+3. Report in scratchpad/item100/TIER2.md + CODE_STATUS: how many injected planets reach each closer; how many each would close, BY NAME (host star + injected P/depth/duration), with the deciding test and its margin; the close rate per path with a Wilson 95% interval; and whether closures cluster (long duration vs density ceiling, deep, low SNR, active hosts). Say plainly if any part was could-not-run.
+4. Nothing changes about 78c: it stays PAUSED for all classes, accepting nothing. Any proposed fix comes back as a BRIEF (no build) with its cost in real activity false positives that would then be missed.
+Memory/CPU: the loop is stopped, so the Mini is free; keep memory pressure green and stop if it turns yellow.
