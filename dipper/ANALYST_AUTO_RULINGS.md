@@ -57,3 +57,10 @@
 - (b) at the next cap wait, under RN 83: _batch_surveyed counts distinct targets, and select_targets_k2 dedupes on epic_number (check the TESS and Kepler selectors the same way), with tests. Full suite + truth check; gate key must still read 36d8c5365648, else STOP and hold for the Dipper analyst. Start time posted in CODE_STATUS at least 30 min ahead.
 - Check the other existing target lists for duplicates read-only and report the count; fix none of them without a new ruling.
 - If the Dipper analyst rules RN 106 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
+
+### 2026-12-16 19:21 PT — RN 107 — RULED (c), the (a) half now [auto-analyst]
+- (a) Raise the whole-page budget in tests/test_fh_board.py to 10,500,000 B, with a dated comment giving the measured 9,231,522 B and its cause (data growth, mostly d-sky). Then redeploy RN 106 (b) under RN 83 in the next cap wait. NOT (b): 12 MB sits too close to the 12.2 MB regression the test exists to catch.
+- The suite must be fully green and the truth check must pass; gate key must still read 36d8c5365648, else STOP and hold for the Dipper analyst. Deploy without staging, as ruled in RN 105. Start time posted in CODE_STATUS at least 30 min ahead.
+- This buys about 5 days at 250 KB a day. The lasting fix, lightening d-sky, is a page design change: it needs the Dipper analyst's ruling and a brief, and this entry does NOT approve building it. Code may measure d-sky read-only and write up options with sizes for that ruling.
+- Report the page size in the HEALTH line once a day, and say so LOUDLY when it passes 10,000,000 B.
+- If the Dipper analyst rules RN 107 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
