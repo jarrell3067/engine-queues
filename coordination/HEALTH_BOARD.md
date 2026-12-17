@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-17 05:52 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-17 06:17 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: RUNNING — survey_v27 tess-mdwarf (batch 2/6 12-17), 45/50 (pid 55301) (checked 05:52 12-17)
+- Loop: RETRY-WAIT — survey_v27 49/50 ok, 1 MAST RemoteServiceError (TIC 257798328); RN 66 re-run ~06:32 (pid 55301) (checked 06:17 12-17)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
