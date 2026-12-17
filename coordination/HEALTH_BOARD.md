@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-17 09:05 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-17 09:36 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: STOPPED 09:04 — item 52 pause 2/2 (MAST 'Request failed' rows); held for RN 108, Code recommends resume after 00:00 12-18 (checked 09:05 12-17)
+- Loop: STOPPED 09:04 — item 52 pause 2/2 (MAST 'Request failed' rows); held for RN 108, Code recommends resume after 00:00 12-18 (checked 09:36 12-17)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
