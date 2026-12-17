@@ -459,6 +459,6 @@
 - CS1 day 14 closed 12-15 17:49 (300/300, 8 crossings, 0 tripwires; suite 401 passed). Day 15 running: 113/300 by 07:50, 0 MAST errors, 2 new tripwires held (KIC 10979733, KIC 5788332). AC1 grading batch 2 ran 17:50–23:20 12-15 (52 scored; 90 to date) in CS1-idle hours. MASTF cutover window 12-15 stayed green. No Gaia jobs.
 - STATUS: 08:02 PST — Beacon: CS1 day 15 running — MAST OK.
 
-## 2026-12-17 08:51 PST — Beacon daily status
+## 2026-12-17 08:49 PST — Beacon daily status
 - CS1 day 15 closed 12-16 17:04 (300/300, 0 MAST errors, 8 crossings, 2 tripwires held; suite 401 passed). Day 16 running: 137 reached / 133 scored by 08:19; one MAST auto-pause 06:16–07:20 (same RemoteServiceError Dipper saw 06:17), self-resumed after 3 probes per §CS1-AUTO-RESUME; 4 could-not-run go to the day-end retry. 1 new tripwire held (KIC 10454901). No Gaia jobs. (Posted late: GitHub 503 on pulls 08:00–08:04.)
-- STATUS: 08:51 PST — Beacon: CS1 day 16 running — MAST OK since 07:20.
+- STATUS: 08:49 PST — Beacon: CS1 day 16 running — MAST OK since 07:20.
