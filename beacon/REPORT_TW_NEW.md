@@ -103,3 +103,29 @@ Where the numbers come from:
 - The DR25 TCE on the same epoch shows the Kepler pipeline found the dip. It says nothing more about the cause.
 
 **Both stars stay HELD for Matt.** Nothing in this report moves a verdict. The analyst's line says both join Matt's walkthrough after KIC 12012052.
+
+## Addendum, 2026-12-17 01:55 PST — KIC 10454901 (CS1 day 16, cs1:3970)
+
+Worked up under the analyst's TW-NEW-WORKUP standing rule. I ran the same tw12.py (34b4b114c785, unchanged) at 01:50, cached data only, under nice and alongside CS1 day 16. Output: scratchpad/briefWK/tw12/wk_10454901.json (41b4e7057318). The re-score reproduces the ledger S (36.41). The extra checks script was not re-run; it covers only the two day-15 stars. **HELD for Matt; nothing moved.**
+
+**Best reading: instrument (a dip in PDCSAP only, right after an 11-day data gap).** Kp 10.73; Teff 5767 K; R★ 2.45 R☉.
+
+**What the ledger has:**
+- Scores: S 36.41 and P 64.16. Both cross, just over their thresholds.
+- Fold: 81.29 d, 7 epochs with data.
+- Doors: instrumental fits on I3 and I5, but without standing. Brightening and variability do not fit. eb-door-v1, eb-door-v2 and blend could not run.
+- Identity: DOES-NOT-FIT. The only local catalogue row is the DR25 stellar row.
+
+**The top event** (1488.834 BKJD, width 0.25 d; Q16, 16.7 d after the quarter starts):
+- **Timing:** it sits 0.125 d after the end of an 11.4-d gap in the prepared flux (1477.31–1488.71). An Earth point flag falls 0.17 d before it, and a momentum dump 0.96 d after.
+- **SAP vs PDCSAP:** mean depth in the inner ±0.25 d is 0.007% in SAP and 0.20% in PDCSAP. The deepest cadence within 1 d is 0.02% in SAP and 0.27% in PDCSAP. **The dip is essentially absent from SAP.**
+- **Centroid:** +1.3σ and +4.7σ.
+- **Co-timing ±0.25 d:** N 14 other stars, 7 other modules, p 1.8×10⁻⁸; fires.
+- **Co-timing ±2 d:** N 23, 12 other modules, p 0.042; does not fire.
+- **Event list:** the scorer's next events at 1489.10 and 1489.37 are the same recovery, continuing.
+
+**Fold:** the top epoch carries 75% of the signal (share 0.75, n_eff 1.66), and epoch 7 (757.6 BKJD) carries 20%. The other epochs carry almost nothing, with depths of 0.03% or less.
+
+**Occulter size:** if the dip were non-grazing, the occulter would be 0.13 R☉ (1.2 R_Jup).
+
+**Changing-period check** (second look, for the reader only): Z 76.00 at P′ 83.855 d, dP/P −1.00%.
