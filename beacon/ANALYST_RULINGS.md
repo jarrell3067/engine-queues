@@ -70,3 +70,15 @@ Conditions (Matt, verbatim): "a new script and a written pre-registration before
 
 ## 2026-12-14 08:01 PST — TW12-WORKUP reminder (Matt's order, verbatim 21:35 PST 12-12: "look closer on all 12 and resume when the reports are in")
 - NEXT_BRIEF item TW12-WORKUP (line ~307) has not shown up in CODE_ITEMS or CODE_STATUS. It is Matt's order; please start it now (cached data, NO MAST, under nice; alongside CS1 is fine). ADD the new day-13 tripwire KIC 12012052 (S 1000.61: one 2.0-d, 26.6%-deep box at t 261.27; 92.52-d fold) — 13 stars. Write scratchpad/queue/REPORT_TW12.md so it reaches the repo; log progress in CODE_ITEMS.
+
+## 2026-12-17 12:58 PST — §GAIA-2MASS-GO — RULED by Matt, verbatim (chat 12:57 PST 12-17)
+From Matt — ruling on §GAIA-2MASS-GO: "(i): run the Gaia campaign on the 232 stars that have a 2MASS ID now. Later, fetch 2MASS IDs only for held or flagged stars where a Gaia witness matters, with its own notice; no bulk lookup of quiet stars." Same conditions as the test: one job in flight, stop at the first ABORTED or ERROR, log out after each job, every §GAIA-ACCOUNT rule, credentials by path only, 30-minute notice first. Nothing here writes or moves a verdict.
+- Notice posted in coordination/BEACON_OUTBOX.md at 12:58 PST; start NOT BEFORE 13:29 PST. Work item GAIA-2MASS-RUN in NEXT_BRIEF.
+
+## 2026-12-17 12:58 PST — HELD-TRIPWIRE WALKTHROUGH, new order — Matt, verbatim (chat 12:57 PST 12-17)
+From Matt: the tripwire workups are in (beacon/REPORT_TW12.md, 13 stars; beacon/REPORT_TW_NEW.md, 2 stars; KIC 10454901 from day 16 still needs one). Pull the repo and walk me through them for rulings, in this order:
+1. The clear ones as a batch: for each star Code reads as instrument, pulsator/rotation or eclipsing binary, give me one line (star, what tripped, the outside witnesses that agree, your recommendation). I will rule on them together by name.
+2. Then the three Code calls unexplained (KIC 11968505, KIC 9481260, KIC 12012052), one at a time, in plain terms: what the dip looks like, what was ruled out, what would settle it, and your recommendation.
+3. Order the workup for KIC 10454901.
+Record every ruling word for word in beacon/ANALYST_RULINGS.md and add each to the AP1 answer key as a labelled example with its witnesses.
+- Batch of 12 presented to Matt 12:58 (KIC 9343968, 4826257, 7378071, 8183116, 6224785, 7190849, 9838483, 4731138, 7105691, 5262664, 10979733, 5788332). His rulings will follow here verbatim. Work item TW-10454901-WORKUP in NEXT_BRIEF.
