@@ -1,7 +1,9 @@
-2026-12-17 15:06 PT — OK — C4 proven 15:03: six agents reinstalled with MASTF_BACKUP_DIR; seed + agent backup in ~/MASTF-backups, agent prune 2 kept 0 removed (by manifest), exit 0; Time Machine excluded (RN-1 for Matt)
+2026-12-17 15:21 PT — OK — C2 built on branch c2-research-workers (MASTF_RESEARCH_WORKERS default 2; above it refused); notice posted 15:21 for the referee proof and the suite from 15:55
 
 
 EARLIER
+2026-12-17 15:19 PT — OK — C3 merged 85e8351 (branch c3-claude-md 2a06dc6): CLAUDE.md paragraphs verbatim, documentation only; 752 passed, 0 failed; agents' checkout on main at 85e8351
+2026-12-17 15:06 PT — OK — C4 proven 15:03: six agents reinstalled with MASTF_BACKUP_DIR; seed + agent backup in ~/MASTF-backups, agent prune 2 kept 0 removed (by manifest), exit 0; Time Machine excluded (RN-1 for Matt)
 2026-12-17 14:01 PT — OK — update 13:20 ok; ledger $1,222.00; servers up
 2026-12-17 13:27 PT — OK — C4 merged: 7bf8cac (branch c4-local-backups a25b963); suite 752 passed, 0 failed; re-install of the six agents at 15:00 PT (notice posted 13:04 in MASTF_OUTBOX), then the backup proof
 2026-12-17 13:00 PT — OK — C1 merged: 1989bd0 (branch queue-checkin 7554503); suite 745 passed, 0 failed; queue folder live; check-in loop started (next 14:00 PT); next brief C4
