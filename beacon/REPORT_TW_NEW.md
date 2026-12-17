@@ -129,3 +129,97 @@ Worked up under the analyst's TW-NEW-WORKUP standing rule. I ran the same tw12.p
 **Occulter size:** if the dip were non-grazing, the occulter would be 0.13 R☉ (1.2 R_Jup).
 
 **Changing-period check** (second look, for the reader only): Z 76.00 at P′ 83.855 d, dP/P −1.00%.
+
+## Section, 2026-12-17 13:25 PST — KIC 10454901: the extra checks (TW-10454901-WORKUP)
+
+Ordered by Matt at 12:57 PST 12-17 ("Order the workup for KIC 10454901"). The analyst's item TW-10454901-WORKUP (12:58) asks for the same standard as the day-15 pair.
+
+**How it was run:**
+- **Script:** scratchpad/briefWK/tw_10454901_extra.py (daf5c2d2a21c). It uses the same helpers as tw_new_extra.py; that committed file is unchanged.
+- **Run:** 13:22 PST under nice, cached data only (grade_ct1's MAST raiser installed), read-only, alongside CS1 day 16.
+- **Output:** scratchpad/briefWK/tw12/extra_checks_10454901.txt (bff74b1f833d).
+- **QUALITY bit names:** from lightkurve's KeplerQualityFlags table: Safe mode 2, Coarse point 4, Earth point 8, Zero crossing 16, Desaturation event (momentum dump) 32, Manual exclude 256.
+- **Number rule:** every number below is measured over KIC 10454901's cached Kepler long-cadence files at b08042a1, from that output file.
+
+**HELD for Matt; nothing moved.**
+
+**Best reading, unchanged and firmer: instrument.**
+- The signal lives in PDCSAP, not in SAP. That holds for the top event, for the fold's second epoch, and for 22 of the scorer's 29 events.
+- No catalogue on disk lists the star as an eclipsing binary, planet host or TCE.
+- SIMBAD types it **SB\*** (spectroscopic binary; TYC 3545-2301-1). That is context, not an explanation of the dips; see below.
+
+### 1. Every fold epoch (81.286 d, 1.016 d)
+
+- **Epochs with no prepared data:** of 19 epochs (k −1 … 17), 12 have none. Two fall outside every quarter; the other ten fall in quarters but in the prepared-data holes.
+- **Epochs with data:** k 3, 4, 7, 8, 13, 16 and 17.
+
+| epoch | BKJD | quarter (d from start / to end) | prepared depth | share | SAP mean depth | PDCSAP mean depth | flags within 1 d |
+|---|---|---|---|---|---|---|---|
+| 16 (top) | 1489.199 | Q16 (17.1 / 68.8) | 0.154% | 0.749 | −0.015% | **0.142%** (min 0.30%) | Earth point −0.53 d; momentum dump +0.59 d |
+| 7 | 757.621 | Q8 (22.3 / 44.7) | 0.032% | 0.198 | −0.001% | −0.020% | momentum dump +0.55 d |
+| 8 | 838.908 | Q9 (30.4 / 67.0) | 0.006% | 0.031 | 0.005% | 0.007% | none |
+| 17 | 1570.486 | Q17 (11.3 / 20.5) | 0.002% | 0.013 | 0.003% | −0.001% | momentum dump −0.82 d |
+| 3 | 432.476 | Q4 (80.1 / 9.7) | 0.002% | 0.009 | 0.000% | −0.011% | momentum dump +0.55 d |
+| 4 | 513.762 | Q5 (70.3 / 24.4) | −0.001% | 0.000 | 0.002% | −0.002% | momentum dump −0.96 d |
+| 13 | 1245.340 | Q13 | −0.001% | 0.000 | no cadences | no cadences | inside a 0.9-d prepared gap; Earth point +0.50 d |
+
+**Epoch 7 (20% of the signal) is not a dip in the archive's flux.**
+- Over the epoch's duration, SAP's mean depth is −0.001% and PDCSAP's is −0.020%: both slightly bright.
+- Its 0.032% "depth" exists only in the prepared (detrended) flux. Beacon's own prep made it.
+- It is not at a quarter edge (22.3 d in) and not at a gap. A momentum dump falls 0.55 d after it.
+
+**Epoch 16 is the top event (§2):** PDCSAP 0.142% against SAP −0.015%, centroid +2.6σ / +4.1σ.
+
+The fold's 81.3-d period therefore rests on one PDCSAP-only event and one prep artefact. It is not a repeating dip.
+
+### 2. Every event in the scorer's list
+
+The re-score reproduces the ledger: S 36.41, 29 events.
+
+**Census by quarter:**
+
+| quarter | events | max z |
+|---|---|---|
+| Q4 | 8 | 16.4 |
+| Q8 | 6 | 16.1 |
+| Q16 | 14 | 36.4 |
+| Q17 | 1 | 6.3 |
+
+No event falls in any other quarter.
+
+**SAP vs PDCSAP:** 22 of 29 events have a SAP mean depth below 0.02%, and every one of those 22 has a PDCSAP depth of 0.02% or more. Of the 11 events with z > 10, 8 are PDCSAP-only in this sense. The rest:
+- **SAP deeper than PDCSAP:** 360.36 (Q4, z 12.3) and 739.55 (Q8, z 11.0), each SAP ≈ 1.0–1.4% over a 4-d window. That is the uncorrected SAP trend, not a dip: PDCSAP shows 0.10% and 0.22%. Also three small Q16 events at 1498.3–1498.9 (z 5.2–8.9) next to Coarse point flags (within 0.06 d).
+- **In both, PDCSAP deeper:** 1472.26 and 1472.53 (Q16 start, 0.2 d into the quarter): SAP 0.03%, PDCSAP 0.10% / 0.08%.
+
+**The top three events** (1488.83, 1489.10, 1489.37; z 36.4, 25.5, 18.7) are one feature: the PDCSAP recovery after the 11.4-d Q16 gap (01:55 addendum).
+- PDCSAP depths 0.196%, 0.145%, 0.098%, falling as it recovers; SAP 0.007%, −0.006%, −0.013%.
+- Centroid MOM_CENTR2 +4.7σ, +3.9σ, +3.4σ.
+
+**Flags:** 24 of 29 events have a momentum dump or a zero crossing within 1 d. In Kepler, momentum dumps come every ~3 d, so this alone is weak evidence.
+
+**Doors that could not run** (ledger):
+- eb-door-v1 and v2: "n_eff 2.14 < 3 (effective epochs carrying the dip)";
+- blend: "not run in the survey: the blend door needs pixel files (TPFs) the survey does not fetch; see KG1".
+
+### 3. Catalogue rows on disk
+
+| source | rows for KIC 10454901 |
+|---|---|
+| DR25 TCE (q1_q17_dr25_tce_2026-12-02) | 0 |
+| KOI cumulative (2026-10-28) | 0 |
+| Kirk 2016 EB | 0 |
+| McQuillan 2014 rotation | 0 |
+| Murphy 2019 δ Sct | 0 |
+| Davenport 2016 flares | 0 |
+| Benkő 2010 RR Lyr | 0 |
+| DR25 stellar | 1: Kp 10.731, Teff 5767 K, log g 3.760, R★ 2.451 R☉ |
+| VSX (day-16 identity snapshot, identity_cs1_2026-12-17.csv) | answered, no row |
+| SIMBAD (same snapshot) | TYC 3545-2301-1, type **SB\*** (spectroscopic binary), position 284.53786 +47.69171 |
+
+**Reading the SIMBAD type:** a spectroscopic binary can eclipse. But no EB catalogue lists the star, and the "dips" are absent from SAP. So the SB\* type does not explain this signal; it is recorded as context. (Identifier and type are from the snapshot, not from memory.)
+
+### Recommendation (Code's; Matt rules)
+
+**Instrument: PDC-introduced features, mostly at the restart after the 11.4-d Q16 gap. No astrophysical dip in SAP.**
+- **What would settle it beyond doubt:** the pixel-level (TPF) look the blend door needs, around 1488.8 BKJD. That needs a MAST download and a ruling; it is not done here.
+- **AP1 answer key:** if Matt rules "instrument", the star would be a labelled instrument example. Its witnesses would be the SAP/PDCSAP split (§1, §2), the co-timing p 1.8×10⁻⁸ at ±0.25 d (01:55 addendum), and the 0 catalogue rows.
