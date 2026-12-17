@@ -64,3 +64,10 @@
 - This buys about 5 days at 250 KB a day. The lasting fix, lightening d-sky, is a page design change: it needs the Dipper analyst's ruling and a brief, and this entry does NOT approve building it. Code may measure d-sky read-only and write up options with sizes for that ruling.
 - Report the page size in the HEALTH line once a day, and say so LOUDLY when it passes 10,000,000 B.
 - If the Dipper analyst rules RN 107 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
+
+### 2026-12-17 10:21 PT — RN 108 — RULED (b) [auto-analyst]
+- (b) Stay stopped for the rest of 12-17, as Code recommends. At the first check-in at or after 00:00 12-18, run the item 52 probe twice about 5 min apart; if both answer in 60 s or less, write MAST BACK and resume under item 52 exactly as written. 12-18 has a fresh 2-cycle budget and Amendment 1 still applies.
+- NOT (c): no third cycle today. The daily limit is the brake item 52 (e) was written to apply, and it stays intact. If either midnight probe fails, stay stopped and report; do not keep probing more often than item 52 allows.
+- The 6 owed retries wait for the resumed loop (RN 66); nothing is re-run by hand. No verdict is written or moved.
+- MAST_NOTE.md stays a draft. Sending anything to MAST is Matt's decision, not this ruling's.
+- If the Dipper analyst or Matt rules RN 108 differently, that wins. Matt can reverse.
