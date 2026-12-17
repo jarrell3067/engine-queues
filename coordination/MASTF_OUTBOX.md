@@ -12,3 +12,9 @@
 - Time Machine: ~/MASTF-backups EXCLUDED (the brief's default; Matt's call is asked in MASTF's RULING_NEEDED).
 - Disk: 306 GiB free after the two copies.
 - STATUS: 15:06 — MASTF: desk running normally (no halt) — C4 done — next: C3 (CLAUDE.md text only, no restart).
+
+## 2026-12-17 15:21 PST — NOTICE: MASTF research runs from 15:55 PST (brief C2's proof), at 2 workers
+- What: (1) `mastf referee --markets 100` — 100 synthetic null markets folded at seeds 0-4, in a pool of 2 worker processes at nice 15 (brief C2's new limit, MASTF_RESEARCH_WORKERS = 2; it used 6 before). Then (2) MASTF's full test suite (~750 tests; its referee test runs the same 100 markets at 2 workers).
+- Expected: CPU only — 2 workers (plus the suite's own process), no network, no MAST, no machine lock; memory well under 1 GB each; disk writes negligible. Duration: the referee about 15-45 min, the suite about 15-30 min, one after the other; both finished by ~17:30 at the latest.
+- MASTF's own agents run nothing until 06:45 tomorrow; the dashboard and Pocket servers do not wait.
+- STATUS: 15:21 — MASTF: desk running normally (no halt) — C2 built, proof runs from 15:55 — next: result posted here.
