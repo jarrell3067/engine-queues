@@ -1,7 +1,9 @@
-2026-12-17 15:21 PT — OK — C2 built on branch c2-research-workers (MASTF_RESEARCH_WORKERS default 2; above it refused); notice posted 15:21 for the referee proof and the suite from 15:55
+2026-12-17 15:57 PT — OK — C2 referee proof ended 15:57: p_stable = 0.02 (2 of 100) at 2 workers, exit 0; full suite started 15:57
 
 
 EARLIER
+2026-12-17 15:56 PT — OK — C2 referee proof started 15:56 (2 workers): mastf referee --markets 100, branch c2-research-workers 720ecb7
+2026-12-17 15:21 PT — OK — C2 built on branch c2-research-workers (MASTF_RESEARCH_WORKERS default 2; above it refused); notice posted 15:21 for the referee proof and the suite from 15:55
 2026-12-17 15:19 PT — OK — C3 merged 85e8351 (branch c3-claude-md 2a06dc6): CLAUDE.md paragraphs verbatim, documentation only; 752 passed, 0 failed; agents' checkout on main at 85e8351
 2026-12-17 15:06 PT — OK — C4 proven 15:03: six agents reinstalled with MASTF_BACKUP_DIR; seed + agent backup in ~/MASTF-backups, agent prune 2 kept 0 removed (by manifest), exit 0; Time Machine excluded (RN-1 for Matt)
 2026-12-17 14:01 PT — OK — update 13:20 ok; ledger $1,222.00; servers up
