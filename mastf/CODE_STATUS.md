@@ -1,7 +1,17 @@
-2026-12-17 16:09 PT — OK — C2 merged d4037d0 (branch c2-research-workers 720ecb7): research pools at MASTF_RESEARCH_WORKERS (2), above it refused; suite 765 passed, 0 failed (ended 16:08); referee p_stable 0.02 at 2 workers; agents' checkout on main at d4037d0; C1-C4 done, self-merge permission ended
+2026-12-17 20:01 PT — OK — backup 15:02 ok; ledger $1,222.00; servers up; disk 327 GB free; memory 59% free
 
+- window 2026-12-17 14:01 — 2026-12-17 20:01 PT
+- backup Thu 15:02–—; run —; backup 3.47 GB, integrity ok; prune 2 kept, 0 removed
+- com.mastf.backup: last exit code 0
+- ledger $1,222.00: ballast $100.00, bear trend $32.00, core $920.00, hedge $150.00, play $20.00 — unchanged
+- core equity $930.67 (daily record 2026-12-17)
+- HALT absent, SHIP_CRITICAL absent
+- servers: dashboard 127.0.0.1:8765 listening, pocket tailnet:8765 listening
+- disk 327 GB free; memory 59% free
+- ANALYST_AUTO_RULINGS.md changed since the last check-in — read
 
 EARLIER
+2026-12-17 16:09 PT — OK — C2 merged d4037d0 (branch c2-research-workers 720ecb7): research pools at MASTF_RESEARCH_WORKERS (2), above it refused; suite 765 passed, 0 failed (ended 16:08); referee p_stable 0.02 at 2 workers; agents' checkout on main at d4037d0; C1-C4 done, self-merge permission ended
 2026-12-17 15:57 PT — OK — C2 referee proof ended 15:57: p_stable = 0.02 (2 of 100) at 2 workers, exit 0; full suite started 15:57
 2026-12-17 15:56 PT — OK — C2 referee proof started 15:56 (2 workers): mastf referee --markets 100, branch c2-research-workers 720ecb7
 2026-12-17 15:21 PT — OK — C2 built on branch c2-research-workers (MASTF_RESEARCH_WORKERS default 2; above it refused); notice posted 15:21 for the referee proof and the suite from 15:55
