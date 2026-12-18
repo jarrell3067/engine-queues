@@ -1,6 +1,10 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-17 20:50 CS1-DAY16 — CLOSED: 300 listed, 300 scored (7 via the retry pass), 0 could-not-run, 7 crossings, 1 tripwire (KIC 10454901, held); two MAST auto-pauses (06:16, 08:40), both self-resumed; one spacing slip self-reported (OBSERVED 10:20).
+2026-12-17 13:35 AC1-PACE-MEASURE — DONE: reported in CODE_STATUS 13:35 (compute 78–96% per arm; 2nd worker sharing one MAST slot would help if memory holds); WAITING for Matt's pick.
+2026-12-17 13:35 GAIA-2MASS-RUN — DONE: scratchpad/briefGAIA2MASS/REPORT_GAIA2MASS_RUN232.md (230/232 matched; 5 vari classes; KIC 11968505 G 11.43 neighbour at 20.9").
+2026-12-17 13:25 TW-10454901-WORKUP — DONE: section in scratchpad/queue/REPORT_TW_NEW.md (extra checks; instrument, PDCSAP-only); HELD for Matt.
 2026-12-17 01:50 TRIPWIRE KIC 10454901 (CS1 day 16, #1) — S 36.4 / P 64.2 both just over; dip in PDCSAP only, right after an 11-d Q16 gap; HELD for Matt; workup addendum in REPORT_TW_NEW.md.
 2026-12-16 08:24 TW-NEW-WORKUP — DONE: scratchpad/queue/REPORT_TW_NEW.md (d5efaa4d96b3). KIC 10979733 instrument (Q2 only; not certain), KIC 5788332 instrument (Q5 start). Both HELD for Matt. Mirror path awaits the analyst.
 2026-12-16 08:20 TW-NEW-WORKUP — running: tw12.py on KIC 10979733 + KIC 5788332 (nice, cached, no MAST); extras + REPORT_TW_NEW.md next.
