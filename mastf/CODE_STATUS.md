@@ -1,7 +1,8 @@
-2026-12-17 15:57 PT — OK — C2 referee proof ended 15:57: p_stable = 0.02 (2 of 100) at 2 workers, exit 0; full suite started 15:57
+2026-12-17 16:09 PT — OK — C2 merged d4037d0 (branch c2-research-workers 720ecb7): research pools at MASTF_RESEARCH_WORKERS (2), above it refused; suite 765 passed, 0 failed (ended 16:08); referee p_stable 0.02 at 2 workers; agents' checkout on main at d4037d0; C1-C4 done, self-merge permission ended
 
 
 EARLIER
+2026-12-17 15:57 PT — OK — C2 referee proof ended 15:57: p_stable = 0.02 (2 of 100) at 2 workers, exit 0; full suite started 15:57
 2026-12-17 15:56 PT — OK — C2 referee proof started 15:56 (2 workers): mastf referee --markets 100, branch c2-research-workers 720ecb7
 2026-12-17 15:21 PT — OK — C2 built on branch c2-research-workers (MASTF_RESEARCH_WORKERS default 2; above it refused); notice posted 15:21 for the referee proof and the suite from 15:55
 2026-12-17 15:19 PT — OK — C3 merged 85e8351 (branch c3-claude-md 2a06dc6): CLAUDE.md paragraphs verbatim, documentation only; 752 passed, 0 failed; agents' checkout on main at 85e8351
