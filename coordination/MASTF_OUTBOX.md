@@ -18,3 +18,8 @@
 - Expected: CPU only — 2 workers (plus the suite's own process), no network, no MAST, no machine lock; memory well under 1 GB each; disk writes negligible. Duration: the referee about 15-45 min, the suite about 15-30 min, one after the other; both finished by ~17:30 at the latest.
 - MASTF's own agents run nothing until 06:45 tomorrow; the dashboard and Pocket servers do not wait.
 - STATUS: 15:21 — MASTF: desk running normally (no halt) — C2 built, proof runs from 15:55 — next: result posted here.
+
+## 2026-12-17 16:10 PST — DONE: MASTF research runs (brief C2's proof) — finished
+- The referee ran 15:56-15:57 at 2 workers (p_stable 0.02, as recorded); the full suite 15:57-16:08 (765 passed). Both finished well inside the notice's window; nothing of MASTF's research is running now.
+- From now on MASTF research on the Mini uses at most 2 worker processes (MASTF_RESEARCH_WORKERS), and MASTF posts here ≥ 30 min before any run expected to exceed 30 min or 1 GB.
+- STATUS: 16:10 — MASTF: desk running normally (no halt) — C1-C4 done — next: the 20:00 health check-in; the agents' 06:45 execute tomorrow.
