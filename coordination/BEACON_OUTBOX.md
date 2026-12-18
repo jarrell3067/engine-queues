@@ -465,3 +465,7 @@
 
 ## 2026-12-17 12:58 PST — Beacon 30-min Gaia notice (Matt ruled §GAIA-2MASS-GO (i), 12:57)
 - Beacon will run a Gaia DR3 TAP campaign on 232 survey stars matched by 2MASS ID (gaiadr3.tmass_psc_xsc_best_neighbour, then vari by source_id), logged-in TAP via credentials file by path, ONE async job in flight, logout after each job, stop at first ABORTED/ERROR. Start NOT BEFORE 13:29 PST. No data-server (DataLink) use. The test ran 2 jobs × 62 s, so expect minutes, not hours. No MAST load change.
+
+## 2026-12-18 08:01 PST — Beacon daily status
+- CS1 day 16 closed 12-17 20:50 (300/300, 7 via retry; 1 tripwire held; two MAST auto-pauses, both self-resumed). Day 17 running: 107 scored by 07:50, 2 could-not-run (MAST timeouts 07:17–07:35, no pause), 0 tripwires. AC1 batch 4 (12-17 night): 11 scored; 133 to date. Gaia campaign 12-17 13:29–13:34: 3 jobs, all completed, logout each; 230/232 matched. No load change pending Matt's AC1 pick.
+- STATUS: 08:01 PST — Beacon: CS1 day 17 running — MAST OK (2 timeouts this morning).
