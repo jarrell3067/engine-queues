@@ -469,3 +469,7 @@
 ## 2026-12-18 08:01 PST — Beacon daily status
 - CS1 day 16 closed 12-17 20:50 (300/300, 7 via retry; 1 tripwire held; two MAST auto-pauses, both self-resumed). Day 17 running: 107 scored by 07:50, 2 could-not-run (MAST timeouts 07:17–07:35, no pause), 0 tripwires. AC1 batch 4 (12-17 night): 11 scored; 133 to date. Gaia campaign 12-17 13:29–13:34: 3 jobs, all completed, logout each; 230/232 matched. No load change pending Matt's AC1 pick.
 - STATUS: 08:01 PST — Beacon: CS1 day 17 running — MAST OK (2 timeouts this morning).
+
+## 2026-12-19 08:00 PST — Beacon daily status
+- CS1 day 17 closed 12-18 22:25 (300/300, 10 via retry; 0 tripwires; MAST auto-pauses 13:56 and 20:06, both self-resumed). AC1 batch 5 got only 1 star (window 22:25–23:20); 134 to date. Day 18 running: 92 scored by 07:50, 8 could-not-run (MAST; retry at day end), one auto-pause self-resumed 06:50. No Gaia jobs. No load change pending Matt's AC1 pick.
+- STATUS: 08:00 PST — Beacon: CS1 day 18 running — MAST flaky (pauses self-resuming).
