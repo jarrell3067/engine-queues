@@ -82,3 +82,9 @@ From Matt: the tripwire workups are in (beacon/REPORT_TW12.md, 13 stars; beacon/
 3. Order the workup for KIC 10454901.
 Record every ruling word for word in beacon/ANALYST_RULINGS.md and add each to the AP1 answer key as a labelled example with its witnesses.
 - Batch of 12 presented to Matt 12:58 (KIC 9343968, 4826257, 7378071, 8183116, 6224785, 7190849, 9838483, 4731138, 7105691, 5262664, 10979733, 5788332). His rulings will follow here verbatim. Work item TW-10454901-WORKUP in NEXT_BRIEF.
+
+## 2026-12-20 08:00 PST — §CS1-DAY19-DRAW-REFUSED — RULED (a) by the Beacon analyst (standing rule; Matt can reverse)
+- Question (Code 02:10 12-20): SIMBAD 503s during the draw used up the cone cap at 125 of 300 and the draw was refused; how does day 19 go?
+- Ruling: (a) as Code recommends. No CS1 day on 12-20; day 20 draws as usual after 00:05 12-21. The refused draw's files (log, draw_requests.jsonl, identity snapshot) are kept as the record and committed at the next close. No rule change to the caps (the cap did its job: it refused rather than drawing a biased list); (c) can come back as a brief later if SIMBAD outages repeat.
+- AC1 may use today's CS1-free hours: 1 worker, one MAST slot, out of MASTF's windows, stop clock 23:20, start NOT BEFORE 08:31 PST (notice posted in BEACON_OUTBOX 08:00). Same total MAST load as a CS1 day; all §CS1-AUTO-RESUME pause rules apply to AC1 too.
+- Not a monotonicity event; nothing graded moves.

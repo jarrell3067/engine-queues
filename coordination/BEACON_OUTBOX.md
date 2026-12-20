@@ -473,3 +473,8 @@
 ## 2026-12-19 08:00 PST — Beacon daily status
 - CS1 day 17 closed 12-18 22:25 (300/300, 10 via retry; 0 tripwires; MAST auto-pauses 13:56 and 20:06, both self-resumed). AC1 batch 5 got only 1 star (window 22:25–23:20); 134 to date. Day 18 running: 92 scored by 07:50, 8 could-not-run (MAST; retry at day end), one auto-pause self-resumed 06:50. No Gaia jobs. No load change pending Matt's AC1 pick.
 - STATUS: 08:00 PST — Beacon: CS1 day 18 running — MAST flaky (pauses self-resuming).
+
+## 2026-12-20 08:00 PST — Beacon daily status + 30-min notice
+- CS1 day 18 closed 00:01 12-20 at the wall stop: 281 of 300 reached, 264 scored, 17 MAST could-not-run (not retried), 0 tripwires; MAST auto-pauses 05:44 and 19:34, both self-resumed. Day 19 draw REFUSED 02:10 (SIMBAD 503s used the cone cap at 125/300); no CS1 day today, day 20 draws after 00:05 12-21.
+- NOTICE: Beacon's AC1 grading run will use today's CS1-free hours, ONE MAST request in flight (same load as a CS1 day), start NOT BEFORE 08:31 PST, stop clock 23:20.
+- STATUS: 08:00 PST — Beacon: CS1 idle today (draw refused) — AC1 from 08:31 — MAST OK.
