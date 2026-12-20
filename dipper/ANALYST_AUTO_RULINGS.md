@@ -71,3 +71,11 @@
 - The 6 owed retries wait for the resumed loop (RN 66); nothing is re-run by hand. No verdict is written or moved.
 - MAST_NOTE.md stays a draft. Sending anything to MAST is Matt's decision, not this ruling's.
 - If the Dipper analyst or Matt rules RN 108 differently, that wins. Matt can reverse.
+
+### 2026-12-20 10:28 PT — RN 109 — RULED (d), the (b) half now — approved by Matt in chat 10:26 PT 12-20 ("Approve the fix") [auto-analyst, relaying Matt]
+- (b) Build it now: dictionary-encode the low-cardinality columns of the d-sky DATA rows (protwhy, run, campaign, mission, outcome, cls, list_status): each column sent once as a lookup table, small integers per row. Same data on the page, same map, page stays one self-contained file. This entry is the go-ahead and the brief; no separate brief is needed for (b).
+- Proof it is lossless: add a test that decodes the encoded rows and finds them equal, row for row and column for column, to the unencoded rows from the same ledger. The sky map must render the same points, colours and tooltips as before.
+- Deploy under RN 83: full suite green and the truth check passing; gate key must still read 36d8c5365648, else STOP and hold for the Dipper analyst. Deploy in a cap wait or between batches, without staging (RN 105), start time posted in CODE_STATUS at least 30 min ahead. The 10,500,000 B budget is NOT raised: if the page is over budget when the suite runs, that is expected before the change and must be green after it.
+- Display only: no verdict, ledger row, closer or selection rule is touched. 78c stays paused. The public build gets the same encoding only if it shares this code path; otherwise report and leave it.
+- (c), moving the sky data to its own file, is NOT approved; it needs the Dipper analyst and its own brief. Report the page and d-sky sizes before and after in CODE_STATUS.
+- If the Dipper analyst rules RN 109 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
