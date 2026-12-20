@@ -2472,3 +2472,19 @@ alone, AC1's labelled stars would appear as dossier cards under Findings → Sur
 - (b) serve.py skips ac1 everywhere (/surveys, /api, work ledger too).
 - (c) book only, as ruled; the Findings Survey tab shows AC1 dossiers.
 Until ruled, AC1 scoring stays not started (it would put dossiers on that tab).
+
+## §CS1-DAY19-DRAW-REFUSED — SIMBAD was down for most of the draw and it hit the cone cap at 125 of 300; how does day 19 (2026-12-20) go? (Code, 2026-12-20 02:10 PST) — Matt (or the analyst)
+- What happened: draw_cs1.py 2026-12-20 300 ran 00:16:22–02:10:08 and ended "REFUSED: draw budget reached before 300 survivors {'vsx': 211,
+  'simbad-id': 226, 'simbad-cone': 120, 'retries': 30}; picked 125" (~/beacon-migration-logs/cs1/draw_2026-12-20.log). No cs1.csv was written.
+- Measured over scratchpad/briefCS1/days/2026-12-20/draw_requests.jsonl at d330530b (557 requests): SIMBAD identifiers 122 ok / 104 error; SIMBAD cones
+  19 ok / 101 error (HTTP 503; the last error 02:05:27, steady answers since 02:05:35); VSX 211 ok. While SIMBAD failed, each star cost a failed
+  identifier query plus a failed cone, so the cone cap (max(25, 0.4 N) = 120, BRIEF_CS1 §1 "Over a cap → REFUSED, no list") ran out first.
+  The 329-row identity snapshot data/catalogues/identity_cs1_2026-12-20.csv holds every lookup (resumable). Uncommitted.
+- Options:
+  - (a) RECOMMENDED: no CS1 day on 12-20; day 20 draws as usual after 00:05 12-21. The refused draw's files are kept as the record and committed
+    at the next close. AC1 may use today's CS1-free hours (1 worker, one MAST slot, stop clock 23:20, out of MASTF's windows).
+  - (b) Run day 19 today on the 125 survivors the draw already passed (a short day). Needs a one-off change: write cs1.csv from the snapshot
+    in the draw's own order, sha logged in OBSERVED first.
+  - (c) Re-draw 12-20 with the caps counting only answered requests (a rule change; the snapshot means the first ~329 candidates cost 0 new
+    requests).
+- Until ruled: no CS1 run, no re-draw, and AC1 is NOT started (it would hold the one MAST slot if you pick (b) or (c)).
