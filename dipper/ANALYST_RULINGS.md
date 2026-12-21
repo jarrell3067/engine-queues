@@ -77,3 +77,15 @@ Matt, verbatim: "keep 5351250, write 97, send note"
 1. KIC 5351250 (item 69 (c), by name): KEEP the verdict (fp-resolved, on-target rotational activity). Record on its panel/notes that Gaia DR4 vari_planetary_transit's 7.6057 d signal is read as the known 7.3819 d planet (3.0% off), not the 45-h residual our verdict closed with the known planets masked. No verdict moves.
 2. RN 97 group (i) (the 16) + KIC 8364115: WRITE the refreshed Gaia stage 2 as measured (numbers only; verdicts unchanged, as the pixel re-look found all 17 on-target / inconclusive). Same safeguards as group (ii): between batches, refuse any record changed since the dry run, gate key must stay 36d8c5365648. Report counts in CODE_STATUS.
 3. MAST_NOTE.md: Matt sends it himself from his own email (Code and the analysts never contact anyone). Code: after Matt confirms it is sent, rename the draft to MAST_NOTE_2026-12-17_SENT.md and note the date in CODE_STATUS; do not send anything.
+
+## 2026-12-21 13:33 PT — 78c PARTIAL RESTART — Matt ruled (relayed and specified by the Dipper analyst)
+Matt, verbatim: "partial 78c yes"
+Basis: RN 100 tier 2 — 0 of 107 injected planets with >= 10 transits were closed by either closer (all 8 closures had 2–9 transits).
+1. 78c may ACCEPT only rows that meet ALL of: (a) mechanism is ON-TARGET ACTIVITY from F (pixelvet.activity_auto_disposition) or B (workup.aggregate auto-dispose); (b) the signal has >= 10 transits/dips in the data searched; (c) pixel classification is ON-TARGET (not off-target, not blend, not inconclusive); (d) catalogue_planet_at_period finds no planet (guard stays ON); (e) no monotonic flag, no archive identity contradiction, no integrity-list entry; (f) not on the Gaia/identity watch list unless its standing 78c test already cleared it.
+2. Everything else stays HELD: < 10 transits (any period), off-target/blend/classify closures, MARGINAL, any 'could-not-run' stage that bears on the decision.
+3. COUNT FIRST: run the dry run with this filter and post in CODE_STATUS: rows that qualify (by campaign and class), rows still held, and 20 named examples of each. Wait one check-in (≥ 30 min) so the analyst can object, then accept, between batches only, refusing any row changed since the count. Gate key must stay 36d8c5365648.
+4. After it runs, the same filter applies to new batches automatically (78c's usual between-batch step). Any monotonic event or an accepted row later contradicted by an archive goes to Matt by name.
+
+## 2026-12-21 13:40 PT — direction from Matt (relayed): earned auto-closure through archive cross-reference
+Matt, verbatim: "lets keep pressing with getting the engine good enough to auto close most findings, especially if they can be cross referenced with already known data in archive that exist. i see it as verifying integrity if we're classifying knowns correctly"
+→ ITEM 74 in NEXT_BRIEF (brief first, nothing built).
