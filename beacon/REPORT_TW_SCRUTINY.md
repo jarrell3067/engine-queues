@@ -9,7 +9,7 @@ All three stars stay **HELD**. Nothing is closed, graded or written to findings/
 **Network:**
 - **MAST:** after the 13:39 notice (from 14:09), each pixel file (TPF) took one search and one download. That is **2 MAST calls per TPF, 6 in all**, where the brief says "ONE MAST request". All six went through the shared slot (`mast_slot`, cap 1), with no slot wait. The six files are 1.69, 3.18 and 2.76 MB, saved in data/mastDownload.
 - **VSX:** one cone at HEASARC (200 OK).
-- **Gaia:** one logged-in job, by credentials path, under the 13:41 notice. Gaia **rejected** it: "503 Server overloaded: synchronous job rejected … maximum number of synchronous queued jobs (150)". Code logged out after the rejection. The job never ran (see TW-SCRUTINY-3).
+- **Gaia:** under the 13:41 notice, a logged-in job by credentials path. The synchronous submission at 14:12 was **rejected** before it ran (503, synchronous queue full). ONE asynchronous retry at 14:45 completed (86 s). Code logged out after each.
 - **The KIC 7105691 Gaia cone was NOT run.** The brief gives that cone "its own notice", and Code found none. It is held until a notice exists; the on-target result below makes it less pressing.
 
 Windows: in = |t − c| ≤ w/2. The per-pixel table uses out = w/2 + 0.1 … w/2 + 0.7 d on both sides, narrow so that the next dip in a tight cluster stays out. Only quality-0 cadences count.
@@ -84,7 +84,12 @@ Measured over the 3 Q2 clusters at no commit yet, scrutiny.json.
 - **The G 11.43 neighbour** (Gaia DR3 2135202347937198080, 20.86″):
   - **VSX (one HEASARC cone, 30″):** **KID 11968514, type EA (Algol-type eclipsing binary), P 1.036602 d**, at 0.2″ from the Gaia position. The VSX ID is as returned; it is not from memory.
   - **Not the source of these dips.** Through the TPF WCS it sits at stamp (7.98, 1.41), 4.0 px from the nearest aperture pixel, outside the 6×6 stamp, and on the side away from where the dimming is. The difference-image centroids sit 1.6–2.6 px from the target, at PA 260–273°, toward column x=2. The dip times do not follow its 1.0366-d period.
-  - **Gaia variability (phot_variable_flag / vari_summary / vari_classifier_result):** the job was rejected (503, synchronous queue full) and never ran. The 12-20 logged-in job gave phot_variable_flag NOT_AVAILABLE with no classifier row (REPORT_GAIA2MASS_RUN232.md). Code proposes one asynchronous retry after 14:45 PST under the same notice. If the analyst prefers otherwise, VSX already answers the variability question.
+  - **Gaia variability:** the 14:12 synchronous job was rejected (503, queue full) before it ran. The ONE asynchronous retry, at 14:45 (job 31712c47-fd90-11f1-85cb-bc97e148b76b-O, logged in by credentials path, logged out), completed in 86 s and returned 1 row:
+    - phot_variable_flag **NOT_AVAILABLE**;
+    - **no vari_summary row** (every in_vari_* flag is empty, so Gaia ran no variability analysis on it);
+    - no vari_classifier_result row;
+    - RUWE 0.81, BP−RP 1.16, G 11.428.
+    - Gaia is therefore silent on this star, and VSX's EA listing is the only variability witness. Measured over 1 source at no commit yet, scratchpad/briefTWSCRUTINY/fetch.json gaia_11968505_neighbour_retry.
   - **The other in-aperture Gaia sources** (G 18.73 at 4.84″ and G 20.41 at 5.07″) are far too faint for a 10% aperture dip. Each is at most ~1% of the target's flux.
 - **Not identified:** which bright star makes the saturated column. A catalogue look along CCD column ~401 would need its own notice.
 - **Reading (lean): instrument — saturation bleed** from a bright star in the next CCD column, wandering into two aperture pixels during BKJD 472–492. This would explain:
