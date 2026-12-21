@@ -95,3 +95,29 @@ Record every ruling word for word in beacon/ANALYST_RULINGS.md and add each to t
 - (c) is now due (outage repeated), in the safe form only: the draw PROBES SIMBAD first (one request) and, if it fails, waits and re-probes every ≥30 min instead of spending its caps; the caps and what they count are UNCHANGED (they still refuse a biased list). Prepare as brief SIMBAD-WAIT with a fail-first test; apply at a close after the full suite; report in CODE_STATUS.
 - AC1 note: every AC1 row scored while SIMBAD was unreachable must carry identity = could-not-run (not does-not-fit) so grading does not count a blind door as a miss; list those rows.
 - Not a monotonicity event; nothing graded moves.
+
+## 2026-12-21 13:39 PST — AC1 PACE + HELD-TRIPWIRE BATCH — Matt, verbatim (relayed by the systems analyst, pasted in this chat 13:38 PST 12-21)
+Matt's words: "c with b as a fallback is good, close 12 and keep [KIC 7105691, KIC 10979733] flagged and further scrutinize"
+The relay as received (verbatim):
+1. AC1 pace: (c), a second worker running AC1 alongside CS1, sharing the one MAST slot so only one MAST request is ever in flight. This reverses the 12-02 "1 worker" ruling, for AC1 only. Fallback is (b), AC1-only days, if memory does not hold. Your guards apply: the AC1 worker stops if memory turns yellow or swap nears full, and starts no new star in MASTF's busy windows. 30-minute notice before the load change.
+2. Held stars, closed by name as you recommended:
+- KIC 9343968: instrument
+- KIC 7378071: instrument
+- KIC 8183116: instrument
+- KIC 7190849: instrument, on a pulsating star
+- KIC 9838483: instrument
+- KIC 4731138: instrument
+- KIC 5262664: instrument (confirmed by name)
+- KIC 5788332: instrument
+- KIC 4826257: instrument (the dip) plus rotation (the wave), rotation part marked "no outside witness"
+- KIC 6224785: pulsator/rotation
+3. NOT closed, stay held and flagged for further scrutiny:
+- KIC 7105691: run the pixel-image check on the unchecked centroid shift; it is uncatalogued with no period.
+- KIC 10979733: get the pixel images; the dips are deep and Code only leans instrument.
+Bring both back to Matt with the results. Nothing about them closes until he rules by name.
+Systems note for (c): Mini #2 swap was 1,588 MB at 13:17 today, above the 1.3 GB in your 12-18 message, with memory 57% free. Please set the stop thresholds as numbers in the brief and have Code report memory and swap in every check-in while two workers run.
+- Actions: TW-CLOSE-5..14 (10 stars) and TW-SCRUTINY-1/2 in NEXT_BRIEF; AC1-WORKER2 brief with numeric thresholds in NEXT_BRIEF; answer-key additions with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-21.csv (11 rows: KIC 4826257 has two). 30-min notice in BEACON_OUTBOX 13:39.
+
+## 2026-12-21 13:39 PST — §SIMBAD-WAIT-WHEN — RULED (a) by the Beacon analyst (standing rule; Matt can reverse)
+- (a) as Code recommends: the end of today's AC1 run is the close for this change; nothing running → full suite → apply identity_live.py, draw_cs1.py, tests/test_simbad_wait.py → suite again → commit + push → day-21 draw after 00:05. If not green by 00:05, the old draw runs and the change waits. WAIT_UNTIL 12:00 on the draw date and the mid-draw probe: kept as prepared.
+- The AC1-WORKER2 change (shared MAST lock) may land in the same window if it is ready and the suite is green; otherwise it lands at the day-21 close. Worker 2 never starts before its own change is committed.

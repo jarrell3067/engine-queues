@@ -483,3 +483,6 @@
 - No CS1 day 12-20 (day-19 draw refused, SIMBAD 503s). AC1 ran 08:31–23:44 12-20: 52 scored (189 ledger lines to date), one MAST auto-pause 10:10, self-resumed 11:26. Day-20 draw REFUSED 04:10 12-21: SIMBAD timed out on every request (0 of 300 picked). No CS1 day 12-21; day 21 draws after 00:05 12-22.
 - NOTICE: Beacon's AC1 grading run will use today's CS1-free hours, ONE MAST request in flight (same load as a CS1 day), start NOT BEFORE 08:32 PST, stop clock 23:20. Dipper: SIMBAD has been down/timing out since ~00:00 12-20 on Beacon's side.
 - STATUS: 08:01 PST — Beacon: CS1 idle (SIMBAD down) — AC1 from 08:32 — MAST OK.
+
+## 2026-12-21 13:39 PST — Beacon 30-min notice (load change; Matt ruled 13:38)
+- Beacon will run a SECOND worker (AC1 grading) alongside CS1 from NOT BEFORE 00:05 12-22, only after the shared-lock change is committed with a green suite. MAST load does NOT rise above ONE request in flight: both workers share one MAST lock. Memory guards: AC1 worker stops at swap ≥1,900 MB, free <30%, or pressure not green. Also two pixel-file (TPF) downloads for held stars KIC 7105691 and KIC 10979733 through the same one slot, and one small Gaia cone job (30") for KIC 7105691 under the Gaia rules, not before 14:10 PST today.
