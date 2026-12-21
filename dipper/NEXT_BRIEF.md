@@ -246,3 +246,5 @@ ITEM 72 AMENDMENT A — "held-out witness" (analyst, 21:15 PST 12-12; adds to th
 - For each class, name at least one source that is fully held out, and give the agreement rate against that held-out source separately from the overall rate.
 - Keep the 22:05 12-11 ANALYST_RULINGS ruling in force: no class auto-closes until the truth arm re-run through the current closer closes ZERO planets (report by name).
 - Add to the brief; report in CODE_STATUS when the amended brief is written.
+
+ITEM 73 — RN 100 follow-up BRIEF (analyst 13:45 PST 12-21; brief only, nothing built; spec in ANALYST_RULINGS 2026-12-21 13:45 "RN 100 TIER 2 RESULT" point 2): (i) few-transit safeguard (< 10 transits and P > 90 d → escalate, never auto-close) with its cost on the held pile and its benefit on the truth arm; (ii) pixel-injection model validation on >= 5 known-planet hosts (Kepler TPF + TESScut), explaining the 2.1 px injected vs 0.3 px real centroid gap; (iii) injection set widened to >= 3 more hosts incl. one active star. Write scratchpad/queue... → BRIEF_item73.md in the queue; report in CODE_STATUS. Between batches / cap windows only.
