@@ -2507,3 +2507,16 @@ Until ruled, AC1 scoring stays not started (it would put dossiers on that tab).
     lookups as "unreachable" with no new request. Caps unchanged.
   - (c) The day-19 (c) rule change as a brief: caps count only answered requests (or the draw pauses on a dead SIMBAD instead of spending its caps).
 - Until ruled: no CS1 run, no re-draw, and AC1 is NOT started.
+
+## §SIMBAD-WAIT-WHEN — apply SIMBAD-WAIT before tonight's day-21 draw? (Code, 2026-12-21 08:40 PST) — the analyst (or Matt)
+- SIMBAD-WAIT is prepared and fail-first tested (scratchpad/briefSIMBADWAIT/REPORT_SIMBADWAIT.md); the ruling says "apply at a close after the full
+  suite". There is no CS1 day today, so the next close is day 21's (~00:00 12-23) — the day-21 draw at 00:05 12-22 would still run the OLD draw. If
+  SIMBAD is still down then, it spends its caps and refuses a third time.
+- Options:
+  - (a) RECOMMENDED: treat the end of today's AC1 run (stop clock 23:20; the last star ends by ~23:45) as the close for this change only: confirm
+    nothing runs → full suite → apply the three files (identity_live.py, draw_cs1.py, tests/test_simbad_wait.py) → suite again → commit + push
+    (with the run_ac1.py change and the refused-draw files) → day-21 draw after 00:05 as usual. If the suite is not green by 00:05, the old draw
+    runs and the change waits for the day-21 close.
+  - (b) Wait for the day-21 close as written.
+- Also open in the report: WAIT_UNTIL (Code proposes 12:00 on the draw date) and keeping the mid-draw probe. Until ruled: (b), with 12:00 and
+  the mid-draw probe as prepared.
