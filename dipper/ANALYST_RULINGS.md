@@ -71,3 +71,9 @@ Add a "Data credit" section to packaging.write_methods quoting the Gaia licence 
 
 ## 2026-12-21 13:45 PT — ITEM 69 (d) — DR3→DR4 blend dry run — RULED: run it — Dipper analyst
 It never ran (every cap window since 12-11 went to deploys or stops). Run it in the next daily-cap wait that has no deploy scheduled; post the start ≥ 30 min ahead (Beacon notice). Read-only; writes scratchpad/item69/blend_dr3_dr4.csv only. If ESA returns 503 "overloaded", pause 10 min and continue; a 429 stops the pass.
+
+## 2026-12-21 13:28 PT — KIC 5351250 / RN 97 / MAST_NOTE — Matt ruled (relayed by the Dipper analyst)
+Matt, verbatim: "keep 5351250, write 97, send note"
+1. KIC 5351250 (item 69 (c), by name): KEEP the verdict (fp-resolved, on-target rotational activity). Record on its panel/notes that Gaia DR4 vari_planetary_transit's 7.6057 d signal is read as the known 7.3819 d planet (3.0% off), not the 45-h residual our verdict closed with the known planets masked. No verdict moves.
+2. RN 97 group (i) (the 16) + KIC 8364115: WRITE the refreshed Gaia stage 2 as measured (numbers only; verdicts unchanged, as the pixel re-look found all 17 on-target / inconclusive). Same safeguards as group (ii): between batches, refuse any record changed since the dry run, gate key must stay 36d8c5365648. Report counts in CODE_STATUS.
+3. MAST_NOTE.md: Matt sends it himself from his own email (Code and the analysts never contact anyone). Code: after Matt confirms it is sent, rename the draft to MAST_NOTE_2026-12-17_SENT.md and note the date in CODE_STATUS; do not send anything.
