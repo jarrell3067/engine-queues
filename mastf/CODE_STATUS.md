@@ -1,14 +1,15 @@
-2026-12-20 09:31 PT — OK — backup 09:00 ok; ledger $1,222.00; servers up
+2026-12-20 20:01 PT — OK — ledger $1,222.00; servers up; disk 320 GB free; memory 59% free
 
-- window 2026-12-19 20:01 — 2026-12-20 09:31 PT
-- backup Sun 09:00–—; run —; backup 3.47 GB, integrity ok; prune 3 kept, 0 removed
-- com.mastf.backup: last exit code 0
+- window 2026-12-20 09:31 — 2026-12-20 20:01 PT
 - ledger $1,222.00: ballast $100.00, bear trend $32.00, core $920.00, hedge $150.00, play $20.00 — unchanged
 - core equity $945.27 (daily record 2026-12-18)
 - HALT absent, SHIP_CRITICAL absent
 - servers: dashboard 127.0.0.1:8765 listening, pocket tailnet:8765 listening
+- disk 320 GB free; memory 59% free
+- no agent run in the window
 
 EARLIER
+2026-12-20 09:31 PT — OK — backup 09:00 ok; ledger $1,222.00; servers up
 2026-12-19 20:01 PT — OK — ledger $1,222.00; servers up; disk 324 GB free; memory 65% free
 2026-12-18 20:01 PT — OK — ledger $1,222.00; servers up; disk 326 GB free; memory 60% free
 2026-12-18 14:01 PT — OK — update 13:20 ok; ledger $1,222.00; servers up
