@@ -2488,3 +2488,22 @@ Until ruled, AC1 scoring stays not started (it would put dossiers on that tab).
   - (c) Re-draw 12-20 with the caps counting only answered requests (a rule change; the snapshot means the first ~329 candidates cost 0 new
     requests).
 - Until ruled: no CS1 run, no re-draw, and AC1 is NOT started (it would hold the one MAST slot if you pick (b) or (c)).
+
+## §CS1-DAY20-DRAW-REFUSED — SIMBAD did not answer once during the whole draw; it hit both SIMBAD caps with 0 of 300 picked; how does day 20 (2026-12-21) go? (Code, 2026-12-21 04:12 PST) — Matt (or the analyst)
+- What happened: draw_cs1.py 2026-12-21 300 ran 00:05:37–04:10:29 and ended "REFUSED: draw budget reached before 300 survivors {'vsx': 105,
+  'simbad-id': 120, 'simbad-cone': 120, 'retries': 30}; picked 0" (~/beacon-migration-logs/cs1/draw_2026-12-21.log). No cs1.csv was written.
+- Measured over scratchpad/briefCS1/days/2026-12-21/draw_requests.jsonl (no commit yet; sha256 6a6501484b65…, 345 requests, 00:05:38–04:09:24):
+  SIMBAD identifiers 0 ok / 120 TimeoutError (60 s); SIMBAD cones 0 ok / 120 TimeoutError; VSX (heasarc) 105 ok / 0 error. One curl probe of
+  simbad.harvard.edu TAP at 04:10:47 also got no answer in 30 s. AC1's identity lookups had SIMBAD "no response" through the evening of 12-20 too.
+  The snapshot data/catalogues/identity_cs1_2026-12-21.csv (sha256 2902045d8f80…, 110 lines) holds the failed lookups.
+- This is the second refused draw in a row (day 19: 125 of 300, HTTP 503). The day-19 ruling said "(c) can come back as a brief later if SIMBAD
+  outages repeat"; it has repeated.
+- Options:
+  - (a) RECOMMENDED: no CS1 day on 12-21; day 21 draws as usual after 00:05 12-22. The refused draw's files are kept as the record and committed at
+    the next close (with day 19's). AC1 may use the CS1-free hours (1 worker, one MAST slot, stop clock 23:20, out of MASTF's windows; MASTF has a
+    Monday 06:45 window), with BEACON_AC1_CS1_FREE_DAY=2026-12-21 as on 12-20. Note: AC1's identity door is also SIMBAD-blind while this lasts.
+  - (b) Re-draw 12-21 today once SIMBAD answers (Code probes it every ≥30 min, one request each). Needs a one-off procedure: set aside the refused
+    draw_requests.jsonl and the snapshot (.aside names) first — otherwise the budget counts the old requests and the snapshot replays the 109 failed
+    lookups as "unreachable" with no new request. Caps unchanged.
+  - (c) The day-19 (c) rule change as a brief: caps count only answered requests (or the draw pauses on a dead SIMBAD instead of spending its caps).
+- Until ruled: no CS1 run, no re-draw, and AC1 is NOT started.
