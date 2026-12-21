@@ -1,0 +1,102 @@
+# REPORT_TW_SCRUTINY — TW-SCRUTINY-1/2/3 (Code, 2026-12-21 14:20 PST)
+
+All three stars stay **HELD**. Nothing is closed, graded or written to findings/. Every reading below is Code's lean, for the analyst and Matt.
+
+**Artifacts** (scripts and outputs: no commit yet; HEAD d330530b):
+- Fetch: scratchpad/briefTWSCRUTINY/fetch_scrutiny.py (e24251db9562), fetch.json (51700d921200), requests.jsonl (3c6c7f358b4b).
+- Analysis: analyze_scrutiny.py (a15326369df1), scrutiny.json (771e2c596bda), and 11 PNG difference images beside them.
+
+**Network:**
+- **MAST:** after the 13:39 notice (from 14:09), each pixel file (TPF) took one search and one download. That is **2 MAST calls per TPF, 6 in all**, where the brief says "ONE MAST request". All six went through the shared slot (`mast_slot`, cap 1), with no slot wait. The six files are 1.69, 3.18 and 2.76 MB, saved in data/mastDownload.
+- **VSX:** one cone at HEASARC (200 OK).
+- **Gaia:** one logged-in job, by credentials path, under the 13:41 notice. Gaia **rejected** it: "503 Server overloaded: synchronous job rejected … maximum number of synchronous queued jobs (150)". Code logged out after the rejection. The job never ran (see TW-SCRUTINY-3).
+- **The KIC 7105691 Gaia cone was NOT run.** The brief gives that cone "its own notice", and Code found none. It is held until a notice exists; the on-target result below makes it less pressing.
+
+Windows: in = |t − c| ≤ w/2. The per-pixel table uses out = w/2 + 0.1 … w/2 + 0.7 d on both sides, narrow so that the next dip in a tight cluster stays out. Only quality-0 cadences count.
+
+---
+
+## TW-SCRUTINY-1 — KIC 7105691 (Q16, stamp 4×6, aperture 6 pixels)
+
+**The dimming is on the target.**
+
+| eclipse | difference-image centroid offset | aperture depth | ring 1–2 px outside | per-pixel depth range (6 aperture pixels) | depth with any one column removed |
+|---|---|---|---|---|---|
+| 1508.92 | 0.06 px = 0.2″ | 27.0% | 25.5% | 26.3–27.2% | 26.6–27.1% |
+| 1538.28 | 0.02 px = 0.1″ | 20.0% (19.7% narrow out) | 19.95% | 19.1–20.1% | 19.6–19.8% |
+
+Measured over the 2 eclipses at no commit yet, scrutiny.json.
+- Every pixel dims by the same fraction, and the ring outside the aperture dims as much as the aperture. That is what a star's whole PSF does when the star itself dims. A neighbour more than a pixel away would dim one side of the stamp.
+- The 0.0008 px column centroid shift (14σ / 24σ) is tiny in absolute terms. It matches the +0.0026 px seen in the light-curve file before. It is not an offset source.
+- **Limit:** a companion within about 1 px (≈ 4″) of the target cannot be told apart at Kepler's pixel scale.
+
+**Period search** over all 17 quarters (PDCSAP, quality 0, 59,131 cadences, BKJD 131.51–1591.00):
+- **Method:** 60,000 trial periods, 0.5–2,000 d. A period is ruled out when any predicted time (the two events excluded) has ≥ 3 good cadences within ±0.12 d and none of them is 5% or more below the median.
+- **If 1508.92 repeats:** periods below 502.2 d are all ruled out. What survives is 48 narrow windows from 502 to 1,378 d, then everything from 1,377.6 d up (679 d of period space in total).
+- **If both eclipses repeat at one period:** everything below 774.6 d is ruled out. Ten windows survive, then ≥ 1,406.8 d.
+- **The DR25 TCE periods:** 617.7 d and 621.3 d are ruled out; 701.8 d survives (primary-only reading). The 29.36-d separation and its double are ruled out as periods.
+- **Reading (lean):** a long-period eclipsing pair on (or within ~4″ of) the target. The pair is two flat-ish eclipses (27% and 20% in the TPF), 29.36 d apart, in one quarter, and the data forbid every period under ~500 d. Nothing here argues for an instrument or a blend from an offset star.
+
+## TW-SCRUTINY-2 — KIC 10979733 (Q2, stamp 6×7, aperture 14 pixels)
+
+**The dimming does not sit on the target. Light moves between pixels.**
+
+| cluster | difference-image centroid offset | aperture depth | ring outside | per-pixel depths |
+|---|---|---|---|---|
+| 170.8–172.8 (centre 170.77, w 2.0) | 1.97 px = 7.8″, PA 65° | 1.4% (0.8% narrow) | −0.3% (brighter) | −39.7% to +3.0% |
+| 184.22 top event (w 1.0) | 1.64 px = 6.5″, PA 79° | 4.8% (2.3% narrow) | −0.6% | −15.2% to +8.9% |
+| 231.64 (w 0.5) | 1.51 px = 6.0″, PA 76° | 4.6% (1.8% narrow) | −0.4% | −5.8% to +15.0% |
+
+Measured over the 3 Q2 clusters at no commit yet, scrutiny.json.
+- In every cluster, some aperture pixels lose light while others **gain** it, and the ring outside gains. That is the star's image moving across the pixels, not the star dimming.
+- **Flux vs centroid:** across Q2, the aperture flux tracks the column centroid at r = −0.982 (3,500 cadences). Within each cluster it tracks the row centroid at r = −0.986, −0.993 and −0.995 (164, 175 and 117 cadences).
+- **The co-timed stars' SAP at 184.22** (cached Q2 files only, no new download; the 20 named in the earlier workup's co-timing list, which counted N 34):
+  - SAP depth ±0.25 d against 1.5–3 d either side ranges from −2.3% to +2.4%. Both signs, 20 of 20 files read.
+  - Their PDCSAP depth is 0.02–0.15%.
+  - So at this time SAP moves by percents across the field, in both directions, while PDCSAP is flat.
+  - The event sits 0.5 d after the safe-mode gap (181.51–183.72).
+- **Reading (lean): instrument.** This is a pointing or focus change after safe mode, moving the PSF inside a large aperture. Each cluster's "dip" comes with a centroid move of the same shape, and the whole field's SAP moved at the same time. This strengthens the earlier "instrument (quarter 2 only); not certain".
+
+## TW-SCRUTINY-3 — KIC 11968505 (Q5, stamp 6×6, aperture 7 pixels)
+
+**The dips are not in the target's pixels. They are in a bleed column.**
+
+**Per-pixel depths at the dips** (narrow windows), measured over the 6 listed dips at no commit yet, scrutiny.json per_pixel:
+
+| dip | aperture depth | target's own pixels (3,2) (3,3) (4,2) (4,3) (3,4), largest change | column x=2 pixels (2,2) / (2,3) | aperture without column x=2 |
+|---|---|---|---|---|
+| 481.09 | 9.7% | 0.00–0.03% | 29.1% / 13.5% | 0.02% |
+| 478.36 | 7.5% | 0.00–0.05% | 35.6% / 8.0% | 0.01% |
+| 481.60 | 4.5% | ≤ 0.14% | 13.5% / 4.6% | 0.04% |
+| 476.78 | 3.1% | \|·\| ≤ 0.45% | 22.9% / 2.1% | 0.10% |
+| 480.36 | −2.4% (brighter) | 0.00% | −8.7% / −2.4% | 0.01% |
+| 480.01 | −1.9% (brighter) | ≤ 0.07% | −5.8% / −3.3% | −0.03% |
+
+- **The bleed column.** Stamp column x=1 (CCD column ~401) reads about 220,000 e⁻/s in every row all quarter. That is a saturation bleed column from a bright star outside the stamp.
+- **Charge creeping in.** From BKJD 472 extra charge enters column x=2 from the stamp's bottom edge. Over the first-10-day baseline, its excess at row 0 is:
+  - +12,600 e⁻/s on day 472;
+  - +74,000 on day 478;
+  - +116,000 on days 482–486;
+  - back to +46,000 on day 492.
+
+  Rows 1–3 follow at lower levels (scrutiny.json bleed_q5).
+- **Two aperture pixels sit in that column:** (2,2) and (2,3). The "dips" are that charge flickering, so the aperture's raw flux rises by up to ~53% over days 473–491 and dips 3–10% on top. The star's own pixels are flat to within 0.45%.
+- **The G 11.43 neighbour** (Gaia DR3 2135202347937198080, 20.86″):
+  - **VSX (one HEASARC cone, 30″):** **KID 11968514, type EA (Algol-type eclipsing binary), P 1.036602 d**, at 0.2″ from the Gaia position. The VSX ID is as returned; it is not from memory.
+  - **Not the source of these dips.** Through the TPF WCS it sits at stamp (7.98, 1.41), 4.0 px from the nearest aperture pixel, outside the 6×6 stamp, and on the side away from where the dimming is. The difference-image centroids sit 1.6–2.6 px from the target, at PA 260–273°, toward column x=2. The dip times do not follow its 1.0366-d period.
+  - **Gaia variability (phot_variable_flag / vari_summary / vari_classifier_result):** the job was rejected (503, synchronous queue full) and never ran. The 12-20 logged-in job gave phot_variable_flag NOT_AVAILABLE with no classifier row (REPORT_GAIA2MASS_RUN232.md). Code proposes one asynchronous retry after 14:45 PST under the same notice. If the analyst prefers otherwise, VSX already answers the variability question.
+  - **The other in-aperture Gaia sources** (G 18.73 at 4.84″ and G 20.41 at 5.07″) are far too faint for a 10% aperture dip. Each is at most ~1% of the target's flux.
+- **Not identified:** which bright star makes the saturated column. A catalogue look along CCD column ~401 would need its own notice.
+- **Reading (lean): instrument — saturation bleed** from a bright star in the next CCD column, wandering into two aperture pixels during BKJD 472–492. This would explain:
+  - why it happens once (Q5 only);
+  - why SAP equals PDCSAP;
+  - why no other star is co-timed;
+  - why the light-curve centroid did not move much (the bleed pixels hold a modest share of the flux-weighted centroid).
+
+  It supersedes the TW12 reading "unexplained". It is still a lean until Matt rules.
+
+## What would settle each (not run)
+
+- **7105691:** a companion within 4″ can only be ruled out at higher resolution (no Kepler data can). The Gaia cone (held: no notice) would list any resolved source within 30″, and its RUWE.
+- **10979733:** the TPFs of 2–3 co-timed stars on the same module in Q2 (more MAST requests, each needing a ruling). Code does not think this is needed.
+- **11968505:** the identity of the bleeding star: one catalogue cone along CCD column ~401, with a notice. The Q1/Q9/Q13 TPFs (the same season) would show whether the bleed comes back each year (more MAST requests, each needing a ruling).
