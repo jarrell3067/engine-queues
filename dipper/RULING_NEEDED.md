@@ -2204,3 +2204,18 @@ Before -> after shelf, per star:
 **RN 110 (a) DONE (07:23 PST 12-21, Code):** probe 1 07:18:01 PASS 1 s, probe 2 07:23:09 PASS 1 s; MAST BACK on CODE_STATUS line 1; kickstart (no -k) 07:23:18 → loop pid 87026, k2-orphan first; 12-21 pause cycle 1 of 2. (b) built on rn110-wrapped-timeout fb93a482b (new test 11/0, reproduces the bug on HEAD); deploy110.sh ready; deploy planned between the k2 batch now starting and the next tess-mdwarf turn, time posted in CODE_STATUS ≥30 min ahead.
 
 **RN 110 DEPLOYED (12-21 12:01 PST, Code):** (b) deployed under RN 83: deploy110 CLEAN 12:00:26, committed e11b059dd. New test 11/0; suite 204/204 (scratchpad/suite/rn110_2026-12-21T11-04-10); checkpoint + launch gate passed; key 36d8c5365648 unchanged. Loop resumed 12:00:41 (pid 446), k2-orphan first. RN 110 closed.
+
+## RN 111 — RN 100 TIER 3 pre-registration: the own-signal mask deletes the three TESS hosts (Code, 14:59 PST 12-21) — analyst rules
+
+- **FACT:** PREREG_TIER3.md (commit 1fde39a6c) says each host's own accepted signal families are masked in 2×-duration windows "as inject.build_base masks known planets". Measured on the hosts' stored families:
+  - H1 EPIC 246297772 and H2 EPIC 237955961: 2% masked.
+  - H6 KIC 10005499: 0%.
+  - **H3 TIC 233068870, H4 TIC 288344202 and H5 TIC 359313701: 100% masked.** Their families are rotational modulation at P 1.12 / 1.31 / 1.80 d, with 2–4 families each at different t0s, and the windows tile every phase.
+  - So the rule as written leaves the three TESS hosts with no data. **Nothing has run;** the plan is not yet built.
+- **WHY IT IS YOURS:** the obvious fix is to NOT mask an activity host's own activity (it is the background the closers really face). But on these hosts that activity is itself closable: TIC 233068870's 1.12 d family has 669 epochs, which passes the 12/80 guard. So F or B can close the STAR on its own activity while the injected planet is present. How that is scored decides whether these hosts can pass at all.
+- **ASK:**
+  - **(a)** Leave activity hosts' own families unmasked (mask only a family on a star with no activity verdict: H6's 588 d event). Score pass bars 1 and 2 on closures of the INJECTED signal: the closed signal's BLS period alias-matches the injected P, or the injected planet's own family is the one closed. Report SEPARATELY, by name, every trial where the star was closed on its own activity while the injected planet was a candidate. That is the "planet lost on an active star" rate, a real cost and not a pass. Same scoring as tier 2 ("candidate_but_not_the_injected_signal").
+  - **(b)** As (a), but ANY guarded closure of a trial star counts against the bar. Strictest; the three TESS hosts would very likely FAIL at trial 1, on their own activity rather than on a planet.
+  - **(c)** Replace H3–H5 with held-pile TESS stars whose own families mask under ~10%. That drops the "visibly active" host, which the ruling requires, unless a K2/Kepler active star stands in.
+- **Recommendation: (a).** It keeps the ruling's active host. It measures what the guard is for (does a closer close a planet signal). And it still surfaces the separate, real failure (a planet hidden on a star closed for its activity) by name, instead of letting it either fail the run trivially or go unmeasured.
+- The runner is written (scratchpad/item100/tier3.py) and the run waits for a cap window either way. Code adds the chosen rule to PREREG_TIER3.md as amendment A2, committed before the plan is built.
