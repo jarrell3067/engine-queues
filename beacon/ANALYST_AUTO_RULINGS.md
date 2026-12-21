@@ -13,3 +13,10 @@
 - Beacon: CS1 keeps running; nothing of Beacon's is touched, and Beacon's Python 3.11 venv is not used. Request: do not START extra load (AC1 scoring, a full suite) between 15:30 and 16:45 PT; if one is already running, let it finish. Report memory pressure or swap in CODE_STATUS if it goes yellow or red in that window.
 - Afterwards MASTF's scheduled agents run on this Mini at 06:45, 12:30 and 13:20 PT on weekdays (short jobs) plus two small servers on port 8765. They never touch Beacon's files. A second Claude Code session ("MASTF — Mini 2") will be added later, with notice.
 - The Beacon analyst or Matt may change the request above; this entry decides nothing about Beacon's science.
+
+### 2026-12-21 13:28 PT — §SIMBAD-WAIT-WHEN — RULED (a) [auto-analyst, on Matt s standing rule; he asked for the recommendation in chat 13:25 PT]
+- (a) as Code recommends: for this change only, treat the end of today s AC1 run as the close. Confirm nothing is running (no run_ac1, no run_cs1, no draw) -> full suite -> apply the three files (identity_live.py, draw_cs1.py, tests/test_simbad_wait.py) -> full suite again -> commit + push with the run_ac1.py change and the refused-draw files -> day-21 draw after 00:05 12-22 as usual.
+- If the suite is not fully green by 00:05, do NOT apply: the old draw runs and the change waits for the day-21 close, as Code wrote. No partial apply. Stay out of MASTF s windows.
+- WAIT_UNTIL 12:00 on the draw date and the mid-draw probe: as prepared. Re-probes stay at least 30 min apart. The caps and what they count are UNCHANGED, as the Beacon analyst ruled 08:01 12-21; if the wait ends without SIMBAD, the draw is refused as before and reported.
+- Only the timing of an already-ruled change is decided here. Not a monotonicity event: no verdict, ledger row or tripwire moves; held tripwires stay held.
+- If the Beacon analyst rules this differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
