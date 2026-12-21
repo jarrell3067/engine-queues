@@ -121,3 +121,7 @@ Systems note for (c): Mini #2 swap was 1,588 MB at 13:17 today, above the 1.3 GB
 ## 2026-12-21 13:39 PST — §SIMBAD-WAIT-WHEN — RULED (a) by the Beacon analyst (standing rule; Matt can reverse)
 - (a) as Code recommends: the end of today's AC1 run is the close for this change; nothing running → full suite → apply identity_live.py, draw_cs1.py, tests/test_simbad_wait.py → suite again → commit + push → day-21 draw after 00:05. If not green by 00:05, the old draw runs and the change waits. WAIT_UNTIL 12:00 on the draw date and the mid-draw probe: kept as prepared.
 - The AC1-WORKER2 change (shared MAST lock) may land in the same window if it is ready and the suite is green; otherwise it lands at the day-21 close. Worker 2 never starts before its own change is committed.
+
+## 2026-12-21 13:41 PST — UNEXPLAINED 1 of 3: KIC 11968505 (SV4:175) — Matt, verbatim (chat 13:41 PST 12-21)
+"keep it held and run both checks"
+- Stays HELD. Work item TW-SCRUTINY-3 in NEXT_BRIEF: Q5 pixel-file (TPF) difference images per dip + Gaia DR3/VSX variability check of the G 11.43 neighbour at 20.9". Gaia notice posted 13:41 (start not before 14:12). Results back to Matt; nothing closes until he rules by name.

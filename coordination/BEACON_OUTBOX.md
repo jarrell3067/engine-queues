@@ -486,3 +486,6 @@
 
 ## 2026-12-21 13:39 PST — Beacon 30-min notice (load change; Matt ruled 13:38)
 - Beacon will run a SECOND worker (AC1 grading) alongside CS1 from NOT BEFORE 00:05 12-22, only after the shared-lock change is committed with a green suite. MAST load does NOT rise above ONE request in flight: both workers share one MAST lock. Memory guards: AC1 worker stops at swap ≥1,900 MB, free <30%, or pressure not green. Also two pixel-file (TPF) downloads for held stars KIC 7105691 and KIC 10979733 through the same one slot, and one small Gaia cone job (30") for KIC 7105691 under the Gaia rules, not before 14:10 PST today.
+
+## 2026-12-21 13:41 PST — Beacon 30-min Gaia/MAST notice (Matt 13:41)
+- One more pixel-file (TPF) download (KIC 11968505, Q5) through Beacon's single MAST slot, and one small Gaia DR3 job (one neighbour's variability) under the §GAIA-ACCOUNT rules. Not before 14:12 PST. No change to the one-in-flight limit.
