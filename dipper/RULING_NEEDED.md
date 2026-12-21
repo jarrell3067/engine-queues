@@ -2198,3 +2198,5 @@ Before -> after shelf, per star:
   - (c) Both: (a) now, (b) at the next deploy window.
   - (d) Stay stopped until Matt.
 - **Recommendation: (c).** (a) restores the behaviour already ruled in RN 99. (b) stops the next mid-transfer stall from costing a stop-and-ruling cycle. Code does nothing until ruled; the loop stays stopped and SURVEY_LOOP_STOPPED is left in place.
+
+**RN 110 — RULED (c) by Matt in chat, 07:18 PST 12-21 ("C both").** (a) now: item 52 resume. The 1 h hold since 04:04 has passed; two probes about 5 min apart, each ≤ 60 s, then MAST BACK at the top of CODE_STATUS and kickstart (no -k). It counts as pause cycle 1 of 12-21's 2; Amendment 1 (stop at the first MAST error row) applies. (b) at the next deploy window under RN 83: cli.py treats a wrapped NetworkTimeout as rc 5, with a test; full suite + truth check; key must stay 36d8c5365648; start time posted in CODE_STATUS ≥ 30 min ahead.
