@@ -228,3 +228,53 @@ Full write-up with sources: scratchpad/item72/throughput.md (from results/survey
 1. Approve **step 1**: an offline replay of the truth arm's planet stratum through the CURRENT vet + workup on cached data (no MAST). It is a read-only report, and the planet bar depends on it.
 2. Approve **shadow mode for all classes** now: the engine records its would-be call beside each new row and writes no verdict. The record starts accruing.
 3. Choose the first block acceptance to offer you: the **166 STRONG/PERIODIC rows that are clear AND have a rotational second witness**, on a sheet, with a 5% audit sample shown row by row.
+
+---
+
+## AMENDMENT A — the held-out witness (NEXT_BRIEF ITEM 72 AMENDMENT A; added by Code 12-21; brief only, nothing built)
+
+**Rule.** A source that was EVER used to tune, threshold or select anything in the engine cannot be the confirming witness for an automatic call in the class it tuned. This covers:
+- deciders: vetting, workup, pixelvet, periodic_decider, prot_gate, dip_gate, duotransit;
+- the 78c cuts;
+- archcheck stage rules, including the SIMBAD short-cut;
+- truth-gate and truth-arm selection;
+- injection grids;
+- survey target pools.
+
+This is the held-out test from the TESS TNO-2 confirmation: the image that confirmed the orbit was never used to fit it.
+
+Being read as evidence at decision time ("B") does NOT disqualify a source; being used to set or choose something ("A") does.
+
+**Audit (12-21, read-only).** Done by a research agent; Code re-checked the load-bearing citations itself (marked ✓ below).
+
+| source | A — ever used to tune / threshold / select? | B — read at decision time | classes |
+|---|---|---|---|
+| SIMBAD types | **YES.** ✓ archcheck.py:69-83: the SB\*-only short-cut was re-chosen from SIMBAD outcomes ("13 of the 17 stars ever resolved by this short-circuit carried ['SB*']"), and El\* was demoted (archcheck.py:95-121). ✓ archcheck.py:136-155: TARGET_MATCH_ARCSEC = 2.0 was derived from 1,496 stored SIMBAD stage-1 blocks. Indirect for Ro\*: the kepler-active pool is McQuillan+2014 rotators (pools.py:93-130), and §1 already notes that SIMBAD Ro\* on Kepler mostly comes from the same light curves. | stage 1; the 78c archive veto; concurrence C2 | activity, EB |
+| VSX | **No use found.** ✓ No VSX reference in vetting, workup, pixelvet, targets, pools or corroborate (grep 12-21). One rule (R-A) was written around one case that cites a VSX period (archcheck.py:3160-3166); it set no number. | stage 3; a VSX hit is decisive (archcheck.py:1362-1376) | activity, EB |
+| Kirk+2016 EBs | **YES.** It drew the truth survey's EB arm. It excluded EBs from the signal-free arm, which priced the Kepler thresholds and is a truth-gate roster (checkpoint.py:503-519). Two Kirk EBs closed as activity drove the KOI-decisive rule changes (archcheck.py:1286-1325). | stage 3 (VizieR J/AJ/151/68), decisive | EB, candidate-worthy |
+| Exoplanet Archive pscomppars | **YES.** Target-pool exclusions (pools.py, targets.py); the TESS planet arm and the signal-free exclusion that priced the TESS thresholds | stage 3; the catalogue guard; the ranking cross-match | known planet, candidate-worthy |
+| KOI cumulative / DR25 / TCE | **YES, heavily.** The koi-fp-rescue pool is ranked on the DR25 FP flags, fpflag_ss included (targets.py:114-139). The truth planet arm is `koi_disposition='CONFIRMED'`. KOI and TCE exclusions define the signal-free arm. `DECLINED_CEILING_D` came from 40 declined runs on catalogued KOIs (vetting.py:182-187). | stage 3 `koi_decisive`; the catalogue guard; C1 | EB (fpflag_ss), known planet, candidate-worthy |
+| TOI table | **YES.** TESS pool and signal-free exclusions. TOI-4600 b/c are "real" calibration stars for raw-truth and flare-artifact (workup.py:191-244). TOI-4600 hosts the tier-2 injections behind the 12/80 guard. | stage 3; the guard (CP/KP) | known planet, candidate-worthy, activity |
+| ExoFOP cTOI | **No use found** (medium confidence: not every scratchpad study was read). Its one effect was that the cTOI cross-match was ADDED. | stage 3; ExoFOP context ("never a claim, never a decision") | known planet |
+| Gaia DR3 | **YES.** ✓ The 105″ blend radius came from TIC 231279823's DR3 neighbour at 70.5″. ✓ vetting.py:1075-1097: `BLEND_MAG_MARGIN = 2.0` was derived over 577 stored Gaia blend records. The stage-1 2.0″ radius reuses stage 2's DR3 counterpart convention. | stage 2; blend_scan; pixelvet dilution | blend/neighbour |
+| Gaia DR4 tables | **No (engine).** Dry runs only; the wiring is NOT approved. Caution: scratchpad/item69/companions.md proposes tuning the NSS period-match rule on board stars; adopting that would make NSS a tuned source. vari_rotation and nss_resolved_pair were never queried. | none today | EB, blend, known planet, candidate-worthy |
+| Human rulings / SHEETs | **YES, pervasively.** The workup.CALIBRATIONS reference stars, the SB\*/El\* demotions, DECLINED_CEILING_D, the 78c sample rule, the 12/80 guard | by-name verdicts | all |
+
+**Held-out witnesses per class, and what that leaves.**
+- **On-target activity: VSX ROT/BY/RS** is held out and wired (stage 3). SIMBAD Ro\*/BY\*/RS\* is **not** held out under a strict reading: no threshold, but the shared identity radius and the McQuillan pool selection link it to the engine. DR4 vari_rotation would be held out but has never been queried.
+- **EB on target: VSX EA/EB/EW** is held out and wired. Kirk, SIMBAD EB\* and KOI fpflag_ss are all disqualified (truth-arm / signal-free selection, short-cut re-selection, pool ranking). DR4 vari_eclipsing_binary and nss_two_body_orbit are held out but not wired, and recall was 1 row in 2,053.
+- **Blend / neighbour: NO held-out witness is wired.** Gaia DR3 tuned the radius and the magnitude margin. DR4 nss_resolved_pair is held out but not queried. So no blend class can auto-close under this rule today, which matches 78c's existing hold on off-target/blend closures.
+- **Known planet: cTOI** is held out (medium confidence). pscomppars, KOI and TOI are disqualified. The catalogue guard is a LOOKUP that can only HOLD, never close, so the rule as written (a confirming witness for an automatic CALL) does not bind it.
+- **Candidate-worthy:** only cTOI, VSX and DR4 NSS are held out. Every planet and signal-free arm was selected with KOI/TCE/Kirk or pscomppars/TOI.
+
+**Agreement rate against the held-out source, separately from the overall rate.** This is what the amendment asks for, and it is the next measurement. It is not in this brief because it needs the stage-3 VSX answer per record, and stage 3 ran on only ~66 of the auto records (§3: 1,758 have no stage 3). What exists today:
+- VSX on activity: ROT 40, other 9, none 17. So 40 of 49 typed records agree (82%). That falls short of the §4 ladder's AUTO-CLOSE bar by orders of magnitude in sample size.
+- VSX on EB: 58 typed EB records, but the per-record VSX-type vs engine-label agreement has not been tabulated.
+- The ITEM 74 known-answer score is where both get measured properly, held-out column first.
+
+**Unclear (stated rather than guessed):**
+- which catalogues selected the dip gate's "82 signal-free actives" (detect.py:174);
+- whether the workup calibration labels for TOI-4600 and Kepler-30 c came from pscomppars or the literature;
+- where the stage-2 RV-scatter cut (3 km/s, ≥ 5 transits) came from.
+
+**Unchanged:** the 22:05 12-11 ruling stays in force. No class auto-closes until the truth arm, re-run through the current closer, closes ZERO planets (reported by name).
