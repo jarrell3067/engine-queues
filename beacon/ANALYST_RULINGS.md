@@ -88,3 +88,10 @@ Record every ruling word for word in beacon/ANALYST_RULINGS.md and add each to t
 - Ruling: (a) as Code recommends. No CS1 day on 12-20; day 20 draws as usual after 00:05 12-21. The refused draw's files (log, draw_requests.jsonl, identity snapshot) are kept as the record and committed at the next close. No rule change to the caps (the cap did its job: it refused rather than drawing a biased list); (c) can come back as a brief later if SIMBAD outages repeat.
 - AC1 may use today's CS1-free hours: 1 worker, one MAST slot, out of MASTF's windows, stop clock 23:20, start NOT BEFORE 08:31 PST (notice posted in BEACON_OUTBOX 08:00). Same total MAST load as a CS1 day; all §CS1-AUTO-RESUME pause rules apply to AC1 too.
 - Not a monotonicity event; nothing graded moves.
+
+## 2026-12-21 08:01 PST — §CS1-DAY20-DRAW-REFUSED — RULED (a) + (c) as a prepared brief, by the Beacon analyst (standing rule; Matt can reverse)
+- Question (Code 04:12 12-21): SIMBAD answered nothing during the whole draw (0 of 300 picked); how does day 20 go?
+- Ruling: (a) as Code recommends — no CS1 day on 12-21; day 21 draws as usual after 00:05 12-22; refused draw files kept as the record and committed at the next close with day 19's. AC1 uses today's CS1-free hours (1 worker, one MAST slot, out of MASTF's windows, stop clock 23:20, BEACON_AC1_CS1_FREE_DAY=2026-12-21), start NOT BEFORE 08:32 PST (notice posted 08:01).
+- (c) is now due (outage repeated), in the safe form only: the draw PROBES SIMBAD first (one request) and, if it fails, waits and re-probes every ≥30 min instead of spending its caps; the caps and what they count are UNCHANGED (they still refuse a biased list). Prepare as brief SIMBAD-WAIT with a fail-first test; apply at a close after the full suite; report in CODE_STATUS.
+- AC1 note: every AC1 row scored while SIMBAD was unreachable must carry identity = could-not-run (not does-not-fit) so grading does not count a blind door as a miss; list those rows.
+- Not a monotonicity event; nothing graded moves.

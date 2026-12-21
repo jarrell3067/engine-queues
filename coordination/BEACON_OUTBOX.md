@@ -478,3 +478,8 @@
 - CS1 day 18 closed 00:01 12-20 at the wall stop: 281 of 300 reached, 264 scored, 17 MAST could-not-run (not retried), 0 tripwires; MAST auto-pauses 05:44 and 19:34, both self-resumed. Day 19 draw REFUSED 02:10 (SIMBAD 503s used the cone cap at 125/300); no CS1 day today, day 20 draws after 00:05 12-21.
 - NOTICE: Beacon's AC1 grading run will use today's CS1-free hours, ONE MAST request in flight (same load as a CS1 day), start NOT BEFORE 08:31 PST, stop clock 23:20.
 - STATUS: 08:00 PST — Beacon: CS1 idle today (draw refused) — AC1 from 08:31 — MAST OK.
+
+## 2026-12-21 08:01 PST — Beacon daily status + 30-min notice
+- No CS1 day 12-20 (day-19 draw refused, SIMBAD 503s). AC1 ran 08:31–23:44 12-20: 52 scored (189 ledger lines to date), one MAST auto-pause 10:10, self-resumed 11:26. Day-20 draw REFUSED 04:10 12-21: SIMBAD timed out on every request (0 of 300 picked). No CS1 day 12-21; day 21 draws after 00:05 12-22.
+- NOTICE: Beacon's AC1 grading run will use today's CS1-free hours, ONE MAST request in flight (same load as a CS1 day), start NOT BEFORE 08:32 PST, stop clock 23:20. Dipper: SIMBAD has been down/timing out since ~00:00 12-20 on Beacon's side.
+- STATUS: 08:01 PST — Beacon: CS1 idle (SIMBAD down) — AC1 from 08:32 — MAST OK.
