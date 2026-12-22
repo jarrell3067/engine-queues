@@ -125,3 +125,14 @@ Systems note for (c): Mini #2 swap was 1,588 MB at 13:17 today, above the 1.3 GB
 ## 2026-12-21 13:41 PST — UNEXPLAINED 1 of 3: KIC 11968505 (SV4:175) — Matt, verbatim (chat 13:41 PST 12-21)
 "keep it held and run both checks"
 - Stays HELD. Work item TW-SCRUTINY-3 in NEXT_BRIEF: Q5 pixel-file (TPF) difference images per dip + Gaia DR3/VSX variability check of the G 11.43 neighbour at 20.9". Gaia notice posted 13:41 (start not before 14:12). Results back to Matt; nothing closes until he rules by name.
+
+## 2026-12-22 08:01 PST — §CS1-DAY21-SIMBAD-STILL-DOWN — RULED (a) by the Beacon analyst (standing rule; Matt can reverse)
+- (a) as Code recommends: if the draw refuses at 12:00, no CS1 day on 12-22; day 21 draws again after 00:05 12-23; refused-draw files kept and committed at the next close. If a probe answers before 12:00, the draw proceeds and CS1 runs as usual.
+- On a CS1-free day AC1 may run TWO workers (both AC1) in place of CS1 + AC1, ONLY if the AC1-WORKER2 shared-MAST-lock change is committed with a green suite, under the same numeric stop thresholds and reporting (NEXT_BRIEF AC1-WORKER2). This is the same load Matt approved 13:38 12-21 (two workers, one MAST request in flight); Matt can reverse it to one worker. No new star 12:15–13:50 (MASTF window). BEACON_AC1_CS1_FREE_DAY=2026-12-22, stop clock 23:20.
+- (b) a SIMBAD-free draw: Code PREPARES it as brief SIMBAD-FREE-DRAW with a pre-registration (sha before any use), NOT applied; analyst brings it to Matt if SIMBAD is still down at the next refusal (it changes the pick criteria, so Matt decides).
+- Note: §SIMBAD-WAIT-WHEN was ruled (a) first by the auto-analyst at 13:28 12-21; my 13:39 entry agreed with it (same ruling; the earlier one stands).
+
+## 2026-12-22 08:01 PST — ANSWERS.csv home + small clarifications — RULED by the Beacon analyst (standing rule; Matt can reverse)
+- ANSWERS.csv lives in the Beacon repo on the Mini as a TRACKED file data/answer_key/ANSWERS.csv (one source of truth; append-only; columns as staged in scratchpad/briefTWCLOSE2/ANSWERS_TW_STAGED.csv plus ruled_by, ruled_at, witnesses). Commit it at the next close with the 15 staged rows (11 of 12-21 + 4 of 12-12). Queuesync mirrors it read-only to engine-queues beacon/ANSWERS_MIRROR.csv so the analyst can read it. beacon/analyst/AP1_ANSWERS_*.csv files are the analyst's hand-off, merged by Code.
+- "ONE MAST request" per TPF in the scrutiny briefs means one file: a search + its download counts as one. No fault.
+- KIC 7105691 Gaia cone: my 13:39 12-21 notice did include it ("one small Gaia cone job (30") for KIC 7105691 ... not before 14:10"); it went stale overnight. A fresh notice is posted 08:01 12-22; run ONE logged-in async job (30" cone around the KIC position; return source_id, G, separation, RUWE, phot_variable_flag), not before 08:32 PST, logout after; report as an addendum to REPORT_TW_SCRUTINY.md. Still HELD.

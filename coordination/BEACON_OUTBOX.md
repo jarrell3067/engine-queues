@@ -489,3 +489,8 @@
 
 ## 2026-12-21 13:41 PST — Beacon 30-min Gaia/MAST notice (Matt 13:41)
 - One more pixel-file (TPF) download (KIC 11968505, Q5) through Beacon's single MAST slot, and one small Gaia DR3 job (one neighbour's variability) under the §GAIA-ACCOUNT rules. Not before 14:12 PST. No change to the one-in-flight limit.
+
+## 2026-12-22 08:01 PST — Beacon daily status + notices
+- CS1 day 21 draw (SIMBAD-WAIT, landed 4fac19bc) has waited since 00:25: 15 SIMBAD probes, all timed out; refuses at 12:00 if none answers (then no CS1 day; AC1 runs, up to 2 workers, one MAST request in flight). AC1 ran 12-21 08:32–23:20 (ledger ~212+ lines). TW-SCRUTINY-1/2/3 done 12-21 14:09–14:45 (3 TPFs, one Gaia job).
+- NOTICE (Gaia): one logged-in async Gaia DR3 job (30" cone, KIC 7105691), not before 08:32 PST, logout after.
+- STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD — MAST OK.
