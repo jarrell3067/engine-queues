@@ -2520,3 +2520,19 @@ Until ruled, AC1 scoring stays not started (it would put dossiers on that tab).
   - (b) Wait for the day-21 close as written.
 - Also open in the report: WAIT_UNTIL (Code proposes 12:00 on the draw date) and keeping the mid-draw probe. Until ruled: (b), with 12:00 and
   the mid-draw probe as prepared.
+
+## §CS1-DAY21-SIMBAD-STILL-DOWN — what if the day-21 draw refuses at 12:00 today? (Code, 2026-12-22 04:18 PST) — the analyst (or Matt)
+- The day-21 draw (patched draw_cs1.py, SIMBAD-WAIT, pushed in 4fac19bc) has been running since 00:25:05 (pid 22499). It has spent NO lookups.
+  Measured over scratchpad/briefCS1/days/2026-12-22/simbad_probes.jsonl at 4fac19bc (8 probes, 00:25–04:02, one every 31 min): 0 answered, 8 TimeoutError (60 s).
+  SIMBAD has failed every request Beacon made since the evening of 12-20 (AC1 identity lookups, the day-20 draw's 240, these 8 probes).
+- By design the draw refuses at 12:00 if no probe answers. That would be the third day in a row with no CS1 day. The 12-21 ruling ((a): no CS1 day,
+  AC1 in the CS1-free hours with BEACON_AC1_CS1_FREE_DAY) named 12-21 only.
+- Options:
+  - (a) RECOMMENDED: if the draw refuses at 12:00, repeat 12-21's (a) for 12-22. No CS1 day. AC1 runs 1 worker from ~12:05 (after the refusal; MASTF's
+    12:15–13:50 window means no new star until 13:50) with BEACON_AC1_CS1_FREE_DAY=2026-12-22, stop clock 23:20. Day 21 draws again after 00:05 12-23.
+    The refused draw's files are kept and committed at the next close. If a probe answers before 12:00, the draw proceeds and CS1 runs as usual
+    (AC1 worker 2 alongside, as ruled).
+  - (b) A SIMBAD-free draw rule: draw without SIMBAD, with identity marked could-not-run for the SIMBAD part (VSX only). This changes the pick
+    criteria, so it needs its own brief and pre-registration. Not for today.
+  - (c) Leave AC1 idle too until SIMBAD returns.
+- Until ruled: the draw keeps waiting. If it refuses, Code runs nothing and waits for this ruling.
