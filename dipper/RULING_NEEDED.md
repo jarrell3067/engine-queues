@@ -2219,3 +2219,25 @@ Before -> after shelf, per star:
   - **(c)** Replace H3–H5 with held-pile TESS stars whose own families mask under ~10%. That drops the "visibly active" host, which the ruling requires, unless a K2/Kepler active star stands in.
 - **Recommendation: (a).** It keeps the ruling's active host. It measures what the guard is for (does a closer close a planet signal). And it still surfaces the separate, real failure (a planet hidden on a star closed for its activity) by name, instead of letting it either fail the run trivially or go unmeasured.
 - The runner is written (scratchpad/item100/tier3.py) and the run waits for a cap window either way. Code adds the chosen rule to PREREG_TIER3.md as amendment A2, committed before the plan is built.
+
+**RN 97 group (i) + KIC 5351250 — DONE (Code, 16:06 PST 12-21)** (ANALYST_RULINGS 13:28, Matt: "keep 5351250, write 97"):
+- **RN 97 group (i):**
+  - 16 of 16 written 16:04 in a Code-placed between-batch window (loop stopped 16:02:24 after k2_survey_v39). Tool: stage2fill68b.py --apply-rn97-i. Stage 2 only; refreshed.by cites RN 97 group (i). 0 refused: every record was unchanged since the 12-10 dry run. Gate key 36d8c5365648 before and after.
+  - Verified per record: verdict unchanged, the previous block was the STALE failed query, and dilution / suspect match equal the plan (5 no-counterpart stars carry none).
+  - Coverage rebuilt.
+- **KIC 8364115:** nothing to write. Its stage 2 was already current (ok, 11-23), and its RN 81 identity question is untouched.
+- **KIC 5351250:** verdict KEPT. One review_notes entry was appended to its ledger record (results/regen_v1_kepler-ttv_kepler_ttv_targets_v2/kic5351250.json): DR4's 7.6057 d is read as the known 7.3819 d planet, not the 45-h residual. Gate key unchanged.
+  - The note lives in the record; no page renders it yet (fp-resolved stars get no panel). Rendering it would be a dipper/ change, so Code asks whether it is wanted.
+
+## RN 112 — every loop restart hands the turn to k2-orphan; tess-mdwarf has had no batch since 12-20 21:20 (Code, 16:07 PST 12-21) — analyst rules
+
+- **FACT:** surveyloop keeps its campaign rotation index in memory only (`self.campaign_i`, dipper/surveyloop.py:954/1080). So a fresh process always starts at SURVEY_LOOP_CAMPAIGNS[0] = k2-orphan.
+  - Today's restarts: 07:23 (RN 110 (a)), 12:00 (the RN 110 (b) deploy) and 16:06 (Code's write window). Each gave k2-orphan the next turn: k2_survey_v38, v39, and the one selecting now.
+  - **tess-mdwarf's last batch was survey_v32 (started 12-20 21:20).** It has had no turn today, while k2-orphan has had 4 (v37–v39 + now).
+  - Two of the three stops were Code-placed (deploy, writes) and were ruled or routine. The skew is a side effect, not a fault in either campaign.
+- **WHY IT IS YOURS:** the fix is either a dipper/ change (persist the index, e.g. in results/surveyloop/state.jsonl, under RN 83) or a scheduling choice. Item 52 (f) bars Code from changing pacing on its own.
+- **ASK:**
+  - (a) persist the rotation index (a small surveyloop.py change plus a test), shipped with the next RN 83 deploy, beside 69 (e);
+  - (b) no code change: Code times its stop windows so a restart follows a k2-orphan batch where possible, and reports the per-campaign tally daily;
+  - (c) leave it.
+- **Recommendation: (a)** at the next deploy, with (b) until then. A restart is routine here (deploys, write windows, MAST stops), so the bias recurs every time and quietly starves one campaign.
