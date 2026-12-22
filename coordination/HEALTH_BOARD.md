@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-21 21:29 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-21 21:59 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: running (pid 14493); k2_survey_v40 50/50 rows 0 err (done 21:28); now the tess-mdwarf turn. Page 9,621,253 B, drawer 1,161,747 B (over the RN 105 flag) (checked 21:29 12-21)
+- Loop: running (pid 14493); tess-mdwarf selection 28/80, 0 FAILED (k2_survey_v40 50/50 rows 0 err done 21:28). Page 9,621,253 B, drawer 1,161,747 B (over the RN 105 flag) (checked 21:59 12-21)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
