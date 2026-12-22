@@ -105,3 +105,31 @@ Measured over the 3 Q2 clusters at no commit yet, scrutiny.json.
 - **7105691:** a companion within 4″ can only be ruled out at higher resolution (no Kepler data can). The Gaia cone (held: no notice) would list any resolved source within 30″, and its RUWE.
 - **10979733:** the TPFs of 2–3 co-timed stars on the same module in Q2 (more MAST requests, each needing a ruling). Code does not think this is needed.
 - **11968505:** the identity of the bleeding star: one catalogue cone along CCD column ~401, with a notice. The Q1/Q9/Q13 TPFs (the same season) would show whether the bleed comes back each year (more MAST requests, each needing a ruling).
+
+---
+
+## Addendum 2026-12-22 08:34 PST — TW-SCRUTINY-1 Gaia DR3 30″ cone, KIC 7105691 (notice 08:01 12-22)
+
+**The job:** one logged-in async job (credentials by path), job 4888bc81-fe25-11f1-b5bd-bc97e148b76b-O, submitted 08:32 and fetched 08:33:37, logged out. It returned 17 sources. Measured over the 17 sources within 30″ at 4fac19bc, scratchpad/briefTWSCRUTINY/fetch.json gaia_7105691.
+
+**The target:**
+- Gaia DR3 2102583239554845184, G 13.871 at 0.07″, BP−RP 0.79.
+- **RUWE 0.95**, so its astrometry is consistent with a single source. That does not rule out a close companion.
+
+**Every source:** phot_variable_flag NOT_AVAILABLE, and no vari_classifier_result row. Gaia has no variability record for any of them.
+
+**Sources that could matter, placed through the Q16 TPF's WCS** (stamp 4×6, aperture 6 px):
+
+| Gaia DR3 | G | separation | stamp x, y | distance to nearest aperture pixel | flux vs target |
+|---|---|---|---|---|---|
+| 2102583995464974208 | 19.50 | 4.76″ | 4.31, 1.34 | 0.47 px (inside the aperture) | 0.56% |
+| 2102583235255857920 | 15.15 | 14.77″ | 2.23, −2.07 (off the stamp) | 3.08 px | 31% |
+| 2102583995469088512 | 15.30 | 22.09″ | 8.55, 2.76 (off the stamp) | 4.61 px | 27% |
+| (the other 13) | 17.9–20.8 | 16–29″ | off the stamp | ≥ 2.95 px | ≤ 2.5% each |
+
+**Reading:**
+- The only resolved source inside the aperture holds 0.56% of the target's light. A total eclipse of it could not make a 27% or 20% dip.
+- The two G ≈ 15.2 neighbours sit 3–4.6 px outside the aperture. A dip in either would dim one side of the stamp. Instead, every aperture pixel and the ring around them dim by the same fraction (26.3–27.2% / 19.1–20.1%), and the difference-image centroid is 0.06 px from the target.
+- So no resolved neighbour can be the source.
+- The lean stands: the eclipses are on the target, or on a companion within about 1 px (4″) that Gaia does not resolve. That reads as a long-period eclipsing pair. Every period under ~502 d is ruled out (under ~775 d if both eclipses repeat at one period).
+- Still HELD.
