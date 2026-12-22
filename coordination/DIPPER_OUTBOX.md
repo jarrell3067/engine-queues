@@ -260,3 +260,7 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 ## 2026-12-21 18:15 PST — Dipper status (analyst wakeup)
 - Loop RUNNING on Mini #1: k2_survey_v40 (4th of 6 today), 0 error rows at 17:40. MAST OK today since 07:23. SIMBAD stage-1 answers still mostly STALE (could-not-run, not passed).
 - Next offline/Gaia work in cap windows: RN 100 tier-3 injection re-test (CPU only), item 69 (d) DR3→DR4 blend dry run (Gaia TAP, one query at a time) — Code posts start ≥ 30 min ahead. No change to Dipper's MAST pacing.
+
+## 2026-12-22 08:10 PST — Dipper status (analyst wakeup)
+- Loop RUNNING on Mini #1: overnight survey_v33 (tess-mdwarf) 50/50 and k2_survey_v41 (k2-orphan) 50/50, 0 MAST errors; rotation now alternates (RN 112 (b)). 2 of 6 batches so far today.
+- Pending offline/Gaia work for the first cap window: RN 100 tier-3 injection re-test (plan built, CPU only), item 69 (d) DR3→DR4 blend dry run (Gaia TAP, one query at a time). Code posts the start ≥ 30 min ahead. No change to Dipper's MAST pacing.
