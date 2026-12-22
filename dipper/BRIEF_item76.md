@@ -123,3 +123,6 @@ Every option follows RN 109's rules:
 The 10,000,000 B page flag is not a stop reason; Code reports it and keeps surveying. At 10,500,000 B the RN 107 rule applies as written.
 
 Code builds nothing until this is ruled.
+
+
+**Update 15:26 PST 12-22 (Code), after survey_v34:** the candidates drawer grew +11,942 B in one batch (a tess-mdwarf batch with 21 auto-closures), taking it to 1,187,041 B, **12,959 B under the 1.2 MB test budget. The next batch will likely cross it, not about 4 batches as estimated above.** The page is 9,900,547 B (+111,275) and d-gaps 2,976,100 B (+87,564). Either the queued item69e + item112 RN 83 deploy goes before the next batch finishes, or it waits for D (or a budget ruling).
