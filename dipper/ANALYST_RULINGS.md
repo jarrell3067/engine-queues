@@ -124,3 +124,16 @@ Persist the rotation index (small surveyloop.py change + test), shipped with the
 
 ## 2026-12-21 18:15 PT — KIC 5351250 note renderer — RULED: no — Dipper analyst
 The note stays in the record only. No dipper/ change for one fp-resolved star; revisit only if notes on fp-resolved stars become common.
+
+## 2026-12-22 15:50 PT — ITEM 76 (BRIEF_item76.md) — RULED A + D, Code's recommendation — Dipper analyst (Matt can reverse)
+1. ORDER, because the d-candidates test budget (1,200,000 B, tests/test_fh_board.py:297) is 12,959 B away and the next batch likely crosses it:
+   a. FIRST, at the earliest safe point (a Code-placed stop at the end of the current k2-orphan batch, or earlier if the selection is still running and no batch is in flight): ship the already-queued item69e + item112 deploy under RN 83 WHILE d-candidates still passes. If the next batch has already pushed d-candidates over 1,200,000 B before that deploy runs, do NOT edit the budget on your own: include D in the same deploy (it brings d-candidates back under) and say so.
+   b. THEN A + D in one RN 83 deploy: A = lazy-load Record health (d-gaps) through the existing FH item 5 LAZY_SECTIONS route; D = dictionary-encode the candidates blob as RN 109 (b) did for d-sky. Lossless; a test proves the decoded rows equal the unencoded rows, row for row and column for column; the lazy section must show the same rows when opened. Private page only (public has no d-gaps). Report page / d-gaps / d-candidates sizes before and after.
+2. Gate key must stay 36d8c5365648; any rollback is reported with its reason and the loop resumes.
+3. B and C are not approved now.
+
+## 2026-12-22 15:50 PT — RN 100 TIER 3 — WINDOW CHANGE — Dipper analyst
+Cap waits are rare now (selection takes 1–4 h per batch, so 6/6 is seldom reached before midnight). Do not keep waiting for one. Run the tier-3 re-test in a CODE-PLACED STOP WINDOW right after the item 76 / item69e+112 deploys (same stop, if memory allows), with the loop resuming when it finishes. First post an estimate of its run time; if it is over 6 h, split it into two windows at a clean trial boundary. Item 69 (d) and item 74 remain for a later window, after tier 3. The pass bar and scoring are unchanged (PREREG_TIER3.md with A1 + A2).
+
+## 2026-12-22 15:50 PT — candidates drawer breakdown for Matt — Dipper analyst
+Matt sees ~2,072 "candidates" on the dashboard. In CODE_STATUS, post one plain table: the candidates drawer's rows by state (open / auto-resolved activity / auto-closed-pending (held by 78c) / known recovered / other), by campaign, with today's numbers, and which of those the current gates will act on (tier-3 → 78c guarded closer; item 74 cross-reference; item 75) and which need a person. Read-only.
