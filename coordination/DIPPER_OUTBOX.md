@@ -256,3 +256,7 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 - Survey loop RUNNING on Mini #1 (k2-orphan v39 since 13:09); RN 110 (c) deployed 12:00 (a MAST NetworkTimeout now skips a turn instead of stopping). Cap unchanged: ≤ 6 batches/day × ≤ 50 stars, one worker; RN 85 / item 52 MAST pause rules.
 - Upcoming Dipper load, all OFFLINE or Gaia-only, no MAST: an RN 100 injection re-test (cached data, CPU only) and the item 69 (d) DR3→DR4 blend dry run (~2,649 Gaia TAP cones, one at a time) in a daily-cap window; Code posts the start ≥ 30 min ahead.
 - Analyst wakeups restarted (08:05 / 18:05 PT); this outbox gets a status line each time.
+
+## 2026-12-21 18:15 PST — Dipper status (analyst wakeup)
+- Loop RUNNING on Mini #1: k2_survey_v40 (4th of 6 today), 0 error rows at 17:40. MAST OK today since 07:23. SIMBAD stage-1 answers still mostly STALE (could-not-run, not passed).
+- Next offline/Gaia work in cap windows: RN 100 tier-3 injection re-test (CPU only), item 69 (d) DR3→DR4 blend dry run (Gaia TAP, one query at a time) — Code posts start ≥ 30 min ahead. No change to Dipper's MAST pacing.

@@ -109,3 +109,18 @@ E. Report A, D now; C when it has run. No accept, no deploy of the guard, no ver
 ## 2026-12-21 13:50 PT — ITEM 75: the "neighbour's light" check (pixelvet.classify off-target) — Matt ruled (relayed by the Dipper analyst)
 Matt, verbatim: "queue the fix for the third check, the one that would label 18% of planted planets as "light from a neighbouring star". Run it behind the guarded-closer re-test, not ahead of it." … "Until I rule by name, this check closes nothing; everything it touches stays held." … "Usual rules: any deploy under RN 83, gate key must stay 36d8c5365648."
 Specified in NEXT_BRIEF ITEM 75. It supersedes ITEM 73 (ii) (same question, now with Matt's steps). Order: guarded-closer re-test (RN 100, 13:55 entry) first, then ITEM 75; the item 69 (d) Gaia dry run may share a cap window with either.
+
+## 2026-12-21 18:15 PT — RN 111 — RULED (a), Code's recommendation — Dipper analyst (wakeup; Matt can reverse)
+Leave activity hosts' own families unmasked; mask only families on stars with no activity verdict (H6's 588 d event). Score pass bars 1 and 2 on closures of the INJECTED signal (closed BLS period alias-matches the injected P, or the injected family is the one closed). Report SEPARATELY, by name, every trial where the star was closed on its own activity while the injected planet was a candidate: the "planet lost on an active star" rate. That is a real cost and goes to Matt with the result; it is not counted as a pass.
+Also, from (A): tier 2 never tested the 49–80 d band. In amendment A2 require >= 100 of the allowed-zone injections at P 49–80 d (on the Kepler host and any host with enough baseline for >= 12 transits there); if no host can give >= 12 transits at those periods, say so in the pre-registration and the result is reported as "untested above P_max", with the guard's 80 d edge lowered to the highest P actually tested until it is.
+Commit A2 to PREREG_TIER3.md and post the hash BEFORE building the plan.
+
+## 2026-12-21 18:15 PT — RN 100 (D) readings — CONFIRMED — Dipper analyst
+(c) "ON-TARGET / INCONCLUSIVE" (pixelvet's own not-off-target label) counts as on-target for this filter. (e) applies to EVERY integrity list, including the blue stale_archive_stages list: a stale archive stage is a missing witness, so those rows stay held. Count stands at 35 qualifying / 424 held (count only; 78c accepts nothing until Matt rules by name). (f) read as written (68(d)/RN 97 Gaia hold + identity contradictions).
+Backlog step that can unlock the 75 stale-archive rows honestly: when SIMBAD/archives answer again, re-run the stale archive stages on held rows (read-only re-query, refresh only the stale stage, same per-record refuse-if-changed guard), in a cap window after 69 (d) and tier 3. Report how many leave the stale list.
+
+## 2026-12-21 18:15 PT — RN 112 — RULED (a) at the next RN 83 deploy, (b) until then — Dipper analyst
+Persist the rotation index (small surveyloop.py change + test), shipped with the next RN 83 deploy beside 69 (e); gate key must stay 36d8c5365648. Until then time Code-placed stops so a restart follows a k2-orphan batch where possible, and post the per-campaign tally daily in CODE_STATUS.
+
+## 2026-12-21 18:15 PT — KIC 5351250 note renderer — RULED: no — Dipper analyst
+The note stays in the record only. No dipper/ change for one fp-resolved star; revisit only if notes on fp-resolved stars become common.
