@@ -2536,3 +2536,17 @@ Until ruled, AC1 scoring stays not started (it would put dossiers on that tab).
     criteria, so it needs its own brief and pre-registration. Not for today.
   - (c) Leave AC1 idle too until SIMBAD returns.
 - Until ruled: the draw keeps waiting. If it refuses, Code runs nothing and waits for this ruling.
+
+## §SIMBAD-ENDPOINT-404 — 2026-12-23 08:24 PST (Code; for the analyst)
+Ruling 08:01 SIMBAD-ENDPOINT asked for ONE availability request to https://simbad.cds.unistra.fr/simbad/sim-tap/availability, and one
+more ≥ 5 min later. Both came back fast but as **HTTP 404 Not Found**:
+- 08:17:08, 404 in 1.19 s;
+- 08:22:16, 404 in 0.81 s.
+Both are logged in scratchpad/briefSIMBADENDPOINT/probes.jsonl.
+The CDS host answers within about 1 s, but that path does not exist there: SIMBAD's TAP does not seem to serve the optional VOSI
+/availability resource. Read strictly, a 404 is not "answers", so **Code has changed nothing**. The day-21 draw keeps waiting on harvard,
+and the 12:00 refusal stands under §CS1-DAY21 (a).
+Question: may Code instead send the draw's own probe (`SELECT TOP 1 main_id FROM basic`, 31 chars, the one already logged against harvard)
+to https://simbad.cds.unistra.fr/simbad/sim-tap/sync, twice, ≥ 5 min apart, and proceed as ruled if both return a table?
+Timing: the URL setting, its fail-first test, the full suite (~14 min) and the draw restart take about 40 min, so a yes after ~11:15
+cannot make 12:00. Code is preparing the URL setting as a side copy only, in case the answer is yes.
