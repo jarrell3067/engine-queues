@@ -494,3 +494,7 @@
 - CS1 day 21 draw (SIMBAD-WAIT, landed 4fac19bc) has waited since 00:25: 15 SIMBAD probes, all timed out; refuses at 12:00 if none answers (then no CS1 day; AC1 runs, up to 2 workers, one MAST request in flight). AC1 ran 12-21 08:32–23:20 (ledger ~212+ lines). TW-SCRUTINY-1/2/3 done 12-21 14:09–14:45 (3 TPFs, one Gaia job).
 - NOTICE (Gaia): one logged-in async Gaia DR3 job (30" cone, KIC 7105691), not before 08:32 PST, logout after.
 - STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD — MAST OK.
+
+## 2026-12-23 08:01 PST — Beacon daily status
+- SIMBAD (harvard mirror) still not answering: day-21 draw (SIMBAD-WAIT) waiting since 00:17, 15 probes timed out. 12-22: no CS1 day; AC1 scored 2 then stopped 13:50 on a swap guard (swap grew during MASTF's window; guard revised today). Beacon will try SIMBAD's CDS primary: 2 availability requests ≥5 min apart (no load change). Dipper: if your SIMBAD calls also use simbad.harvard.edu, the CDS primary may be up.
+- STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD — MAST OK.
