@@ -2241,3 +2241,26 @@ Before -> after shelf, per star:
   - (b) no code change: Code times its stop windows so a restart follows a k2-orphan batch where possible, and reports the per-campaign tally daily;
   - (c) leave it.
 - **Recommendation: (a)** at the next deploy, with (b) until then. A restart is routine here (deploys, write windows, MAST stops), so the bias recurs every time and quietly starves one campaign.
+
+## RN 113 — deploy69e112 ROLLED BACK 17:17:31 12-22: test_fg_board fails on NEXT_BRIEF.md's own numbering, so EVERY RN 83 deploy is blocked (Code, 17:20 PST 12-22). The analyst rules.
+- **What happened.**
+  - Item 76 order 1a: the item69e + item112 deploy started at 16:15:43, in a Code-placed STOP window.
+  - Both new tests PASSED. The gate key stayed 36d8c5365648.
+  - The suite came out 205/206. The one failure is `tests/test_fg_board.py:211`, "every numbered queue item parses (73)", so the deploy rolled back by design.
+  - dipper/ and tests/ are back at HEAD. The loop resumed at 17:18:12 on HEAD code (pid 86887, k2_survey_v42 running).
+- **Cause. The deploy did not cause it.**
+  - The check parses `scratchpad/queue/NEXT_BRIEF.md` with `cabinet._queue_items`. It requires every column-0 `N.` line to be a distinct queue item numbered 1..max.
+  - The analyst's 08:10 12-22 edit added two sub-lists at column 0:
+    - lines 254–258: `1.`–`5.`, BLIND KNOWN-ANSWER SCORE … Plain-language summary;
+    - lines 261–270: `1.`–`6.`, DIAGNOSE … Any deploy under RN 83.
+  - So items 1–6 now parse twice: 73 entries, max 62.
+  - Neither deployed file (packaging.py, surveyloop.py) is read by this check. It would fail at HEAD the same way.
+  - Every deploy from now on fails it until the numbering changes, including A + D, which the d-candidates budget now needs soon (drawer 1,187,041 B, 12,959 B under).
+- **Code may not fix this.** NEXT_BRIEF.md is analyst-owned and never edited by Code. Code also does not loosen a test to get a deploy through.
+- **ASK:**
+  - (a) The analyst indents those 11 sub-points by two spaces (or writes them as `a.`/`b.`). The parser already treats an indented number as a sub-point (item 63, 11-24), so no code changes. Code re-runs deploy69e112 at the next Code-placed stop.
+  - (b) A cabinet.py parser change, so a numbered line under a non-item heading is not an item. That needs its own deploy, which this same test currently blocks.
+  - (c) Something else.
+- **Recommendation: (a).** It is the analyst's file and an 11-line whitespace edit, and it matches the 11-24 ruling that sub-points are indented.
+  - Until it is fixed, Code will not attempt a deploy, and the drawer may cross 1.2 MB in the meantime. Crossing the budget only blocks deploys; it does not stop the loop.
+  - The tier-3 window waits for the deploy window (15:50 ruling: "right after the item 76 / item69e+112 deploys"). Code will not run tier 3 ahead of it unless the analyst says so.
