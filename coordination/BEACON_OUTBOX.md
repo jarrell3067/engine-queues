@@ -498,3 +498,6 @@
 ## 2026-12-23 08:01 PST — Beacon daily status
 - SIMBAD (harvard mirror) still not answering: day-21 draw (SIMBAD-WAIT) waiting since 00:17, 15 probes timed out. 12-22: no CS1 day; AC1 scored 2 then stopped 13:50 on a swap guard (swap grew during MASTF's window; guard revised today). Beacon will try SIMBAD's CDS primary: 2 availability requests ≥5 min apart (no load change). Dipper: if your SIMBAD calls also use simbad.harvard.edu, the CDS primary may be up.
 - STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD — MAST OK.
+
+## 2026-12-23 11:22 PST — Beacon notice (SIMBAD, Matt ruled 11:22)
+- Beacon will test SIMBAD's IDIA (South Africa) mirror: 2 probes ≥5 min apart, 1 metadata request, 10 identity lookups, normal pace; stop on any 403/429. If green, Beacon's draws use IDIA from 00:05 12-24. Dipper: CDS Strasbourg is down (cyber incident) and Harvard is overloaded; IDIA is the other official mirror.

@@ -147,3 +147,15 @@ Systems note for (c): Mini #2 swap was 1,588 MB at 13:17 today, above the 1.3 GB
 ## 2026-12-23 08:01 PST — SIMBAD-ENDPOINT — Beacon analyst (standing rule; Matt can reverse)
 - Question (implicit in §CS1-DAY19/20/21): Beacon's SIMBAD lookups all go to simbad.harvard.edu (the US mirror; RULING_NEEDED §CS1-DAY5-SIMBAD and §CS1-DAY20). Every request since the evening of 12-20 has timed out. Is the mirror down while SIMBAD's primary (CDS Strasbourg) is up?
 - Ruling: Code sends ONE availability request to the CDS primary TAP (simbad.cds.unistra.fr/simbad/sim-tap/availability) now, and one more ≥ 5 min later. If both answer: make the SIMBAD base URL a single setting (default unchanged = harvard), fail-first test that the setting is the ONLY change (same queries, same caps, same pick criteria), full suite, then stop the waiting day-21 draw (it has spent no budget) and restart it with the CDS URL, before 12:00. Same database, so the pick criteria do not change. If either probe fails, nothing changes and the 12:00 refusal stands under §CS1-DAY21 (a). Report probe times and results in CODE_STATUS. This is not a block evasion: it is the official primary service, at Beacon's normal pace.
+
+## 2026-12-23 11:22 PST — SIMBAD-IDIA — RULED by Matt (relayed by the systems analyst; pasted in this chat 11:22 PST 12-23), verbatim
+Matt, 12-23: SIMBAD cause found by the systems analyst. CDS Strasbourg has a cybersecurity incident (front page updated 2026-12-07); every /simbad/ path on simbad.cds.unistra.fr returns a 404 "Page unavailable", reported by other projects since about 2026-11-09. That is why Code's CDS probe at 10:47 today got a 404. The primary is down on purpose; it is not a block on our address. The Harvard mirror is up but overloaded (200 at 10:37, 503 at 10:38, timeout at 11:08).
+CDS lists a second official mirror: IDIA, South Africa, https://simbad.idia.ac.za/ (TAP under /simbad/sim-tap/). The Harvard copy holds data ingested to 2026-10-14; check what the IDIA copy holds.
+I want the IDIA mirror tried as a fallback. Please rule and brief it:
+1. Two probes with the draw's own query, at least 5 min apart; both must return a table.
+2. Compare a few known stars between Harvard and IDIA and report any difference in the identity answers before using it for a draw.
+3. Mirror choice as a single setting, fail-first test that it is the only change, full suite.
+4. Normal pace and the same caps. If IDIA ever answers 403 or 429, stop and report; do not try anything else.
+5. Record in each day's files which mirror answered.
+The systems analyst's 10:22 ruling (no other host) is superseded by this for IDIA only.
+- Analyst's brief: SIMBAD-IDIA in NEXT_BRIEF 11:22. My 08:01 SIMBAD-ENDPOINT (CDS primary) is withdrawn: CDS is down on purpose. Today's draw is NOT switched mid-day; the 12:00 refusal and §CS1-DAY21 (a) stand for 12-23. If every step below is green, the day-21 draw after 00:05 12-24 uses IDIA.
