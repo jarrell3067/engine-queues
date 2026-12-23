@@ -1,7 +1,15 @@
-2026-12-23 07:01 PT — OK — LOOP RENEWED 2026-12-23: check-in chain continuing
+2026-12-23 12:46 PT — OK — expiry 12:30 ok; ledger $1,292.32; servers up
 
+- window 2026-12-23 07:01 — 2026-12-23 12:46 PT
+- expiry Wed 12:30–12:30; run ok; expiry 0 expiring held, 0 cancelled, 0 DNE, 0 sold
+- com.mastf.expiry: last exit code 0
+- ledger $1,292.32: ballast $100.32, bear trend $32.00, core $990.00, hedge $150.00, play $20.00 — unchanged
+- core equity $1,020.82 (daily record 2026-12-22)
+- HALT absent, SHIP_CRITICAL absent
+- servers: dashboard 127.0.0.1:8765 listening, pocket tailnet:8765 listening
 
 EARLIER
+2026-12-23 07:01 PT — OK — LOOP RENEWED 2026-12-23: check-in chain continuing
 2026-12-23 07:01 PT — OK — execute 06:45 ok (reconcile match); ledger $1,292.32; servers up
 2026-12-22 20:01 PT — OK — ledger $1,292.32; servers up; disk 315 GB free; memory 65% free
 2026-12-22 14:01 PT — OK — update 13:20 ok; ledger $1,292.32 (ballast +$0.32); servers up
