@@ -157,3 +157,7 @@ The ITEM 77 fix (from RN 114 (b)'s diagnosis) must meet both of Matt's rules, as
 4. FAIL-FIRST TESTS: (i) trial 38's replay must close under today's code and not close with the fix; (ii) a synthetic two-dip/three-dip long-period case like Matt's must never auto-close; (iii) the fix must still close at least the clear real activity rows the brief names (state the count it would no longer close).
 5. Then a FRESH pre-registration (new seeds, same 6 hosts + the 502-trial measurement from RN 114 (c)) with bar 1 unchanged: zero injected planets closed in the allowed region.
 Analyst follow-up: Matt is asked for the name of that Kepler object so it can be added to the truth arm as a known-answer case.
+
+## 2026-12-23 08:18 PT — correction to the 08:16 entry — Matt (relayed)
+Matt, verbatim: "Sorry, a 5 hr dip"
+Matt's example is a ~5 h dip every ~190 d (not 2.6 h). In point 3 read "~5 h dips every ~190 d"; the synthetic fail-first case in 4(ii) uses a ~5 h duration at P ~190 d with 2–3 dips. Nothing else changes.
