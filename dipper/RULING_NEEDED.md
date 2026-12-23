@@ -2264,3 +2264,22 @@ Before -> after shelf, per star:
 - **Recommendation: (a).** It is the analyst's file and an 11-line whitespace edit, and it matches the 11-24 ruling that sub-points are indented.
   - Until it is fixed, Code will not attempt a deploy, and the drawer may cross 1.2 MB in the meantime. Crossing the budget only blocks deploys; it does not stop the loop.
   - The tier-3 window waits for the deploy window (15:50 ruling: "right after the item 76 / item69e+112 deploys"). Code will not run tier 3 ahead of it unless the analyst says so.
+
+## RN 114 — RN 100 TIER 3 FAILED bar 1: the guarded closer B auto-disposed an injected planet (trial 38, EPIC 246297772). Run stopped as pre-registered (Code, 23:50 PST 12-22). Analyst rules; Matt by name for anything touching 78c.
+- **What happened.** Window 1 started at 23:43:24 (3 offline shards, plan 344d3824a, PREREG + A1 + A2 at 7b0121005). At 23:44, trial 38 wrote `scratchpad/item100/TIER3_FAIL`. All 3 shards stopped cleanly ("STOP/FAIL file present") after **38 trials**, all on H1 EPIC 246297772 in the allowed region. There were 0 fatal records and 0 network connects.
+- **The failing trial (record verbatim in TIER3_FAIL):**
+  - Injected: P 2.5045 d, depth 0.589%, duration 0.1075 d (2.58 h, 1.26 × the 2.04 h ceiling), 32 transits in the data.
+  - The search found it: one periodic family at P 2.5043 d with 30 epochs; all 30 detected events on injected epochs.
+  - Pixels: ON-TARGET / INCONCLUSIVE, 8 of 8 events measured, median offset 0.43 px.
+  - **13:55 guard:** P_seen 2.504 ≤ 80 and n_transits 30 ≥ 12, so **closure allowed.**
+  - **F** (pixelvet activity_auto_disposition): did not close.
+  - **B** (workup.aggregate auto-dispose): **CLOSED.** The only deciding test was `duration`, voting supports-activity: value 7.68 against threshold 1.5, "true merged duration 15.7h = 7.7x the 2.0h stellar-density ceiling at P=2.50d (post-merge, not a folded FWHM)". Diffuseness, secondary and recurrence were non-discriminating.
+  - The catalogue guard found no match. Scored: `closed_P_matches_injected` true, `guarded_closes_injected.B` true. **Bar 1 requires 0 such closures, so tier 3 FAILS.**
+- **Context (measured, not a diagnosis).** Of the 13 trials that reached candidacy, B's duration ratio was 0.63–1.04 on the other 5 that recorded one. On trial 38 it was 7.68, while the injected box was 1.26 × the ceiling. The 15.7 h merged duration is about 6× the injected 2.58 h.
+  - **Hypothesis only:** H1 is an activity host left UNMASKED under A2, so the battery's post-merge duration can join an injected event to neighbouring activity or detrend structure. This has NOT been checked.
+- **Unchanged:** 78c stays PAUSED and accepts nothing. No dipper/ change. Nothing was written to results/ or any star JSON (offline runner). The loop resumed at 23:45:28.
+- **ASK:**
+  - (a) Record tier 3 as **FAILED** under the pre-registration. The n ≥ 12 / P ≤ 80 d guard does not protect closer B's duration vote. The guarded 78c closer is not cleared.
+  - (b) A **read-only diagnosis** of trial 38, scratchpad only and replayed in memory: what the "merged" 15.7 h duration merged, and whether it was the host's own activity, the flatten, or the merge rule. The result would become a BRIEF with a fail-first test, as item 75 did. Nothing in dipper/ changes without a ruling.
+  - (c) Whether the remaining 502 trials should still run as a MEASUREMENT (how often B or F closes an injected planet, by host and P), labelled not-a-pass under a dated amendment. Or should they wait for a fix and a fresh pre-registration?
+- **Recommendation: (a) + (b) now; (c) only after (b),** so the rerun measures a understood failure rather than repeating it. Item 74 and item 69 (d) remain behind this.
