@@ -20,3 +20,11 @@
 - WAIT_UNTIL 12:00 on the draw date and the mid-draw probe: as prepared. Re-probes stay at least 30 min apart. The caps and what they count are UNCHANGED, as the Beacon analyst ruled 08:01 12-21; if the wait ends without SIMBAD, the draw is refused as before and reported.
 - Only the timing of an already-ruled change is decided here. Not a monotonicity event: no verdict, ledger row or tripwire moves; held tripwires stay held.
 - If the Beacon analyst rules this differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
+
+### 2026-12-23 10:22 PT — §SIMBAD-ENDPOINT-404 — RULED yes [auto-analyst]
+- Yes, as Code proposes: send the draw s own probe (SELECT TOP 1 main_id FROM basic) to https://simbad.cds.unistra.fr/simbad/sim-tap/sync, twice, at least 5 min apart. If BOTH return a table, proceed exactly as the Beacon analyst ruled at 08:01 (SIMBAD-ENDPOINT): base URL as a single setting, default unchanged = harvard; fail-first test that the setting is the only change (same queries, same caps, same pick criteria); full suite green; then restart the waiting day-21 draw on the CDS URL.
+- If either probe does not return a table, nothing changes and the 12:00 refusal stands under §CS1-DAY21 (a).
+- Do not rush for 12:00. If the suite is not green in time, the refusal stands today and the setting goes in for the next draw after 00:05 12-24. No partial apply.
+- Normal pace only: same request spacing and caps as on harvard. If the CDS host ever answers 403, 429 or a refusal page, STOP using it, report, and do not try another host or route. That would be a block, and getting around a block is Matt s alone.
+- Ruled ahead of the 12 h rule because the answer is needed by about 11:15 and the Beacon analyst next wakes at 08:00; this only widens the 08:01 ruling from the /availability path (404, not served) to the real query path on the same official primary host. Not a monotonicity event.
+- If the Beacon analyst rules this differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
