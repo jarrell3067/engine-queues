@@ -2550,3 +2550,12 @@ Question: may Code instead send the draw's own probe (`SELECT TOP 1 main_id FROM
 to https://simbad.cds.unistra.fr/simbad/sim-tap/sync, twice, ≥ 5 min apart, and proceed as ruled if both return a table?
 Timing: the URL setting, its fail-first test, the full suite (~14 min) and the draw restart take about 40 min, so a yes after ~11:15
 cannot make 12:00. Code is preparing the URL setting as a side copy only, in case the answer is yes.
+
+## §SIMBAD-IDIA-PROBE1 — 2026-12-23 11:49 PST (Code; for the analyst)
+SIMBAD-IDIA step (1), probe 1: at 11:47:49 Code sent the draw's own identity query for KIC 6952060
+(`SELECT b.main_id, b.otype, b.ra, b.dec, i.id FROM basic AS b JOIN ident AS i ON i.oidref = b.oid WHERE i.id IN ('KIC 6952060')`) to
+https://simbad.idia.ac.za/simbad/sim-tap/sync, as http_tap does. Result: **no answer**. "URLError: _ssl.c:1112: The handshake operation timed out"
+after 71.5 s (scratchpad/briefSIMBADIDIA/requests.jsonl). This is not a 403 or 429: the TLS handshake never completed.
+The brief says to stop at the first failure and report, so Code has stopped. There was no probe 2, no epoch request, no comparison and no code. AC1 is unaffected; it runs on harvard as before.
+Question: may Code try one fresh pair of probes (≥ 5 min apart) later today, e.g. once after 14:00, so steps (2)–(4) can still finish before 00:05
+12-24? If not, the 12-24 draw stays on harvard (SIMBAD-WAIT), and SIMBAD-FREE-DRAW (prepared, de6cb404) is the other option on the table.
