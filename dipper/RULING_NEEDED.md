@@ -2300,3 +2300,41 @@ RN 114 (b) is delivered as scratchpad/queue/BRIEF_item77.md (main ade265641; bra
 2. Re-run policy after the v6 bump: re-run the 225 battery-held rows, re-run all battery rows, or leave them stale-flagged until touched. Code's recommendation is the 225, between batches, under RN 85 pacing.
 3. **NOT IN THE BRIEF, added by Code:** workup is in checkpoint.TRUTH_FINGERPRINT_MODULES. Deploying V2 changes the truth key, so the launch gate's baseline 36d8c5365648 no longer applies and the gate must be re-run to a new key in the same window. That is a longer RN 83 window than the A + D deploy (gate re-run ~1 h on the last timing). Please rule that this is acceptable or say otherwise.
 4. (c), the 502-trial NOT-A-PASS measurement under A3, with the fix NOT applied: (b) is now delivered, so per RN 114 (c) Code will draft A3 and post the two-window estimate (~6 h each on 3 shards, Code-placed STOP windows) before running it. The pause-cycle budget is item 52's 2 per day; please confirm the windows may use it.
+
+### RN 115 UPDATE (11:01 PST 12-23): BRIEF_item77 REVISION 2 delivered against Matt's 08:16 rules (main 8785f6439; branch item77-duration-merge 574ffa1ae, NOT deployed). It supersedes the V2 fix and RN 115 question 1 above.
+
+**What revision 2 does:**
+- **Rule 1** (no mixing dips with spots): per-event span measured without chaining. A merged span more than 1.5x the per-event span means the activity duration vote is reported, not counted.
+- **Rule 2** (12 or more events): needs 2 or more distinct strong activity tests to close, in BOTH B and F; otherwise ESCALATE.
+
+**Where it deviates from Matt's wording, flagged for the ruling:**
+- the per-event span is unchained, not a box/trapezoid fit;
+- duration and rotation count as two indicators though they share an input;
+- a decisive flare-artifact alone no longer closes a family of 12 or more events.
+
+**Tests:**
+- test_item77_rules.py: main exit 1 (15 FAIL), branch exit 0 (42 ok).
+- Trial 38: closes on main, escalates with the fix. Either rule alone stops it.
+
+**FINDING MATT SHOULD SEE: his own ~5 h every ~190 d case is still closed on a real ACTIVE host.**
+- On a quiet star it never closes, on main or with the fix (5 h is 0.58x the 7.7 h ceiling).
+- On the two active tier-3 hosts the search never isolates the planet as its own family. The closers see the host's 1.3–1.8 d activity and close the STAR: 4 of 4 trials on main, still 1 of 4 with the fix.
+- Neither rule nor the 13:55 guard sees this, because the planet is never the family being judged. The brief recommends a new item for it.
+- KOI-5715.01's shape reads 1.62x the ceiling (supports-activity). Only the 13:55 guard holds it.
+
+**Cost on the 532 held rows (measured before k2_survey_v43, now 543):**
+- B: 34 of 225 battery closures no longer close (28 k2-orphan, 6 tess-mdwarf). 16 are rule 1 only, 7 rule 2 only, 3 either rule, 8 only both together.
+- F: 117 of 288 fast-path closures (107 tess-mdwarf, 10 k2-orphan) have 12 or more events. They stop closing on F alone and need the battery: between 0 and 117 new escalations, unknown until the battery runs on them between batches.
+- At least 381 of the 532 still close.
+
+**Full suite on the branch: 198 of 208 pass, 10 FAILED.**
+- 5 also fail on a clean main worktree at the same base (a worktree artefact: no live results/coverage.csv or results/public).
+- The other 5 trace to the truth key changing (workup, pixelvet and checkpoint are fingerprinted; new key 28b88ebf4d3c):
+  - test_fi_turns, test_fk_disk_line and test_rn66_retry hit the launch gate's "no truth-gate result" stop;
+  - test_ew_phone and test_fg_board overflow at 320 px on the "Truth gate not run" notice.
+- Expected to clear after the gate re-run in the deploy window. Under RN 83 a deploy still needs 0 failed on main after that re-run, or it rolls back.
+
+**Rulings needed (replacing question 1 above; questions 2–4 stand, with question 2 now covering the 117 F rows as well):**
+- 1'. Accept revision 2's three deviations from Matt's wording, or require the box/trapezoid fit and a decisive-flare exception.
+- 1''. Deploy order: Code recommends (c)'s 502-trial NOT-A-PASS measurement on main FIRST, as ruled. Then deploy revision 2 in one RN 83 window with the gate re-run to 28b88ebf4d3c, then the fresh pre-registration with the ITEM 78/79 named cases.
+- 1'''. Open a new item for "active host buries a long-period planet", Matt's case on active hosts. Code recommends yes, with Matt told by name since it is his example.
