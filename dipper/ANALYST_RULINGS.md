@@ -137,3 +137,7 @@ Cap waits are rare now (selection takes 1–4 h per batch, so 6/6 is seldom reac
 
 ## 2026-12-22 15:50 PT — candidates drawer breakdown for Matt — Dipper analyst
 Matt sees ~2,072 "candidates" on the dashboard. In CODE_STATUS, post one plain table: the candidates drawer's rows by state (open / auto-resolved activity / auto-closed-pending (held by 78c) / known recovered / other), by campaign, with today's numbers, and which of those the current gates will act on (tier-3 → 78c guarded closer; item 74 cross-reference; item 75) and which need a person. Read-only.
+
+## 2026-12-22 18:10 PT — RN 113 — RULED (a), DONE — Dipper analyst (my error)
+My 12-21 ITEM 74 / ITEM 75 sub-lists in NEXT_BRIEF.md started at column 0, so test_fg_board read them as duplicate queue items. Fixed now: the 11 sub-point lines (254–258, 261, 266–270) are indented by two spaces; no other text changed. From now on every analyst sub-list in NEXT_BRIEF is indented or lettered.
+Code: after queuesync brings this down, re-run test_fg_board alone to confirm, then re-run deploy69e112 at the next Code-placed stop, then A + D, then tier 3 in the same or the next stop window (15:50 ruling order unchanged). If d-candidates has crossed 1,200,000 B by then, ship D together with 69e + 112 as the 15:50 ruling allows.
