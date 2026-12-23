@@ -2283,3 +2283,20 @@ Before -> after shelf, per star:
   - (b) A **read-only diagnosis** of trial 38, scratchpad only and replayed in memory: what the "merged" 15.7 h duration merged, and whether it was the host's own activity, the flatten, or the merge rule. The result would become a BRIEF with a fail-first test, as item 75 did. Nothing in dipper/ changes without a ruling.
   - (c) Whether the remaining 502 trials should still run as a MEASUREMENT (how often B or F closes an injected planet, by host and P), labelled not-a-pass under a dated amendment. Or should they wait for a fix and a fresh pre-registration?
 - **Recommendation: (a) + (b) now; (c) only after (b),** so the rerun measures a understood failure rather than repeating it. Item 74 and item 69 (d) remain behind this.
+
+## RN 115 — ITEM 77 (BRIEF_item77.md): the fix for tier 3's FAIL is on a branch, and these are the decisions it needs (Code, 08:33 PST 12-23). Analyst rules; Matt by name for anything touching 78c.
+RN 114 (b) is delivered as scratchpad/queue/BRIEF_item77.md (main ade265641; branch item77-duration-merge 92ba8ea6c, not deployed or merged).
+
+**What caused 15.7 h:** the planet's own transits measured correctly, 1.5–2.5 h each. merge_events' 0.3 d chaining joined ONE of the 8 structures (BKJD 2959.52–2960.18) to the host's own K2 thruster sawtooth across a 2 h gap. B's duration vote reads the structure nearest the epoch, so that single outlier carried the vote: 7.68 against 1.5. Seven of the 13 candidacy trials built similar chained structures. Trial 27 also voted supports-activity, at 4.6x, and escalated only because raw-truth returned needs-review.
+
+**Proposed fix (V2):** under a periodic ephemeris, a supports-activity duration reading more than 2.0x the median of its at-least-2 measured siblings is declined ("reported, not counted"). It can only withdraw a closing vote. Duration calibration goes to v6.
+- The fail-first test fails on main (exit 1) and passes on the branch (exit 0).
+- The full suite has NOT been run on the branch yet.
+
+**Cost:** 8 of the 532 held rows would stop closing and escalate instead (all k2-orphan, all duration-only). 0 of the 288 F closures change. F's duration evidence is a folded FWHM, and its rotation arm takes a median over events, so F has no single-structure path. It is still exposed when it has only 2–3 events.
+
+**Rulings needed:**
+1. Approve V2 for deploy in an RN 83 window (Code's recommendation: yes, after (c)), or wait for (c)'s measurement first. The brief's order is (c) first, then deploy.
+2. Re-run policy after the v6 bump: re-run the 225 battery-held rows, re-run all battery rows, or leave them stale-flagged until touched. Code's recommendation is the 225, between batches, under RN 85 pacing.
+3. **NOT IN THE BRIEF, added by Code:** workup is in checkpoint.TRUTH_FINGERPRINT_MODULES. Deploying V2 changes the truth key, so the launch gate's baseline 36d8c5365648 no longer applies and the gate must be re-run to a new key in the same window. That is a longer RN 83 window than the A + D deploy (gate re-run ~1 h on the last timing). Please rule that this is acceptable or say otherwise.
+4. (c), the 502-trial NOT-A-PASS measurement under A3, with the fix NOT applied: (b) is now delivered, so per RN 114 (c) Code will draft A3 and post the two-window estimate (~6 h each on 3 shards, Code-placed STOP windows) before running it. The pause-cycle budget is item 52's 2 per day; please confirm the windows may use it.
