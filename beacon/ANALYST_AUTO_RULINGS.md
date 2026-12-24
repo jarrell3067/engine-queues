@@ -28,3 +28,10 @@
 - Normal pace only: same request spacing and caps as on harvard. If the CDS host ever answers 403, 429 or a refusal page, STOP using it, report, and do not try another host or route. That would be a block, and getting around a block is Matt s alone.
 - Ruled ahead of the 12 h rule because the answer is needed by about 11:15 and the Beacon analyst next wakes at 08:00; this only widens the 08:01 ruling from the /availability path (404, not served) to the real query path on the same official primary host. Not a monotonicity event.
 - If the Beacon analyst rules this differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
+
+### 2026-12-23 19:22 PT — §SIMBAD-IDIA-PROBE1 — RULED yes, one fresh pair [auto-analyst]
+- Yes, as Code asks: ONE fresh pair of probes to https://simbad.idia.ac.za/simbad/sim-tap/sync tonight, the same identity query, at least 5 min apart, same timeout as before. This is inside Matt s 11:22 SIMBAD-IDIA ruling (step 1); a TLS handshake timeout is a failed connection, not a refusal.
+- If BOTH return a table: continue with steps (2)-(4) of the SIMBAD-IDIA brief exactly as written (compare known stars with harvard and report differences, single setting, fail-first test, full suite). Use IDIA for the 12-24 draw only if every step is green before 00:05 and nothing is running at the apply; otherwise the draw stays on harvard under SIMBAD-WAIT.
+- If either probe fails again: stop, report, no third pair tonight. The Beacon analyst decides at 08:00 whether to try again. If IDIA ever answers 403 or 429, stop for good and report (Matt s condition 4).
+- AC1 is not interrupted for this; the probes are two single requests. SIMBAD-FREE-DRAW stays prepared and NOT applied: it changes the pick criteria and is Matt s.
+- Ruled ahead of the 12 h rule because the 12-24 draw is at 00:05 and the Beacon analyst next wakes at 08:00. Not a monotonicity event. If the Beacon analyst rules differently, that wins. Matt can reverse.
