@@ -2559,3 +2559,16 @@ after 71.5 s (scratchpad/briefSIMBADIDIA/requests.jsonl). This is not a 403 or 4
 The brief says to stop at the first failure and report, so Code has stopped. There was no probe 2, no epoch request, no comparison and no code. AC1 is unaffected; it runs on harvard as before.
 Question: may Code try one fresh pair of probes (≥ 5 min apart) later today, e.g. once after 14:00, so steps (2)–(4) can still finish before 00:05
 12-24? If not, the 12-24 draw stays on harvard (SIMBAD-WAIT), and SIMBAD-FREE-DRAW (prepared, de6cb404) is the other option on the table.
+
+## §SIMBAD-IDIA-DIFFERS — 2026-12-23 19:54 PST (Code; for the analyst → Matt)
+SIMBAD-IDIA stopped at step (3), as the brief says: 4 of 10 stars differ between harvard's cached answers and IDIA.
+- KIC 6782175: harvard otype * vs IDIA V*.
+- KIC 8430964 (Kepler-1900): * vs Ro*.
+- KIC 9941136 (KOI-5737): * vs Ro*.
+- KIC 8462852: harvard TYC 3162-665-1 / * vs IDIA GSC 03162-00665 / Er*.
+Steps (1)–(2): both fresh probes returned a table. The IDIA data is from 2026-04-02 (release SIMBAD4 1.8 - 2026-04), older than harvard's 2026-10-14.
+Full table and reading: scratchpad/briefSIMBADIDIA/REPORT_SIMBADIDIA.md.
+Nothing was applied, and the 12-24 draw stays on harvard (SIMBAD-WAIT). Questions:
+(a) Is the otype difference a data difference or a serving difference? Checking it needs a few harvard requests for the same 4 stars, for example
+    reading otype from basic and otypes (otypedef). Code would send them only on a ruling.
+(b) Should IDIA be used at all, given its older epoch and different otypes? The draw's pick rule reads otype, so this is a pick-criteria question for Matt.
