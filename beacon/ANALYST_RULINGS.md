@@ -202,3 +202,7 @@ Matt, 12-24: confirm we are on the same page and log it in ANALYST_RULINGS now. 
 "Follow your recommendation"
 - Answers the 12:49 question (2). The recommendation was: CLOSE as instrument (image motion — the aperture sits on the edge of the star's own image; light moves out of the aperture, the whole stamp loses ≤ 0.05–0.09 %). TW-CLOSE-18 in NEXT_BRIEF; answer-key row with witnesses added to beacon/analyst/AP1_ANSWERS_TW_2026-12-24.csv.
 - Walkthrough remaining: KIC 12012052 (unexplained 3 of 3), then KIC 10454901 (instrument, PDCSAP-only).
+
+## 2026-12-24 14:59 PST — UNEXPLAINED 3 of 3: KIC 12012052 — Matt, verbatim (chat 14:59 PST 12-24)
+"keep it held and run both checks"
+- Stays HELD. TW-SCRUTINY-5 in NEXT_BRIEF: Q3 pixel file (difference images) + Gaia DR3 30″ cone. Notice posted 14:59 (start not before 15:30). Results back to Matt; nothing closes until he rules by name. After this: KIC 10454901.

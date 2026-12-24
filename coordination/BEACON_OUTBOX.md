@@ -511,3 +511,6 @@
 
 ## 2026-12-24 08:06 PST — Beacon notice (SIMBAD IDIA cost test; Matt 08:06)
 - Beacon will send SIMBAD IDIA (simbad.idia.ac.za) the identity queries for 329 known stars at the draw's normal pace and caps, plus ≤ 8 lookups for 4 test stars. Not before 08:37 PST. Stops on any 403/429. No MAST change.
+
+## 2026-12-24 14:59 PST — Beacon 30-min notice (Matt 14:59)
+- One pixel-file (TPF) download for held star KIC 12012052 (Q3) through Beacon's single MAST slot, and one small logged-in Gaia DR3 job (30″ cone) under the Gaia rules. Not before 15:30 PST. No change to the one-in-flight limit.
