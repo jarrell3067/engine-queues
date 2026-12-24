@@ -182,3 +182,38 @@ flux follows where the image sits all quarter long. Within ±4 d of 229.39, r = 
   - "neither close source is variable": Gaia has no variability assessment for any of the three; that is not evidence of constancy;
   - "the pixels show no offset": the centroid offset is under 1 px, but the light is moving, not disappearing.
 - Still HELD; nothing closes. Matt rules.
+
+## Addendum 2026-12-24 15:37 PST — TW-SCRUTINY-5, KIC 12012052 (Q3, stamp 5×5, optimal aperture 8 pixels). Matt 14:59 12-24: "keep it held and run both checks". Still HELD; nothing closes.
+
+Every number below is measured over the Q3 long-cadence TPF `kplr012012052-2009350155506_lpd-targ.fits.gz` (one search, one download, 15:30–15:33, 2,082,471 B), quality-0 cadences, at no commit yet (HEAD e5c5bc36), unless it says otherwise. Artifacts: `scratchpad/briefTWSCRUTINY/scrutiny5.json` (cf43ef85011b), from `analyze_scrutiny5.py` (7af4408818ac).
+
+**What the pixels show.**
+- **The star's own column is a saturation bleed.**
+  - The star sits at pixel (2.13, 1.80). The optimal aperture's bits leave out column x=2 entirely; the 8 aperture pixels sit on either side of it.
+  - For the first 18 days of Q3 (260.22–278.19 BKJD), column 2 carries 1.8–2.1×10⁵ e⁻/s per pixel. That is a bleed entering the stamp from below: pixel y=0 is above 5×10⁴ e⁻/s whenever any pixel is.
+  - Its length in the stamp grows from 1 pixel at the first cadences to all 5 by 263, holds at 5 to about 273, then shrinks to 0 by 278.2.
+  - Bleed-length counts over Q3: 2,798 cadences at 0 pixels, then 56 / 42 / 145 / 44 / 424 at 1–5.
+  - Over the Q3 median the column reads 175 / 1,004 / 7,164 / 841 / 55 e⁻/s (bottom up), so it is the star alone for most of the quarter.
+- **The aperture flux follows the bleed, not the star.**
+  - Aperture median: 3,690 e⁻/s with no bleed (278–349.5, n 2,807); 5,589 e⁻/s on the full-bleed plateau (263–273, n 397).
+  - Pearson r of aperture flux vs the column-2 total is 0.978 over Q3, 0.988 in 260.27–263.5 and 0.997 in 273.5–274.2.
+- **The two "dips" are the ends of that plateau, not lost light.**
+  - W1 (260.27–261.27): aperture median 4,034, minimum 3,828 at 260.388 with the bleed 2 pixels long. That is 31.5% below the plateau and 3.7% above the no-bleed level.
+  - W2 (273.665–273.915): median 4,300, minimum 4,156 at 273.833 with the bleed 3 pixels long. That is 25.6% below the plateau and 12.6% above the no-bleed level.
+  - In both windows the flux falls to roughly where the star is without bleed, never below it.
+- **Difference images** (out − in, so positive is light the in-window lacks):
+  - the light the in-window lacks is almost all in column 2: W1 lacks 449,403 e⁻/s over the stamp, of which 1,105 is inside the aperture; W2 lacks 45,562, of which 114 is inside;
+  - the difference centroid is 3.3″ (W1) and 5.1″ (W2) from the KIC position, along the column.
+  - These totals use the brief's baselines, and those sit on the bleed plateau, so they measure the bleed, not the star.
+- **The row-centroid shift** (in − out) is −61σ in column and +58σ in row for W1, and under 1σ for W2. Flux vs centroid r is −0.27 (column) and −0.73 (row) over Q3, and +0.83 / −0.72 in 260.27–263.5. The shift is the bleed's spill moving the light-weighted centre along the column. It is not image motion and not a neighbour.
+- **Frame by frame** (157 W1 frames, 34 W2): the most-lost and most-gained pixels stay on column 2 and its neighbours, (2,2)–(3,4). They step along the column as the bleed tip moves. Nothing crosses the stamp.
+
+**Gaia DR3** (ONE logged-in async job, 30″ cone, 15:33–15:34, job 6a284dc3…, 2 rows, logged out; fetch.json 82483739e8b9):
+- Gaia DR3 2130142532863829248: G 15.06, BP−RP 1.05, 0.06″, RUWE 1.07, NOT_AVAILABLE, no vari rows. This is the star, on pixel (2.13, 1.80), outside the aperture.
+- Gaia DR3 2130142532860633856: G 20.66, BP−RP 0.85, 7.35″, RUWE 1.09, NOT_AVAILABLE, no vari rows. It falls in aperture pixel (3,0). At 5.6 mag fainter it is about 0.6% of the star's flux and cannot make a 25–31% change.
+- **The bleed's source is not identified.** No source within 30″ is bright enough to saturate, so the saturated star lies further out along the CCD column (module 10, output 1). Naming it would take another catalogue query, which the brief does not include and Code did not send.
+
+**What this does and does not test.**
+- It fits "instrument: saturation bleed from an off-stamp star in the target's column, spilling into the aperture for 260.2–278.2 of Q3". KIC 11968505's Q5 bleed is a similar case. It does not fit a dimming of KIC 12012052, a variable neighbour, or a moving source.
+- Not checked: other quarters, the bleed source's identity, and why the bleed length changes (it starts at the beginning of Q3 and fades over 18 days).
+- Still HELD; nothing closes. Matt rules.
