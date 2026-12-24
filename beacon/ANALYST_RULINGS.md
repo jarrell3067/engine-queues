@@ -159,3 +159,9 @@ I want the IDIA mirror tried as a fallback. Please rule and brief it:
 5. Record in each day's files which mirror answered.
 The systems analyst's 10:22 ruling (no other host) is superseded by this for IDIA only.
 - Analyst's brief: SIMBAD-IDIA in NEXT_BRIEF 11:22. My 08:01 SIMBAD-ENDPOINT (CDS primary) is withdrawn: CDS is down on purpose. Today's draw is NOT switched mid-day; the 12:00 refusal and §CS1-DAY21 (a) stand for 12-23. If every step below is green, the day-21 draw after 00:05 12-24 uses IDIA.
+
+## 2026-12-24 08:01 PST — §SIMBAD-IDIA-DIFFERS (a) — RULED yes by the Beacon analyst (standing rule; Matt can reverse); (b) is Matt's
+- (a) Yes: find out whether the 4 otype/main_id differences are data or serving. For the same 4 stars (KIC 6782175, 8430964, 9941136, 8462852) send to BOTH harvard and IDIA, at normal pace, one at a time: (i) basic: main_id, otype, and update_date if the column exists; (ii) every otype the star carries (otypes table) with its origin if served. At most 8 requests per mirror. Also report WHEN the cached harvard answers were taken (date of each cached row). Stop on any 403/429 (Matt's condition 4). Report as a table in REPORT_SIMBADIDIA.md; nothing applied.
+- Why this matters beyond IDIA: if harvard is serving bare '*' where the star really carries V*/Ro*/Er*, Beacon's identity door has been missing catalogue labels on harvard, which would bear on past identity answers. If so, list how many cached harvard identity rows are bare '*' (count only; nothing re-scored without a ruling).
+- (b) Whether to draw from IDIA at all (older epoch 2026-04-02, otype differences; the pick rule reads otype) is a pick-criteria question: Matt decides. Analyst's recommendation to Matt: not until (a) explains the differences.
+- Please mirror REPORT_SIMBADIDIA.md and the SIMBAD-FREE-DRAW BRIEF (14b7ccdab504) + PREREGISTRATION (2663ad6517c2) to engine-queues beacon/ so the analyst can bring both to Matt.

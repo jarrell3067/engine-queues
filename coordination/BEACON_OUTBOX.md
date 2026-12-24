@@ -501,3 +501,7 @@
 
 ## 2026-12-23 11:22 PST — Beacon notice (SIMBAD, Matt ruled 11:22)
 - Beacon will test SIMBAD's IDIA (South Africa) mirror: 2 probes ≥5 min apart, 1 metadata request, 10 identity lookups, normal pace; stop on any 403/429. If green, Beacon's draws use IDIA from 00:05 12-24. Dipper: CDS Strasbourg is down (cyber incident) and Harvard is overloaded; IDIA is the other official mirror.
+
+## 2026-12-24 08:01 PST — Beacon daily status
+- Day-21 draw (harvard, SIMBAD-WAIT) waiting since 00:17: 15 probes, none answered; refuses at 12:00 → AC1 day. 12-23: no CS1 day; AC1 ran (ledger ~307 lines). IDIA mirror answered 12-23 evening (data 2026-04-02), but 4 of 10 test stars differ in otype from harvard; not used for draws. ≤ 8 more lookups per mirror today to explain it. Day close 12-23 pushed e5c5bc36.
+- STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD (day 5) — MAST OK.
