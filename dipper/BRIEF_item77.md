@@ -11,9 +11,48 @@ All work was read-only and offline: nice'd, one process at a time, cached
 data only, 0 network connects. Nothing was written to results/, data/,
 the ledger or any star JSON.
 
-**Fix branch:** `item77-duration-merge` at 574ffa1ae, pushed, NOT
+**Fix branch:** `item77-duration-merge` at a145bd6f5 (rev 2.1; rev 2 was 574ffa1ae), pushed, NOT
 deployed and NOT merged. Deploying needs a ruling and an RN 83 window
 (section 7).
+
+## Revision 2.1 (2026-12-23 ~17:00 PT): ruling 1'(b), the shared input
+
+**Ruled (ANALYST_RULINGS 16:40, RN 115 1'(b)):** duration and rotation count as two indicators only if the rotation test uses no duration, span or merge output. If it does, the pair counts as ONE.
+
+**Answer: rotation DOES read duration-, span- and merge-derived inputs, in both closers.** So under rule 2 the pair now counts as ONE.
+
+- **B: `workup.rotation_test_loose`** (the battery's rotation vote) reads four such inputs:
+  1. Its event times are the MERGED structures' `t_min`, which is a merge output.
+  2. Its windowed-Prot branch gates `supports-activity` on the median merged `dur_h` over Prot (`ROTATION_DUR_FRAC_ACTIVITY`).
+  3. Its matched-period branch gates on `vetting.rotation_phase_test`'s `dur_frac_of_period`. That is the median per-event 0.2%-deficit SPAN over the matched period.
+  4. It takes the duration test's own verdict (`duration_verdict`) to decide `supports-real`.
+- **F: the survey-time `auto_vetting.rotation_phase` flag** comes from the same `vetting.rotation_phase_test`, gated on `dur_frac_of_period` (span-derived duration).
+
+**What changed on the branch** (commit a145bd6f5, on top of 574ffa1ae; still NOT deployed or merged):
+
+- **`workup.py`:** added `SHARED_INPUT_GROUPS = ({duration, rotation},)` and `independent_indicators(tests)`, which collapses each group to one. `aggregate`'s rule 2 now counts INDEPENDENT indicators, not distinct test names, and its escalation reason says when duration + rotation were collapsed. A family of 12 or more events now needs duration or rotation PLUS raw-truth, flare-artifact or flare-shape, or two of those three.
+- **`pixelvet.py`:** F's only two light-curve indicators are exactly that pair. So on a family of 12 or more events, F now declines EVERY LC flag to the battery, whether one flag fired or both. Before, it declined only when a single flag fired.
+- **Tests:** `tests/test_item77_rules.py` adds R2.1 1–5 (B) and R2.1 F (two-flag case plus controls), and the old R2 control 3 ("duration + rotation closes a 30-event family") is inverted to R2.1 1.
+  - main: exit 1, 22 FAIL / 28 ok;
+  - branch at rev 2: exit 1, 3 FAIL, exactly the new R2.1 1, R2.1 5 and R2.1 F;
+  - branch at rev 2.1: exit 0, 50 ok.
+  - Outputs are in scratchpad/item77/v21_test_{main,rev2,branch}.txt.
+  - The full suite was not re-run here; Code runs it in the deploy window.
+
+**Recounted cost, on the CURRENT 556 held rows** (dry66 after survey_v36; read-only; rule 1 re-measured from cached light curves on all 102 periodic battery rows, 0 network; scratchpad/item77/held_cost_v21_merged.json):
+
+| Path | Closures now | No longer close with rev 2.1 | Split |
+|---|---|---|---|
+| B (battery) | 233 | **36** (28 k2-orphan, 8 tess-mdwarf) | rule 1 only 16 · rule 2 only 11 · either 3 · only both together 6 |
+| F (fast path) | 303 | **122** leave F for the battery (111 tess-mdwarf, 11 k2-orphan) | every F closure with ≥ 12 events; all have the duration flag alone, so rev 2.1 adds none on today's rows |
+| off-target (pixel) | 20 | 0 | not touched |
+
+- **At least 378 of the 556 still close.**
+- **What 2.1 itself moved, against rev 2 on the same rows:** 2 battery rows, TIC 353011409 (survey_v24) and TIC 25200252 (survey_v32). Both closed on duration + rotation alone and now escalate.
+- **The rest of the growth since the 532 count is the 3 new batches** (survey_v35, k2_survey_v43, survey_v36). Their 8 new battery closures all still close; their new F rows are counted above.
+- The 122 F rows still need the battery run on them between batches (RN 115 point 2) before the true escalation count is known.
+
+**Re-run policy with 2.1:** the 2 rows above are already inside the ruled re-run set (the 225 → now 233 battery-held rows, and the 117 → now 122 F rows with 12 or more events).
 
 ## The requirements, one by one
 
