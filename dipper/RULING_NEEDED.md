@@ -2338,3 +2338,23 @@ RN 114 (b) is delivered as scratchpad/queue/BRIEF_item77.md (main ade265641; bra
 - 1'. Accept revision 2's three deviations from Matt's wording, or require the box/trapezoid fit and a decisive-flare exception.
 - 1''. Deploy order: Code recommends (c)'s 502-trial NOT-A-PASS measurement on main FIRST, as ruled. Then deploy revision 2 in one RN 83 window with the gate re-run to 28b88ebf4d3c, then the fresh pre-registration with the ITEM 78/79 named cases.
 - 1'''. Open a new item for "active host buries a long-period planet", Matt's case on active hosts. Code recommends yes, with Matt told by name since it is his example.
+
+## RN 116 — ITEM 80 (BRIEF_item80.md) and ITEM 77 rev 2.1: decisions needed (Code, 17:36 PST 12-23). Analyst rules; Matt by name for anything touching 78c.
+**Item 77 rev 2.1** (RN 115 1'(b), done; branch a145bd6f5, main fcf76530d): the rotation test DOES read span- and merge-derived inputs, so duration + rotation now count as ONE indicator under rule 2.
+- In B, its event times are the merged structures' t_min, and it gates on merged dur_h / dur_frac_of_period.
+- In F, the rotation flag gates on dur_frac_of_period, so on a family with 12 or more events F declines whenever its light-curve flags are the only evidence.
+- test_item77_rules.py results: main fails 22, rev 2 fails the 3 new checks, rev 2.1 passes all 50. The full suite runs in the deploy window.
+- Cost on the current 556 held rows: B 36 of 233 no longer close (28 k2-orphan, 8 tess-mdwarf). Two of those are new with rev 2.1: TIC 353011409 and TIC 25200252. F: 122 of 303 move to the battery. At least 378 still close.
+- No ruling is needed unless the analyst objects. It is the deploy candidate for the RN 83 window after (c).
+
+**Item 80** (brief only, nothing built; main eb706be3b):
+- **Finding:** Matt's planted dips ARE detected, but a residual search after masking the activity family cannot work on these hosts, because the activity mask covers ~77–100% of the phase circle.
+- **Proposed instead:** a "rotation-recurrence excess" check. Before any activity closure, compare each dip with the same star's flux 1–3 rotations away. A dip much deeper than the star predicts (z ≥ 5) HOLDS the star.
+- On Matt's 4 active-host trials it holds both H4 trials, including the one rev 2.1 still closes. It MISSES both H5 trials (z ≤ 3.7 against activity noise up to 4.7). It holds neither planet-free baseline.
+- **Cost (sampled, 93 of 556 held rows):** ~18% of the rows it could judge would hold, so ~60 of 556. 39% of the sample cannot be judged.
+- Kepler-160 (KIC 7269974) is cached. KOI-5715.01 (KIC 9832379) needs one fetch, done between batches.
+
+**Rulings needed:**
+1. Build item 80's check (after item 77 deploys), or rework it first because it misses H5 2 of 2.
+2. Unjudgeable rows: the check ABSTAINS (no hold, no close effect), or a row that cannot be judged is HELD. Code recommends abstain, with the abstain count reported per batch.
+3. Threshold z ≥ 5 as prototyped, or calibrate on the tier-3 measurement's records first. Code recommends calibrating on (c)'s 502 measurement trials once they are in, since W1/W2 give per-host activity noise for free.
