@@ -197,3 +197,8 @@ Matt, 12-24: confirm we are on the same page and log it in ANALYST_RULINGS now. 
 - Answers the 12:49 question (1). Meaning taken, as recommended 12:49: harvard stays the first mirror; when harvard fails the draw's probe, the draw uses IDIA. Every request records the mirror that answered; IDIA days are flagged for a re-check when CDS (Strasbourg) or harvard is back; any verdict the re-check would move is a monotonicity event and goes to Matt by name. If IDIA ever answers 403 or 429: stop and report (Matt 11:22 12-23, condition 4).
 - "Keep tabs": one availability probe each to CDS and harvard per day, recorded in CODE_STATUS; the analyst reports to Matt when either answers reliably.
 - Brief SIMBAD-IDIA-FALLBACK in NEXT_BRIEF 14:28. KIC 9481260 (close as instrument) is still waiting on Matt.
+
+## 2026-12-24 14:30 PST — HELD TRIPWIRE KIC 9481260 — RULED by Matt, verbatim (chat 14:30 PST 12-24)
+"Follow your recommendation"
+- Answers the 12:49 question (2). The recommendation was: CLOSE as instrument (image motion — the aperture sits on the edge of the star's own image; light moves out of the aperture, the whole stamp loses ≤ 0.05–0.09 %). TW-CLOSE-18 in NEXT_BRIEF; answer-key row with witnesses added to beacon/analyst/AP1_ANSWERS_TW_2026-12-24.csv.
+- Walkthrough remaining: KIC 12012052 (unexplained 3 of 3), then KIC 10454901 (instrument, PDCSAP-only).
