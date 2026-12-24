@@ -290,3 +290,8 @@ HOW TO USE THEM, two ways:
   2. PLANET TWINS: inject each planet's published P, depth and duration (and, for PH1 b, its timing scatter; for Kepler-108 c, its duration drift) into the 6 tier-3 hosts' light curves as named extra trials in the next fresh pre-registration. Same bar 1: zero closed.
   3. If Dipper's own records already hold any of these stars with an auto-closed or fp-resolved verdict, that is a monotonicity case → Matt by name; nothing changes.
 Report in CODE_STATUS; these join ITEM 77's fail-first tests.
+
+ITEM 80 — AN ACTIVE HOST BURIES A LONG-PERIOD PLANET (analyst 16:40 PST 12-23, from RN 115 revision 2's finding; Matt told by name). BRIEF ONLY (BRIEF_item80.md), nothing built.
+  a. The finding: on the two active tier-3 hosts, a planted ~5 h dip every ~190 d (Matt's example) is never isolated as its own family; the closers judge the host's 1.3–1.8 d activity family and close the STAR (4/4 on main, 1/4 with revision 2). Neither item 77 rule nor the 13:55 guard sees it.
+  b. Propose a check that runs before any activity closure of a star: remove (mask) the activity family, search the residual for isolated dips (single or few events, durations/shapes unlike the activity events, depths above noise), and if any is found, HOLD the star (escalate) instead of closing it. Include KOI-456.04 / Kepler-160 (ROT ~77 d, 378 d candidate) and KOI-5715.01 as named cases.
+  c. Cost: how many of the held rows would this hold instead of close, measured read-only; fail-first test on the 4 active-host trials of Matt's case.

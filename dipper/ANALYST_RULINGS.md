@@ -161,3 +161,14 @@ Analyst follow-up: Matt is asked for the name of that Kepler object so it can be
 ## 2026-12-23 08:18 PT — correction to the 08:16 entry — Matt (relayed)
 Matt, verbatim: "Sorry, a 5 hr dip"
 Matt's example is a ~5 h dip every ~190 d (not 2.6 h). In point 3 read "~5 h dips every ~190 d"; the synthetic fail-first case in 4(ii) uses a ~5 h duration at P ~190 d with 2–3 dips. Nothing else changes.
+
+## 2026-12-23 16:40 PT — RN 115 (BRIEF_item77 revision 2) — RULED — Dipper analyst (Matt can reverse; 78c stays his by name and accepts nothing)
+1'. Deviations from Matt's 08:16 wording:
+   a. Per-event span measured WITHOUT chaining (instead of a box/trapezoid fit): ACCEPTED. It measures each dip on its own, which is what rule 1 asks.
+   b. Duration and rotation counted as TWO indicators although they share an input: NOT accepted as stated. They count as two only if the rotation test uses no duration/span/merge output (event times vs the rotation period only). If rotation reads anything derived from the per-event spans or the merge, the pair counts as ONE. Code states the shared input in the brief and applies this in the code before deploy.
+   c. A decisive flare-artifact alone no longer closes a family of >= 12 events: ACCEPTED (it is stricter, in the safe direction).
+1''. ORDER, as Code recommends: (c) the 502-trial NOT-A-PASS measurement on main first (A3), then revision 2 in ONE RN 83 window with the truth-gate re-run, then the fresh pre-registration including the ITEM 78/79 named cases and planet twins.
+3. TRUTH KEY CHANGE (36d8c5365648 → 28b88ebf4d3c): ACCEPTABLE in that window ONLY IF the gate re-run reproduces every one of the 192 truth stars' outcomes exactly (0 differences). Any difference is listed by name, the deploy rolls back, and it goes to Matt (monotonicity rule). The suite must be 0 failed on main after the re-run, or roll back, as RN 83 says. From then on the rulings' "gate key must stay" refers to the new key.
+2. RE-RUN POLICY after the v6 bump: Code's recommendation — re-run the 225 battery-held rows AND the 117 F rows with >= 12 events, between batches, under RN 85 pacing. Others stay stale-flagged until touched. Report new escalations by name.
+4. WINDOWS for (c): may use item 52's pause-cycle budget, at most ONE cycle per day for (c), so one stays free for a MAST pause. Post each window's start >= 30 min ahead (Beacon notice).
+1'''. YES, open ITEM 80 "an active host buries a long-period planet" (Matt's own ~5 h / ~190 d case closes on 1 of 4 active-host trials even with the fix, because the closer judges the star's activity family and never sees the planet). Brief first, nothing built: how to detect isolated dips inconsistent with the host's activity period (a residual search after removing the activity family; duration/shape vs the activity events) and hold the star instead of closing it. Matt is told by name today.
