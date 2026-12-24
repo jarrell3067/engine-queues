@@ -1,6 +1,10 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-24 08:51 SIMBAD-IDIA-COST (1)-(3) + SIMBAD-IDIA-DIFFERS (a) IDIA side — DONE: scratchpad/briefSIMBADIDIA/REPORT_SIMBADIDIA.md (mirrored as scratchpad/queue/REPORT_SIMBADIDIA.md b8d173046658); 234 IDIA requests, all 200; harvard side not tried (harvard down). Nothing applied.
+2026-12-24 08:51 SIMBAD-FREE-DRAW mirror — DONE: scratchpad/queue/BRIEF_SIMBADFREE.md (14b7ccdab504), PREREGISTRATION_SIMBADFREE.md (2663ad6517c2).
+2026-12-24 08:51 TW-SCRUTINY-4 KIC 9481260 — DONE: addendum in scratchpad/queue/REPORT_TW_SCRUTINY.md (1 TPF + 1 Gaia async job); still HELD.
+2026-12-24 08:21 TW-CLOSE-15..17 — DRY RUN done (scratchpad/briefTWCLOSE3/dryrun/DRY_RUN.json: exactly the 3 move); apply at the next CS1 close with TW-CLOSE-5..14.
 2026-12-20 00:01 CS1-DAY18 — CLOSED: 300 listed, 281 reached, 19 not reached (wall stop 23:59; no retry pass), 264 scored, 17 could-not-run (MAST, not retried), 4 crossings, 0 tripwires; two MAST auto-pauses (05:44, 19:34), both self-resumed (06:50, 22:21); KIC 9907621 (periodic, identity DOES-NOT-FIT) and KIC 11454308 (aperiodic S 126.95, fits instrumental only, identity DOES-NOT-FIT) crossed, not tripwires, listed for the analyst.
 2026-12-18 22:25 CS1-DAY17 — CLOSED: 300 listed, 300 scored (10 via the retry pass), 0 could-not-run, 6 crossings, 0 tripwires; two MAST auto-pauses (13:56, 20:06), both self-resumed (15:20, 21:20); KIC 11907522 crossed aperiodic with no door fit (not a tripwire), listed for the analyst.
 2026-12-17 20:50 CS1-DAY16 — CLOSED: 300 listed, 300 scored (7 via the retry pass), 0 could-not-run, 7 crossings, 1 tripwire (KIC 10454901, held); two MAST auto-pauses (06:16, 08:40), both self-resumed; one spacing slip self-reported (OBSERVED 10:20).
