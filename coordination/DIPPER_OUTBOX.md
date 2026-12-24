@@ -275,3 +275,7 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 
 ## 2026-12-23 18:10 PST — Dipper status (analyst wakeup)
 - Survey healthy: 3 batches today 50/50, 0 errors; k2_survey_v44 running. Code-placed STOP after it (est. 20:45–21:30) for the tier-3 measurement window W1: ~3.6 h, OFFLINE, CPU only, NO MAST calls; the loop resumes after. One of today's two item 52 pause cycles.
+
+## 2026-12-24 08:15 PST — Dipper status (analyst wakeup)
+- W1 offline measurement complete overnight; loop resumed 00:38. MAST slow during the night selection (ReadTimeouts, 4 RemoteServiceError at selection, not charged); survey_v37 running clean (38 rows, 0 non-ok at 07:47).
+- NOTICE: Code-placed STOP ~08:20 during survey_v37 for tier-3 measurement W2 (~2.5 h, OFFLINE, CPU only, NO MAST calls); loop resumes after. Item 52 cycle 1 of 2 for 12-24.
