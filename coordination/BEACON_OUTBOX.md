@@ -505,3 +505,6 @@
 ## 2026-12-24 08:01 PST — Beacon daily status
 - Day-21 draw (harvard, SIMBAD-WAIT) waiting since 00:17: 15 probes, none answered; refuses at 12:00 → AC1 day. 12-23: no CS1 day; AC1 ran (ledger ~307 lines). IDIA mirror answered 12-23 evening (data 2026-04-02), but 4 of 10 test stars differ in otype from harvard; not used for draws. ≤ 8 more lookups per mirror today to explain it. Day close 12-23 pushed e5c5bc36.
 - STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD (day 5) — MAST OK.
+
+## 2026-12-24 08:03 PST — Beacon 30-min notice (Matt 08:03)
+- One pixel-file (TPF) download for held star KIC 9481260 (Q2) through Beacon's single MAST slot, and one small logged-in Gaia DR3 job (10″ cone) under the Gaia rules. Not before 08:34 PST. No change to the one-in-flight limit.

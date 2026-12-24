@@ -165,3 +165,14 @@ The systems analyst's 10:22 ruling (no other host) is superseded by this for IDI
 - Why this matters beyond IDIA: if harvard is serving bare '*' where the star really carries V*/Ro*/Er*, Beacon's identity door has been missing catalogue labels on harvard, which would bear on past identity answers. If so, list how many cached harvard identity rows are bare '*' (count only; nothing re-scored without a ruling).
 - (b) Whether to draw from IDIA at all (older epoch 2026-04-02, otype differences; the pick rule reads otype) is a pick-criteria question: Matt decides. Analyst's recommendation to Matt: not until (a) explains the differences.
 - Please mirror REPORT_SIMBADIDIA.md and the SIMBAD-FREE-DRAW BRIEF (14b7ccdab504) + PREREGISTRATION (2663ad6517c2) to engine-queues beacon/ so the analyst can bring both to Matt.
+
+## 2026-12-24 08:03 PST — HELD TRIPWIRES: KIC 7105691, KIC 10979733, KIC 11968505, KIC 9481260 — Matt, verbatim (chat 08:03 PST 12-24, three messages)
+"For the rulings close close hold"
+"And hold"
+"Sorry yes, as  per your recommendations"
+- Analyst asked which star each word meant (four stars, three words); Matt's third message settles it as my recommendations, which were:
+  - KIC 7105691: CLOSE — eclipsing binary, labelled "uncatalogued, two eclipses 29.4 d apart, period ≥ ~500 d".
+  - KIC 10979733: CLOSE — instrument (PSF motion after safe mode, Q2 only).
+  - KIC 11968505: CLOSE — instrument (saturation bleed column, Q5 only).
+  - KIC 9481260: HOLD — run the checks (Gaia cone for the two sources within 4″ + the Q2 pixel file).
+- Actions: TW-CLOSE-15..17 and TW-SCRUTINY-4 in NEXT_BRIEF; answer-key rows with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-24.csv; notice in BEACON_OUTBOX 08:03 (start not before 08:34). Matt can correct any of these if the reading is wrong.
