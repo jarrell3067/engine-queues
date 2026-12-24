@@ -508,3 +508,6 @@
 
 ## 2026-12-24 08:03 PST — Beacon 30-min notice (Matt 08:03)
 - One pixel-file (TPF) download for held star KIC 9481260 (Q2) through Beacon's single MAST slot, and one small logged-in Gaia DR3 job (10″ cone) under the Gaia rules. Not before 08:34 PST. No change to the one-in-flight limit.
+
+## 2026-12-24 08:06 PST — Beacon notice (SIMBAD IDIA cost test; Matt 08:06)
+- Beacon will send SIMBAD IDIA (simbad.idia.ac.za) the identity queries for 329 known stars at the draw's normal pace and caps, plus ≤ 8 lookups for 4 test stars. Not before 08:37 PST. Stops on any 403/429. No MAST change.

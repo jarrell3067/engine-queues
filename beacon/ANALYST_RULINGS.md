@@ -176,3 +176,12 @@ The systems analyst's 10:22 ruling (no other host) is superseded by this for IDI
   - KIC 11968505: CLOSE — instrument (saturation bleed column, Q5 only).
   - KIC 9481260: HOLD — run the checks (Gaia cone for the two sources within 4″ + the Q2 pixel file).
 - Actions: TW-CLOSE-15..17 and TW-SCRUTINY-4 in NEXT_BRIEF; answer-key rows with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-24.csv; notice in BEACON_OUTBOX 08:03 (start not before 08:34). Matt can correct any of these if the reading is wrong.
+
+## 2026-12-24 08:06 PST — §SIMBAD-IDIA-DIFFERS — Matt, verbatim (chat 08:06 PST 12-24); supersedes my 08:01 entry where they differ
+Matt, 12-24, on §SIMBAD-IDIA-DIFFERS:
+1. I want IDIA looked at as a real option. Before any draw uses it, measure the cost: take the 329-row Harvard identity snapshot from the 12-20 draw (data/catalogues/identity_cs1_2026-12-20.csv), ask IDIA the same identity questions for the same stars at normal pace and caps, and report how many of those stars the pick rule would treat differently (picked vs not picked), with the otype pairs tabulated.
+2. Also answer Code's question (a) from the IDIA side, without waiting for Harvard: for the 4 differing stars, read both basic.otype and the full otypes list on IDIA, and say whether Harvard's plain "*" is a data difference or a serving difference.
+3. Bring me the count and your recommendation. If the pick differences are negligible, I expect to approve IDIA as the fallback mirror, with each day's files recording which mirror answered and those days flagged for a re-check when CDS or Harvard is back.
+4. SIMBAD-FREE-DRAW stays prepared and not applied. Tell me plainly: what share of drawn stars would SIMBAD normally have screened out, and can the SIMBAD identity be back-filled for those days once a mirror answers?
+5. Same conditions as before: if IDIA answers 403 or 429, stop and report.
+- Brief: SIMBAD-IDIA-COST in NEXT_BRIEF 08:06. Harvard requests from my 08:01 entry become optional (only if Harvard answers; never wait on it). Notice in BEACON_OUTBOX 08:06.
