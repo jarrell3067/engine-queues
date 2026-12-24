@@ -133,3 +133,52 @@ Measured over the 3 Q2 clusters at no commit yet, scrutiny.json.
 - So no resolved neighbour can be the source.
 - The lean stands: the eclipses are on the target, or on a companion within about 1 px (4″) that Gaia does not resolve. That reads as a long-period eclipsing pair. Every period under ~502 d is ruled out (under ~775 d if both eclipses repeat at one period).
 - Still HELD.
+
+## Addendum 2026-12-24 08:49 PST — TW-SCRUTINY-4, KIC 9481260 (Q2, stamp 4×5, aperture 4 pixels). Matt 08:03 12-24: HOLD + checks. Still HELD; nothing closes.
+
+Requests (scratchpad/briefTWSCRUTINY/requests.jsonl), all after the 08:03 notice:
+- **MAST:** ONE TPF search plus ONE download (08:34:27–28, the shared slot, wait 0.0 s): kplr009481260-2009259160929_lpd-targ.fits.gz, 1,709,242 B.
+- **Gaia:** ONE logged-in async Gaia DR3 job (submitted 08:45:39, COMPLETED at 90 s, result fetched once, then logout). A 10″ cone around the KIC position
+  (RA 297.605380, Dec 46.027737, q1_q17_dr25_stellar). It returned 3 rows. g.source_id comes back as SOURCE_ID because s.* adds vari_summary's own null source_id.
+- **Analysis:** scratchpad/briefTWSCRUTINY/analyze_scrutiny4.py (24c990eebfd6), which reuses analyze_scrutiny.py's functions unchanged, writes
+  scrutiny4.json (6d0118126fba) and two PNGs.
+
+**Gaia DR3 sources within 10″** (positions placed on the TPF through its WCS; pixel scale 3.96″):
+
+| source_id | G | BP−RP | from KIC position | RUWE | phot_variable_flag | vari_summary / classifier | where on the stamp |
+|---|---|---|---|---|---|---|---|
+| 2079499164727942784 | 19.71 | — | 1.48″ (0.37 px) | 0.99 | NOT_AVAILABLE | no row / none | inside the aperture |
+| 2079499160433504640 | 18.21 | 1.17 | 1.89″ (0.48 px) | 1.15 | NOT_AVAILABLE | no row / none | inside the aperture |
+| 2079499164733020544 | 13.81 | 0.86 | 3.64″ (0.92 px) | 0.98 | NOT_AVAILABLE | no row / none | just OUTSIDE the aperture, in the stamp's brightest pixel (1,1) |
+
+- The G 13.81 source matches the star's Kp 13.78: it is the bright star itself. The two "sources within 4″" from the 12-02 bulk identity
+  are the faint G 18.2 and 19.7 stars, which are 5.5 and 7 mag fainter.
+- **Variability:** NOT_AVAILABLE means Gaia did not publish a variability assessment. It does not mean "constant". None of the three has a vari_* row.
+- **The aperture is placed oddly:** Kepler's 4-pixel aperture is centred on the KIC position, which lies 0.9 px from the bright star's Gaia position. The bright
+  star's peak pixel (1,1), about 19,000 e⁻/s out of eclipse, is NOT in the aperture. The aperture collects the edge of its image.
+
+**Top event, BKJD 229.389, w 4.0 d** (in 138 cadences; out 732; the gap 230.29–231.39 lies inside the in-window):
+- The aperture loses 115.8 e⁻/s (1.40 %), but the pixels OUTSIDE the aperture GAIN 96.8 e⁻/s. The whole stamp loses only 19.0 e⁻/s (0.05 %).
+- In the difference image (out − in, e⁻/s, rows bottom-up), (2,1) loses 86 and (1,2) loses 30, while (1,0), directly below the bright star's
+  peak, gains 124. **The light moved**: the bright star's image shifted toward row 0, out of the aperture. It did not dim.
+- The difference-image centroid sits 0.38 px (1.5″) from the KIC position, 0.43 px from the G 19.7 source and 0.75 px from the bright star.
+  All three sources lie within 1 px of one another, so the images cannot say which star "dims". The stamp total says no star dims by more than about 0.05 %.
+- Per-pixel depths (narrow out-bands): 2.4–6.9 % across the four aperture pixels. The aperture depth is 3.2 % in narrow bands (1.4 % in the wide bands).
+  The halo ring BRIGHTENS (−0.24 %). Aperture centroid shift: column +0.0009 px (14.5σ), row −0.0012 px (−2.0σ).
+
+**Second event, BKJD 181.27, w 2.0 d** (Code's choice; the brief gives no width; in 41 cadences; the gap 181.51–183.72 begins inside the in-window):
+- The aperture loses 86.7 e⁻/s (1.13 %), and outside it gains 53.1 e⁻/s. The stamp loses 33.6 e⁻/s (0.09 %).
+- The pattern is again light moving: (1,1) gains 227 while row 0 loses 10–110.
+
+**Flux against centroid, over all of Q2** (3,779 good cadences): r = −0.81 with the aperture centroid column and +0.84 with the row. The aperture
+flux follows where the image sits all quarter long. Within ±4 d of 229.39, r = +0.35 / +0.70; within ±2 d of 181.27, +0.74 / −0.57.
+
+**Reading (Code's; not a verdict):**
+- Both events have the signature of image motion, the same as KIC 10979733's (closed today as instrument).
+- The aperture sits on the edge of a bright star's image. When the image moves (Q2 has gaps at 181.51, 230.29, 250.76 and 255.38), light leaves the aperture.
+- Across the whole stamp, at most about 0.05–0.09 % of the light goes missing. That bounds any real dimming of the bright star or of a faint neighbour
+  that would show in these pixels.
+- Against the analyst's stated test:
+  - "neither close source is variable": Gaia has no variability assessment for any of the three; that is not evidence of constancy;
+  - "the pixels show no offset": the centroid offset is under 1 px, but the light is moving, not disappearing.
+- Still HELD; nothing closes. Matt rules.
