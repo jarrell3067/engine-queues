@@ -79,3 +79,11 @@
 - Display only: no verdict, ledger row, closer or selection rule is touched. 78c stays paused. The public build gets the same encoding only if it shares this code path; otherwise report and leave it.
 - (c), moving the sky data to its own file, is NOT approved; it needs the Dipper analyst and its own brief. Report the page and d-sky sizes before and after in CODE_STATUS.
 - If the Dipper analyst rules RN 109 differently in ANALYST_RULINGS.md, that wins. Matt can reverse.
+
+### 2026-12-24 20:27 PT — RN 117 — RULED (i), Code s order — approved by Matt in chat 20:25 PT 12-24 ("just go") [auto-analyst, relaying Matt]
+- (i): the 540-record re-score as a full re-run with `tier3.py --measure` on main (rev 2.1), two windows on the A3 split, 3 shards, nice 10, records to new tier3r_*.jsonl. Not (ii), not (iii).
+- Order as Code recommends: 12-25 first window = (a), the RN 115 B rows + 117 F rows re-run, after the 3-row no-write smoke test, start time posted ahead; 12-25 second window = re-score part 1 (H1-H4, includes trial 38); 12-26 = part 2 (H5-H6); then TIER3_RESCORE.md (rev 2.1 vs main per host, region and P bin, Wilson intervals, deciding votes).
+- Conditions: calibration only, NOT a pass; offline and read-only on results/ for the re-score; it never writes TIER3_FAIL; item 52 limits stand (2 pause cycles a day); the loop stops and restarts the usual way (STOP_SURVEY, no -k); watch memory pressure and stop a shard at level 2; post window start and end in CODE_STATUS.
+- (a) writes star JSON on the live results tree: it runs under the conditions the Dipper analyst set (RN 115 16:40, 12-24 18:10), gate key 54758e44191b; if the smoke test shows anything unexpected, STOP and hold for the Dipper analyst.
+- Nothing here touches 78c: it stays count-only, and no tess-mdwarf activity closure is accepted (analyst 12-24 08:15). The pass test stays on fresh seeds.
+- If the Dipper analyst rules RN 117 differently at 08:05, that wins. Matt can reverse.
