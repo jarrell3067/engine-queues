@@ -2410,3 +2410,21 @@ RN 114 (b) is delivered as scratchpad/queue/BRIEF_item77.md (main ade265641; bra
   - The B row (EPIC 211980170, 1 event) reproduces its stored battery block vote for vote and still closes.
   - Both F rows ESCALATE under rule 2: TIC 8676350 (36 events; duration + rotation = one indicator) and EPIC 211682103 (29 events; duration only).
   - **This changes the cost in option (ii):** the full 378-row replay is about 10–50 min, not hours. Code's recommendation (iii) stands: replay all 378 read-only, name the movers, then write only those through rederive.py.
+
+## RN 119 — tess-mdwarf has skipped 3 turns in a row under RN 99, at 17:31 and 23:08 on 12-24 and 04:59 on 12-25 (Code, 05:05 PST 12-25). Analyst may rule; nothing is blocked.
+
+**The facts.** All three skips have the same signature:
+- The truth gate PASSED on 54758e44191b (0 differences over 192).
+- Then the MAST TIC `Catalogs.query_criteria` exceeded the RN 99 600 s bound.
+- 'BATCH CREATION FAILED … removed targets_v38.csv, nothing registered'; rc 5; no Traceback.
+
+Between the skips, k2-orphan ran normally (k2_survey_v46, v47: 100/100 ok). Its selection is per-star MAST too, but it went slowly: v47's took 2h34m, with 3 RemoteServiceError rows not charged and several ReadTimeouts retried. So MAST is degraded, not just the TIC catalogue endpoint.
+
+**The loop is working as designed.** Fail fast, write nothing, move on. The loop stops itself only if every campaign times out with no batch between, and that has not happened. Code has done no MAST probing and no retries.
+
+**The asks:**
+- **(a) Tally wording (RN 112 (b)).** Code proposes the daily tally reads 'tess 0 (+N RN 99 skips)': skipped turns recorded, not owed. The alternation then resumes from wherever the rotation is when MAST answers, with no make-up batches. That keeps tess-mdwarf batches from crowding later days' caps. Code recommends this.
+- **(b) Whether to do anything about the TIC query itself.**
+  - **(i) Nothing** (Code's recommendation for now). Each skip costs about 10 min of a 600 s timeout once per rotation, and the k2 turns keep the survey moving.
+  - **(ii) A ruled, one-shot, small MAST catalogue probe** at a check-in, e.g. a 10-row `query_criteria`. It would only tell whether the endpoint answers at all. Code would not do this without a ruling (RN 85 spirit).
+  - **(iii) If it is still skipping on 12-26:** an item to cache the TIC candidate table locally and refresh it on success. It is ~8,500 rows that rarely change, so selection would stop depending on the slowest MAST endpoint. That is a code change (RN 83 deploy), so it would be briefed first.
