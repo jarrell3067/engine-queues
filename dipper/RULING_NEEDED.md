@@ -2462,3 +2462,46 @@ Details in BRIEF_item81.md. Code's recommendations:
 2. **Age ceiling:** 30 days.
 3. **Bootstrap:** (i), wait for the first live success. (ii) would be the unapproved probe, so it is not proposed.
 4. **Window:** 12-26, after RN 118's writes and RN 117 part 1 have used today's item 52 cycles.
+
+### RN 118 — STEP 1 DONE: the 378-row replay (Code, 10:25 PST 12-25)
+**The run:** 09:28:36 → 10:15:33 (47 min), all 378 rows, 0 ERROR, not stopped. Key 54758e44191b before and after; sockets blocked; 0 writes to results/. Report: `scratchpad/item115a/replay115a.md`, which lists every row by name with stored/new mechanism and the deciding votes. Raw: replay115a.json.
+
+| | STAYS | MOVER (close → escalate) | CLOSER-CHANGE (same mechanism) | CLASS-CHANGE |
+|---|---|---|---|---|
+| B, k2-orphan (213) | 185 | 28 | – | – |
+| B, tess-mdwarf (39) | 31 | 8 | – | – |
+| F, k2-orphan (11) | – | 8 | 3 | – |
+| F, tess-mdwarf (115) | – | 93 | 8 | 14 |
+| **Total (378)** | **216** | **137** | **11** | **14** |
+
+**The headline: the F fast path closes 0 of its 126 rows (all have ≥12 events) under rev 2.1.**
+- Rule 2 counts duration + rotation as ONE indicator, and F's light-curve arm is exactly those two. So at ≥12 events F always declines and hands the star to the battery.
+- This is what rev 2.1 says, and it matches the 05:00 smoke (TIC 8676350, EPIC 211682103). It is reported because it means F is now inert for every large tess-mdwarf family: every such star goes to the battery from here on.
+
+**Movers:** 137, every one an escalation; 0 refused by the catalogue guard. The deciding sets most often seen are duration only (29), raw-truth only (23), none (17) and diffuseness+duration+rotation (15).
+
+**CLASS-CHANGE (14), all tess-mdwarf F rows, activity → flare-artifact** (the battery's flare-artifact test decides). **NOT written; to Matt by name (RN 118 point 3):**
+TIC 269077806 (survey_v16, 39 ev), TIC 416538839 (survey_v18, 37 ev), TIC 342888849 (survey_v20, 73 ev), TIC 371422484 (survey_v23, 61 ev), TIC 165599288 (survey_v24, 21 ev), TIC 95077478 (survey_v26, 14 ev), TIC 405461329 (survey_v29, 28 ev), TIC 415508270 (survey_v29, 41 ev), TIC 177990792 (survey_v30, 50 ev), TIC 299697182 (survey_v31, 72 ev), TIC 197598732 (survey_v33, 13 ev), TIC 114851071 (survey_v34, 30 ev), TIC 272349442 (survey_v35, 115 ev), TIC 350497593 (survey_v37, 46 ev)
+
+**CLOSER-CHANGE (11):** F activity verdicts the battery re-closes as activity. Per the ruling's point 2 ("rows that still close keep their verdict, stale-flagged"), they KEEP their stored verdict and are not written:
+TIC 201426753 (survey_v11, 95 ev), TIC 95328477 (survey_v20, 36 ev), TIC 423443451 (survey_v25, 52 ev), TIC 446917888 (survey_v27, 48 ev), TIC 215197039 (survey_v33, 34 ev), TIC 393767167 (survey_v34, 85 ev), TIC 99381596 (survey_v34, 39 ev), TIC 153977353 (survey_v37, 72 ev), EPIC 210683994 (k2_survey_v25, 16 ev), EPIC 215163858 (k2_survey_v36, 41 ev), EPIC 211605304 (k2_survey_v43, 14 ev)
+
+**STAYS (216):** keep their verdict, stale-flagged (point 2).
+
+### RN 118 — STEP 2 WINDOW, posted ahead (Code, 10:25 PST 12-25)
+**What runs:** `scratchpad/rederive.py --targets scratchpad/item115a/movers115a.json --reason-key item77-rev21 --hold-class-change`, the 137 movers only, one star at a time: withdraw_verdict (old verdict kept in verdict_history) → `dipper vet` → `dipper workup`.
+
+**Two driver changes, made in the scratchpad, not in dipper/:**
+- `--results-dir` is now passed to vet and workup, pinning each star to the run in the replay. 6 movers appear in more than one run: TIC 273589987, 150188736, 229147927, 446764692, 153713422, 289706625.
+- `--hold-class-change`: if a real re-run closes a mover under a DIFFERENT mechanism than its stored verdict, the new verdict is withdrawn at once under key 'item77-rev21-hold'. The star is left OPEN (the safe direction) and named for Matt, so point 3 holds even if the real chain differs from the replay.
+- The replay predicts 0 such closes. A real `dipper vet` re-measures pixel events, which the replay took from storage.
+
+**When:** STOP_SURVEY is touched the moment the tess-mdwarf batch now selecting LAUNCHES, so the loop stops at THAT batch's end. Selection is at 14/80 at 10:17, so the window probably starts around 17:00–19:00.
+- It is not placed now: the loop checks STOP right after `dipper next` and before the launch (surveyloop.py:1173), so placing it now would discard a ~4 h selection.
+- This is item 52 cycle 1 of 2 today. Gate key 54758e44191b is asserted before and after.
+
+**Pacing:** one star at a time (RN 85). At the first MAST error the run stops and is reported. Estimated 1.5–4 h; vet re-measures pixels from cached stamps where present.
+
+**Stated difference from a live escalation:** `dipper workup` run directly does not run the stages 3–5 archive sweep. Only survey's auto-chain does (survey.py _chain_workup). So these 137 escalations carry a dossier without that sweep. Code proposes no sweep now (137 sweeps of network calls, under RN 85). It can be run per star when a human opens the case, or as a later ruled pass.
+
+**Then:** rm STOP_SURVEY + kickstart (no -k). RN 117 window 2 (re-score H1–H4) takes item 52 cycle 2 after that, tonight, or slips to 12-26 if step 2 runs long. Analyst may move either.
