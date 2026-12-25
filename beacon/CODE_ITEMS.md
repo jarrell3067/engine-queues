@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-25 08:18 AC1-WORKER2-START — STARTED 08:17:26 (pid 56834, alongside CS1 day 21 pid 43527; all four guards clear); per-check-in report in CODE_STATUS.
 2026-12-25 00:02 SIMBAD-IDIA-FALLBACK (1)-(3) — APPLIED 2026-12-24 23:47, suite green before (412 passed, 1 skipped) and after (419 passed, 1 skipped, 00:01:46): beacon/identity_live.py, scratchpad/briefCS1/draw_cs1.py, tests/test_simbad_mirrors.py (new, 7 fail-first), tests/test_simbad_wait.py (pinned to one mirror); staging in scratchpad/briefSIMBADFB/. (4) keep-tabs day 1 in CODE_STATUS 14:48 12-24.
 2026-12-24 15:37 TW-SCRUTINY-5 KIC 12012052 — DONE: addendum in scratchpad/queue/REPORT_TW_SCRUTINY.md (1 Q3 TPF + 1 Gaia async job); still HELD.
 2026-12-24 15:00 TW-CLOSE-18 — DRY RUN done with TW-CLOSE-15..17 (scratchpad/briefTWCLOSE3/dryrun/DRY_RUN.json 9de2fa9aa645: exactly the 4 move); apply at the next CS1 close with TW-CLOSE-5..14.
