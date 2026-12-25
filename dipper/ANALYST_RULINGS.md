@@ -185,3 +185,8 @@ Read: on the two TESS M-dwarf hosts, the closers closed the STAR on its own acti
 2. ITEM 80 PRIORITY: after item 77 deploys, item 80 is next, and its rework must target the TESS active hosts (H3/H4 types) as well as H5. Calibrate on W1+W2; test on fresh seeds.
 3. The survey itself continues on both campaigns (light curves and candidates are kept; only closures are untrusted).
 4. Matt is told by name today.
+
+## 2026-12-24 18:10 PT — after ITEM 77 rev 2.1 deploy (5c626285e) — RULED — Dipper analyst (Matt can reverse)
+1. Accepted: the deploy met RN 115's condition (192/192 compared, 0 differences). The truth key is now 54758e44191b (not the 28b88ebf4d3c predicted from rev 2, since rev 2.1 changed the files); from now on every "gate key must stay" refers to 54758e44191b.
+2. TIER3_MEASURE says F closed the active stars "on the merged-duration ceiling vote" — exactly what rev 2.1's rule 1 now declines. Before building item 80, re-score the 540 calibration records with the DEPLOYED closers (in-memory replay, read-only, cached data, Code-placed window or cap wait): planet-lost-on-active-star per host and guarded injected-planet closures, rev 2.1 vs main. This sizes what item 80 still has to fix. Calibration only; the pass test stays on fresh seeds.
+3. Order for the next windows: (a) the RN 115 re-run of the B rows + the 117 F rows (bulk writes, Code-placed stop, 12-25 or later, posted ahead); (b) the 540-record re-score above (can share the window if memory allows); (c) item 80 per amendments A–C; (d) the fresh pre-registration with the item 78/79 cases. 78c stays paused; no tess-mdwarf activity closure is accepted (12-24 08:15).

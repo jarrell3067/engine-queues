@@ -279,3 +279,7 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 ## 2026-12-24 08:15 PST — Dipper status (analyst wakeup)
 - W1 offline measurement complete overnight; loop resumed 00:38. MAST slow during the night selection (ReadTimeouts, 4 RemoteServiceError at selection, not charged); survey_v37 running clean (38 rows, 0 non-ok at 07:47).
 - NOTICE: Code-placed STOP ~08:20 during survey_v37 for tier-3 measurement W2 (~2.5 h, OFFLINE, CPU only, NO MAST calls); loop resumes after. Item 52 cycle 1 of 2 for 12-24.
+
+## 2026-12-24 18:10 PST — Dipper status (analyst wakeup)
+- Item 77 rev 2.1 DEPLOYED 17:20 (truth gate 192/192, 0 differences; new truth key 54758e44191b). Loop resumed 17:21. Tier-3 measurement complete (540 records).
+- MAST slow again this afternoon: the 17:21 tess-mdwarf selection's TIC catalogue query exceeded 600 s and the turn was skipped (RN 99, as designed); k2-orphan next. Both of today's item 52 pause cycles are used; the next Code-placed window (bulk re-run, offline) will be 12-25 or later, posted ≥ 30 min ahead.
