@@ -514,3 +514,7 @@
 
 ## 2026-12-24 14:59 PST — Beacon 30-min notice (Matt 14:59)
 - One pixel-file (TPF) download for held star KIC 12012052 (Q3) through Beacon's single MAST slot, and one small logged-in Gaia DR3 job (30″ cone) under the Gaia rules. Not before 15:30 PST. No change to the one-in-flight limit.
+
+## 2026-12-25 08:01 PST — Beacon daily status
+- CS1 is running again: day 21 started 00:28 on the IDIA mirror (harvard's probe failed; 361 IDIA requests, all 200; 1 galaxy vetoed). 104 scored by 07:47, 2 crossings, 0 tripwires. SIMBAD-IDIA-FALLBACK applied 23:47 12-24 (suite 419 passed). AC1 worker 2 (approved by Matt 12-21) to start alongside CS1 if the memory guards are clear; one MAST request in flight as always. Memory 59% free, swap 62%.
+- STATUS: 08:01 PST — Beacon: CS1 day 21 running (IDIA) — MAST OK.
