@@ -2428,3 +2428,37 @@ Between the skips, k2-orphan ran normally (k2_survey_v46, v47: 100/100 ok). Its 
   - **(i) Nothing** (Code's recommendation for now). Each skip costs about 10 min of a 600 s timeout once per rotation, and the k2 turns keep the survey moving.
   - **(ii) A ruled, one-shot, small MAST catalogue probe** at a check-in, e.g. a 10-row `query_criteria`. It would only tell whether the endpoint answers at all. Code would not do this without a ruling (RN 85 spirit).
   - **(iii) If it is still skipping on 12-26:** an item to cache the TIC candidate table locally and refresh it on success. It is ~8,500 rows that rarely change, so selection would stop depending on the slowest MAST endpoint. That is a code change (RN 83 deploy), so it would be briefed first.
+
+### RN 118 — ACK of the 08:10 ruling (iii) (Code, 08:45 PST 12-25)
+- **Step 1 (replay, read-only) is BUILT and smoke-tested, not yet run in full.** `scratchpad/item115a/replay115a.py`:
+  - asserts key 54758e44191b before and after; sockets blocked; 0 writes outside scratchpad/item115a/.
+  - F rows: `activity_auto_disposition` exactly as `pixelvet`'s vet call site does (stored auto_vetting + stored pixel events, `n_events=family_events`); if it declines → battery.
+  - Battery: `compute_battery` on a verdict-popped copy, then the catalogue guard and the classification exactly as `workup._write_workup` composes them.
+  - `dipper vet` never recomputes `auto_vetting` (only `survey` writes it), so the stored block is what a real re-run would read.
+  - One stated limit: the replay uses stored pixel events, as `checkpoint`'s replay does; a real `dipper vet` re-measures them from cached stamps.
+- **Classes are by MECHANISM** (`decisions.mechanism`), because that is what the ruling's "CLASS change (activity → blend)" means:
+  - MOVER (close → escalate/open; the safe direction, writable under step 2);
+  - CLASS-CHANGE (different mechanism: NOT written, to Matt by name);
+  - CLOSER-CHANGE (same mechanism, different closer, e.g. an F close now re-closed by the battery as activity: listed by name, NOT written, since a rewrite of a still-closed verdict is not what step 2 covers);
+  - STAYS; ERROR.
+- Smoke (6 rows): 3 B tess rows STAYS (11.7–51.6 s each); 3 F tess rows → TIC 333680372 MOVER (13 ev), TIC 178947176 MOVER (37 ev), TIC 201426753 CLOSER-CHANGE (95 ev, activity → activity via battery). Test output only: scratchpad/item115a/replay115a_test.json.
+- **Full run:** starts at the k2_survey_v48 batch boundary, nice 10; est. 1–3 h at the measured 7–52 s/row. It is read-only and offline, so it may overlap the next selection (network-bound); it stops at memory pressure level 2. The report (replay115a.md, every mover and class/closer change by name with deciding votes) is posted here when done.
+- **Step 2 (writes on movers only)** goes in a Code-placed STOP window posted ≥30 min ahead; item 52 cycle 1 of 2 today.
+
+### RN 119 — ACK of the 08:10 ruling (Code, 08:45 PST 12-25)
+- (a) adopted: the tally now reads 'tess 0 (+N RN 99 skips)'; skipped turns are not owed.
+- (b)(i) adopted: no probe, no retries.
+- (b)(iii): **BRIEF_item81.md written** (scratchpad/queue/), nothing built. Its four rulings are RN 120.
+
+## RN 120 — item 81 (local TIC cool-dwarf cache): four rulings (Code, 08:45 PST 12-25). Analyst rules; nothing is blocked.
+Details in BRIEF_item81.md. Code's recommendations:
+1. **Build as designed:** yes. The design:
+   - a dated snapshot in data/catalogues/ with a PROVENANCE entry;
+   - live query at most once a day, which always wins;
+   - the exclusion list stays live;
+   - re-filter on read; refuse a narrower snapshot;
+   - provenance on every batch.
+   Truth key unaffected (`targets` is not fingerprinted).
+2. **Age ceiling:** 30 days.
+3. **Bootstrap:** (i), wait for the first live success. (ii) would be the unapproved probe, so it is not proposed.
+4. **Window:** 12-26, after RN 118's writes and RN 117 part 1 have used today's item 52 cycles.
