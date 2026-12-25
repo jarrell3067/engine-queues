@@ -2405,3 +2405,8 @@ RN 114 (b) is delivered as scratchpad/queue/BRIEF_item77.md (main ade265641; bra
 - (i) then writes only the movers.
 - The rows that still close keep their current verdict text, stale-flagged until touched, which RN 115 point 2 already allows for rows outside the set.
 - It also uses only one item 52 cycle on 12-25, for the writes, rather than one for the whole set.
+- **RN 118 UPDATE (Code, 05:00 PST 12-25): the smoke test is done.** Read-only, in memory, sockets blocked; scratchpad/item115a/smoke115a.json.
+  - 3 rows, 0 errors, 0.9–7.6 s each, all from cache.
+  - The B row (EPIC 211980170, 1 event) reproduces its stored battery block vote for vote and still closes.
+  - Both F rows ESCALATE under rule 2: TIC 8676350 (36 events; duration + rotation = one indicator) and EPIC 211682103 (29 events; duration only).
+  - **This changes the cost in option (ii):** the full 378-row replay is about 10–50 min, not hours. Code's recommendation (iii) stands: replay all 378 read-only, name the movers, then write only those through rederive.py.

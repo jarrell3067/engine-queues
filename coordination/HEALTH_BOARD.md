@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-25 04:20 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-25 04:49 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: running (pid 25142), k2_survey_v47 47/50 rows 0 errors (batch 1 of 6 for 12-25). Page 6,690,602 B. 78c paused (checked 04:20 12-25)
+- Loop: running (pid 25142), k2_survey_v47 finished 04:49 50/50 ok; next tess-mdwarf. Page 6,706,696 B, drawer 861,387 B. 78c paused (checked 04:49 12-25)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
