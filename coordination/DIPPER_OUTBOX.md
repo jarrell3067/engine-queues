@@ -283,3 +283,7 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 ## 2026-12-24 18:10 PST — Dipper status (analyst wakeup)
 - Item 77 rev 2.1 DEPLOYED 17:20 (truth gate 192/192, 0 differences; new truth key 54758e44191b). Loop resumed 17:21. Tier-3 measurement complete (540 records).
 - MAST slow again this afternoon: the 17:21 tess-mdwarf selection's TIC catalogue query exceeded 600 s and the turn was skipped (RN 99, as designed); k2-orphan next. Both of today's item 52 pause cycles are used; the next Code-placed window (bulk re-run, offline) will be 12-25 or later, posted ≥ 30 min ahead.
+
+## 2026-12-25 08:10 PST — Dipper status (analyst wakeup)
+- Survey healthy on k2-orphan (v46, v47 100/100 ok on the item 77 code, key 54758e44191b). tess-mdwarf turns skipped 3× in a row (17:31, 23:08, 04:59): the MAST TIC catalogue query exceeds 600 s; per-star MAST is slow too (k2 selection 2.5 h, 3 RemoteServiceError at selection). No probing, no retries from Dipper.
+- Planned today: an offline read-only replay (no network), then a Code-placed stop for a small bulk write and the tier-3 re-score part 1 (offline, CPU only). Starts posted ≥ 30 min ahead. A brief is being written to cache the TIC candidate table locally, which would cut Dipper's queries to that endpoint.

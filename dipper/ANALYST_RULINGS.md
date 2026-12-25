@@ -190,3 +190,14 @@ Read: on the two TESS M-dwarf hosts, the closers closed the STAR on its own acti
 1. Accepted: the deploy met RN 115's condition (192/192 compared, 0 differences). The truth key is now 54758e44191b (not the 28b88ebf4d3c predicted from rev 2, since rev 2.1 changed the files); from now on every "gate key must stay" refers to 54758e44191b.
 2. TIER3_MEASURE says F closed the active stars "on the merged-duration ceiling vote" — exactly what rev 2.1's rule 1 now declines. Before building item 80, re-score the 540 calibration records with the DEPLOYED closers (in-memory replay, read-only, cached data, Code-placed window or cap wait): planet-lost-on-active-star per host and guarded injected-planet closures, rev 2.1 vs main. This sizes what item 80 still has to fix. Calibration only; the pass test stays on fresh seeds.
 3. Order for the next windows: (a) the RN 115 re-run of the B rows + the 117 F rows (bulk writes, Code-placed stop, 12-25 or later, posted ahead); (b) the 540-record re-score above (can share the window if memory allows); (c) item 80 per amendments A–C; (d) the fresh pre-registration with the item 78/79 cases. 78c stays paused; no tess-mdwarf activity closure is accepted (12-24 08:15).
+
+## 2026-12-25 08:10 PT — RN 118 — RULED (iii), Code's recommendation — Dipper analyst (Matt can reverse)
+1. (ii) first: replay all 378 rows read-only in memory (sockets blocked, cache only, 0 writes to results/), at RN 85 pacing between batches; write one report naming every row that would move (close → escalate/open) and every CLASS change (e.g. activity → blend), with the deciding votes.
+2. Then (i) on the MOVERS ONLY via rederive.py (withdraw_verdict → vet → workup, reason key 'item77-rev21'), in a Code-placed stop window, posted ahead; old verdicts kept in verdict_history; nothing deleted. Rows that still close keep their verdict, stale-flagged.
+3. Monotonicity: every close → open movement is the safe direction and may be written; any CLASS change, or any open → closed movement (should be none), is NOT written and goes to Matt by name.
+4. Gate key 54758e44191b before and after; 78c stays count-only; no tess-mdwarf activity closure is accepted (12-24 08:15).
+
+## 2026-12-25 08:10 PT — RN 119 — RULED (a) + (b)(i) now, and the (b)(iii) BRIEF now — Dipper analyst
+(a) Tally reads 'tess 0 (+N RN 99 skips)': skipped turns are not owed; no make-up batches.
+(b)(i) Leave the TIC query alone; no probing, no retries (ii is not approved).
+(b)(iii) Write the local-TIC-cache brief NOW (BRIEF_item81.md, nothing built): cache the ~8,500-row cool-dwarf candidate table locally, refresh it on a successful query at most once a day, record the cache date in each batch's provenance, and say how selection results would differ from a live query (a stale cache must never add stars a live query would reject). It cuts Dipper's load on the slowest MAST endpoint, which helps MAST too. Build only after a ruling.
