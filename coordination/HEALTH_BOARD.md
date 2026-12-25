@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-25 08:34 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-25 09:05 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: running (pid 25142), k2_survey_v48 44/50 rows 0 errors (batch 2 of 6 for 12-25). RN 118 ruled (iii): replay starts at the v48 boundary. RN 119 ruled; BRIEF_item81 written (RN 120). 78c paused (checked 08:34 12-25)
+- Loop: running (pid 25142), k2_survey_v48 47/50 rows 0 errors (batch 2 of 6 for 12-25). RN 118 replay waits on the v48 boundary. 78c paused (checked 09:05 12-25)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
