@@ -1,6 +1,9 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-25 00:02 SIMBAD-IDIA-FALLBACK (1)-(3) — APPLIED 2026-12-24 23:47, suite green before (412 passed, 1 skipped) and after (419 passed, 1 skipped, 00:01:46): beacon/identity_live.py, scratchpad/briefCS1/draw_cs1.py, tests/test_simbad_mirrors.py (new, 7 fail-first), tests/test_simbad_wait.py (pinned to one mirror); staging in scratchpad/briefSIMBADFB/. (4) keep-tabs day 1 in CODE_STATUS 14:48 12-24.
+2026-12-24 15:37 TW-SCRUTINY-5 KIC 12012052 — DONE: addendum in scratchpad/queue/REPORT_TW_SCRUTINY.md (1 Q3 TPF + 1 Gaia async job); still HELD.
+2026-12-24 15:00 TW-CLOSE-18 — DRY RUN done with TW-CLOSE-15..17 (scratchpad/briefTWCLOSE3/dryrun/DRY_RUN.json 9de2fa9aa645: exactly the 4 move); apply at the next CS1 close with TW-CLOSE-5..14.
 2026-12-24 08:51 SIMBAD-IDIA-COST (1)-(3) + SIMBAD-IDIA-DIFFERS (a) IDIA side — DONE: scratchpad/briefSIMBADIDIA/REPORT_SIMBADIDIA.md (mirrored as scratchpad/queue/REPORT_SIMBADIDIA.md b8d173046658); 234 IDIA requests, all 200; harvard side not tried (harvard down). Nothing applied.
 2026-12-24 08:51 SIMBAD-FREE-DRAW mirror — DONE: scratchpad/queue/BRIEF_SIMBADFREE.md (14b7ccdab504), PREREGISTRATION_SIMBADFREE.md (2663ad6517c2).
 2026-12-24 08:51 TW-SCRUTINY-4 KIC 9481260 — DONE: addendum in scratchpad/queue/REPORT_TW_SCRUTINY.md (1 TPF + 1 Gaia async job); still HELD.
