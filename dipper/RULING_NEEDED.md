@@ -2526,3 +2526,47 @@ TIC 201426753 (survey_v11, 95 ev), TIC 95328477 (survey_v20, 36 ev), TIC 4234434
 - **RN 85 (a) context, for the analyst:** the v38 retry has written MAST error rows (2 so far, at 36/45). The loop therefore stays stopped for Matt after the retry.
   - The 14-row withdrawal is offline and unaffected.
   - The 137-mover re-derivation needs MAST, and stops at the first MAST error.
+
+## RN 121 — ITEM 80 build: a family with only TWO events in the data cannot be timing-tested. Hold it or abstain? (Code, 14:24 PST 12-26). Analyst rules; nothing is blocked (the branch holds them today, which is the safe direction).
+
+**What the build found** (branch item80-signal-not-star; all six steps in code at 999c772fa; nothing on main, nothing deployed). Replay of Matt's 4 planted ~5 h / ~190 d trials plus 2 no-planet baselines, using the branch code, offline. Data: scratchpad/item80/build/replay_step3.json. In the stored trial labels, "h3" is H4 and "h4" is H5.
+
+- **H4 is clean.**
+  - Step 2 (subtract the spot model, then search again) finds the planted planet in 2 of 2 trials (189.96 d and 190.00 d, 3 events each).
+  - The steps 3-5 measures behave like a clock: 3 of 3 appointments kept, depth spread (CV) 0.14 and 0.05, held-out predictions 2/3 and 3/3 against a random pass rate of 0.05.
+  - The no-planet baseline finds no family, so the star closes.
+- **H5 cannot be separated.** The no-planet baseline keeps three families.
+  - 156.71 d: correctly rejected by the new measures. It keeps 2 of 5 appointments (3 missed) and its held-out score is 0/3.
+  - 183.67 d and 186.91 d: each has exactly 2 events and no other covered window, so appointments 2/2/0 and held-out could-not-run.
+  - The planted planet in synth_h4_1 (190.013 d) is ALSO 2 events, 2/2/0, held-out could-not-run. Its depth spread (CV 0.46) is worse than the noise pairs' (0.02-0.03).
+  - With two events, the period is just the gap between them, so there is nothing to predict. The inverted-residual noise ratio does not help either: 2.29 for noise against 1.66 for the planet.
+- **How often this happens.** Planted trials with <= 2 transits in the data (W1+W2, 502 records, `params.n_in_data`):
+
+  | Host | Trials with <= 2 transits |
+  |---|---|
+  | H1 | 14/52 |
+  | H2 | 10/90 |
+  | H3 | 6/90 |
+  | H4 | 6/90 |
+  | H5 | 8/90 |
+  | H6 | 3/90 |
+
+  On the active TESS hosts that is 7-9%. The pre-registered bar (PREREG_ITEM80.md, f507e7850) is >= 95% of planted planets held on the active TESS hosts with zero injected-planet closures. Letting these through would cost up to 8/90 on H5 by itself.
+
+**Options:**
+- **(a) HOLD.** A family that survives step 2 but cannot be timing-tested holds the star, with status `untestable-pair`.
+  - Its predicted windows go into the prediction ledger (amendment C c), so the next data that covers them settles it: hit, miss or no coverage. A person sees it in the meantime.
+  - Holding is planet-safe and is the close → open direction.
+  - Cost: false holds wherever noise pairs survive step 2 on a planet-free star. H5's baseline is one such case. The rate is measured on the W1+W2 baselines at calibration and stated in BRIEF_item80.md before any test.
+- **(b) ABSTAIN.** The close stands and the star is tagged item80-unjudged, which bars it from 78c (as in RN 116 ruling 2).
+  - No false holds.
+  - Two-transit planets are closed with their star, up to 8/90 on H5 in this draw, so (b) alone can fail the 95% bar.
+- **(c) HOLD, but only for a pair that ALSO beats a depth bar against the star's own random-window distribution** (clockwork `p_rand` <= a calibrated level).
+  - This is a calibration variant of (a). It will trim some noise pairs; whether it trims enough without losing planets is measured, not assumed.
+
+**Code recommends (a)**, measuring (c) beside it at calibration:
+- It is the only option that can meet the pre-registered bar.
+- A hold is the reversible direction: a held star loses nothing and is settled by the prediction ledger when new sectors arrive.
+- The false-hold cost is reported per host before the test runs. If it is large, this comes back as its own RN.
+
+Matt by name: none needed; nothing here touches 78c, which stays count-only, and no tess-mdwarf activity closure is accepted (12-24 08:15).
