@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-26 11:33 — CS1 day 22 draw REFUSED 11:33 (SIMBAD); AC1 started ONE worker 11:33:34 (pid 5260), per AC1-WORKER2-RESTART.
 2026-12-26 00:26 — TW-CLOSE-5..18 APPLIED at the day-21 close: 14 findings records, ANSWERS.csv +4 rows; book: exactly the 14 move held → explained.
 2026-12-25 08:48 AC1-WORKER2-START — STOPPED by its own guard 08:47:48 (MEMORY STOP: swap +362 MB within 2 h); 1 star scored; results/surveys/ac1/paused.json on record; restart needs a ruling.
 2026-12-25 08:18 AC1-WORKER2-START — STARTED 08:17:26 (pid 56834, alongside CS1 day 21 pid 43527; all four guards clear); per-check-in report in CODE_STATUS.
