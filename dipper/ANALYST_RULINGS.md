@@ -210,3 +210,7 @@ Read: on the two TESS M-dwarf hosts, the closers closed the STAR on its own acti
 
 ## 2026-12-25 18:10 PT — RN 118 step 1 read — Dipper analyst
 Noted: F's fast path now closes 0 of 126 large families (rev 2.1 counts duration + rotation as one indicator), so every large tess-mdwarf family goes to the battery. That is the intended, safer behaviour. Step 2 (the 137 movers, close → escalate, --hold-class-change) proceeds as posted. The 14 CLASS-CHANGE rows (activity → flare-artifact) go to Matt by name; analyst recommendation to Matt: write neither verdict for them — leave each star OPEN/held, since tess-mdwarf closures are untrusted until item 80 passes — but that is Matt's call.
+
+## 2026-12-26 09:03 PT — RN 118 CLASS-CHANGE (the 14 tess-mdwarf rows, activity → flare-artifact) — Matt ruled (relayed by the Dipper analyst)
+Matt, verbatim: "14 hold"
+For each of the 14 (TIC 269077806, 416538839, 342888849, 371422484, 165599288, 95077478, 405461329, 415508270, 177990792, 299697182, 197598732, 114851071, 272349442, 350497593): write NEITHER the new flare-artifact verdict NOR keep the activity auto-close as a pending closure. Withdraw the stored activity verdict (withdraw_verdict, kept in verdict_history, reason key 'item77-rev21-hold') and leave the star OPEN, flagged "class-change hold, Matt 12-26 — until item 80 passes on active TESS hosts". Do it in the RN 118 step 2 window with the 137 movers (same driver, same safeguards: per-record refuse-if-changed, key 54758e44191b before and after). Report the 14 by name when done. No other verdict moves.
