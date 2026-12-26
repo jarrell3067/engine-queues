@@ -518,3 +518,7 @@
 ## 2026-12-25 08:01 PST — Beacon daily status
 - CS1 is running again: day 21 started 00:28 on the IDIA mirror (harvard's probe failed; 361 IDIA requests, all 200; 1 galaxy vetoed). 104 scored by 07:47, 2 crossings, 0 tripwires. SIMBAD-IDIA-FALLBACK applied 23:47 12-24 (suite 419 passed). AC1 worker 2 (approved by Matt 12-21) to start alongside CS1 if the memory guards are clear; one MAST request in flight as always. Memory 59% free, swap 62%.
 - STATUS: 08:01 PST — Beacon: CS1 day 21 running (IDIA) — MAST OK.
+
+## 2026-12-26 08:01 PST — Beacon daily status
+- CS1 day 21 (IDIA) closed 00:26–00:43 12-26; TW-CLOSE-5..18 applied (14 held stars → explained, by Matt's name). Day-22 draw waiting since 00:42: BOTH SIMBAD mirrors (harvard and IDIA) timed out on all 28 probes; refuses at 12:00 if none answers (then AC1, one worker). AC1 worker 2 stopped 08:47 12-25 on its swap-growth guard (memory-stop day 1). Memory 72% free, swap 70%.
+- STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD (both mirrors) — MAST OK.

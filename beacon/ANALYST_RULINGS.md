@@ -206,3 +206,11 @@ Matt, 12-24: confirm we are on the same page and log it in ANALYST_RULINGS now. 
 ## 2026-12-24 14:59 PST — UNEXPLAINED 3 of 3: KIC 12012052 — Matt, verbatim (chat 14:59 PST 12-24)
 "keep it held and run both checks"
 - Stays HELD. TW-SCRUTINY-5 in NEXT_BRIEF: Q3 pixel file (difference images) + Gaia DR3 30″ cone. Notice posted 14:59 (start not before 15:30). Results back to Matt; nothing closes until he rules by name. After this: KIC 10454901.
+
+## 2026-12-26 08:01 PST — AC1 worker 2 after its MEMORY STOP (08:47 12-25) — RULED by the Beacon analyst (standing rule, inside Matt's 13:38 12-21 (c)/(b) ruling; Matt can reverse)
+- Question (Code's waiting line): may worker 2 restart?
+- Ruling: the 12-25 stop was a real guard trip (swap +362 MB within 2 h, with two workers running). It COUNTS as memory-stop day 1 of 2.
+- Restart rule as written 12-23: once per day, at a check-in where all four guards are clear (pressure normal; free ≥ 30%; swap used < 85% of total; swap not up ≥ 250 MB in the last 2 h), and only while CS1 is running (worker 2 runs beside CS1; on a CS1-free day AC1 runs ONE worker under the same guards). At 07:47 12-26: 72% free, level 1, swap 2,137/3,072 MB (70%) — clear if the last 2 h show no +250 MB.
+- At the restart and at any stop, report each worker's RSS and the top 5 processes by memory (so we see whether Beacon or MASTF drives the swap).
+- If worker 2 trips a memory guard again on another day (day 2), do NOT restart it: the analyst posts the notice for fallback (b) AC1-only days and tells Matt first, as ruled 12-21.
+- Not a monotonicity event.
