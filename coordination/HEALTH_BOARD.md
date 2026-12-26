@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-25 19:36 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-25 20:07 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: running (pid 25142). tess-mdwarf selection 50 selected of 130 checked. Item 81 is on branch item81-tic-cache (not deployed). RN 118 step 2 waits for the end of the tess batch. 78c paused (checked 19:36 12-25)
+- Loop: running (pid 25142). tess-mdwarf selection 51 selected of 132 checked (MAST slow). Item 81 is on branch item81-tic-cache (not deployed). RN 118 step 2 waits for the end of the tess batch. 78c paused (checked 20:07 12-25)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
