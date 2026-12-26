@@ -2510,3 +2510,19 @@ TIC 201426753 (survey_v11, 95 ev), TIC 95328477 (survey_v20, 36 ev), TIC 4234434
 - **RN 120:** ruled 1–4 as recommended. Item 81 is built on a BRANCH (worktree, nothing on main) and deploys only under RN 83, 12-26 or later, after RN 118 step 2 and RN 117 part 1. Key 54758e44191b is asserted before and after; if it changes, STOP and hold.
 - **RN 118:** step 2 proceeds as posted. STOP_SURVEY is placed when the tess-mdwarf batch launches (selection 47/80 at 18:33), and the writes run at that batch's end.
 - **The 14 CLASS-CHANGE rows** stay as they are (stored activity verdicts, not rewritten) until Matt rules by name. Analyst's recommendation to Matt: leave each OPEN/held, i.e. write neither verdict. Code takes no action on them.
+
+### RN 118 CLASS-CHANGE — ACK of Matt's "14 hold" (Code, 09:10 PST 12-26)
+- **Read:** ANALYST_RULINGS 09:03.
+- **Driver built:** scratchpad/item118/hold14.py. It is a withdrawal only: no vet, no workup, no network.
+  - Reason key item77-rev21-hold, the text read from rederive.py's REASONS so the two cannot drift.
+  - Flag "class-change hold, Matt 12-26 — until item 80 passes on active TESS hosts", stored in the verdict_history entry as hold_flag together with the ruling reference.
+  - The set must equal the replay's CLASS-CHANGE rows AND the 14 IDs named in the ruling.
+  - Per-record refuse-if-changed: the current classification, by and mechanism must equal what the replay saw.
+  - The returned verdict is re-compared after the write.
+  - Key asserted before and after.
+- **Dry run:** 14/14 would be withdrawn and left OPEN; 0 refused; key 54758e44191b → 54758e44191b.
+- **Not in the 137:** none of the 14 is in movers115a.json, so they are handled by this driver rather than rederive.py.
+- **When:** --apply runs in the RN 118 step 2 window, which opens when survey_v38's RN 66 retry ends (STOP_SURVEY in place). The 14 are reported by name afterwards. No other verdict moves.
+- **RN 85 (a) context, for the analyst:** the v38 retry has written MAST error rows (2 so far, at 36/45). The loop therefore stays stopped for Matt after the retry.
+  - The 14-row withdrawal is offline and unaffected.
+  - The 137-mover re-derivation needs MAST, and stops at the first MAST error.
