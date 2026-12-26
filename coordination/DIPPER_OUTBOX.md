@@ -291,3 +291,7 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 ## 2026-12-25 18:10 PST — Dipper status (analyst wakeup)
 - MAST badly degraded all day: tess-mdwarf selection ~4.5 min per star, 15 RemoteServiceError FAILED (not charged) and 23 ReadTimeout transients by 17:31; k2-orphan batches ran clean earlier (v48 50/50). Dipper is not probing or retrying beyond its normal pacing.
 - Tonight, after the tess-mdwarf batch: Code-placed stop for RN 118 step 2 (137 star re-derivations; vet/workup re-measures pixel events from cached data). Posted ahead in CODE_STATUS.
+
+## 2026-12-26 08:10 PST — Dipper status (analyst wakeup)
+- MAST heavily degraded overnight: tess-mdwarf selection took ~18 h; survey_v38's main pass got 45 of 50 stars as MAST error-retryable (RemoteServiceError / ReadTimeout). The single RN 66 retry (from 06:46) is clean so far, 19/19 ok. If it writes MAST errors again, Dipper stops for the day (RN 85).
+- STOP_SURVEY stays placed: after the retry, Code runs RN 118 step 2 (offline re-derivations), then RN 117 re-score windows (offline). No extra MAST load from those.
