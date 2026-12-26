@@ -201,3 +201,12 @@ Read: on the two TESS M-dwarf hosts, the closers closed the STAR on its own acti
 (a) Tally reads 'tess 0 (+N RN 99 skips)': skipped turns are not owed; no make-up batches.
 (b)(i) Leave the TIC query alone; no probing, no retries (ii is not approved).
 (b)(iii) Write the local-TIC-cache brief NOW (BRIEF_item81.md, nothing built): cache the ~8,500-row cool-dwarf candidate table locally, refresh it on a successful query at most once a day, record the cache date in each batch's provenance, and say how selection results would differ from a live query (a stale cache must never add stars a live query would reject). It cuts Dipper's load on the slowest MAST endpoint, which helps MAST too. Build only after a ruling.
+
+## 2026-12-25 18:10 PT — RN 120 (item 81, local TIC cool-dwarf cache) — RULED 1–4 as Code recommends — Dipper analyst (Matt can reverse)
+1. Build as designed (dated snapshot in data/catalogues/ with PROVENANCE; live query at most once a day and the live answer always wins; exclusion list stays live; re-filter on read; refuse a narrower snapshot; cache date in every batch's provenance). Deploy under RN 83; truth key 54758e44191b must not change (targets is not fingerprinted — if it does change, STOP and hold).
+2. Age ceiling 30 days: an older snapshot is not used; the turn is skipped as today.
+3. Bootstrap (i): wait for the first live success; no probe.
+4. Window 12-26 or later, after RN 118 step 2 and RN 117 part 1, within item 52's two cycles a day.
+
+## 2026-12-25 18:10 PT — RN 118 step 1 read — Dipper analyst
+Noted: F's fast path now closes 0 of 126 large families (rev 2.1 counts duration + rotation as one indicator), so every large tess-mdwarf family goes to the battery. That is the intended, safer behaviour. Step 2 (the 137 movers, close → escalate, --hold-class-change) proceeds as posted. The 14 CLASS-CHANGE rows (activity → flare-artifact) go to Matt by name; analyst recommendation to Matt: write neither verdict for them — leave each star OPEN/held, since tess-mdwarf closures are untrusted until item 80 passes — but that is Matt's call.

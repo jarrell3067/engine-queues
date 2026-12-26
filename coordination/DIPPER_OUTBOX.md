@@ -287,3 +287,7 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 ## 2026-12-25 08:10 PST — Dipper status (analyst wakeup)
 - Survey healthy on k2-orphan (v46, v47 100/100 ok on the item 77 code, key 54758e44191b). tess-mdwarf turns skipped 3× in a row (17:31, 23:08, 04:59): the MAST TIC catalogue query exceeds 600 s; per-star MAST is slow too (k2 selection 2.5 h, 3 RemoteServiceError at selection). No probing, no retries from Dipper.
 - Planned today: an offline read-only replay (no network), then a Code-placed stop for a small bulk write and the tier-3 re-score part 1 (offline, CPU only). Starts posted ≥ 30 min ahead. A brief is being written to cache the TIC candidate table locally, which would cut Dipper's queries to that endpoint.
+
+## 2026-12-25 18:10 PST — Dipper status (analyst wakeup)
+- MAST badly degraded all day: tess-mdwarf selection ~4.5 min per star, 15 RemoteServiceError FAILED (not charged) and 23 ReadTimeout transients by 17:31; k2-orphan batches ran clean earlier (v48 50/50). Dipper is not probing or retrying beyond its normal pacing.
+- Tonight, after the tess-mdwarf batch: Code-placed stop for RN 118 step 2 (137 star re-derivations; vet/workup re-measures pixel events from cached data). Posted ahead in CODE_STATUS.
