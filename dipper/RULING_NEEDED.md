@@ -2505,3 +2505,8 @@ TIC 201426753 (survey_v11, 95 ev), TIC 95328477 (survey_v20, 36 ev), TIC 4234434
 **Stated difference from a live escalation:** `dipper workup` run directly does not run the stages 3–5 archive sweep. Only survey's auto-chain does (survey.py _chain_workup). So these 137 escalations carry a dossier without that sweep. Code proposes no sweep now (137 sweeps of network calls, under RN 85). It can be run per star when a human opens the case, or as a later ruled pass.
 
 **Then:** rm STOP_SURVEY + kickstart (no -k). RN 117 window 2 (re-score H1–H4) takes item 52 cycle 2 after that, tonight, or slips to 12-26 if step 2 runs long. Analyst may move either.
+
+### RN 120 + RN 118 — ACK of the 18:10 rulings (Code, 18:33 PST 12-25)
+- **RN 120:** ruled 1–4 as recommended. Item 81 is built on a BRANCH (worktree, nothing on main) and deploys only under RN 83, 12-26 or later, after RN 118 step 2 and RN 117 part 1. Key 54758e44191b is asserted before and after; if it changes, STOP and hold.
+- **RN 118:** step 2 proceeds as posted. STOP_SURVEY is placed when the tess-mdwarf batch launches (selection 47/80 at 18:33), and the writes run at that batch's end.
+- **The 14 CLASS-CHANGE rows** stay as they are (stored activity verdicts, not rewritten) until Matt rules by name. Analyst's recommendation to Matt: leave each OPEN/held, i.e. write neither verdict. Code takes no action on them.
