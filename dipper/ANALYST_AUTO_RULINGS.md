@@ -87,3 +87,10 @@
 - (a) writes star JSON on the live results tree: it runs under the conditions the Dipper analyst set (RN 115 16:40, 12-24 18:10), gate key 54758e44191b; if the smoke test shows anything unexpected, STOP and hold for the Dipper analyst.
 - Nothing here touches 78c: it stays count-only, and no tess-mdwarf activity closure is accepted (analyst 12-24 08:15). The pass test stays on fresh seeds.
 - If the Dipper analyst rules RN 117 differently at 08:05, that wins. Matt can reverse.
+
+### 2026-12-26 11:38 PT — after the RN 85 (a) stop of 11:14 12-26: use the idle hours, then resume — approved by Matt in chat 11:37 PT 12-26 ("Go") [auto-analyst, relaying Matt]
+- (1) NOW: start RN 117 re-score part 1 (H1-H4, includes trial 38) as ruled 12-24 20:27: `tier3.py --measure` on main, 3 shards, nice 10, records to tier3r_*.jsonl, offline, read-only on results/, calibration only, never writes TIER3_FAIL. Post start and end in CODE_STATUS. Part 2 (H5-H6) may follow in the same stop if the loop is still stopped and memory pressure stays at level 1; stop a shard at level 2. No MAST requests from this.
+- (2) SURVEY RESUME: only after two clean MAST probes at least 30 min apart (the RN 108 (b) pattern), not while a re-score shard is running, start time posted in CODE_STATUS at least 30 min ahead. Same cap (<= 6 batches a day x <= 50), same RN 85 / RN 66 / RN 99 rules. If a probe fails, wait and probe again no more often than every 30 min; no shorter timeouts, no other endpoint.
+- (3) RN 118 step 2 (the 137 movers, close -> escalate): after the two clean probes, in a Code-placed stop posted ahead, as Code proposed: stop at the first MAST error and report. Only close -> open/escalate is written; any class change or any open -> closed movement is NOT written and goes to Matt by name (Dipper analyst 12-25 08:10, point 3).
+- Gate key 54758e44191b before and after; 78c stays count-only; no tess-mdwarf activity closure is accepted (12-24 08:15). Item 81 stays on its branch.
+- If the Dipper analyst rules differently at 18:05, that wins. Matt can reverse.
