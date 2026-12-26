@@ -3,7 +3,22 @@ FOR MATT: **RN 109 (b) DEPLOYED 14:58 12-20 (your 'Approve the fix', relayed 10:
 HEALTH (item 63 F, 13:54 12-26): services serve 7522 / surveyloop - (STOPPED 12:10:23 12-26, Code-placed for the 11:38 auto-ruling; RN 117 re-score part 1 running): survey_v38 48/50 after the RN 66 retry, 2 MAST errors; STOP_SURVEY + SURVEY_LOOP_STOPPED present) | 8787=200 8788=200 | swap 2449.88M of 4096 MB | queuesync: last line "2026-12-26 13:51:37 OK no change" OK | rulings: AUTO changed 12-20 10:28; ANALYST changed 12-21 18:09 (18:15 entries: RN 111 (a), RN 100 (D) readings, RN 112 (a)+(b), KIC 5351250 renderer no — all ACKed); NEXT_BRIEF 12-21 13:53 | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-18: 6 of 6 done (all 50/50 ok). 12-19: 5 batches done (k2 v32 02:23, k2 v33 05:30, tess survey_v30 10:18 after RN 66 retry, k2 v34 15:44, tess survey_v31 22:07 to 02:20 12-20 after a 6.4 h selection; tess turn skipped 02:24, RN 104 breaker). 12-20: k2_survey_v35 03:51-07:23 (50/50 ok after RN 66 retry); RN 109 deploy window 12:22-14:58 (loop stopped by Code); k2_survey_v36 16:58-21:20 (50/50 ok after RN 66 retry of 1 star); tess survey_v32 21:20 12-20 to 00:48 12-21 (50/50 ok, no retry). 12-21: k2_survey_v37 01:03-03:54 (50/50 ok, no retry); LOOP STOPPED 04:04:22-07:23:20 (RN 110: tess-mdwarf TIC-query timeout exited rc 1, not rc 5); RN 110 ruled (c) by Matt 07:18; resumed 07:23 under item 52 (pause cycle 1 of 2), k2_survey_v38 08:20-11:03 (50/50 ok, no retry); loop stopped by Code on STOP_SURVEY 11:03:20 for the RN 110 (b) deploy; deploy110 CLEAN 12:00; loop resumed 12:00:41, k2-orphan selecting. The loop's own cap accounting decides which day each batch counts toward. DAILY 12-26 (RN 105/107) [after survey_v38 11:14]: PAGE 6,742,742 B (RN 107 flag at 10,000,000: under) · d-candidates 871,799 B (RN 105 flag at 1,000,000: under) · d-gaps 325 B; d-sky 2,185,919 B; public 1,561,199 B. Growth since the 12-25 anchor: page +18,735 B. DAILY 12-25 (RN 105/107) [after k2_survey_v48 09:28]: PAGE 6,724,007 B (RN 107 flag at 10,000,000: under) · d-candidates 866,596 B (RN 105 flag at 1,000,000: under) · d-gaps 305 B; d-sky 2,178,968 B; public 1,556,985 B. Growth on this batch: page +17,311 B.
 UTILISATION (11:16 12-26): batches today 1/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
-- 14:00 12-26: **ITEM 80 step 2 committed on the branch (30276e265). Replay 6/6 done. Result: host 3 clean, host 4 FALSE HOLD.**
+- 13:58 12-26: **ITEM 80 build: steps 3-6 committed on the branch. All six build steps are now in code; none is calibrated yet.**
+  - **646f7a85e** dipper/clockwork.py (steps 3-5, measurements only, no cut), per spot_sub family:
+    - kept-appointments tally (covered / kept / missed);
+    - clockwork depth CV and timing rms;
+    - held-out prediction: every covered window is predicted from the OTHER dip-showing windows. A miss counts as a test, and a 2-event family is tested on every other window it predicts. could-not-run when no window can be.
+    - tests/test_item80_clockwork.py PASS: real planet 5/5 kept and 5/5 held-out hits; chance pair 2 kept / 3 missed and 0/3 held-out; could-not-run cases.
+  - **999c772fa** dipper/recurrence.py (step 6), the RN 116 rotation-recurrence excess check, ported from proto80_check.py's v2 scoring:
+    - It only adds holds (status recurrence-excess).
+    - ABSTAIN leaves the close unaffected but tags item80-unjudged (RN 116 ruling 2, barred from 78c).
+    - Z_HOLD 5.0 is the prototype value, to be calibrated (ruling 3). Known gap kept: it misses H5 2/2.
+  - **Running:** the steps 2-5 replay with the clockwork measures (pid 38314, 1 process, nice 19).
+  - **Next, after the shards exit:** the calibration plan.
+    - The W1+W2 trials re-run with the branch measures.
+    - The 4 cuts (spot_sub gate, clockwork, held-out, z) with per-host planted-hold and false-hold rates go into BRIEF_item80.md for Matt BEFORE any test seed.
+    - Expected cost: about the RN 117 re-score's CPU, ~17 CPU-h for 540 trials. It would be posted as a window plan; not started.
+- 13:56 12-26: **ITEM 80 step 2 committed on the branch (30276e265). Replay 6/6 done. Result: host 3 clean, host 4 FALSE HOLD.**
   - Data: scratchpad/item80/build/replay_step2.json.
   - **Host 3** (P_spot 1.306 d, mask coverage 85%):
     - Planted planet found in 2/2 trials (189.962 d and 189.998 d, 3 events each); the guard holds the star.
