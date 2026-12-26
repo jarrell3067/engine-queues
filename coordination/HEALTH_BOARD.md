@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-26 07:36 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-26 08:07 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: running (pid 25142). survey_v38 RN 66 retry 20/45, all clean. STOP_SURVEY in place; the loop stops after the retry for RN 118 step 2. 78c paused (checked 07:36 12-26)
+- Loop: running (pid 25142). survey_v38 RN 66 retry 24/45, 1 new MAST error, so RN 85 (a) applies: the loop stops at the end of the retry and goes to Matt. 78c paused (checked 08:07 12-26)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
