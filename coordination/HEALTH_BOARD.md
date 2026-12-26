@@ -1,9 +1,9 @@
 # HEALTH_BOARD — Dipper on Mac mini #1 (single writer: Code)
 
-Updated 2026-12-26 03:21 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
+Updated 2026-12-26 04:09 PST. Live copy is on this Mini; the MacBook mirrors it when awake.
 
 - Services: com.dipper.serve pid 92482, com.dipper.surveyloop pid 92554; 8787=200, 8788=200
-- Loop: running (pid 25142). tess-mdwarf selection 79 selected of 222 checked. Item 81 is on branch item81-tic-cache (not deployed). RN 118 step 2 waits for the end of the tess batch. 78c paused (checked 03:21 12-26)
+- Loop: running (pid 25142). survey_v38 (tess-mdwarf) 2/50, 0 error. STOP_SURVEY placed, so the loop stops at the end of v38 for RN 118 step 2. Item 81 is on its branch (not deployed). 78c paused (checked 04:09 12-26)
 - MAST: OK. Gaia TAP: OK (09:38). Gaia data server: HTTP 500 (09:38)
 - Memory: swap 1.47 GB, 69% free; pressure green
 - Disk: 184 GB free
