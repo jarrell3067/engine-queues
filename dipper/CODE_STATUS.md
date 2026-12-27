@@ -3,6 +3,21 @@ FOR MATT: **RN 109 (b) DEPLOYED 14:58 12-20 (your 'Approve the fix', relayed 10:
 HEALTH (item 63 F, 12:15 12-27): services serve 7522 / surveyloop - (STOPPED 12:10:23 12-26, Code-placed for the 11:38 auto-ruling; RN 117 re-score part 1 running): survey_v38 48/50 after the RN 66 retry, 2 MAST errors; STOP_SURVEY + SURVEY_LOOP_STOPPED present) | 8787=200 8788=200 | swap 1052.25M of 2048 MB | queuesync: last line "2026-12-27 12:10:07 OK no change" OK | rulings: AUTO changed 12-20 10:28; ANALYST changed 12-21 18:09 (18:15 entries: RN 111 (a), RN 100 (D) readings, RN 112 (a)+(b), KIC 5351250 renderer no — all ACKed); NEXT_BRIEF 12-21 13:53 | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-18: 6 of 6 done (all 50/50 ok). 12-19: 5 batches done (k2 v32 02:23, k2 v33 05:30, tess survey_v30 10:18 after RN 66 retry, k2 v34 15:44, tess survey_v31 22:07 to 02:20 12-20 after a 6.4 h selection; tess turn skipped 02:24, RN 104 breaker). 12-20: k2_survey_v35 03:51-07:23 (50/50 ok after RN 66 retry); RN 109 deploy window 12:22-14:58 (loop stopped by Code); k2_survey_v36 16:58-21:20 (50/50 ok after RN 66 retry of 1 star); tess survey_v32 21:20 12-20 to 00:48 12-21 (50/50 ok, no retry). 12-21: k2_survey_v37 01:03-03:54 (50/50 ok, no retry); LOOP STOPPED 04:04:22-07:23:20 (RN 110: tess-mdwarf TIC-query timeout exited rc 1, not rc 5); RN 110 ruled (c) by Matt 07:18; resumed 07:23 under item 52 (pause cycle 1 of 2), k2_survey_v38 08:20-11:03 (50/50 ok, no retry); loop stopped by Code on STOP_SURVEY 11:03:20 for the RN 110 (b) deploy; deploy110 CLEAN 12:00; loop resumed 12:00:41, k2-orphan selecting. The loop's own cap accounting decides which day each batch counts toward. DAILY 12-26 (RN 105/107) [after survey_v38 11:14]: PAGE 6,742,742 B (RN 107 flag at 10,000,000: under) · d-candidates 871,799 B (RN 105 flag at 1,000,000: under) · d-gaps 325 B; d-sky 2,185,919 B; public 1,561,199 B. Growth since the 12-25 anchor: page +18,735 B. DAILY 12-25 (RN 105/107) [after k2_survey_v48 09:28]: PAGE 6,724,007 B (RN 107 flag at 10,000,000: under) · d-candidates 866,596 B (RN 105 flag at 1,000,000: under) · d-gaps 305 B; d-sky 2,178,968 B; public 1,556,985 B. Growth on this batch: page +17,311 B.
 UTILISATION (11:16 12-26): batches today 1/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 12:24 12-27 ITEM 82: **gate-key (b) read-only cross-check PASSED, 0 version differences** (scratchpad/item82/xcheck_gate_b.json).
+  - 35 files from AWS (22 MB, 0 × 403/429/503), compared on content+version with the cached copies the gate reads:
+    - 20 truth-arm Kepler LCs: 20 byte-identical;
+    - 5 Kepler TPFs: 5 byte-identical;
+    - 10 K2 LCs: 10 header-only (same data and PROCVER/DATA_REL/FILEVER).
+  - The truth arms hold no K2 star (all 192 are KIC), so K2 was covered by cached survey stars.
+  - Copies were scratch-only and deleted; nothing went to data/ or results/.
+  - **Branch a34629c37:** compact lookup index. Every manifest key is rebuilt from the star id and verified at build time; 0 verbatim. 181 MB, peak 269 MB.
+    - It is built at data/aws_lookup/aws_lookup.sqlite (git-ignored). Nothing reads it until a deploy.
+    - Tests 52/52.
+  - **Remaining for the stage A deploy, under RN 83:**
+    - the full suite on the branch;
+    - the truth gate with the NETWORK DISABLED (0 diffs over 192) — that is condition (a);
+    - the suite at 0 failed on main after the gate — condition (c).
+    - It needs a Code-placed STOP window between batches, posted >= 30 min ahead. Item 80's calibration keeps its slot, so the window waits until the suite can run without crowding it.
 - 12:18 12-27 ITEM 82 stage A part 2 on the branch: **f5872ef83**, Kepler/K2 TPFs from AWS first (pixelvet._load_tpfs, foldvet._load_quarter_tpfs). Nothing deployed.
   - Offline equivalence: **Kepler 40/40** real TPF sidecars equal; **K2 844/844** cached TPF sets equal.
   - foldvet fetches only the wanted quarters and writes a seeded TPF sidecar with the full list.
