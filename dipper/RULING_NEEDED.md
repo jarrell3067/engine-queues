@@ -2570,3 +2570,36 @@ TIC 201426753 (survey_v11, 95 ev), TIC 95328477 (survey_v20, 36 ev), TIC 4234434
 - The false-hold cost is reported per host before the test runs. If it is large, this comes back as its own RN.
 
 Matt by name: none needed; nothing here touches 78c, which stays count-only, and no tess-mdwarf activity closure is accepted (12-24 08:15).
+
+## RN 122 — ITEM 80 calibration and the survey resume both want the slot after RN 117 part 2 ends: which first? (Code, 16:58 PST 12-26). Analyst rules.
+
+**Where things stand.**
+- RN 117 part 1 is DONE (360/360). Rev 2.1 fixes 0 of the active-host losses: H3 81/90 and H4 89/90 are unchanged, and H3 still has 6 allowed-region injected closures. See CODE_STATUS 16:33.
+- Part 2 (H5-H6) is running and should end ~19:30-20:30.
+- The item 80 build has all six steps in code on the branch (999c772fa), uncalibrated. RN 121 asks how untestable two-event families are treated.
+
+**The conflict.**
+- The 12:56 build order says calibration sweeps wait until the shards exit.
+- The 11:38 ruling (2) resumes the survey after two clean MAST probes, "not while a re-score shard is running".
+- Both become possible at the same moment.
+
+**Measured cost of calibration.** The re-score records give per-trial seconds of H3 201, H4 194, H5 231, H6 53, H1/H2 3-5. Today's branch replay ran at ~260 s per active-host trial, about +25% for the spot_sub searches.
+- All 540 W1+W2 trials re-run in memory with the branch code: **~22 CPU-h.**
+- That is ~7 h wall on 3 shards, or ~20 h as one process.
+- It is offline and read-only, like tier3 --measure. It writes only scratchpad/item80/.
+
+**Options:**
+- **(A) Survey resumes first, as already ruled.** Calibration runs as ONE nice-19 process beside the survey, the 12:56 "one light process" pattern the build used today beside 2-3 shards at pressure 1 throughout.
+  - Calibration pauses, never the survey, at pressure level 2.
+  - Thresholds reach BRIEF_item80.md in ~20 h, i.e. 12-27 afternoon.
+- **(B) Calibration first, in a Code-placed stop, 3 shards, ~7 h.**
+  - The survey resumes ~03:00-04:00 12-27, after the two probes.
+  - Thresholds land overnight.
+- **(C) Split.** Calibrate the cheap hosts H1/H2/H6 (~1.6 CPU-h) at once beside the survey. Run the active hosts H3-H5 (~20 CPU-h) as in (A) or (B).
+
+**Code recommends (A):**
+- The resume is already ruled and has waited since 11:14.
+- Calibration is offline, so it does not compete for MAST.
+- Item 80 cannot deploy before its fresh-seed test in any case, so 13 h saved on calibration buys no earlier protection on live closures. 78c stays count-only and no tess-mdwarf activity closure is accepted (12-24 08:15), so nothing unsafe is closing in the meantime.
+
+Under every option: the thresholds and their per-host planted-hold and false-hold rates go to Matt before any test seed is drawn (12:56 order), and RN 121's answer sets the two-event rule.
