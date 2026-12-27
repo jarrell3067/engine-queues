@@ -1,6 +1,8 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-27 11:42 — AP1-VETO built (beacon/ap1.py, tests/test_ap1_veto.py; 14/14 vetoed); AP1-EB-TIGHTEN (1) measured, (2) prereg b59272c1b34f, (3) re-scored, bar PASS — scratchpad/briefAP1/REPORT_AP1.md.
+2026-12-27 11:32 — AWS-SWITCH (Kepler) built, not applied (beacon/aws.py, tests/test_aws.py; staged data.py + sidecars.py + tests in scratchpad/briefAWS/stage/). CS1 day-23 draw REFUSED 11:31; AC1 one worker 11:32 (pid 47649).
 2026-12-27 11:22 — IDCACHE-B built, not applied (simbad_cache.py, test_idcache.py, staged draw, seed/advance/fill); prereg d5280694; master order 8db30ae81170; held on §IDCACHE-B-CHECK-3C.
 2026-12-26 13:27 — MIRROR-9, IDCACHE-STEP0 (REPORT_IDCACHE_STEP0.md) and AWS-OPEN-DATA (REPORT_AWS.md) done; nothing applied.
 2026-12-26 11:33 — CS1 day 22 draw REFUSED 11:33 (SIMBAD); AC1 started ONE worker 11:33:34 (pid 5260), per AC1-WORKER2-RESTART.

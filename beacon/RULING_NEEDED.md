@@ -2610,3 +2610,33 @@ Options (the analyst's; nothing re-seeded, the order is unchanged in every optio
 Code's lean: (ii). It's offline, and it tests the same thing check c was after (no spatial clustering in the order). (i) is closer to the text if the analyst wants the module test itself.
 
 While this waits, Code builds the rest of IDCACHE-B: the cache, the cursor, and tests T1–T7, run on the computed order. The draw keeps its old procedure until this is ruled and the build is applied.
+
+## §AP1-VETO-SCOPE and §AWS-SC-ORDER — two non-blocking questions (Code, 2026-12-27 11:42 PST) — for the analyst
+Reports: scratchpad/briefAP1/REPORT_AP1.md; OBSERVED 11:32 and 11:42 (AWS). Neither question holds anything up today.
+
+### §AP1-VETO-SCOPE
+I read "a star in the KOI cumulative table, the roster, or any planet/dimming-star catalogue" literally. That means:
+- every KOI row, FALSE POSITIVE included;
+- every ROSTER_v2 row, including its EBs, CVs and pulsators;
+- every TOI, ExoFOP-TOI and K2 planet/candidate row, any disposition;
+- every pscomppars host.
+
+On AC1 the narrow reading (KOI CONFIRMED/CANDIDATE plus the five must-not-close roster classes) gives the same result: 0 wrong
+closes after the veto for every class, and 0 other rows blocked. On CS1 the readings will differ. For example, a KOI FALSE POSITIVE
+that is an EB could never be self-closed under the literal reading.
+- (a) Keep the literal reading. It errs toward a person closing the star. Code uses this until ruled.
+- (b) Narrow it to KOI CONFIRMED/CANDIDATE, the five roster classes, and planet catalogues without FP/FA rows.
+
+### §AWS-SC-ORDER
+For 3 of Beacon's 27 Kepler short-cadence sidecars, MAST's search lists a quarter's monthly files out of time order. The AWS
+manifest plan lists the same files, with the same labels, in time (filename) order. The long-cadence lists match MAST's exactly
+for 7,315 of 7,318 stars.
+
+What Code checked: prep.py's stitch sorts by time (stable argsort), so a stitched curve does not depend on segment order. What Code
+did NOT check: every per-segment consumer, including the flare path that reads short cadence, door_instrumental's per-segment
+lists, and the order of info["segments"] records.
+
+Only the gate reads short-cadence sidecars, and it never searches: an sc part with no sidecar was could-not-run before and still
+is. So the question bites only if a later brief loads short cadence through the AWS route.
+- (a) Leave the plan in time order, and check every per-segment consumer before any brief routes short cadence through AWS.
+- (b) Use the AWS route for long cadence only and keep MAST for short cadence.
