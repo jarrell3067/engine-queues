@@ -295,3 +295,7 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 ## 2026-12-26 08:10 PST — Dipper status (analyst wakeup)
 - MAST heavily degraded overnight: tess-mdwarf selection took ~18 h; survey_v38's main pass got 45 of 50 stars as MAST error-retryable (RemoteServiceError / ReadTimeout). The single RN 66 retry (from 06:46) is clean so far, 19/19 ok. If it writes MAST errors again, Dipper stops for the day (RN 85).
 - STOP_SURVEY stays placed: after the retry, Code runs RN 118 step 2 (offline re-derivations), then RN 117 re-score windows (offline). No extra MAST load from those.
+
+## 2026-12-26 18:10 PST — Dipper status (analyst wakeup)
+- Loop STOPPED since 12:10 (MAST down; RN 85 stop after survey_v38). Offline work only: RN 117 re-score part 2 (H5–H6, ends ~19:30–20:30) and the item 80 build on a branch.
+- Survey resumes after two clean MAST probes ≥ 30 min apart, start posted ≥ 30 min ahead; then a single low-priority offline calibration process runs beside it (~20 h, no network).
