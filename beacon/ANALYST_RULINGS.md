@@ -223,4 +223,4 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
 ## 2026-12-27 08:01 PST — analyst items for Matt (no rulings taken)
 - IDCACHE-STEP0 back (REPORT_IDCACHE_STEP0.md): candidate order is NOT fixed in advance (daily seed over the shrinking pool), so my 14-day buffer needs a draw-order change. Recommendation to Matt in chat 08:01.
 - REPORT_AWS.md back (auto-analyst relayed Matt's order 13:04 12-26; brief is the engine analyst's): Kepler 17/17 byte-identical, paths buildable from one manifest; K2 3/3 differ only in headers. Recommendation to Matt in chat 08:01.
-- MIRROR-9 landed; review in beacon/analyst/AP1_REVIEW_MUSTNOTCLOSE_2026-12-27.md: the EB doors would wrongly close 7 must-never-close crossing stars (4 dust/disintegrating dippers). Brought to Matt 08:01.
+- MIRROR-9 landed; review in beacon/analyst/AP1_REVIEW_MUSTNOTCLOSE_2026-12-27.md: the EB doors would wrongly close 7 must-never-close crossing stars (3 dust/disintegrating dippers, 1 roster planet host, 3 KOI hosts). Brought to Matt 08:01.

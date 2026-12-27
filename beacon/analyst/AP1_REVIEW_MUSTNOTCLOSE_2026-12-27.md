@@ -9,11 +9,11 @@ By door:
 - EB doors (eb-door-v1 and/or v2): 7 — KIC 11769890 (KOI), TIC 182582608 (aperiodic-dust roster), KIC 11442793 (planet-host roster), KIC 11811382 (KOI), KIC 12557548 (disintegrating-body roster), TIC 466376085 (disintegrating-body roster), KIC 11601633 (KOI). In 5 of the 7 the clause is odd-even alone.
 - identity: 8 (catalogue tags: McQuillan/VSX rotational-spots, Kirk EB, KOI planet). These are true labels of the star, but a star can be a spotted rotator AND a planet host: the label is not a reason to close.
 - variability (R1, R2): 4 (incl. KIC 8639908, a disintegrating-body roster star).
-- instrumental: 5 (I2/I3).
+- instrumental: 4 (I2/I3).
 Non-crossing rows a door fits: 16 more (mostly instrumental I3 on KOI hosts at 0.01–0.08% depth) — not tripwires, but would be closes if a class could close below threshold.
 
 ## Reading
-1. The EB class FAILS the zero-must-not-close bar as the doors stand: 7 would-be wrong closes, 4 of them on dust/disintegrating-body dippers (the roster's core) — exactly the stars Beacon exists not to lose. The odd-even clause alone is too permissive on dippers.
+1. The EB class FAILS the zero-must-not-close bar as the doors stand: 7 would-be wrong closes: 3 on dust/disintegrating-body dippers (the roster's core), 1 on a roster planet host, 3 on KOI hosts — exactly the stars Beacon exists not to lose. The odd-even clause alone is too permissive on dippers.
 2. Every door can fit a KOI host. So standing must never come from a door alone: a must-not-close VETO (KOI cumulative, the roster, and any planet/dipper catalogue) has to sit above every class, checked before any self-close.
 3. All 21 update rows ran SIMBAD-blind, so identity numbers here are lower bounds.
 
