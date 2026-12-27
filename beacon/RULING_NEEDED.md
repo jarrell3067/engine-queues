@@ -2572,3 +2572,41 @@ Nothing was applied, and the 12-24 draw stays on harvard (SIMBAD-WAIT). Question
 (a) Is the otype difference a data difference or a serving difference? Checking it needs a few harvard requests for the same 4 stars, for example
     reading otype from basic and otypes (otypedef). Code would send them only on a ruling.
 (b) Should IDIA be used at all, given its older epoch and different otypes? The draw's pick rule reads otype, so this is a pick-criteria question for Matt.
+
+## §IDCACHE-B-CHECK-3C — 2026-12-27 11:15 PST (Code; for the analyst — the prereg is the analyst's)
+Measured over data/catalogues/cs1_master_order.csv (8db30ae81170) at d5280694, scratchpad/briefIDCACHE/master_order.json.
+
+The prereg was committed before anything was computed: PREREG_CS1_MASTER_ORDER.md v1, sha 18f5da702269…, commit d5280694. The master order was then computed once:
+- seed 2927617831, N 199,959, numpy 1.26.4;
+- cs1_parent.csv sha f548f58a930b, cs1_master_order.csv sha 8db30ae81170.
+
+Results of prereg §3:
+
+| Check | What | Result |
+|---|---|---|
+| a | bijection | PASS (199,959 unique) |
+| b | KS, first 18,000 eligible-today ranks vs the eligible pool (143,874) | PASS: kepmag p 0.896, Teff p 0.214, log g p 0.419, KIC p 0.853 |
+| d | Spearman rank vs KIC | PASS: rho 0.0028 |
+| c | CCD module share, chi-square | **COULD NOT RUN** |
+
+Why check c could not run:
+- No data/catalogues file carries a CCD channel, module or skygroup per KIC. The q1_q17_dr25_stellar snapshot holds only kepid, kepmag, teff, logg, radius, ra and dec.
+- No field-of-view tool (K2fov, raDec2Pix) is installed.
+- A Kepler star's channel also changes every quarter (the roll), so "module" needs a definition: a season, or the skygroup.
+
+Could not run is not a pass, so §3 is not complete. The order is NOT in use, and the build stops before first use.
+
+Options (the analyst's; nothing re-seeded, the order is unchanged in every option):
+- (i) **Skygroup from an archive.** Fetch a skygroup (or a season-0 module) per KIC from an archive table: the MAST Kepler target table, or NExScI's DR25 stellar table with more columns.
+  - This needs a host and a request budget ruled (one table download).
+  - It runs check c as written.
+- (ii) **Prereg v2, sky position instead.** Replace check c with a sky-position share: an RA/Dec grid over the field, chi-square p ≥ 0.001.
+  - This uses the positions Beacon already holds, with no request.
+  - It needs a new prereg version (v2, new sha) written before the check runs.
+- (iii) **Prereg v2, partial modules.** Use the CHANNEL/MODULE header keywords of Beacon's cached light curves.
+  - Only 7,521 Kepler stars have cached files, so this covers a subset, not the 18,000.
+  - It also needs prereg v2.
+
+Code's lean: (ii). It's offline, and it tests the same thing check c was after (no spatial clustering in the order). (i) is closer to the text if the analyst wants the module test itself.
+
+While this waits, Code builds the rest of IDCACHE-B: the cache, the cursor, and tests T1–T7, run on the computed order. The draw keeps its old procedure until this is ruled and the build is applied.
