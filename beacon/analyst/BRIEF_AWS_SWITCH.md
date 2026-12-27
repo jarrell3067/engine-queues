@@ -15,7 +15,7 @@ Decision: Matt 10:11 12-27, "Switch to the Amazon server, that seems like the sa
 - MAST rules (one request in flight, auto-pause, MAST_GATE, 30-min notice) stay for everything still on MAST (TESS, QLP, EVEREST, fallbacks, pixel-file briefs). A day that touches MAST only by fallback still obeys them.
 
 ## Scope
-Kepler llc/slc/lpd-targ and K2 llc first. TESS and HLSP (QLP, EVEREST) stay on MAST until evaluated. AC1 batches use the same route.
+KEPLER ONLY (Matt 10:55 12-27: "AWS: build the Kepler switch"): Kepler llc/slc/lpd-targ. K2, TESS and HLSP (QLP, EVEREST) stay on MAST for now; K2 needs a data-level equivalence rule first and comes back as its own ruling. AC1 batches use the same route for their Kepler files.
 
 ## Tests (fail-first; full suite before and after; apply at a close with nothing running)
 - manifest lookup = MAST search on 50 cached stars (same file list); key builder round-trips; content+version check passes on the 20 REPORT_AWS stars and FAILS on a doctored copy; never-replace test; 403/429/503/SlowDown stub stops AWS and falls back; 404 stub falls back for that file only; provenance line present on every fetch; one-in-flight enforced.

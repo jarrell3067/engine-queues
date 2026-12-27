@@ -233,3 +233,7 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
    - TW-CLOSE-19 in NEXT_BRIEF; answer-key row with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-24.csv.
 3. "The must-never-close veto and the eclipsing-binary tightening: go"
    - AP1-VETO and AP1-EB-TIGHTEN in NEXT_BRIEF (from beacon/analyst/AP1_REVIEW_MUSTNOTCLOSE_2026-12-27.md (a)–(c)). The veto and the tightened rule govern AP1 self-closing (shadow mode now); any change to an existing CS1 door verdict is a monotonicity event and goes to Matt by name before it applies.
+
+## 2026-12-27 10:56 PST — AWS scope — Matt, verbatim (chat 10:55 PST 12-27)
+"AWS: build the Kepler switch"
+- Read as the analyst's 08:01 recommendation: KEPLER ONLY. K2 (headers differ; needs a data-level rule), TESS and HLSP stay on MAST for now. This narrows the auto-analyst's 10:14 "Kepler and K2 first" on staging (the engine analyst's call on staging; the switch itself is Matt's). BRIEF_AWS_SWITCH.md scope edited to say so.
