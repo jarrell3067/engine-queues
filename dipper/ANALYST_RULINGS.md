@@ -224,3 +224,10 @@ A family that survives step 2 but has only two events (cannot be timing-tested) 
 
 ## 2026-12-26 18:10 PT — RN 122 — RULED (A), Code's recommendation — Dipper analyst
 The survey resumes first when RN 117 part 2 ends, after the two clean MAST probes as already ruled (start posted >= 30 min ahead). Calibration then runs as ONE nice-19 process beside the survey (~20 h), pausing itself at memory pressure 2 (the survey is never the one paused). The cheap hosts H1/H2/H6 may go first inside that one process. Thresholds and per-host rates go to Matt before any test seed is drawn (12:56 order). PREREG_ITEM80.md (f507e7850) stands as committed.
+
+## 2026-12-27 08:10 PT — RN 123 — RULED (i) as the bar, with a small (ii) reported beside it — Dipper analyst (Matt can reverse)
+1. Bar 5's ">= 100 planet-free baselines of the same hosts" = BLOCK-PERMUTATION baselines of each host's own light curve, as Code describes: blocks = sectors/quarters (or ~10 d blocks for H1/H2), seeded permutation, each block time-reversed with probability 1/2, re-laid with the host's median inter-block gap. Threshold unchanged (false-hold rate <= 25%).
+2. Seam guard: a "family" any of whose events fall within one transit duration of a block seam is reported separately and NOT counted as a false hold or a pass (seams can manufacture or split dips). State the seam-family count per host.
+3. Write this as a DATED AMENDMENT to PREREG_ITEM80.md (construction, seed rule, seam guard) and commit it, hash in CODE_STATUS, BEFORE any test seed is drawn — the threshold text itself is not changed.
+4. (ii), reported only, not a bar: at test time also run >= 30 activity-closed tess-mdwarf stars not used anywhere in calibration, so we see whether the false-hold rate generalises beyond the hosts.
+5. Calibration at 30 per host inside the one nice-19 process (RN 122 (A)). The test's window plan comes later as its own post.
