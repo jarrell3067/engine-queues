@@ -231,3 +231,16 @@ The survey resumes first when RN 117 part 2 ends, after the two clean MAST probe
 3. Write this as a DATED AMENDMENT to PREREG_ITEM80.md (construction, seed rule, seam guard) and commit it, hash in CODE_STATUS, BEFORE any test seed is drawn — the threshold text itself is not changed.
 4. (ii), reported only, not a bar: at test time also run >= 30 activity-closed tess-mdwarf stars not used anywhere in calibration, so we see whether the false-hold rate generalises beyond the hosts.
 5. Calibration at 30 per host inside the one nice-19 process (RN 122 (A)). The test's window plan comes later as its own post.
+
+## 2026-12-27 11:30 PT — AWS OPEN DATA SWITCH (ITEM 82) — Matt ruled; staging, gate-key condition and stop rules by the Dipper analyst
+Matt, verbatim (10:11 PT 12-27, relayed by the systems analyst 10:14): "Switch to the Amazon server, that seems like the saving grace to all these download failures"
+The decision to switch is Matt's. Staging and conditions are in NEXT_BRIEF ITEM 82. Item 80 has priority for CPU and windows; this must not delay it.
+GATE-KEY CONDITION for every ITEM 82 deploy (data.py is in the truth path; current key 54758e44191b):
+  a. A new key is ACCEPTABLE only if the deploy's truth-gate run reproduces all 192 truth stars' outcomes exactly (0 differences), run with the network DISABLED (proves the gate reads only cached data and does not depend on AWS or MAST). Any difference: listed by name, the deploy rolls back, and it goes to Matt.
+  b. Before the deploy, a read-only cross-check: fetch >= 20 truth-arm stars' files from AWS (Kepler and K2 for stage A; TESS for stage B), compare to the cached copies on CONTENT and VERSION (per-HDU data, PROCVER / DATA_REL / FILEVER). Every version difference is reported by name; none of those fetched files is used in the gate or written into results/.
+  c. Suite 0 failed on main after the gate, else roll back (RN 83). After a clean deploy every "gate key must stay" refers to the new key.
+MAST STOP RULES once this is in:
+  a. RN 85 / RN 66 STAY for MAST and apply per source: an error row from the AWS route counts against the AWS route, a MAST error row against MAST. RN 66's one 15-min retry and RN 85's stop-for-the-day stay unchanged for MAST.
+  b. NEW for AWS: any 403, 429, 503 or SlowDown from the bucket stops the AWS route for the rest of the day (no retry around it, never a faster pace). Files then come from MAST at the normal MAST pace; a fallback must never raise MAST load above today's pacing. Two AWS stops in 7 days → report to the analyst.
+  c. RN 99 / RN 110 (selection's TIC catalogue query, timeouts skip the turn) STAY: selection still uses MAST Catalogs until item 81's local TIC cache is deployed.
+  d. The MAST probe rule before a resume stays for MAST-dependent work; an AWS-only batch may run while MAST is down only after stage B is deployed and the batch needs no MAST call (selection from item 81's cache, files and lookups from AWS) — Code states that per batch.

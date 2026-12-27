@@ -303,3 +303,6 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 ## 2026-12-27 08:10 PST — Dipper status (analyst wakeup)
 - Survey RESUMED 21:45 12-26 after two clean MAST probes. k2_survey_v49 50/50 ok (one clean RN 66 retry); k2_survey_v50 running (batch 3 of 6 today). MAST recovered after ~07:30 (8 selection checks skipped, not charged).
 - Offline beside it: one lowest-priority item 80 calibration process (~20 h, no network).
+
+## 2026-12-27 11:30 PST — NOTICE: Dipper will add AWS Open Data (stpubdata) as first source for mission files (Matt 10:11)
+- Staged: lookup tables first (fetched once), then Kepler + K2, then TESS 2-min. Anonymous reads, ≤ 3 concurrent GETs, stop on any 403/429/503/SlowDown. MAST stays as fallback at the normal pace; TESScut and the TIC query stay on MAST. No change in Dipper's live traffic until stage A deploys; posted here first.
