@@ -224,3 +224,12 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
 - IDCACHE-STEP0 back (REPORT_IDCACHE_STEP0.md): candidate order is NOT fixed in advance (daily seed over the shrinking pool), so my 14-day buffer needs a draw-order change. Recommendation to Matt in chat 08:01.
 - REPORT_AWS.md back (auto-analyst relayed Matt's order 13:04 12-26; brief is the engine analyst's): Kepler 17/17 byte-identical, paths buildable from one manifest; K2 3/3 differ only in headers. Recommendation to Matt in chat 08:01.
 - MIRROR-9 landed; review in beacon/analyst/AP1_REVIEW_MUSTNOTCLOSE_2026-12-27.md: the EB doors would wrongly close 7 must-never-close crossing stars (3 dust/disintegrating dippers, 1 roster planet host, 3 KOI hosts). Brought to Matt 08:01.
+
+## 2026-12-27 10:55 PST — three rulings by Matt, verbatim (chat 10:54 PST 12-27)
+1. "Matt: option (b) is ruled, see ANALYST_AUTO_RULINGS 10:54; write the brief and pre-registration now"
+   - Written: beacon/analyst/BRIEF_IDCACHE_B.md and beacon/analyst/PREREG_CS1_MASTER_ORDER.md (seed, population, uniformity tests, skip rule). Caps set: ONE request in flight, ≥ 1.0 s apart, 3,000 fill requests/day across both mirrors; buffer 14 days → toward 60. Code commits the prereg and stamps its sha BEFORE computing the order.
+   - Also written (Matt 10:11 AWS switch; brief was the engine analyst's): beacon/analyst/BRIEF_AWS_SWITCH.md. Settles in-flight at ONE (≥ 0.5 s, 20,000 GETs / 20 GB a day), raisable to ≤ 3 by analyst ruling after 7 clean days. Built after IDCACHE-B.
+2. "KIC 12012052: close as an instrument effect (saturation bleed"
+   - TW-CLOSE-19 in NEXT_BRIEF; answer-key row with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-24.csv.
+3. "The must-never-close veto and the eclipsing-binary tightening: go"
+   - AP1-VETO and AP1-EB-TIGHTEN in NEXT_BRIEF (from beacon/analyst/AP1_REVIEW_MUSTNOTCLOSE_2026-12-27.md (a)–(c)). The veto and the tightened rule govern AP1 self-closing (shadow mode now); any change to an existing CS1 door verdict is a monotonicity event and goes to Matt by name before it applies.
