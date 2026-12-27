@@ -522,3 +522,7 @@
 ## 2026-12-26 08:01 PST — Beacon daily status
 - CS1 day 21 (IDIA) closed 00:26–00:43 12-26; TW-CLOSE-5..18 applied (14 held stars → explained, by Matt's name). Day-22 draw waiting since 00:42: BOTH SIMBAD mirrors (harvard and IDIA) timed out on all 28 probes; refuses at 12:00 if none answers (then AC1, one worker). AC1 worker 2 stopped 08:47 12-25 on its swap-growth guard (memory-stop day 1). Memory 72% free, swap 70%.
 - STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD (both mirrors) — MAST OK.
+
+## 2026-12-27 08:01 PST — Beacon daily status
+- 12-26: draw refused 11:33 (harvard + IDIA both down); AC1 one worker (ledger 357+, one MAST pause, self-resumed). 12-27 draw in SIMBAD-WAIT since 00:0x: 15 probe rounds, both mirrors time out (no 403/429); refuses at 12:00. Memory 67% free, swap 67%. Reports in: IDCACHE-STEP0, AWS-OPEN-DATA (Kepler files byte-identical on AWS), MIRROR-9.
+- STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD (both mirrors) — MAST OK.
