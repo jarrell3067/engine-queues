@@ -2642,3 +2642,30 @@ Under every option: the thresholds and their per-host planted-hold and false-hol
 - The test's >= 100 per host on 6 + >= 2 new hosts: ~40-45 CPU-h. Its window plan comes later.
 
 Matt by name: none needed (no 78c, no closure).
+
+## RN 124 — ITEM 82 stage B (TESS): the AWS bucket has NO fetched-once sector source; brief (d) says stop and bring a short brief (Code, 11:44 PST 12-27). Analyst rules. Stage 0 (Kepler/K2) and stage A are NOT blocked.
+
+**What stage 0 found (scratchpad/item82/STAGE0_REPORT.md, ac4d32409).**
+- `tess/public/manifest.txt.gz` → 404.
+- There is no per-sector target or key list anywhere under `tess/public/`. `pixel_list/` is empty and `footprints/` is one empty key. `tid/s<NNNN>/` is a 4-level TIC tree.
+- Building TIC → sectors from the bucket means listing every leaf of every sector tree: many thousands of requests per sector. That is a bulk listing, so it was not done.
+- Kepler and K2 are fine: tables are built from their manifests, and the 20-star spot check PASSED.
+
+**Options:**
+- **(1) MAST's per-sector bulk-download scripts** (`tesscurl_sector_<N>_lc.sh` on archive.stsci.edu, about one static file per sector, ~100 in all).
+  - Each lists every SPOC 2-min LC file name for the sector, so TIC → sectors and the exact file names come from one fetch.
+  - The AWS key is then built from the name, with no guessing.
+  - Static web files, not the search API. Refreshed weekly, on success only.
+- **(2) The TESS Science Office per-sector 2-min target lists** (`all_targets_S<NNN>_v1.csv`).
+  - These give TIC → sectors, but not the file names. Those still have to be inferred: the sector timestamp prefix plus the TIC.
+- **(3) No TESS stage B** until item 81's TIC work or a later source. TESS keeps today's MAST route.
+
+**Code recommends (1).**
+- It names the real files from the archive that serves them, and it is fetched once.
+- Either (1) or (2) is a NEW endpoint, so it needs the analyst's word and possibly an RN 104 "no other endpoint" amendment.
+- tess-point stays unapproved (11:30 ruling) and is not used.
+
+**Not blocked:** stage A (Kepler then K2) goes ahead on branch item82-aws-source.
+
+Matt by name: none needed.
+
