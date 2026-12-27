@@ -3,6 +3,24 @@ FOR MATT: **RN 109 (b) DEPLOYED 14:58 12-20 (your 'Approve the fix', relayed 10:
 HEALTH (item 63 F, 17:50 12-26): services serve 7522 / surveyloop - (STOPPED 12:10:23 12-26, Code-placed for the 11:38 auto-ruling; RN 117 re-score part 1 running): survey_v38 48/50 after the RN 66 retry, 2 MAST errors; STOP_SURVEY + SURVEY_LOOP_STOPPED present) | 8787=200 8788=200 | swap 2434.12M of 4096 MB | queuesync: last line "2026-12-26 17:48:11 OK no change" OK | rulings: AUTO changed 12-20 10:28; ANALYST changed 12-21 18:09 (18:15 entries: RN 111 (a), RN 100 (D) readings, RN 112 (a)+(b), KIC 5351250 renderer no — all ACKed); NEXT_BRIEF 12-21 13:53 | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-18: 6 of 6 done (all 50/50 ok). 12-19: 5 batches done (k2 v32 02:23, k2 v33 05:30, tess survey_v30 10:18 after RN 66 retry, k2 v34 15:44, tess survey_v31 22:07 to 02:20 12-20 after a 6.4 h selection; tess turn skipped 02:24, RN 104 breaker). 12-20: k2_survey_v35 03:51-07:23 (50/50 ok after RN 66 retry); RN 109 deploy window 12:22-14:58 (loop stopped by Code); k2_survey_v36 16:58-21:20 (50/50 ok after RN 66 retry of 1 star); tess survey_v32 21:20 12-20 to 00:48 12-21 (50/50 ok, no retry). 12-21: k2_survey_v37 01:03-03:54 (50/50 ok, no retry); LOOP STOPPED 04:04:22-07:23:20 (RN 110: tess-mdwarf TIC-query timeout exited rc 1, not rc 5); RN 110 ruled (c) by Matt 07:18; resumed 07:23 under item 52 (pause cycle 1 of 2), k2_survey_v38 08:20-11:03 (50/50 ok, no retry); loop stopped by Code on STOP_SURVEY 11:03:20 for the RN 110 (b) deploy; deploy110 CLEAN 12:00; loop resumed 12:00:41, k2-orphan selecting. The loop's own cap accounting decides which day each batch counts toward. DAILY 12-26 (RN 105/107) [after survey_v38 11:14]: PAGE 6,742,742 B (RN 107 flag at 10,000,000: under) · d-candidates 871,799 B (RN 105 flag at 1,000,000: under) · d-gaps 325 B; d-sky 2,185,919 B; public 1,561,199 B. Growth since the 12-25 anchor: page +18,735 B. DAILY 12-25 (RN 105/107) [after k2_survey_v48 09:28]: PAGE 6,724,007 B (RN 107 flag at 10,000,000: under) · d-candidates 866,596 B (RN 105 flag at 1,000,000: under) · d-gaps 305 B; d-sky 2,178,968 B; public 1,556,985 B. Growth on this batch: page +17,311 B.
 UTILISATION (11:16 12-26): batches today 1/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 18:13 12-26: **RN 123 posted:** item 80 pass bar 5 ('>= 100 planet-free baselines of the same hosts') has no defined construction. One fixed light curve gives ONE baseline.
+  - Code recommends (i), block-permutation baselines of the same host: reorder sectors/quarters (or ~10 d blocks for 1-2-campaign K2 hosts), seeded, with per-block time reversal.
+  - It would be written as a dated PREREG amendment before the test.
+  - Planted-trial calibration proceeds meanwhile; the false-hold half waits for the ruling.
+- 18:12 12-26: **ACK ANALYST_RULINGS 18:10, RN 121 (a) + RN 122 (A).**
+  - (diff vs replaced/ANALYST_RULINGS.md.20261226-180818: two new entries only. replaced/ is now 69: +ANALYST_RULINGS, +DIPPER_OUTBOX, both analyst-owned; no Code-owned file replaced.)
+  - **RN 121 done on the branch: b1c8bf45c.**
+    - When every surviving spot_sub family is untestable (held-out could-not-run), the guard HOLDS with status untestable-pair.
+    - Each family carries a prediction ledger: its next 6 predicted windows after the data span, each 'pending' until new data gives hit / miss / no-coverage.
+    - (c) is recorded as pair_p_rand_max: measured, never applied.
+    - Tests: both item 80 files PASS.
+    - Calibration will report (a) and (c) side by side, per host, in BRIEF_item80.md before any test seed. If (a) threatens the 25% false-hold bar, it comes back as its own RN.
+  - **RN 122 (A) plan:**
+    - Part 2 ends ~20:45-21:00.
+    - Then MAST probe 1; probe 2 >= 30 min later.
+    - Then RN 118 step 2 (137 movers, Code-placed, posted ahead).
+    - Then the resume posted >= 30 min ahead.
+    - Calibration starts with the survey as ONE nice-19 process (H1/H2/H6 first), pausing itself at pressure 2. The harness is written now; a 1-trial smoke runs in this window at nice 19.
 - 17:50 12-26 heartbeat:
   - **Checks:** 8787/8788 = 200; git 0/0; dipper/tests clean; pressure 1; swap 2434.12M; queuesync OK 17:48; replaced/ 67; no ruling file changed since 13:06 (RN 121, RN 122 await the 18:05 analyst).
   - **Survey loop:** stopped.

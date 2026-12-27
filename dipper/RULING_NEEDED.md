@@ -2603,3 +2603,42 @@ Matt by name: none needed; nothing here touches 78c, which stays count-only, and
 - Item 80 cannot deploy before its fresh-seed test in any case, so 13 h saved on calibration buys no earlier protection on live closures. 78c stays count-only and no tess-mdwarf activity closure is accepted (12-24 08:15), so nothing unsafe is closing in the meantime.
 
 Under every option: the thresholds and their per-host planted-hold and false-hold rates go to Matt before any test seed is drawn (12:56 order), and RN 121's answer sets the two-event rule.
+
+## RN 123 — ITEM 80 pass bar 5 ("planet-free baselines of the same hosts, >= 100 per host") has no defined construction; one fixed light curve gives ONE baseline, not 100 (Code, 18:13 PST 12-26). Analyst rules. Planted-trial calibration is NOT blocked; the false-hold half of calibration and the test are.
+
+**The gap.**
+- PREREG_ITEM80.md (f507e7850) bar 5 is fixed text: "on planet-free baselines of the same hosts (>= 100 per host), the build's false-hold rate ... <= 25%".
+- A host's light curve is fixed, so a depth-0 injection on it is the same data every time: ONE baseline per host, which cannot give a rate.
+- The gate's existing signal-free arm (checkpoint.py, quiet1 roster) is a set of DIFFERENT stars, which bar 5's "same hosts" excludes.
+- So no construction of the 100 exists yet. RN 121 also makes this rate decisive: (a) holds untestable pairs, and their false-hold rate is exactly what bar 5 measures.
+
+**Segment counts (stored star JSONs).**
+
+| Host | Star | Segments |
+|---|---|---|
+| H1 | EPIC 246297772 | 2 campaigns |
+| H2 | EPIC 237955961 | 1 campaign |
+| H3 | TIC 233068870 | 35 sectors |
+| H4 | TIC 288344202 | 35 sectors |
+| H5 | TIC 359313701 | 41 sectors |
+| H6 | KIC 10005499 | 18 quarters |
+
+**Options:**
+- **(i) Block-permutation baselines of the same host.**
+  - Cut the host's real light curve into blocks: its sectors/quarters, or ~10 d blocks for H1/H2.
+  - Reorder them by a seeded permutation, reversing each block in time with probability 1/2, and re-lay them with the host's own median inter-block gap.
+  - This keeps every real spot pattern, cadence, gap and chance dip, and scrambles cross-block timing, which is how H5's false 183.67 / 186.91 d pairs arise. That makes it the null bar 5 is about.
+  - Distinct baselines: 35! x 2^35 for H3-H5, so >= 100 is easy.
+  - Caveat, stated: it also scrambles any real planet in the host itself. The hosts are activity-closed stars with no catalogued planet, so that is the intended null.
+- **(ii) A roster of other stars:** >= 100 activity-closed tess-mdwarf stars per active host type. Same pattern as the gate's signal-free arm, but it contradicts "same hosts" and would need a dated PREREG amendment before the test.
+- **(iii) Both:** (i) is the bar; (ii) is reported beside it.
+
+**Code recommends (i).**
+- It is the reading of "same hosts" that can actually yield >= 100.
+- It must be written as a dated PREREG amendment BEFORE the test (the PREREG's own rule), naming the construction and its seed rule.
+
+**Cost.**
+- Calibration at 30 per host: ~6.5 CPU-h on H3-H5 (~260 s each with the branch code), plus <0.5 CPU-h on H1/H2/H6. This goes in the one nice-19 calibration process (RN 122).
+- The test's >= 100 per host on 6 + >= 2 new hosts: ~40-45 CPU-h. Its window plan comes later.
+
+Matt by name: none needed (no 78c, no closure).
