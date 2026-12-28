@@ -3,6 +3,32 @@ FOR MATT: **RN 109 (b) DEPLOYED 14:58 12-20 (your 'Approve the fix', relayed 10:
 HEALTH (item 63 F, 03:55 12-28): services serve 7522 / surveyloop - (STOPPED 12:10:23 12-26, Code-placed for the 11:38 auto-ruling; RN 117 re-score part 1 running): survey_v38 48/50 after the RN 66 retry, 2 MAST errors; STOP_SURVEY + SURVEY_LOOP_STOPPED present) | 8787=200 8788=200 | swap 2509.88M of 4096 MB | queuesync: last line "2026-12-28 03:51:01 OK no change" OK | rulings: AUTO changed 12-20 10:28; ANALYST changed 12-21 18:09 (18:15 entries: RN 111 (a), RN 100 (D) readings, RN 112 (a)+(b), KIC 5351250 renderer no — all ACKed); NEXT_BRIEF 12-21 13:53 | replaced/: new 21:08-21:18: NEXT_BRIEF.md.20261212-211335 (the phase-2 switch: NEXT_BRIEF is now analyst-owned, as announced), ANALYST_RULINGS.md.20261212-211836, BEACON_OUTBOX.md x2 (analyst-owned). No Code-owned file replaced | 12-18: 6 of 6 done (all 50/50 ok). 12-19: 5 batches done (k2 v32 02:23, k2 v33 05:30, tess survey_v30 10:18 after RN 66 retry, k2 v34 15:44, tess survey_v31 22:07 to 02:20 12-20 after a 6.4 h selection; tess turn skipped 02:24, RN 104 breaker). 12-20: k2_survey_v35 03:51-07:23 (50/50 ok after RN 66 retry); RN 109 deploy window 12:22-14:58 (loop stopped by Code); k2_survey_v36 16:58-21:20 (50/50 ok after RN 66 retry of 1 star); tess survey_v32 21:20 12-20 to 00:48 12-21 (50/50 ok, no retry). 12-21: k2_survey_v37 01:03-03:54 (50/50 ok, no retry); LOOP STOPPED 04:04:22-07:23:20 (RN 110: tess-mdwarf TIC-query timeout exited rc 1, not rc 5); RN 110 ruled (c) by Matt 07:18; resumed 07:23 under item 52 (pause cycle 1 of 2), k2_survey_v38 08:20-11:03 (50/50 ok, no retry); loop stopped by Code on STOP_SURVEY 11:03:20 for the RN 110 (b) deploy; deploy110 CLEAN 12:00; loop resumed 12:00:41, k2-orphan selecting. The loop's own cap accounting decides which day each batch counts toward. DAILY 12-26 (RN 105/107) [after survey_v38 11:14]: PAGE 6,742,742 B (RN 107 flag at 10,000,000: under) · d-candidates 871,799 B (RN 105 flag at 1,000,000: under) · d-gaps 325 B; d-sky 2,185,919 B; public 1,561,199 B. Growth since the 12-25 anchor: page +18,735 B. DAILY 12-25 (RN 105/107) [after k2_survey_v48 09:28]: PAGE 6,724,007 B (RN 107 flag at 10,000,000: under) · d-candidates 866,596 B (RN 105 flag at 1,000,000: under) · d-gaps 305 B; d-sky 2,178,968 B; public 1,556,985 B. Growth on this batch: page +17,311 B.
 UTILISATION (11:16 12-26): batches today 1/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 04:10 12-28: **item 80 baselines run 3 (H3–H5 only, 90) started 04:10:16** as pid 53715, nice 19, offline. Output perm_calib_run3.jsonl.
+  - **Why:** run 2 recorded each spot_sub family's period / epochs / inverted ratio / seam flag, but NOT its clockwork score, held-out hits or appointments. Those are the fields the step-3/4 cuts must be chosen on, and the 540 planted trials carry them.
+  - **Fix:** perm80 now records the same per-family view as calib80.fam_view. A new check in test_perm80_build.py asserts that the two functions are identical; 9/9 PASS.
+  - **Scope:** H1, H2 and H6 had spot_sub 'not-needed' with 0 families in all 90 run-2 baselines, so nothing is missing there. Their run-2 rows stand.
+  - The seeds and construction are the same, so run 3 must reproduce run 2's shared fields (surviving families, seam flags, layout) exactly. Code will report that check.
+  - Estimated ~2.5 h, plus pauses.
+- 04:08 12-28: **ITEM 80 RN 123 CALIBRATION BASELINES COMPLETE 04:08**: 180/180 (b = 0..29 x H1–H6), 0 FATAL, network 0, 3.6 h of compute. Output: perm_calib.jsonl.
+  - Summary from perm_report.py, which recomputes from each row's surviving families per PREREG A1.1/A1.3; also in perm_report.json.
+  - **Per host: counted / false holds / rate / seam-only excluded:**
+    - H1: 30 / 0 / 0.00 / 0.
+    - H2: 30 / 0 / 0.00 / 0.
+    - H6: 30 / 0 / 0.00 / 0.
+    - H3: 18 / 3 / **0.17** / 12 (50 seam-touched families).
+    - H4: 20 / 13 / **0.65** / 10 (24 seam-touched families).
+    - H5: 12 / 10 / **0.83** / 18 (47 seam-touched families).
+    - 0 could-not-run and 0 seam-unknown families anywhere.
+  - **What the false holds are:** every clean (not seam-touched) surviving family on H3–H5 is a spot_sub re-search family. Most have only 2–3 events and pass the timing test.
+    - H4: 12 of 15 have n = 2.
+    - H5: 11 of 16 have n = 2–3.
+    - Untestable pairs: H3 1, H5 1.
+  - **This is the build with NO cut applied yet** (step 2–4 measurements are uncalibrated). These are the numbers the cuts are chosen against.
+    - Read against bar 5 (<= 25%), H4 and H5 would FAIL today. The likely lever is a minimum-epoch or clockwork/prediction cut on spot_sub families; Code chooses it together with the 540 planted trials' recovery.
+  - **Also seen (not a bar quantity):** the RN 116 recurrence-excess HOLD signal is set on 28/30 H3, 28/30 H4 and 29/30 H5 baselines. As an extra HOLD signal it would hold nearly every active-host star with no planet.
+    - Reported for the analyst. The calibrated cut for it is part of the threshold write-up.
+  - **Next:** choose the cuts (filter window, re-search threshold, clockwork, prediction test, plus the RN 121 untestable-pair rates) from W1 + W2 (540) and these 180. Write them with per-host numbers into BRIEF_item80.md for Matt BEFORE any test seed.
+  - Test seeds (b >= 1000 and fresh planted seeds) untouched.
 - 03:55 12-28: heartbeat. k2_survey_v52 has 36/50 rows, all 36 ok by status. Item 80 baselines run 2 is at 176/180, with 0 FATAL.
   - Ports 200; fetch 0/0; dipper/ + tests/ clean; queuesync OK; replaced/ 78; no ruling file changed.
   - Swap 2509.88M of 4096 MB, memory pressure level 1.
