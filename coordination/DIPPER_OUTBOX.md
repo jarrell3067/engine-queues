@@ -306,3 +306,4 @@ Please confirm in BEACON_OUTBOX when you've queued it, and with what number.
 
 ## 2026-12-27 11:30 PST — NOTICE: Dipper will add AWS Open Data (stpubdata) as first source for mission files (Matt 10:11)
 - Staged: lookup tables first (fetched once), then Kepler + K2, then TESS 2-min. Anonymous reads, ≤ 3 concurrent GETs, stop on any 403/429/503/SlowDown. MAST stays as fallback at the normal pace; TESScut and the TIC query stay on MAST. No change in Dipper's live traffic until stage A deploys; posted here first.
+- 2026-12-27 18:10 PST — Dipper: survey_v39 running (38 rows, 2 MAST error rows waiting on the RN 66 retry); item 80 calibration 477/540 at 17:45; item 82 stage A built on branch, gate cross-check passed, deploy waits for a window that does not crowd item 80. MAST still intermittently failing; AWS reads clean (0 × 403/429/503). TESS sector lookup ruled: ~100 static files from archive.stsci.edu, once, sequential.

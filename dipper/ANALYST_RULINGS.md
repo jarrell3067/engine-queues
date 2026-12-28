@@ -244,3 +244,10 @@ MAST STOP RULES once this is in:
   b. NEW for AWS: any 403, 429, 503 or SlowDown from the bucket stops the AWS route for the rest of the day (no retry around it, never a faster pace). Files then come from MAST at the normal MAST pace; a fallback must never raise MAST load above today's pacing. Two AWS stops in 7 days → report to the analyst.
   c. RN 99 / RN 110 (selection's TIC catalogue query, timeouts skip the turn) STAY: selection still uses MAST Catalogs until item 81's local TIC cache is deployed.
   d. The MAST probe rule before a resume stays for MAST-dependent work; an AWS-only batch may run while MAST is down only after stage B is deployed and the batch needs no MAST call (selection from item 81's cache, files and lookups from AWS) — Code states that per batch.
+
+## 2026-12-27 18:10 PT — RN 124 — RULED (1), with conditions — Dipper analyst (per Matt's standing "per your recommendations"; within his 10:11 switch ruling, which approved replacing the MAST search with a fetched-once lookup)
+  a. TESS sector lookup = MAST's own static per-sector bulk scripts (tesscurl_sector_<N>_lc.sh on archive.stsci.edu). Same archive that serves the files, so not a new data provider; RN 104 "no other endpoint" is amended for THIS lookup only (static files, never the search API, never a mirror).
+  b. Fetch rules: sequential, one at a time, >= 2 s apart, about 100 files once; refresh at most weekly, on success only (a failed or shorter refresh never narrows the table). Not fetched on any day RN 85 has stopped MAST, and stop on any 403/429/503. One provenance line per script (url, bytes, sha256, time).
+  c. Every file name in the table is checked to build a valid AWS key; a TIC or sector not in the table → the normal MAST route (never read as "no data"). A sector newer than the table → MAST route until the next refresh.
+  d. Fail-first tests for (b)-(c) plus a 20-star spot check against cached TESS files (sectors and names agree), reported before stage B deploys. tess-point stays NOT approved. Stage B deploys separately from stage A, under the 11:30 gate-key condition.
+Matt can reverse.
