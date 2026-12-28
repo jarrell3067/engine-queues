@@ -2640,3 +2640,8 @@ Only the gate reads short-cadence sidecars, and it never searches: an sc part wi
 is. So the question bites only if a later brief loads short cadence through the AWS route.
 - (a) Leave the plan in time order, and check every per-segment consumer before any brief routes short cadence through AWS.
 - (b) Use the AWS route for long cadence only and keep MAST for short cadence.
+
+## §SIMBAD-503 (Code, 2026-12-28 02:42 PST) — non-blocking
+At 02:17:11 PST today the day-23 draw's SIMBAD probe got HTTP 503 from simbad.harvard.edu after 17.5 s, with a body of "503" (scratchpad/briefCS1/days/2026-12-28/simbad_probes.jsonl). The standing rule stops all SIMBAD use on "a 403, 429 or refusal page from any host". The coded block codes are 403 and 429 (beacon/identity_live.py BLOCK_CODES); 503 is not among them, so the draw kept waiting. beacon/aws.py, by its own ruling, stops on 503 for AWS.
+Question: should a SIMBAD 503 count as a refusal page (stop all SIMBAD use for the day), or stay a "did not answer" like a timeout?
+Until answered: Code keeps the coded rule (403/429 stop; 503 and timeouts wait).
