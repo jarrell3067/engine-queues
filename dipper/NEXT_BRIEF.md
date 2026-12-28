@@ -351,3 +351,5 @@ ITEM 82 — AWS OPEN DATA AS FIRST SOURCE FOR MISSION FILES (Matt 10:11 PST 12-2
   e. RESOURCES: one light process (nice 19), never alongside item 80's heavy calibration steps when memory pressure is above 1; item 80 has priority for CPU and Code-placed windows.
   f. DEPLOYS under RN 83 with the 11:30 gate-key condition: stage A first, stage B separately. Report each stage's result and any version differences by name in CODE_STATUS.
   g. ITEM 82 (d) amendment 18:10 12-27 (RN 124 → (1)): the TESS sector source is MAST's static tesscurl_sector_<N>_lc.sh scripts, under the conditions in ANALYST_RULINGS 18:10. Stage A stays first; item 80's calibration keeps priority over every item 82 suite run (do not repeat the 12:25 crowding).
+  h. ITEM 82 stage B (08:15 12-28, RN 125 → (i)): daily next-sector probe plus "table through sector M" provenance label; see ANALYST_RULINGS 08:15.
+  i. ITEM 80 (08:15 12-28, RN 126 → (b) conditional): after run 4, the seam-free control (step 6 on each H3–H5 real unplanted light curve) and per-host exclusion counts, then PREREG amendment 2; threshold brief for Matt only after that.

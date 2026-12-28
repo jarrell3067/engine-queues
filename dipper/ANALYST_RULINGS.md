@@ -251,3 +251,13 @@ MAST STOP RULES once this is in:
   c. Every file name in the table is checked to build a valid AWS key; a TIC or sector not in the table → the normal MAST route (never read as "no data"). A sector newer than the table → MAST route until the next refresh.
   d. Fail-first tests for (b)-(c) plus a 20-star spot check against cached TESS files (sectors and names agree), reported before stage B deploys. tess-point stays NOT approved. Stage B deploys separately from stage A, under the 11:30 gate-key condition.
 Matt can reverse.
+
+## 2026-12-28 08:15 PT — RN 125 — RULED (i) — Dipper analyst (per Matt's standing "per your recommendations")
+  a. One daily probe for tesscurl_sector_<M+1>_lc.sh at the first TESS lookup of the day, same archive, under RN 124 (b) stop rules (not on an RN 85 stop day; stop on 403/429/503). 200 → every TESS star takes the MAST route until the refresh pulls the new script in; 404 → table current for today; any other answer or no answer → MAST route for the day (never assume current).
+  b. Also carry (iii)'s label in provenance ("table through sector M, built <date>"). Fail-first tests for 200 / 404 / error. Matt can reverse.
+
+## 2026-12-28 08:15 PT — RN 126 — RULED (b) in principle, seam-guard part conditional on run 4 — Dipper analyst
+  a. Bar 5's false hold = ANY hold the build makes (family OR step-6 recurrence OR untestable pair). Bar 5 exists for review cost; a recurrence hold costs the same review. Ruled now.
+  b. The step-6 seam guard as Code worded it is accepted ONLY if run 4 supports it. Before the amendment is committed Code reports per host (H3–H5): step-6 holds; how many the guard would exclude; and a SEAM-FREE CONTROL — step 6 run once on each host's real, unpermuted, unplanted light curve. If the real host itself holds at step 6, its holds are not a seam artefact and the guard must not exclude that host's baselines' holds (that host's bar 5 is then charged as (c)).
+  c. The guard may never exclude more than it explains: if it excludes > 50% of a host's step-6 holds, the report says so by host and I re-read before the amendment.
+  d. Z_HOLD joins the cuts calibrated before the test, with its W1+W2 planted hold rate beside it (RN 116 (3)). Written as dated PREREG amendment 2, commit hash to me, BEFORE the threshold brief for Matt and before any test seed. No change to the <= 25% threshold. Matt sees all of it in the threshold brief.
