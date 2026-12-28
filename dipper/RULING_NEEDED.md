@@ -2689,3 +2689,41 @@ Matt by name: none needed.
 
 Matt by name: none needed.
 
+
+
+## RN 126 — ITEM 80 bar 5 counts residual FAMILIES only (PREREG A1.1), but on every active host the build ALSO holds the planet-free baselines through step 6 (recurrence-excess), which the bar does not see; and the seam guard (A1.3) covers families, not step 6 (Code, 06:47 PST 12-28). Analyst rules. Calibration is NOT blocked; the threshold write-up for Matt and the test are.
+
+**What was measured** (calibration baselines only, b = 0..29; no test seed touched).
+- Rows: perm_calib.jsonl (180) + perm_calib_run3.jsonl (H3–H5, 90). Run 3 is identical to run 2 on every shared field, 90/90.
+- Under A1.1 as written (a family that is not seam-touched), the false-hold rate is:
+  - H1 / H2 / H6: 0 / 0 / 0.
+  - H3: 3/18 = 0.17. H4: 13/20 = 0.65. H5: 10/12 = 0.83.
+- **Counting EVERY hold the build makes** (surviving-family, untestable-pair and recurrence-excess):
+  - H3 / H4 / H5: **30/30, 30/30, 30/30 held.**
+  - H1 / H2 / H6: 0/30 each.
+  - The recurrence hold flag alone is set on 28, 28 and 29 of 30. Where no family survives, it is the deciding hold: 15 of H3's 30 baselines, 7 of H4's and 2 of H5's.
+- **Planted trials, real unpermuted light curves (W1+W2):** recurrence hold on H3 90/90, H4 51/90, H5 38/90.
+  - On H4 and H5 the planet-free PERMUTED baselines hold MORE often (28/30, 29/30) than the real light curves with a planet in them. That is backwards for a real signal and points at the construction.
+
+**Why the construction can manufacture a step-6 hold.** recurrence.excess_check compares each dip with the flux at t +- kP_rot (k = 1..3).
+- A block permutation puts unrelated rotation phases side by side at every seam. A dip next to a seam therefore "fails to recur" because its comparison epochs sit in another block, not because it is a transit.
+- The A1.3 seam guard only looks at FAMILIES, so nothing removes these holds.
+- **Smoke evidence (H4 b0, harness run-4 build, identical to run 3 on the shared fields):** hold at z = 8.6.
+  - All 5 top dips sit 0.27–0.85 d from a seam edge, and all 5 have comparison epochs in a different block.
+  - Only 32% of the laid time lies within 3 P_rot of a seam.
+- **Run 4 (H3–H5, all 90, started 06:46, about 2.5 h)** records this geometry for every baseline. Code will append the counts here; the ruling should wait for them.
+
+**Options.**
+- **(a)** Keep bar 5 exactly as written (families only). Report the step-6 hold rate beside it as a measured-only figure, like A1.1 (ii).
+  - Honest, but the bar's stated purpose is review cost ("would flood review"), and a recurrence hold floods review exactly as a family does. Read literally, the build could pass bar 5 on H3–H5 while holding 100% of planet-free active stars.
+- **(b)** Dated amendment 2 before any test seed: bar 5's false hold becomes ANY hold the build makes (family OR step 6), and the seam guard extends to step 6.
+  - A recurrence hold counts as seam-only, and is excluded and reported like A1.3, when every over-threshold dip either lies within one duration of a seam edge or has a comparison epoch in another block. Otherwise it is a false hold.
+  - Threshold text unchanged (<= 25%).
+- **(c)** Like (b) but with no step-6 seam guard.
+  - Simplest, but it charges the build for an artefact of the baseline construction rather than of the build.
+
+**Code recommends (b).** It measures what the bar says it is for (review cost), and the extension is the same rule A1.3 already applies, for the same reason.
+- Under (b) or (c), Z_HOLD (step 6) joins the cuts calibrated before the test, and its planted hold rate from W1+W2 is reported beside it (RN 116 ruling 3 already requires that).
+- Not reversible after the test, so it must be ruled before Code writes the threshold brief for Matt.
+
+Matt by name: none needed (no monotonicity, credentials or bot block). Matt sees the outcome in the threshold brief before any test seed, as ITEM 80 BUILD (c)/(f) already requires.
