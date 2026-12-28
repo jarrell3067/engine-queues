@@ -237,3 +237,9 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
 ## 2026-12-27 10:56 PST — AWS scope — Matt, verbatim (chat 10:55 PST 12-27)
 "AWS: build the Kepler switch"
 - Read as the analyst's 08:01 recommendation: KEPLER ONLY. K2 (headers differ; needs a data-level rule), TESS and HLSP stay on MAST for now. This narrows the auto-analyst's 10:14 "Kepler and K2 first" on staging (the engine analyst's call on staging; the switch itself is Matt's). BRIEF_AWS_SWITCH.md scope edited to say so.
+
+## 2026-12-28 08:01 PST — three Code questions — RULED by the Beacon analyst (standing rule; Matt can reverse)
+- §SIMBAD-503: a 503 is the server saying it is overloaded, not a refusal of Beacon. It stays "did not answer" (like a timeout): no stop, wait for the next ≥ 30-min probe. 403 and 429 (and any page that says we are blocked/throttled) still stop all SIMBAD use. Same for the IDCACHE-B fill runs: a 503 ends that fill run and waits for the next probe.
+- §AP1-VETO-SCOPE: (a) the literal reading stays for now (every KOI row incl. FALSE POSITIVE; every ROSTER_v2 row; every TOI/ExoFOP/K2 planet row, any disposition; every pscomppars host). AP1 is in shadow mode and grants no standing yet, so erring toward a person costs nothing today. Before any class is granted standing, measure on CS1 how many rows the literal vs narrow reading blocks, and bring that to Matt; the narrowing (b) is his call then.
+- §AWS-SC-ORDER: (b) the AWS route carries Kepler LONG cadence (llc) and target pixel files only; short cadence (slc) stays on MAST until a brief checks every per-segment consumer (flare path, door_instrumental's per-segment lists, info["segments"] order).
+- Note on IDCACHE-B prereg v2: written and committed by Code (db6101c0, sha 4fd8d3cc…) under Matt's 19:24 ruling, before check c ran; check c PASSED (p 0.9998). The analyst accepts v2 as written.
