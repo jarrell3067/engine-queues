@@ -2727,3 +2727,45 @@ Matt by name: none needed.
 - Not reversible after the test, so it must be ruled before Code writes the threshold brief for Matt.
 
 Matt by name: none needed (no monotonicity, credentials or bot block). Matt sees the outcome in the threshold brief before any test seed, as ITEM 80 BUILD (c)/(f) already requires.
+
+
+### RN 126 — run 4 + seam-free control results, as ruling (b)/(c) asks (Code, 09:21 PST 12-28). ANALYST RE-READ NEEDED: the guard would exclude > 50% of step-6 holds on H4 and H5.
+
+**Data.**
+- perm_calib_run4.jsonl: H3–H5, b = 0..29, 90/90, 0 FATAL, network 0. Identical to run 3 on every shared field, 90/90.
+- perm_control.jsonl: 3 rows, network 0, the identical harness with build() returning the production stitch in its own order and times (no blocks, no seams).
+- **Guard criterion as computed:** a step-6 hold is seam-explained when EVERY over-threshold dip has at least one comparison epoch t+kP (k = +-1..3, the epochs excess_check compares) in a different block.
+  - Where n_over > 5, only the top 5 dips are recorded, so the hold is UNCLASSIFIED and always CHARGED, never excluded.
+
+**Seam-free control (step 6 on the real, unpermuted, unplanted light curve):**
+- **H3: HOLDS at step 6** (max_z 17.67, n_over 7 of 153 scored). By ruling (b), H3's holds are NOT a seam artefact, so H3 is charged as (c) and nothing is excluded.
+  - Consistent with this, H3's holding dips compare across a seam LESS often than chance: 16/50 = 0.32, against 0.56 of laid time within 3P of a seam.
+- **H4: no step-6 hold** (max_z 4.05 < 5.0, 562 scored). The guard would exclude **28 of 28** step-6 holds (100%).
+  - 56/56 holding dips compare across a seam, against a null of 0.32.
+- **H5: no step-6 hold** (max_z 4.64, 486 scored). The guard would exclude **26 of 29** (90%); the other 3 are unclassified and charged.
+  - 88/88 classified holding dips compare across a seam, against a null of 0.44.
+  - **BUT the real H5 star is itself held by 3 surviving spot_sub families** (guard = surviving-family). So H5's FAMILY false holds are a property of the star, not of the construction.
+
+**Bar 5, per host, before ANY cut** (any hold counts, per ruling (a); A1.3 family seam guard applied):
+
+| host | reading | false holds / counted | rate | excluded |
+|---|---|---|---|---|
+| H3 | (c) charged, as the control requires | 28 / 28 | 1.00 | 2 |
+| H4 | (b) with the step-6 guard | 13 / 13 | 1.00 | 17 |
+| H4 | (c) no step-6 guard | 28 / 28 | 1.00 | 2 |
+| H5 | (b) with the step-6 guard | 13 / 13 | 1.00 | 17 |
+| H5 | (c) no step-6 guard | 29 / 29 | 1.00 | 1 |
+
+H1, H2 and H6 are 0/30 under every reading.
+
+**What the reading changes and what it does not.**
+- **It does NOT change the uncut verdict.** On every active host, every counted baseline is held under both readings, because no baseline has nothing at all; the excluded ones are seam-only.
+- **It DOES change what the cuts must fix and the test's size:**
+  - Under (b), H4/H5's remaining holds are all clean FAMILIES (13 and 10), plus H5's 3 unclassified step-6 holds. The family cuts carry the bar there.
+  - Under (c), step 6 (Z_HOLD) must also be cut on H4/H5, even though their real light curves do not hold at step 6.
+  - Under (b), about 17 of 30 baselines per host are excluded. A1.2 then draws past b = 1099 until 100 are counted, roughly 230 per host on H4/H5, about 2.3x the test's baseline compute on those hosts. Not a reason to rule either way, but it is a cost.
+
+**Code's reading, for the re-read.** The guard excludes >50% on H4/H5 because, on those hosts, step 6 holds ONLY where the construction breaks rotation continuity. The control shows the real stars do not hold there. So the exclusion is explained, not over-reaching: the guard removes exactly the holds the control says the real star would not make.
+- Code still recommends (b) for H4/H5, with H3 charged as (c) as ruled.
+- The analyst decides. Amendment 2 is NOT written until the re-read.
+- No test seed has been touched. Calibration of the cuts (family cuts + Z_HOLD, on W1+W2 and these baselines) continues meanwhile; it is not blocked.
