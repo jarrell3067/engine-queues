@@ -2769,3 +2769,63 @@ H1, H2 and H6 are 0/30 under every reading.
 - Code still recommends (b) for H4/H5, with H3 charged as (c) as ruled.
 - The analyst decides. Amendment 2 is NOT written until the re-read.
 - No test seed has been touched. Calibration of the cuts (family cuts + Z_HOLD, on W1+W2 and these baselines) continues meanwhile; it is not blocked.
+
+
+## RN 127 — ITEM 80 CALIBRATION (W1+W2, NOT the test): the UNCUT build would CLOSE 24 of 90 planted-planet trials on H4 (13 of 70 allowed, 11 of 20 guarded) with the planet present. No cut can fix this, because cuts only remove holds; the build cannot currently pass bar 2/3 and bar 5 together on H4 (Code, 09:46 PST 12-28). Analyst rules; Code recommends Matt sees it.
+
+**Late reporting, stated plainly.** calib_w12 finished 23:24 12-27 and Code reported only completion and timings. This planted-side closure count was not computed until now, while preparing the cut analysis. It should have been computed then.
+
+**Measurement.** calib_w12.jsonl, 540 rows. A trial is CLOSED-WITH-PLANET-PRESENT when:
+- a closing door (13:55-guarded F or B) closes the star with the injected planet present (tier3 scored: guarded_closes_injected or lost_planet_guarded), AND
+- the item 80 guard (familyguard.refuse_record, as recorded in `guard`) makes NO hold.
+- Bar 2 counts these: "neither the planet's family nor the star while the planet is present".
+
+| host | allowed closed / trials | guarded closed / trials |
+|---|---|---|
+| H1, H2, H3, H5, H6 | 0 / 70 each | 0 / 20 each |
+| **H4** | **13 / 70** | **11 / 20** |
+
+- Every H4 closure is by door F, on H4's own activity period (BLS 1.306 d), with item 80 silent.
+- **Bar 7 applied to calibration as if it were the test:** a single closure under bar 2 or 3 = FAIL. The uncut build fails bars 2 and 3 on H4.
+
+**Why item 80 is silent on those 24.**
+- **23/24:** the spot-subtracted re-search finds NO family of the planet (spot_sub status ok, 0 kept families at the planet's period), and step 6 scores max_z 3.44–4.65, below Z_HOLD = 5.0.
+  - **H4's own real, planet-free light curve scores 4.05 on step 6** (seam-free control, RN 126). The step-6 scores of these planted trials therefore sit INSIDE H4's own noise. Lowering Z_HOLD far enough to catch them would hold the bare H4 star itself, i.e. bar 5 = 1.00 on H4 by construction.
+- **1/24 (trial 303, P = 2.547 d, depth 0.85%, 293 in data):** the planet's own spot_sub family WAS found (279 events, kept), then removed by the harmonic rule.
+  - 2.547 d lies within HARMONIC_TOL = 1% of 2 x H4's rotation period, a chance alignment. By design the build cannot tell a planet at a rotation harmonic from the rotation.
+
+**The 24 by name** (host H4 = TIC 288344202; seed = calib80 trial seed; closer = door; z = step-6 max_excess_z):
+- **allowed:**
+  - trial 290 (seed 9121290): P 2.261 d, depth 0.20%, 330 in data, z 3.44.
+  - trial 303 (seed 9121303): P 2.547 d, depth 0.85%, 293 in data, z 4.06 (own family found; harmonic-removed).
+  - trial 309: P 6.591 d, depth 0.32%, 118, z 4.24.
+  - trial 293: P 10.269 d, depth 0.16%, 73, z 3.97.
+  - trial 292: P 13.730 d, depth 0.10%, 64, z 4.01.
+  - trial 314: P 32.837 d, depth 0.23%, 23, z 4.01.
+  - trial 328: P 52.316 d, depth 0.23%, 13, z 3.84.
+  - trial 339: P 53.104 d, depth 0.13%, 17, z 3.98.
+  - trial 332: P 53.746 d, depth 0.17%, 15, z 4.01.
+  - trial 333: P 58.079 d, depth 0.25%, 12, z 3.95.
+  - trial 330: P 58.792 d, depth 0.11%, 13, z 4.11.
+  - trial 338: P 59.139 d, depth 0.25%, 13, z 4.65.
+  - trial 329: P 68.846 d, depth 0.16%, 13, z 4.05.
+- **guarded:**
+  - trials 353 (P 59.3 d, n 10), 344 (65.3, 9), 352 (105.7, 7), 347 (107.1, 7), 354 (107.2, 7), 349 (107.5, 7), 356 (119.8, 7), 357 (132.8, 4), 348 (136.1, 5), 351 (339.4, 2), 345 (418.3, 3).
+  - Step-6 z for all of them: 3.99–4.39.
+- Seeds for the rest follow 91212xx = trial number; full rows are in calib_w12.jsonl.
+
+**What this means for the plan.**
+- The cut calibration Code was about to do (family cuts on held-out hit rate / inverted ratio, plus Z_HOLD) can only REMOVE holds. It can lower bar 5 on H3–H5 but cannot fix a single one of these 24.
+  - On H4 today, the build is simultaneously too loose (24 planted closures) and too costly (bar 5 = 1.00).
+- Code does not choose among build changes or a scope change; those belong to the analyst, and probably to Matt.
+- The test is not run under any option until this is ruled. No test seed has been touched.
+
+**Options.**
+- **(a)** A per-star could-not-judge HOLD. When a star's own step-6 noise cannot separate (planet-free score within a calibrated margin of Z_HOLD), step 6 ABSTAINS, which per RN 116 ruling 2 already means "item80-unjudged", never eligible for closure.
+  - Safe: it would hold all 24. But it holds every H4-like star, so bar 5 on such hosts is 1.00 and item 80 as specified FAILS bar 5 there.
+- **(b)** A detection change so the planet's family is found under H4's spots (spot_sub sensitivity). That is new build work, re-calibrated on fresh W1+W2-style trials before any test.
+- **(c)** Record that the current build fails bars 2/3 on H4-class hosts and report item 80 as not passable as specified. Matt decides whether to narrow scope (e.g. hosts where step 6 separates) by a dated amendment before any test.
+
+**Code recommends (a) as the immediate safety position**, because it is the only option that closes zero planets today, and recommends that **Matt sees this now**, not in the threshold brief. Whether item 80 can pass at all on H4-class hosts is his call: (a) makes it safe but likely fails bar 5, (b) is unbounded new work, and (c) is a scope change.
+
+Matt by name: not a monotonicity, credential or bot-block event. But it is the first calibration evidence that item 80 may FAIL as specified, which Code judges he should hear directly.
