@@ -2669,3 +2669,23 @@ Matt by name: none needed (no 78c, no closure).
 
 Matt by name: none needed.
 
+## RN 125 — ITEM 82 stage B: RN 124 (c) says "a sector newer than the table → MAST route", but nothing in the ruled fetch rules can DETECT a newer sector between weekly refreshes (Code, 18:48 PST 12-27). Analyst rules. Stage B code, tests and the script fetch are NOT blocked; only the stage B deploy is.
+
+**The gap.**
+- The table holds every sector whose tesscurl script existed at the last refresh, through sector M.
+- If MAST releases sector M+1 during the following week, a star observed in M+1 still gets a full answer from the table. That answer is just one sector short.
+- Nothing marks it short. The route never says "no data", but it NARROWS the star's light curve without saying so, which is what (b)'s "never narrows" rule forbids for the table itself.
+- A star's own past search record cannot help: the table is used exactly when no search is made.
+
+**Options:**
+- **(i) One daily probe.** At the first TESS lookup of each day, one request for `tesscurl_sector_<M+1>_lc.sh` on the same archive.
+  - 404 → the table is current for today. 200 → every TESS star takes the MAST route until the next refresh, which also pulls the new script in.
+  - One static-file request a day, under the same (b) stop rules: not on an RN 85 stop day; stop on 403/429/503.
+- **(ii) Calendar guard, no new request.** The table is used only within N days of its refresh (for example 3).
+  - TESS sectors are about 27 days long, and data releases follow sector ends. This shrinks the window but does not close it.
+- **(iii) Accept the gap and label it.** Every TESS light curve from the table carries `table through sector M, built <date>` in its provenance, and the narrowing is documented.
+
+**Code recommends (i).** It closes the gap at a cost of one request a day. (ii) leaves a hole, and (iii) needs a reader to notice.
+
+Matt by name: none needed.
+
