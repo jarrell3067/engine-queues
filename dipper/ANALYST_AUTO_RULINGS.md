@@ -116,3 +116,11 @@
 - (b), more sensitivity under heavy spots, is NOT ordered now. It can be proposed later if the out-of-scope held pile grows large; report that pile s size.
 - Unchanged: 78c stays count-only until Matt rules by name; no tess-mdwarf activity closure is accepted until item 80 passes as amended; gate key 54758e44191b; nothing deployed by this entry. Item 82 (AWS) keeps its own schedule.
 - If the Dipper analyst rules a detail differently at 18:05, that wins on the detail; the choice of (a) with (c) is Matt s. Matt can reverse.
+
+### 2026-12-28 15:59 PT — RN 127 — (b) ALSO ORDERED — Matt ruled in chat 15:57 PT 12-28, verbatim: "Lets queue up b too, do the real work" [auto-analyst, relaying Matt]
+- This adds to the 15:57 entry and replaces only its line "(b) ... is NOT ordered now". (a) and (c) stand exactly as written there and stay the safety position while (b) is built.
+- (b): a detection change so the planet s own family is found under heavy spots on H4-class hosts (spot_sub sensitivity), and a way to tell a planet at a rotation harmonic from the rotation itself (trial 303). This is new build work on a branch: nothing deployed, nothing written to results/, offline and cached data only.
+- It is calibrated on FRESH W1+W2-style trials, never on the 24 named trials it is being designed against (those may be used as a development set only and are reported separately). The pass test stays on fresh seeds with the bars fixed in writing first. If (b) works, the Dipper analyst amends the scope again by a dated amendment to bring H4-class hosts back in; until then they stay out of scope and held.
+- The Dipper analyst writes the brief and sets the order of work against the (a)/(c) amendment, item 82 stage A s deploy window and RN 118 step 2. Mini #1 is memory-tight: one light process at a time, pause at pressure level 2 as now.
+- Report in CODE_STATUS: what was tried, the planted-recovery and false-hold rates per host on the fresh calibration, and the size of the out-of-scope held pile. An approach that does not work is reported as such; no bar is loosened to make it pass.
+- Unchanged: 78c count-only until Matt rules by name; no tess-mdwarf activity closure accepted until item 80 passes as amended; gate key 54758e44191b. If the Dipper analyst rules a detail differently, that wins on the detail. Matt can reverse.
