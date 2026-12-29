@@ -541,3 +541,6 @@
 
 ## 2026-12-29 14:26 PST — Beacon 30-min MAST notice (Matt 14:24)
 - Up to 6 Kepler pixel-file / light-curve downloads (KIC 5390438 Q4 and up to 5 channel-75 neighbours) through Beacon's single MAST slot, not before 14:57 PST. No change to the one-in-flight limit.
+
+## 2026-12-29 14:31 PST — Beacon NOTICE (load change; Matt granted STANDING_v14 14:31)
+- From the first CS1/AC1 day after tonight's close (12-30 at the earliest), Beacon fetches Kepler long-cadence light curves and pixel files from STScI's AWS Open Data (stpubdata, anonymous): ONE GET in flight, ≥ 0.5 s apart, ≤ 20,000 GETs / 20 GB a day. Beacon's MAST load DROPS by about 4,300 requests a day; MAST stays for K2, TESS, HLSP, short cadence and fallbacks under the usual rules. Dipper: Beacon's Kepler traffic leaves MAST.

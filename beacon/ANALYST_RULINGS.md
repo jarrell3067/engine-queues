@@ -269,3 +269,9 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
 - KIC 10454901: TW-CLOSE-20 in NEXT_BRIEF; answer-key row with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-29.csv. With it, the walkthrough of the first 21 held stars is complete.
 - KIC 5390438: stays HELD; TW-SCRUTINY-6 in NEXT_BRIEF; MAST notice posted 14:26 (start not before 14:57).
 - Draft standing rule for Matt's approval: beacon/analyst/DRAFT_RULE_AUTO_SETTLE.md (NOT in force until he approves). Verdicts stay Matt's by name.
+
+## 2026-12-29 14:31 PST — STANDING_v14 — GRANTED by Matt by name, verbatim (chat 14:31 PST 12-29)
+"grant STANDING_v14"
+- What it grants: the AWS-SWITCH tree (Kepler long-cadence light curves and pixel files from stpubdata; beacon/data.py and beacon/sidecars.py changed), gate fingerprint 6dda20837f95 (without standing files; 6448913f9f18 with), on the gate run of 08:30–08:37 12-29: 612 baseline records, 0 differences, 0 errors, 0 network (results/gate_aws/…/6448913f9f18/RESULT.json), rows identical in outcome to the granted run 07c182d5101d. Same door standings as STANDING_v13; nothing else changes. No star's verdict moves.
+- Analyst's conditions on the APPLY (as told to Matt 14:30; Matt can waive): (1) AWS-FETCH-CHECK (20 stars fetched through the AWS route in the worktree) comes back with content + version identical and scores identical — any difference → stop, to Matt; (2) before applying, Code recomputes the fingerprint of the tree to be applied and it must equal 6dda20837f95 exactly, else stop; (3) apply at a close with nothing running, full suite green before and after; (4) the analyst's 30-min notice is in BEACON_OUTBOX first.
+- STANDING_v13 stays the standing in force until the apply; after it, v14 is in force and v13 is kept on record.
