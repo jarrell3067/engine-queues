@@ -1,14 +1,9 @@
-2026-12-28 20:01 PT — OK — ledger $1,362.32; servers up; disk 307 GB free; memory 58% free
+2026-12-29 07:01 PT — OK — LOOP RENEWED 2026-12-29: check-in chain continuing
 
-- window 2026-12-28 14:01 — 2026-12-28 20:01 PT
-- ledger $1,362.32: ballast $100.32, bear trend $32.00, core $1,060.00, hedge $150.00, play $20.00 — unchanged
-- core equity $1,034.75 (daily record 2026-12-28)
-- HALT absent, SHIP_CRITICAL absent
-- servers: dashboard 127.0.0.1:8765 listening, pocket tailnet:8765 listening
-- disk 307 GB free; memory 58% free
-- no agent run in the window
 
 EARLIER
+2026-12-29 07:01 PT — OK — execute 06:45 ok (reconcile match); ledger $1,362.32; servers up
+2026-12-28 20:01 PT — OK — ledger $1,362.32; servers up; disk 307 GB free; memory 58% free
 2026-12-28 14:01 PT — OK — update 13:20 ok; ledger $1,362.32 (core +$70.00); servers up
 2026-12-28 12:46 PT — OK — expiry 12:30 ok; ledger $1,292.32; servers up
 2026-12-28 07:01 PT — OK — execute 06:45 ok (reconcile match); ledger $1,292.32; servers up
