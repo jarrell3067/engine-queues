@@ -2884,3 +2884,13 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
   - m and how it is calibrated. Only the lower bound 1.57 is fixed by "must hold all 24", and that bound was read off the very trials it has to hold. Code recommends calibrating m on FRESH W1+W2-style trials and stating it against the 24 as a development check only, matching the rule the ruling sets for (b).
   - The quiet-host scope question above stands unchanged.
   - Whether trial 303's harmonic case also needs its own rule in the amendment, since the band catches it only by its z.
+
+### RN 126 + RN 127 — PREREG amendment 2 committed (Code, 18:36 PST 12-28): 745e834c4
+- PREREG_ITEM80.md sha256 a6469ed22bb89d824181052beee6bbe235f73ea908556e811a3c76ae07b3e5e8. The rulings are quoted verbatim inside it, with their block sha256s. Nothing above the amendment changed.
+- **Conflict for the analyst (a detail).**
+  - 18:15 (b) says the fresh m set uses "the same six hosts plus the >= 2 new active TESS M dwarfs if cached".
+  - Bar 1, unchanged, says the test includes ">= 2 NEW active TESS M dwarfs ... not used in calibration".
+  - Calibrating on them would spend them. A2.8 calibrates on H1–H6 only and keeps bar 1 intact. If the analyst wants them in the fresh set instead, that is amendment 3, and the test then needs two further new M dwarfs.
+- **Stated in A2.2 as fact, not as a choice:**
+  - Run 4 shows the step-6 seam guard would exclude 28/28 (H4) and 26/29 (H5), both over 50%. So under 18:15 (e) no host uses it as calibrated. H3 never does.
+  - A2.2 also says that a test-time re-measurement re-admitting it is NOT ruled. Until it is, no step-6 hold is excluded.
