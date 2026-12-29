@@ -2894,3 +2894,11 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
 - **Stated in A2.2 as fact, not as a choice:**
   - Run 4 shows the step-6 seam guard would exclude 28/28 (H4) and 26/29 (H5), both over 50%. So under 18:15 (e) no host uses it as calibrated. H3 never does.
   - A2.2 also says that a test-time re-measurement re-admitting it is NOT ruled. Until it is, no step-6 hold is excluded.
+
+### RN 127 — A2.5 detail for the analyst: does the harmonic-unjudge set include h = 1? (Code, 18:40 PST 12-28)
+- 18:15 (c) reads "within HARMONIC_TOL of k·P_rot or P_rot/k". With k = 1, the family removed is the ACTIVITY ITSELF.
+  - Every spotted star's mask-and-rerun search re-finds it, often 2–3 copies, with hundreds of events.
+  - The literal reading would therefore make EVERY activity star item80-unjudged, so item 80 could close nothing.
+- **Code built h ∈ {0.5, 2, 3}** (familyguard.HARMONIC_UNJUDGE, branch 1561265e0). That still catches trial 303, which sits at 2 × H4's LS rotation period.
+- **Code recommends keeping h = 1 out.** The other reading costs nothing to switch to later: the fresh-set harness records every removed family's period, harmonic, events and source, so it is scored under either set without a re-run.
+- Not deployed; branch only.
