@@ -2663,3 +2663,14 @@ Options:
 - (c) No run today: hold both and decide tomorrow. Day 23's list stays drawn and unrun, and the cursor does not advance.
 Code's recommendation: (a). It is the only option that restores a state already validated and granted, it needs no new grant, and day 23 can run today.
 Question for whoever rules: if day 23 runs later today, does it keep its 23:59 stop with fewer stars, or does the list carry to 12-30?
+
+## §AWS-APPLY-0005 (Code, 2026-12-29 15:42 PST) — needed before tonight's close (the analyst's 18:00 wakeup is in time)
+The AWS-SWITCH RE-APPLY order (NEXT_BRIEF 14:31) says: apply "at tonight's close with nothing running", suite before and after, and "If any step is not green by 00:05, the next day runs on MAST under v13 and the apply waits for the next close."
+These two cannot both hold on a normal night. CS1 day 23 runs until 300 stars or 23:59 (120 of 300 at 15:42; about 21 stars an hour alone, so it ends at or just before 23:59). A close then needs: suite (~15 min) → apply → suite (~15 min) → commits and push. Last night that ended at 00:35. Starting at 23:59 it cannot be green by 00:05, tonight or on any later full day.
+Everything else is ready: the fetch check is clean, the fingerprint of the tree to apply is 6dda20837f95, and STANDING_v14 is staged and reads valid on a throwaway copy.
+Options:
+- (a) Apply tonight after CS1 ends, as ordered, and start the day-24 draw when the second suite is green and pushed (about 00:45). Hard limit 01:30: if it is not green by then, restore the before-copies, remove STANDING_v14, check the fingerprint reads d3eef3c4e826, and draw day 24 on MAST under v13.
+- (b) Keep 00:05 as written: no apply tonight; day 24 runs on MAST under v13. The same clash recurs every full day, so AWS would wait for a day that ends early (a refused draw, or Sunday 2027-01-03).
+- (c) Stop CS1 day 23 early (about 23:15) so the close is green by 00:05. The roughly 15 unreached stars carry to day 24.
+Code's recommendation: (a). The draw's only time rule is "after 00:05"; a 40-minute later start costs day 24 about 14 stars, the same as (c) costs day 23, without cutting a running day; and (b) puts Matt's granted switch off for days.
+Without a ruling by the end of CS1 day 23, Code follows the text as written, (b): no AWS apply tonight. TW-CLOSE-20 and the normal close go ahead either way (they carry no 00:05 condition).
