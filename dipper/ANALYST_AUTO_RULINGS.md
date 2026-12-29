@@ -137,3 +137,7 @@ Guardrails the systems analyst asks you to keep in it (yours to word; say so if 
 - "Learn from it" means labelled answer-key rows with their witnesses after Matt rules; it never means thresholds or bars changing by themselves.
 - Report in each daily summary: checks queued, run, and what they showed.
 Matt can reverse.
+
+### 2026-12-29 14:36 PT — SETTLING CHECKS, Dipper pacing — MATT, verbatim (relayed by the systems analyst)
+Matt (chat 14:30 PT 12-29), on the systems analyst's suggestion "new holds first and the backlog in batches. That's the right call even if it feels slower.": "this is fine"
+So for Dipper's standing rule: settling checks start with NEW holds; the existing held pile follows in batches sized by the Dipper analyst so the survey and Mini #1's memory keep priority. Batch size and order are the Dipper analyst's. Matt can reverse.
