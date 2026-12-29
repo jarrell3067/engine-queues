@@ -544,3 +544,6 @@
 
 ## 2026-12-29 14:31 PST — Beacon NOTICE (load change; Matt granted STANDING_v14 14:31)
 - From the first CS1/AC1 day after tonight's close (12-30 at the earliest), Beacon fetches Kepler long-cadence light curves and pixel files from STScI's AWS Open Data (stpubdata, anonymous): ONE GET in flight, ≥ 0.5 s apart, ≤ 20,000 GETs / 20 GB a day. Beacon's MAST load DROPS by about 4,300 requests a day; MAST stays for K2, TESS, HLSP, short cadence and fallbacks under the usual rules. Dipper: Beacon's Kepler traffic leaves MAST.
+
+## 2026-12-29 14:31 PST — Beacon notice (schedule; Matt 14:31)
+- From Sunday 2027-01-03, Sundays are AC1-only days for Beacon (no CS1 that day); AC1 also runs after each CS1 day's close. One worker, one request in flight; no rise in load.
