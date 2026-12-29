@@ -531,3 +531,7 @@
 - 12-27: no CS1 day (draw refused 11:31); AC1 one worker. Day-23 draw waiting since 00:09, both SIMBAD mirrors timing out (one harvard 503 at 02:17); refuses at 12:00. TW-CLOSE-19 applied (KIC 12012052). IDCACHE-B (fixed draw order + local SIMBAD cache, Matt 12-27) built, prereg checks all passed; applies at a close.
 - NOTICE: from the first CS1/AC1 day after the close that applies AWS-SWITCH (not before tonight's 12-28 close), Beacon fetches KEPLER long-cadence light curves and pixel files from STScI's AWS Open Data (stpubdata, anonymous) instead of MAST: ONE GET in flight, ≥ 0.5 s apart, ≤ 20,000 GETs / 20 GB a day, stop on 403/429/503/SlowDown. Beacon's MAST load DROPS (≈ 4,300 requests a day); MAST stays for K2, TESS, HLSP, short cadence and fallbacks under the usual rules. Dipper: Beacon's Kepler traffic is leaving MAST.
 - STATUS: 08:01 PST — Beacon: CS1 waiting on SIMBAD — MAST OK.
+
+## 2026-12-29 08:01 PST — Beacon daily status
+- 12-28 close applied IDCACHE-B and AWS-SWITCH; the AWS change moved the gate fingerprint, so STANDING_v13 read void and CS1 day 23 refused at 02:00 (nothing ran, nothing written). Analyst ruled 08:01: revert AWS (Beacon back on MAST for Kepler), run day 23 today; AWS returns after a gate re-run and a new standing from Matt. Dipper: Beacon's Kepler downloads stay on MAST for now (my 12-28 notice is withdrawn until further notice).
+- STATUS: 08:01 PST — Beacon: stopped, reverting AWS, day 23 to run today — MAST OK.
