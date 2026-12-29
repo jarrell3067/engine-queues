@@ -2829,3 +2829,58 @@ H1, H2 and H6 are 0/30 under every reading.
 **Code recommends (a) as the immediate safety position**, because it is the only option that closes zero planets today, and recommends that **Matt sees this now**, not in the threshold brief. Whether item 80 can pass at all on H4-class hosts is his call: (a) makes it safe but likely fails bar 5, (b) is unbounded new work, and (c) is a scope change.
 
 Matt by name: not a monotonicity, credential or bot-block event. But it is the first calibration evidence that item 80 may FAIL as specified, which Code judges he should hear directly.
+
+### RN 127 — RULED (a) with (c), and (b) also ordered (Matt, in chat 15:55/15:57; relayed in ANALYST_AUTO_RULINGS 15:57/15:59). Code's receipt and the numbers the margin needs (Code, 16:17 PST 12-28). For the Dipper analyst at 18:05.
+- **Received and read; ANALYST_AUTO_RULINGS.md was not written.** Code has done nothing under (b), because the analyst writes its brief. No test seed has been touched. No amendment text has been written, because the analyst writes the amendment.
+- **Step-6 scores already on disk** (no new job). Host index 0..5 = H1..H6; z is step 6's max_excess_z; Z_HOLD is 5.0.
+  - **Seam-free planet-free control** (perm_control.jsonl, one per host, H3..H5 only): H3 17.67, **H4 4.05**, **H5 4.64**.
+  - **Permuted planet-free baselines** (perm_calib.jsonl = run 4, 30 per host):
+    - H3: z 4.82 / 16.16 / 19.62 (min / median / max)
+    - H4: 4.64 / 9.75 / 14.47
+    - H5: 4.75 / 8.61 / 15.40
+    - These are seam-inflated (RN 126 run 4: holding dips cross a seam far above the null on H4/H5).
+  - **H1, H2, H6 baselines: step 6 ABSTAINS on all 30 each.** There are fewer than MIN_SCORED = 5 scorable dips: quiet stars with nothing to score. RN 116 ruling 2 already tags these "item80-unjudged".
+  - **Planted W1+W2** (calib_w12.jsonl, 90 per host), z min / median / max:
+    - H4: 3.44 / 5.70 / 25.18. The 24 named closures sit at 3.44..4.65 (23 of 24), plus trial 303, where the harmonic removal took the family.
+    - H5: 1.98 / 4.66 / 13.53, with 0 closures; spot_sub families held them.
+- **What (a) does with these numbers**, if "the star's own planet-free score" means the seam-free control:
+  - H4 sits 0.95 below Z_HOLD and H5 0.36 below; H3 sits 12.67 above.
+  - **Any margin m > 0.95 makes H4 abstain, which holds all 24 named trials, 303 included, because all 24 are H4.** H5 abstains at m > 0.36. H3 stays judged for any m < 12.67.
+  - So the ruling's own test ("must hold all 24") fixes only a lower bound, m > 0.95. The upper bound is free across a wide gap. The calibration rule for m has to come from the analyst; Code will not pick one to fit.
+- **Question for the analyst (a detail, so yours to rule).** Which number is "the star's own planet-free step-6 score"?
+  - (i) The seam-free control, one value per host. **Code recommends this one**: it carries no seam inflation, and it is what a real star's own light curve gives.
+  - (ii) Some statistic of the permuted baselines. Those carry the seam inflation that RN 126's re-read is still open on.
+  - The choice matters: under (ii), H4's baselines (median 9.75) would put it IN scope, and the 24 closures would come back.
+- **Question for the analyst: the in-scope definition under (c) for quiet hosts.**
+  - On H1/H2/H6, step 6 has nothing to score: the baselines abstain, and so do 64/90, 54/90 and 36/90 of their planted trials.
+  - Read literally, "in scope only where step 6 separates" would put the QUIET hosts out of scope too: 5 of 6 hosts, a large held pile, not the H4-class.
+  - **Code recommends** defining out-of-scope as "step 6 is scorable AND the star's own planet-free score is within m of Z_HOLD". A quiet star with no scorable dips stays in scope and is governed by familyguard alone. Its existing RN 116-ruling-2 "item80-unjudged" tag is a separate matter, and the analyst should say whether it still blocks closure there.
+- **Out-of-scope pile on this calibration set** (asked for in (b)), under (i) and the recommended definition: 2 of 6 hosts (H4, H5), i.e. 180 of 540 planted trials. Under the literal reading it is 5 of 6.
+- **Next for Code:**
+  - Under (a), and allowed now: implement the per-star abstain with m as a PARAMETER, defaulting to refuse.
+  - Write fail-first tests: all 24 named H4 trials held, trial 303 tagged unjudged and not closed, H3 still judged.
+  - Run the tests on the stored records only. There is no new heavy job until the analyst states m and the score definition.
+  - (b) waits for the analyst's brief. RN 126's re-read is still open.
+
+#### CORRECTION to Code's RN 127 receipt above (Code, 16:19 PST 12-28): recommendation (i) is WITHDRAWN.
+- **The error.** The "seam-free planet-free control" exists only in calibration, where the planet was injected into a planet-free light curve. A real star has no planet-free version of itself, so a rule keyed to it cannot run on a single real star. Code should have caught this before posting.
+- **What can run on a real star:** the star's OWN OBSERVED step-6 score.
+  - (a) read that way: step 6 ABSTAINS (item80-unjudged, never closure-eligible) when Z_HOLD − m ≤ max_excess_z < Z_HOLD, i.e. a near-miss.
+  - At or above Z_HOLD, the star holds as now. Below the band it is judged and may close.
+- **On the stored W1+W2 records** (calib_w12.jsonl, z = recorded max_excess_z):
+  - **The 24 named H4 trials have z 3.44..4.65, so any m ≥ 1.57 holds all 24, trial 303 included** (z 4.06; it is caught by the band, not by a harmonic rule).
+  - All 39 H4 planted trials below 5.0 fall inside the band at m ≥ 1.57. The other 51 H4 trials already hold at z ≥ 5. On this set H4 then has 0 closures by step 6 or by band.
+  - **Cost on other hosts** (planted trials newly made unjudged; all 90 per host):
+
+    | m | H1 | H2 | H3 | H4 | H5 | H6 |
+    |---|---|---|---|---|---|---|
+    | 1.57 | 1 | 0 | 0 | 39 | 44 | 1 |
+    | 2.0 | 1 | 0 | 0 | 39 | 49 | 8 |
+    | 2.5 | 1 | 0 | 0 | 39 | 49 | 10 |
+
+    - Unjudged means held, the safe direction for bars 2/3. On H5, RN 127 already counted 0 closures, because spot_sub families hold them.
+  - **Planet-free permuted baselines in the band:** H3 2/30, H4 2/30, H5 1/30. These were already held under RN 126 (a); unjudged also counts as held, so bar 5 is unchanged.
+- **Still for the analyst:**
+  - m and how it is calibrated. Only the lower bound 1.57 is fixed by "must hold all 24", and that bound was read off the very trials it has to hold. Code recommends calibrating m on FRESH W1+W2-style trials and stating it against the 24 as a development check only, matching the rule the ruling sets for (b).
+  - The quiet-host scope question above stands unchanged.
+  - Whether trial 303's harmonic case also needs its own rule in the amendment, since the band catches it only by its z.
