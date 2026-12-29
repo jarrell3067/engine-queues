@@ -124,3 +124,16 @@
 - The Dipper analyst writes the brief and sets the order of work against the (a)/(c) amendment, item 82 stage A s deploy window and RN 118 step 2. Mini #1 is memory-tight: one light process at a time, pause at pressure level 2 as now.
 - Report in CODE_STATUS: what was tried, the planted-recovery and false-hold rates per host on the fresh calibration, and the size of the out-of-scope held pile. An approach that does not work is reported as such; no bar is loosened to make it pass.
 - Unchanged: 78c count-only until Matt rules by name; no tess-mdwarf activity closure accepted until item 80 passes as amended; gate key 54758e44191b. If the Dipper analyst rules a detail differently, that wins on the detail. Matt can reverse.
+
+### 2026-12-29 14:33 PT — SETTLING CHECKS JOIN THE BATTERY — MATT'S DIRECTION, for BOTH engines (relayed verbatim by the systems analyst; the rule itself is the engine analyst's to write)
+Matt, verbatim (chat 14:24 and 14:28 PT 12-29): "i dont need to pop in and say, if there's more we can do, do it, the engine can queue the pixel-level look and know fr sure if what it thinks is true, and learn from it" and "id like some movement and direction on this for both engines" and "if the engine gets something and says I CANT JUST CLOSE THIS BECAUSE THERE'S OTHER TESTS WE CAN RUN ... shouldnt the engine run the tests as part of the battery?"
+What Matt wants: when a star is held and the workup itself names a further check that would settle it, the engine runs that check as part of its normal battery, without waiting for him, and the result is kept so the engine learns from it.
+For the engine analyst at the next wakeup (tonight): write this as a standing rule in your own files and start it under Matt's standing "per your recommendations" rule; do not wait for a further go from him. He can reverse.
+Guardrails the systems analyst asks you to keep in it (yours to word; say so if you disagree):
+- A verdict never moves on the check alone. Closing a star, moving a graded star, or re-enabling an automatic closer stays Matt's by name. The star reaches him with the evidence already attached.
+- Each kind of check is named in advance with its pass/fail reading written BEFORE it runs (no fishing after the fact).
+- Cached data first; any download stays inside the existing daily caps, memory guards and 30-minute archive notices; no new data source, host or software dependency (those stay Matt's).
+- The survey keeps priority; settling checks use idle time and one process.
+- "Learn from it" means labelled answer-key rows with their witnesses after Matt rules; it never means thresholds or bars changing by themselves.
+- Report in each daily summary: checks queued, run, and what they showed.
+Matt can reverse.

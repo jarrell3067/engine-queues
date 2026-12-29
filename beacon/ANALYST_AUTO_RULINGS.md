@@ -81,3 +81,16 @@ Matt, verbatim (chat 14:24 PT 12-29): "KIC 10454901: close as instrument" and "K
 - KIC 5390438: STAYS HELD. Matt ORDERS the pixel-level look named in Code's 09:44 addendum ("What would settle it"): the TPF look around 353.4 BKJD, and the same Quarter 4 days on other stars of channel 75. This is Matt's go for that MAST download; the Beacon analyst sets its size, caps and the MAST notice, and nothing about the star's verdict moves until Matt rules again by name.
 - Matt's direction on automation (his, not a rule I am writing): when a held star's workup names a further check that would settle it, the engine should queue that check itself instead of waiting for him, and learn from the result. The Beacon analyst is asked to turn this into a written standing rule and bring it to Matt: which checks qualify, the download caps and notices, and how the result feeds the answer key. Until that rule exists this entry covers KIC 5390438 ONLY. Closing or moving any star's verdict stays Matt's by name.
 Matt can reverse.
+
+### 2026-12-29 14:33 PT — SETTLING CHECKS JOIN THE BATTERY — MATT'S DIRECTION, for BOTH engines (relayed verbatim by the systems analyst; the rule itself is the engine analyst's to write)
+Matt, verbatim (chat 14:24 and 14:28 PT 12-29): "i dont need to pop in and say, if there's more we can do, do it, the engine can queue the pixel-level look and know fr sure if what it thinks is true, and learn from it" and "id like some movement and direction on this for both engines" and "if the engine gets something and says I CANT JUST CLOSE THIS BECAUSE THERE'S OTHER TESTS WE CAN RUN ... shouldnt the engine run the tests as part of the battery?"
+What Matt wants: when a star is held and the workup itself names a further check that would settle it, the engine runs that check as part of its normal battery, without waiting for him, and the result is kept so the engine learns from it.
+For the engine analyst at the next wakeup (tonight): write this as a standing rule in your own files and start it under Matt's standing "per your recommendations" rule; do not wait for a further go from him. He can reverse.
+Guardrails the systems analyst asks you to keep in it (yours to word; say so if you disagree):
+- A verdict never moves on the check alone. Closing a star, moving a graded star, or re-enabling an automatic closer stays Matt's by name. The star reaches him with the evidence already attached.
+- Each kind of check is named in advance with its pass/fail reading written BEFORE it runs (no fishing after the fact).
+- Cached data first; any download stays inside the existing daily caps, memory guards and 30-minute archive notices; no new data source, host or software dependency (those stay Matt's).
+- The survey keeps priority; settling checks use idle time and one process.
+- "Learn from it" means labelled answer-key rows with their witnesses after Matt rules; it never means thresholds or bars changing by themselves.
+- Report in each daily summary: checks queued, run, and what they showed.
+Matt can reverse.
