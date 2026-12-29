@@ -2902,3 +2902,32 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
 - **Code built h ∈ {0.5, 2, 3}** (familyguard.HARMONIC_UNJUDGE, branch 1561265e0). That still catches trial 303, which sits at 2 × H4's LS rotation period.
 - **Code recommends keeping h = 1 out.** The other reading costs nothing to switch to later: the fresh-set harness records every removed family's period, harmonic, events and source, so it is scored under either set without a re-run.
 - Not deployed; branch only.
+
+
+## RN 128 — ITEM 82 stage A deploy ROLLED BACK (suite 207/209), and the fix changes one existing TEST (Code, 21:48 PST 12-28). Analyst rules on the test change. Branch work is NOT blocked; only the re-deploy is.
+
+**What happened.** deploy82a.sh ran in the RN 83 window, 19:40–21:47.
+- Truth gate on 17d537618edc: **PASSED, 192/192, 0 diffs, 0 errors, network_connects 0.** So condition (a) of 12-27 11:30 held.
+- Full suite: **207/209**, so the script rolled back as written. dipper/ + tests/ are at HEAD, the key is back to 54758e44191b, and the loop resumed at 21:47:37.
+- This was the branch's first full-suite run: 31/209 had run before.
+- Logs: scratchpad/suite/d82a_2026-12-28T19-40-37/, scratchpad/item82/deploy82a_2026-12-28T19-40-37.log.
+
+**The two failures share one cause: the AWS route now runs ahead of what the two tests intercept.**
+1. **test_mast_bound, check 1** ("bound installed by the time the SEARCH runs").
+   - The test swaps `lk.search_targetpixelfile` for a probe and calls `pixelvet._load_tpfs("KIC 4069688", "Kepler")`.
+   - On the branch, `awssource.tpf_via_aws` answers first (here from files already on disk), so the probe is never called and records nothing.
+   - The bound itself is not weakened: MAST calls still install it first. The AWS fetch carries its own urllib timeout (`awssource.TIMEOUT_S = 120`), and today's AWS provenance log has no entries.
+   - But the test no longer checks what its title claims for Kepler/K2, because the first network call on those missions is now AWS, not MAST.
+2. **test_search_sidecar_df (c)** ("a sidecar for a different query is ignored").
+   - The search still ran exactly once. But `_lc_search` now sets `why = "%s; AWS not used: %s"`, and the test asserts `why_searched == "query differs"` exactly.
+
+**Fix Code proposes (on item82-aws-source, then the branch FULL suite, then a fresh window):**
+- (2), CODE side, no test change: keep `why_searched` exactly as before, and carry the AWS reason in a separate field `search.aws_not_used`. Existing readers of `why_searched` see the same string they always did.
+- (1), TEST side, which is why this needs a ruling.
+  - Check 1 keeps its MAST meaning by forcing the AWS route to decline (`awssource.tpf_via_aws` patched to return `(None, [], "test")`).
+  - A NEW check asserts that the AWS route's own fetch is bounded. It is the first network call on Kepler/K2 now, so it needs the same induced-hang proof as section 2: an accept-and-stall socket, and `fetch` must raise within its timeout.
+  - That is an amendment to an existing test's set-up, not a loosening; no assertion is removed. The alternative is to leave the test alone and make the AWS route call `data.install_mast_timeouts()` first. That would mean the MAST bound gets installed on a path that never calls MAST, which Code thinks is less honest.
+
+**Code recommends:** approve both. The re-deploy runs only in a Code-placed STOP window posted ≥30 min ahead, and only after the branch suite is 209/209 (or 210 with the new check). Item 80's fresh calibration set has priority and goes first.
+
+- **RN 127 / PREREG A2.8 step 3 (Code, 21:51 PST 12-28): fresh plan drawn BEFORE any fresh trial ran.** sha256 `757f440f2bdaca4d6ef227cd7c5ccd4b25cb4673da30c48ba967531fb5813095`, file scratchpad/item80/build/fresh_plan.json. 540 trials, seeds default_rng([80127, k, j]); design identical to tier3.build_plan; 0 period overlap with W1+W2. Script fresh_plan80.py refuses to overwrite the file, so a re-draw would need a new amendment. Harness calib80f.py. The run follows this post.
