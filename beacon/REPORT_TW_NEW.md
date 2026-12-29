@@ -223,3 +223,34 @@ No event falls in any other quarter.
 **Instrument: PDC-introduced features, mostly at the restart after the 11.4-d Q16 gap. No astrophysical dip in SAP.**
 - **What would settle it beyond doubt:** the pixel-level (TPF) look the blend door needs, around 1488.8 BKJD. That needs a MAST download and a ruling; it is not done here.
 - **AP1 answer key:** if Matt rules "instrument", the star would be a labelled instrument example. Its witnesses would be the SAP/PDCSAP split (§1, §2), the co-timing p 1.8×10⁻⁸ at ±0.25 d (01:55 addendum), and the 0 catalogue rows.
+
+## Addendum, 2026-12-29 09:44 PST — KIC 5390438 (CS1 day 23, cs1:5032)
+
+Worked up under the analyst's TW-NEW-WORKUP standing rule. I ran the same tw12.py (34b4b114c785, unchanged) at 09:42:58, cached data only, under nice and alongside CS1 day 23 and AC1 (6.0 s; log ~/beacon-migration-logs/wk/tw_new_2026-12-29.log). Output: scratchpad/briefWK/tw12/wk_5390438.json (06bee11cdf00). The re-score reproduces the ledger S (136.74). **HELD for Matt; nothing moved.**
+
+**Best reading: instrument (a settling ramp in the first days of Quarter 4, straight after the gap between quarters).** The co-timing test does not confirm it at its pre-set cut, so this is a reading, not a verdict. Kp 10.54; Teff 4889 K; log g 3.38; R★ 3.75 R☉.
+
+**What the ledger has:**
+- Scores: S 136.74 (threshold 34.62) and P 81.86 (threshold 60.80). Both cross.
+- Fold: 93.217 d, 1.05 d long, 0.077% deep, 13 epochs with data.
+- Doors: instrumental fits on I2 and I3, but without standing. Brightening and variability do not fit. eb-door-v1 and eb-door-v2 could not run (n_eff 1.08 < 3); blend could not run (no pixel files in the survey).
+- Identity: DOES-NOT-FIT. SIMBAD tags it TYC 3141-2188-1, type HB* (identity_cs1_2026-12-29.csv). The only local catalogue row is the DR25 stellar row; the other 7 catalogues (Kirk EB, KOI, DR25 TCE, McQuillan, Davenport, Murphy, Benko) have 0 rows.
+
+**The top event** (353.397 BKJD, width 2.0 d; Q4, channel 75, module 22):
+- **Timing:** it sits 1.03 d after Quarter 4 starts (352.367) and right after a 2.9-d gap in the prepared flux (349.50–352.40). The light curve begins the quarter already low.
+- **Shape:** no ingress is seen; the flux climbs back over 2.6 d (egress 90→10%). Mean depth 0.70% in the inner ±1 d; deepest 1-h bin 0.87%, 0.60 d before the event's centre. Baseline scatter 0.12%.
+- **SAP vs PDCSAP:** mean depth in the inner ±0.5 d is 0.87% in SAP and 0.68% in PDCSAP. The deepest cadence within the width is 1.21% in SAP and 0.90% in PDCSAP. **The dip is in both**, so it is not a PDC artefact; it is in the raw photometry.
+- **Centroid:** −5.4σ and −5.8σ (−0.006 px and −0.017 px), so the star's image moved with the dip.
+- **Quality flags within ±2 d:** a desaturation event and "no fine point" 0.98 d before; a zero crossing 0.96 d before; a detector anomaly 0.41 d before; rolling-band flags on 18 cadences (optimal aperture) and 24 (full mask); an Argabrightening 0.39 d after.
+- **Co-timing ±0.25 d:** N 2 other stars (KIC 5384365 on the same module, KIC 8974777 on module 16), p 0.58; does not fire.
+- **Co-timing ±2 d:** N 27, 12 other modules, p 1.0×10⁻⁴ against a cut of 7.9×10⁻⁶; does not fire.
+
+**Event list:** 8 of the scorer's top 10 events fall in Quarter 4 (352.37–442.21): 353.40 (z 136.7), 371.25 (71.3), 355.40 (46.8), 367.19 (33.7), 410.55 (20.1), 382.31 (18.5), 390.69 (12.3) and 431.14 (11.0). The other two are at 781.27 (17.5) and 802.30 (9.2). The second event (371.25, width 4 d) is 0.34% deep on average and about 5.2 d wide at half depth. So the whole of Quarter 4 is disturbed for this star, not one moment.
+
+**Fold:** the periodic crossing is the same single event. The top epoch (352.94 BKJD, 0.57 d from the quarter edge, 0.46% deep) carries 91% of the signal (share 0.908, n_eff 1.21). The other 12 epochs have a median depth of −0.004% and none deeper than 0.024%. Nothing repeats at 93.2 d.
+
+**Occulter size:** if the dip were non-grazing, the occulter would be 0.35 R☉ (3.4 R_Jup).
+
+**Changing-period check** (second look, for the reader only): Z 87.80 at P′ 86.729 d, dP/P +4.00%; crosses THRESHOLD_chirp_v1 (66.204). With one epoch carrying the fold, this is the same event again.
+
+**What would settle it:** the pixel-level (TPF) look around 353.4 BKJD, and the same Quarter 4 days on other stars of channel 75. Both need a MAST download and a ruling; neither is done here.
