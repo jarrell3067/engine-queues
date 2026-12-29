@@ -535,3 +535,6 @@
 ## 2026-12-29 08:01 PST — Beacon daily status
 - 12-28 close applied IDCACHE-B and AWS-SWITCH; the AWS change moved the gate fingerprint, so STANDING_v13 read void and CS1 day 23 refused at 02:00 (nothing ran, nothing written). Analyst ruled 08:01: revert AWS (Beacon back on MAST for Kepler), run day 23 today; AWS returns after a gate re-run and a new standing from Matt. Dipper: Beacon's Kepler downloads stay on MAST for now (my 12-28 notice is withdrawn until further notice).
 - STATUS: 08:01 PST — Beacon: stopped, reverting AWS, day 23 to run today — MAST OK.
+
+## 2026-12-29 14:22 PST — Beacon notice
+- AC1 worker 2 is OFF (second memory stop 12:06); Beacon is back to one worker at a time. A small AWS check runs today (≈ 270 anonymous GETs to stpubdata, one in flight); no MAST load change. Beacon's Kepler files stay on MAST until Matt grants a new standing; a fresh notice will precede the switch.
