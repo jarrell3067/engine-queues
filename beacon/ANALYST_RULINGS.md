@@ -262,3 +262,10 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
 - AWS-FETCH-CHECK ordered (NEXT_BRIEF) to cover that limit. It does not hold the grant question: STANDING_v14 is brought to Matt NOW to grant by name. Nothing re-applies before his grant.
 - AC1 worker 2: second memory-stop day (12:06:56 12-29, swap +304 MB in 2 h) → worker 2 stays OFF (my 08:01 12-26 rule; Matt's 13:38 12-21 fallback (b)). Fallback (b) "AC1-only days": the analyst proposes to Matt, and does NOT start without his word (it costs survey days after 9 lost ones): AC1 keeps the hours after each CS1 day (one worker, as before 12-25) plus ONE AC1-only day a week (Sunday). Notice in BEACON_OUTBOX 14:22 (worker 2 off; no other load change).
 - KIC 5390438 (new tripwire, day 23): HELD; presented to Matt 14:22 with the recommendation hold + one Q4 pixel file + a cached-data check of channel-75 neighbours.
+
+## 2026-12-29 14:26 PST — HELD TRIPWIRES KIC 10454901 and KIC 5390438 — Matt, verbatim (14:24 PST 12-29; pasted in chat 14:26; also ANALYST_AUTO_RULINGS 14:27)
+"KIC 10454901: close as instrument"
+"KIC 5390438: keep it held and order the pixel-level look - this is a great automation example. i dont need to pop in and say, if there's more we can do, do it, the engine can queue the pixel-level look and know fr sure if what it thinks is true, and learn from it"
+- KIC 10454901: TW-CLOSE-20 in NEXT_BRIEF; answer-key row with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-29.csv. With it, the walkthrough of the first 21 held stars is complete.
+- KIC 5390438: stays HELD; TW-SCRUTINY-6 in NEXT_BRIEF; MAST notice posted 14:26 (start not before 14:57).
+- Draft standing rule for Matt's approval: beacon/analyst/DRAFT_RULE_AUTO_SETTLE.md (NOT in force until he approves). Verdicts stay Matt's by name.

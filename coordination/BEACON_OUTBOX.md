@@ -538,3 +538,6 @@
 
 ## 2026-12-29 14:22 PST — Beacon notice
 - AC1 worker 2 is OFF (second memory stop 12:06); Beacon is back to one worker at a time. A small AWS check runs today (≈ 270 anonymous GETs to stpubdata, one in flight); no MAST load change. Beacon's Kepler files stay on MAST until Matt grants a new standing; a fresh notice will precede the switch.
+
+## 2026-12-29 14:26 PST — Beacon 30-min MAST notice (Matt 14:24)
+- Up to 6 Kepler pixel-file / light-curve downloads (KIC 5390438 Q4 and up to 5 channel-75 neighbours) through Beacon's single MAST slot, not before 14:57 PST. No change to the one-in-flight limit.
