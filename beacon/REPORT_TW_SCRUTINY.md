@@ -217,3 +217,35 @@ Every number below is measured over the Q3 long-cadence TPF `kplr012012052-20093
 - It fits "instrument: saturation bleed from an off-stamp star in the target's column, spilling into the aperture for 260.2–278.2 of Q3". KIC 11968505's Q5 bleed is a similar case. It does not fit a dimming of KIC 12012052, a variable neighbour, or a moving source.
 - Not checked: other quarters, the bleed source's identity, and why the bleed length changes (it starts at the beginning of Q3 and fades over 18 days).
 - Still HELD; nothing closes. Matt rules.
+
+## Addendum 2026-12-29 14:58 PST — TW-SCRUTINY-6, KIC 5390438 (Q4, stamp 8×8, optimal aperture 3 pixels). Matt 14:24 12-29: "keep it held and order the pixel-level look". Still HELD; nothing closes.
+
+**Result: CONFIRMED.** The workup predicted "the top event at 353.40 BKJD is a start-of-Quarter-4 settling ramp: instrument". The pixels show the star's image shifting inside its stamp, with no light lost; 55% of the other stars on its channel show the same ramp. The readings and the verdict rule were written in OBSERVED at 14:49, before either check ran.
+
+Pixel numbers are measured over the Q4 long-cadence pixel file `kplr005390438-2010078095331_lpd-targ.fits.gz` (one search, one download, 14:57:12–14:57:42, 4,890,462 B; 4,116 cadences, 3,747 with quality 0), at no commit yet (HEAD ee3b8f70). Artifacts: `scratchpad/briefTWSCRUTINY/scrutiny6.json` (0d3e6187d745) from `analyze_scrutiny6.py` (ca5f638a268c); `scrutiny6_neighbours.json` (e2418f2b1224) from `neighbours6.py` (665317f70b07); pictures `KIC_5390438_W1.png`, `KIC_5390438_W2.png`. Downloads used: 1 of the cap of 6.
+
+**Check P — the star's own pixels, top event** (in 352.4–353.9, 57 cadences; baseline 356.0–360.0, 165 cadences):
+- **The whole stamp loses nothing:** −12.6 e⁻/s of about 823,000, which is −0.002%. The star did not dim.
+- **The 3-pixel aperture loses 5,782 e⁻/s (1.22%), and the ring of pixels around it gains 5,853 e⁻/s (+2.07%).** The light left the aperture and landed next to it.
+- **One pixel loses and one gains:** pixel (4,3), inside the aperture, loses 6,933 e⁻/s (4.0%); pixel (4,1), just below the aperture, gains 8,060 e⁻/s. The same two pixels are the largest loser and gainer in every one of the 175 frames from 352.3 to 356.0. Nothing walks across the stamp, so there is no crossing source.
+- **The image moved:** the aperture centroid shifts +0.0013 px in column and −0.0104 px in row (89σ and −27σ). Aperture flux against centroid over 352.3–360 has r = −0.98 (column) and +0.94 (row).
+- **No charge enters or leaves:** the 43 background pixels change by 1.4 e⁻/s per pixel on a level of 564, against 1,927 e⁻/s per pixel in the aperture. There is no column or row stripe beyond the star's own pixels.
+- **Why this star keeps the dip after correction:** its optimal aperture is only 3 pixels on a star whose aperture pixels carry 98,000–203,000 e⁻/s each, so a hundredth of a pixel of image motion moves about 1% of the flux across the aperture edge. Over the whole quarter the aperture flux follows the centroid (r = 0.96 and −0.94, 3,747 cadences).
+- By the 14:49 rule this reads "the image moves or defocuses" (the halo gains; the centroid moves more than 3σ with |r| > 0.5). It does not read "the star dims".
+
+**Check N — the same days on the other stars already on disk** (no download; 5,889 Kepler stars with a Q4 file):
+- **57 of the 104 other channel-75 stars (55%) show the ramp in raw flux (SAP)**, more than 3× their own scatter over 352.4–353.9. All 57 dim; none brightens. Median depth 0.28%; the target's is 1.27%, and 14 of the 104 are as deep or deeper.
+- **100 of the 104 move the same way** in both centroid axes (median −0.011 px and −0.014 px; the target −0.011 and −0.029).
+- **It is the whole focal plane's:** 152 of 268 (57%) on module 22's other channels and 2,475 of 5,516 (45%) on every other module. Channel 75 ranks 22nd of the 80 channels with 20 or more stars.
+- **The standard correction removes it for the others:** in PDCSAP 6 of 104 (6%) still show it. For the target PDCSAP keeps 0.96%.
+- By the rule this SUPPORTS the prediction (at least 5 stars on disk, and at least 50% show it), so no neighbour was downloaded.
+
+**The second event (371.25 BKJD, width 4 d) — measured, not part of the verdict** (no reading was set for it in advance):
+- In the pixels the aperture is 0.10% BRIGHTER over 369–374 than in the baseline (364–368 and 375–379), the stamp total changes by +0.013%, and no pixel changes by more than 350 e⁻/s. Nothing dims.
+- 0 of the 104 other channel-75 stars show anything in SAP in that window; the target's own SAP depth there is −0.004%. Its PDCSAP depth is 0.27%.
+- So the second event is not in the raw data. It appears only after correction.
+
+**What this does and does not settle.**
+- It settles the mechanism of the top event: image motion at the start of the quarter, on a star with a very small aperture. No light was lost.
+- It does not close the star. KIC 5390438 stays HELD; Matt rules it by name.
+- Code's recommendation: instrument. Witnesses for an answer-key row: stamp total −0.002% while the aperture loses 1.22% and the halo gains 2.07%; the fixed loser/gainer pixel pair in 175 of 175 frames; centroid −27σ with r −0.98; 57 of 104 same-channel stars with the same ramp and 100 of 104 with the same centroid move; one fold epoch carrying 91%; 0 catalogue rows.
