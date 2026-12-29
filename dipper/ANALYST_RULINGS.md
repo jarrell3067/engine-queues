@@ -273,3 +273,12 @@ Matt, verbatim (relayed 15:57 / 15:59): "Pair with a and c" — "Lets queue up b
      - bar 5: ≤ 25% on in-scope planet-free baselines, counting ANY hold (RN 126 (b)); RN 126's step-6 seam guard applies per my 08:15 conditions: on H3 the real host itself scores 17.67 ≥ Z_HOLD, so H3 is charged with NO seam guard; H4/H5 (4.05 / 4.64) may use the guard only if it excludes ≤ 50% of their step-6 holds.
      - bars 1, 4, 6, 7 unchanged. A new line: if more than half of the active test hosts' stars fall out of scope, the result says so in its first line and goes to Matt before any closure is accepted.
   f. Code writes this as dated PREREG amendment 2 (RN 126 + RN 127 together) and posts the commit hash BEFORE the fresh m calibration is scored and before any test seed. Matt can reverse.
+
+## 2026-12-29 08:15 PT — RN 127 A2.5 detail (h = 1) — RULED: h = 1 stays OUT of the harmonic-unjudge set — Dipper analyst
+  a. Accepted as built (familyguard.HARMONIC_UNJUDGE h ∈ {0.5, 2, 3}, 1561265e0). Including h = 1 would unjudge every activity star, since the removed family at P_rot is the activity itself.
+  b. The risk is named, not hidden: a planet within HARMONIC_TOL of P_rot itself could be removed with the activity. The fresh set reports, by host, every planted trial within tol of h = 1 and its outcome; any such closure is a bar 2/3 FAIL as for any planted closure (no exception). The fresh-set result is also scored under the h = 1-included set beside it (no re-run). Matt can reverse.
+
+## 2026-12-29 08:15 PT — RN 128 — RULED: both fixes approved (per Matt's standing "per your recommendations") — Dipper analyst
+  a. (2) code side: why_searched unchanged; the AWS reason goes in a separate field search.aws_not_used.
+  b. (1) test side: check 1 keeps its MAST meaning by forcing the AWS route to decline; a NEW check proves the AWS fetch is bounded by the same induced-hang method (accept-and-stall socket; fetch raises within awssource.TIMEOUT_S). No assertion removed. Fail-first: the new check is shown failing against an unbounded stub before it passes.
+  c. Re-deploy: branch full suite 210/210 first, then a Code-placed STOP window posted ≥ 30 min ahead, under the 12-27 11:30 gate-key condition (truth gate network-off 192/192 again on the new key). Item 80's fresh calibration keeps priority; the re-deploy uses a STOP_CALIB pause or waits for the run to end. Matt can reverse.
