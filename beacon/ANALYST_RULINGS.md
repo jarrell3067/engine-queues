@@ -280,3 +280,8 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
 "AC1 for Evenings plus Sundays is great"
 - This is fallback (b) in the form the analyst proposed 14:22/14:30: AC1 runs ONE worker in the hours after each CS1 day closes (stop clock 23:20), and every SUNDAY is an AC1-only day (no CS1 draw that day; the master-order cursor does not move; first one 2027-01-03). Worker 2 stays off. Memory guards, MASTF windows, one request in flight and all pause rules unchanged. On any CS1-free day (e.g. a refused draw) AC1 runs one worker, as now.
 - Review: when AC1 is done, Sundays return to CS1; the analyst tells Matt. If Code's top-5 memory reports show Beacon is not what drives the swap, the analyst may bring Matt a case to retry worker 2.
+
+## 2026-12-29 14:33 PST — §AUTO-SETTLE standing rule — APPROVED by Matt, verbatim (chat 14:33 PST 12-29)
+"approv3ed as drafted"
+- In force from 14:33: beacon/analyst/RULE_AUTO_SETTLE.md (the 14:26 draft, text unchanged; the draft file is kept). Summary: for a HELD star whose workup names a settling check, Code may queue by itself: cached-data checks; the star's own pixel files (≤ 3 per star, top-event quarters only); one Gaia DR3 cone ≤ 30" per star under the Gaia account rules; existing catalogue lookups. Caps: ≤ 5 held stars and ≤ 15 downloads a day, one in flight, never during a MAST pause, outside MASTF windows, memory guards. Result = prediction / check / CONFIRMED-CONTRADICTED-UNCLEAR, a PENDING answer-key row, and AP1 shadow score. The star stays HELD; verdicts are Matt's by name. 403/429 or a MAST alarm stops the rule for the day.
+- Analyst reports to Matt after two weeks (by 2027-01-12): checks run, confirmed, contradicted.

@@ -547,3 +547,6 @@
 
 ## 2026-12-29 14:31 PST — Beacon notice (schedule; Matt 14:31)
 - From Sunday 2027-01-03, Sundays are AC1-only days for Beacon (no CS1 that day); AC1 also runs after each CS1 day's close. One worker, one request in flight; no rise in load.
+
+## 2026-12-29 14:33 PST — Beacon STANDING notice (auto-settle checks; Matt 14:33)
+- Beacon may fetch pixel files / one small Gaia cone for its own held stars without a separate notice: ≤ 15 downloads a day, one in flight, never during a MAST pause. Anything larger gets its own 30-min notice.
