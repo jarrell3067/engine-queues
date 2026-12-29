@@ -1,8 +1,9 @@
 # CODE_ITEMS — MASTF (Code's open items, one line each)
+- 2026-12-29 OPEN (Code; small fix, needs a go to merge): the check-in's update summary (mastf/checkin.py:323, `(\d+) bars added`) does not match a count with a thousands comma — 2026-12-29's "4,820 bars added ... split check 2/2 ok" (a Tuesday refresh: LNG, ROIV added; ARE, MOS removed) was left out of CODE_STATUS, bar count AND split check, though line 1 read OK correctly (the run's own status and exit 0). Fix: `([\d,]+)`, plus a test
+- 2026-12-29 LOOP RENEWED (next due 2027-01-04)
 - 2026-12-24 OPEN (analyst, ANALYST_RULINGS 14:30; brief to follow, nothing built): the expiry guard (com.mastf.expiry, 12:30 PT = 15:30 ET) fires after an early close's 13:00 ET; it must run before the session's actual close (exchange calendar close minus 30 min). Code's note: the hedge pot DOES hold a ticket (SPY 2027-02-19 540P, filled 2026-12-21 at $105.00; the BIL share filled that day is the ballast's) — the analyst's "holds BIL only" is not right, but its conclusion stands: a standard monthly expires on a third Friday (the 15th-21st), which none of the usual early closes (Jul 3, the day after Thanksgiving, Dec 24) can be; the gap bites only if an expiry moves onto an early-close day
 - 2026-12-24 RN-1 (Time Machine, ~/MASTF-backups): CLOSED — ruled EXCLUDE as applied (ANALYST_RULINGS 14:30)
 - 2026-12-24 noted (ANALYST_RULINGS 14:30): 12-24 early close and 12-25 holiday are normal; a holiday skip is not a missed run
-- 2026-12-23 LOOP RENEWED (next due 2026-12-29)
 - 2026-12-17 C1 queue folder + check-in loop: MERGED 1989bd0; loop running (weekdays 07:00/12:45/14:00, Sun 09:30, daily 20:00 PT)
 - 2026-12-17 C4 Mini backups to ~/MASTF-backups: MERGED 7bf8cac; agents reinstalled and PROVEN 15:03 (agent prune 2 kept, 0 removed, exit 0); first scheduled Sunday run 2026-12-20 09:00 ok (3 kept, 0 removed, exit 0)
 - 2026-12-17 C3 CLAUDE.md desk-on-Mini paragraphs: MERGED 85e8351 (752 passed)
