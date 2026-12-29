@@ -2645,3 +2645,21 @@ is. So the question bites only if a later brief loads short cadence through the 
 At 02:17:11 PST today the day-23 draw's SIMBAD probe got HTTP 503 from simbad.harvard.edu after 17.5 s, with a body of "503" (scratchpad/briefCS1/days/2026-12-28/simbad_probes.jsonl). The standing rule stops all SIMBAD use on "a 403, 429 or refusal page from any host". The coded block codes are 403 and 429 (beacon/identity_live.py BLOCK_CODES); 503 is not among them, so the draw kept waiting. beacon/aws.py, by its own ruling, stops on 503 for AWS.
 Question: should a SIMBAD 503 count as a refusal page (stop all SIMBAD use for the day), or stay a "did not answer" like a timeout?
 Until answered: Code keeps the coded rule (403/429 stop; 503 and timeouts wait).
+
+## §AWS-GATE-FINGERPRINT (Code, 2026-12-29 02:01 PST) — BLOCKING: no CS1 or AC1 run until ruled
+The AWS-SWITCH apply (commit c535fde4, 00:20 12-29) changed beacon/data.py and beacon/sidecars.py. Both are among the gate's fingerprinted files (beacon/gate.py:66 FINGERPRINTED).
+So the gate fingerprint (without standing files) moved from d3eef3c4e826, STANDING_v13's grant, to 6dda20837f95. Measured: rebuilding the fingerprint with the two before-copies gives d3eef3c4e826 exactly, so this change alone moved it.
+decide.standing_validity therefore reads STANDING_v13 as VOID:
+- run_cs1.py 2026-12-29 refused at 02:00:43 with "STOP: the standing in force STANDING_v13 is void". No star ran and nothing was written (cs1 ledger still 5,023 lines).
+- run_ac1.py makes the same check (line 290) and would refuse too.
+The suite (484 passed) did not catch it, and I did not check the fingerprint before applying. Day 23's list is drawn (300 stars, cs1.csv 2bd5f8c4855b…, logged in OBSERVED) and has not run.
+Options:
+- (a) Revert AWS-SWITCH: restore beacon/data.py (0a3eb7600b9b) and beacon/sidecars.py (8c3b733fbbf8) from the before-copies, and set tests/test_aws_loader.py aside (move it back to the stage, not delete).
+  - The fingerprint returns to d3eef3c4e826, STANDING_v13 is valid again, and day 23 runs today on MAST.
+  - Needs: full suite (~15 min), one revert commit + push (a new commit, no history rewrite).
+  - Then AWS-SWITCH comes back only with a gate re-run on the new fingerprint and a standing re-grant (Matt).
+- (b) Keep AWS: run the gate on the new tree (it re-derives every baseline record offline; ~ minutes to hours, not measured on this tree), and if it passes, Matt grants a new standing (STANDING_v14) recording 6dda20837f95.
+  - Until then no CS1/AC1 run. Day 23 waits.
+- (c) No run today: hold both and decide tomorrow. Day 23's list stays drawn and unrun, and the cursor does not advance.
+Code's recommendation: (a). It is the only option that restores a state already validated and granted, it needs no new grant, and day 23 can run today.
+Question for whoever rules: if day 23 runs later today, does it keep its 23:59 stop with fewer stars, or does the list carry to 12-30?
