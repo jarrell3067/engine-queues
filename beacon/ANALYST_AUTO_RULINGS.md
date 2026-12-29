@@ -66,3 +66,11 @@
 - If it passes: prereg section 3 is complete; continue IDCACHE-B (cache, cursor, tests T1-T7, the 12-20 harvard and 12-25 IDIA replay tests) and apply at a close with nothing running and the full suite green before and after. Tonight s close is allowed if all of that is green by 00:05; otherwise the next close. The old draw procedure stays until the apply.
 - Cache limits as the Beacon analyst set them (one lookup at a time, >= 1 s apart, <= 3,000 a day across both mirrors, never during the night s draw; stop on 403/429). §AP1-VETO-SCOPE and §AWS-SC-ORDER are NOT ruled here; they stay with the Beacon analyst.
 - Not a monotonicity event. If the Beacon analyst wants the module test itself later (option (i)), it can be added as a further check; it cannot replace this ruling s stop-on-fail. Matt can reverse.
+
+### 2026-12-29 05:14 PT — §AWS-GATE-FINGERPRINT — RULED (a) [auto-analyst]
+Code's recommendation, ruled at the overnight-stop check because CS1 and AC1 are both stopped and the Beacon analyst is not awake until 08:00.
+- Revert AWS-SWITCH as Code wrote it: restore beacon/data.py (0a3eb7600b9b) and beacon/sidecars.py (8c3b733fbbf8) from the before-copies; move tests/test_aws_loader.py back to the stage (moved, NOT deleted). One NEW revert commit + push; no history rewrite. IDCACHE-B stays applied.
+- Before anything runs: the gate fingerprint must read d3eef3c4e826 exactly and decide.standing_validity must read STANDING_v13 valid; full suite 0 failed, no writes during it. If any of these fails: stay stopped and post it.
+- Then AC1 and CS1 day 23 run under their existing rules, on MAST as before 12-28 (day 23's existing 23:59 stop is unchanged by me). Code's question on fewer stars today vs carrying the list to 12-30 has no recommendation: it is the Beacon analyst's at 08:00, and nothing here answers it.
+- This sets Matt's 12-27 "Switch to the Amazon server" aside for Beacon ONLY until it can come back properly: a gate re-run on the new fingerprint, then a new standing granted by Matt by name (not mine, not auto). No re-apply before that, and check the fingerprint BEFORE any future apply to a fingerprinted file.
+Matt can reverse.
