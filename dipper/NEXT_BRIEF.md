@@ -353,3 +353,16 @@ ITEM 82 — AWS OPEN DATA AS FIRST SOURCE FOR MISSION FILES (Matt 10:11 PST 12-2
   g. ITEM 82 (d) amendment 18:10 12-27 (RN 124 → (1)): the TESS sector source is MAST's static tesscurl_sector_<N>_lc.sh scripts, under the conditions in ANALYST_RULINGS 18:10. Stage A stays first; item 80's calibration keeps priority over every item 82 suite run (do not repeat the 12:25 crowding).
   h. ITEM 82 stage B (08:15 12-28, RN 125 → (i)): daily next-sector probe plus "table through sector M" provenance label; see ANALYST_RULINGS 08:15.
   i. ITEM 80 (08:15 12-28, RN 126 → (b) conditional): after run 4, the seam-free control (step 6 on each H3–H5 real unplanted light curve) and per-host exclusion counts, then PREREG amendment 2; threshold brief for Matt only after that.
+
+ITEM 80 (b) — DETECTION UNDER HEAVY SPOTS + HARMONIC DISCRIMINATION (Matt 15:57 12-28: "Lets queue up b too, do the real work"; analyst brief 18:15). Branch item80-signal-not-star, offline, cached data, nothing deployed, nothing to results/.
+  a. ORDER OF WORK (one light nice-19 process at a time; pause at pressure level 2):
+     1. PREREG amendment 2 text (ANALYST_RULINGS 18:15 (a)–(f)), commit hash posted.
+     2. ITEM 82 stage A deploy in the first Code-placed window between batches (it is ready; suite + network-off truth gate per 12-27 11:30). Short; it goes ahead of heavy jobs.
+     3. Fresh m-calibration set for (a) (new seeds), scored under amendment 2.
+     4. (b) development below. RN 118 step 2 chunks keep their own Code-placed slots between these.
+  b. (b) approaches to try, each reported as worked / did not work, none loosening a bar:
+     - spot model fit per sector with the planted-free residual re-searched at lower SNR floor only where the injected-planet recovery check (not the 24) shows gain;
+     - phase stability: a planet stays phase-locked across sectors, spot harmonics drift as spots evolve — score each family's per-sector phase drift against the rotation's own drift;
+     - shape: transit duration consistent with the host's stellar density (TIC radius/mass from cache) and a flat-bottom / ingress-egress test versus the smooth spot profile.
+  c. CALIBRATION RULE: fresh W1+W2-style trials only; the 24 named H4 trials are a development set, reported separately and never used to set a threshold.
+  d. REPORT in CODE_STATUS: what was tried; per-host planted recovery and false-hold on the fresh set; the out-of-scope held pile (stars and share by host). If (b) works, the analyst writes amendment 3 to bring H4-class hosts back in scope; until then they stay held.
