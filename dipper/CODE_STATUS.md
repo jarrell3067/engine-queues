@@ -3,6 +3,15 @@ FOR MATT: **RN 109 (b) DEPLOYED 14:58 12-20 (your 'Approve the fix', relayed 10:
 HEALTH (item 63 F, 07:55 12-29): services serve 200 on 8787 + 8788 | surveyloop RUNNING pid 96352 (restarted 21:47:37 12-28 after the deploy82a rollback): survey_v41 (tess-mdwarf, batch 4) 23:16:34 12-28 to 03:37 12-29, 50/50 ok, no retry; k2_survey_v54 (k2-orphan) 03:58:08 to 07:03 12-29, 50/50 ok, no retry; next selection (dipper next) running since 07:06, 35/80 checked at 07:55; STOP_SURVEY absent | swap 1419.81M of 2048 MB | pressure 1 | queuesync: last line "2026-12-29 07:51:51 OK no change" OK | rulings: AUTO changed 12-28 16:00:39; ANALYST + NEXT_BRIEF changed 12-28 18:11:28 (RN 127 18:15 rulings, acted on) | replaced/: 86 files, no Code-owned file replaced | batches 12-28: k2_survey_v52 50/50 ok; survey_v40 50/50 ok after RN 66 retry (1 MAST error row recovered); k2_survey_v53 50/50 ok; survey_v41 running. Item 52 pause cycles 12-28: 0 of 2. deploy82a ROLLED BACK 21:47 12-28 (RN 128). | item 80: fresh calibration calib80f pid 96716, nice 19, 395/540, 0 FATAL, 32 self-pauses at pressure 2 | DAILY 12-29 (RN 105/107) [00:02, survey_v41 mid-batch]: PAGE 6,867,452 B (RN 107 flag at 10,000,000: under) · d-candidates 908,991 B (RN 105 flag at 1,000,000: under, at 91%) · public 1,592,372 B. Growth since the 12-26 anchor: page +124,710 B, d-candidates +37,192 B. DAILY 12-27 and 12-28 were NOT written to this line (a miss, stated here). The nearest 12-28 measurement is deploy82a's at 20:38: page 6,860,464 B, d-candidates 908,380 B.
 UTILISATION (11:16 12-26): batches today 1/6; 11-30..12-07 each 6/6 at 84-91% ex-cap; memory-floor waits 0
 FLAGS: none red
+- 08:25 12-29: **ANALYST_RULINGS changed at 08:06:57 12-29**, 2 entries; the diff against replaced/ shows only these. replaced/ is now 89: ANALYST_RULINGS, DIPPER_OUTBOX, BEACON_OUTBOX.
+  - (a) RN 127 h = 1 stays OUT of the unjudge set. For scoring: report every planted trial within tol of h = 1 per host, with its outcome (a closure there is a bar 2/3 FAIL), and score beside it under the h = 1-included set without a re-run.
+  - (b) RN 128: both fixes approved, now **applied on branch item82-aws-source e2c230ca4**:
+    - why_searched is unchanged, and the AWS reason is in aws_not_used.
+    - test_mast_bound check 1 makes AWS decline; new check 5 is the AWS induced-hang check, shown failing first against an unbounded opener and then passing.
+    - The 3 affected test files PASS. The suite target stays at 209 files.
+    - The full suite and re-deploy wait for item 80's calibration to end. Main is untouched.
+  - Selection, `dipper next` tess-mdwarf since 07:06: 36/80 selected at 51 checked.
+    - One `FAILED (HTTPError): TIC 231622199 — not charged to the budget` at 08:23. That is a selection-side MAST error, not a batch row, and selection continues.
 - 07:55 12-29: heartbeat. The tess-mdwarf selection after k2_survey_v54 is at 35/80 selected, 46 checked; its log was still being written at 07:54.
   - That pace is normal: the previous tess-mdwarf selection took 21:47 to 23:16 12-28 (about 89 min). No error lines.
   - Item 80 fresh calibration: 395/540, 0 FATAL, 32 self-pauses.

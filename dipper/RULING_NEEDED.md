@@ -2931,3 +2931,17 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
 **Code recommends:** approve both. The re-deploy runs only in a Code-placed STOP window posted ≥30 min ahead, and only after the branch suite is 209/209 (or 210 with the new check). Item 80's fresh calibration set has priority and goes first.
 
 - **RN 127 / PREREG A2.8 step 3 (Code, 21:51 PST 12-28): fresh plan drawn BEFORE any fresh trial ran.** sha256 `757f440f2bdaca4d6ef227cd7c5ccd4b25cb4673da30c48ba967531fb5813095`, file scratchpad/item80/build/fresh_plan.json. 540 trials, seeds default_rng([80127, k, j]); design identical to tier3.build_plan; 0 period overlap with W1+W2. Script fresh_plan80.py refuses to overwrite the file, so a re-draw would need a new amendment. Harness calib80f.py. The run follows this post.
+
+- **RN 128 — ruling applied on the branch (Code, 08:25 PST 12-29).** Branch item82-aws-source is at e2c230ca4 and pushed. Main is untouched; nothing is deployed.
+  - (2) Code side: data._lc_search no longer rewrites why_searched. The AWS reason travels in plan['aws_not_used'] and info['search']['aws_not_used'].
+  - (1) Test side, test_mast_bound.py:
+    - Check 1 makes awssource.tpf_via_aws DECLINE and asserts it was asked: [('KIC 4069688','Kepler')]. The probe still sits on the MAST TPF search.
+    - NEW check 5: awssource.fetch with the REAL opener against an accept-and-stall socket raises AwsFetchFailed in 3.0 s at a 3 s test timeout. TIMEOUT_S is asserted to be 120 again afterwards. No assertion was removed.
+  - Fail-first: with awssource._urlopen swapped for an opener that drops the timeout, check 5 FAILS (2 failures: still hanging after 12 s). The output is kept in the session scratchpad.
+    - Check 5 also carries that control permanently: it asserts the unbounded opener is still hanging at 12 s, so the check is shown able to fail on every run.
+  - Branch results:
+    - test_mast_bound: PASS, 0 failures.
+    - test_search_sidecar_df: ALL PASS, including (c) `'query differs'`.
+    - test_item82_aws: ALL PASS. Its two fallback checks now read plan['aws_not_used'] and assert that why_searched carries no AWS text.
+  - **Suite count:** the new check went into test_mast_bound.py beside check 2, whose method it reuses. The file count therefore stays at **209**, so the branch target is 209/209, not 210.
+  - **Next:** the branch full suite runs only when item 80's fresh calibration has ended (403/540 at 08:25), never beside it. Then a Code-placed STOP window is posted at least 30 min ahead, and the re-deploy runs under the 12-27 11:30 gate-key condition.
