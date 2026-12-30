@@ -3372,3 +3372,48 @@ Nothing is built yet and no check has run. Code read the existing code and the s
   - **Code has not run it.** The 11:13 ruling says nothing but `data/tesscut` cutouts is deleted under it, and a snapshot is a backup. **Recommendation: Matt says yes to the thin command, or runs it himself.** Code then posts the free-disk number and resumes by kickstart without -k, as ruled.
 - **This also bears on (d).** With hourly local snapshots, deleting a cutout after triage frees its space 24 hours later, not at once. The steady state still works (each day frees what the day before fetched), but the first day does not. Code will measure this in the (d) design. Excluding `data/` from Time Machine, if it is not already, is a system setting and Matt's.
 - **(c) Kepler target-pixel files:** not started. Code measures what still reads them first, as ruled.
+
+## RN 136 — RN 135 (d), the standing cutout rule: DESIGN for the Dipper analyst before anything is built, with the gate-key impact (Code, 11:48 PST 12-30)
+
+- **Why (measured on survey_v44).** The loop logged 9.1 GB "added" by that batch. The files actually written in its window total 4.95 GB: pixel cutouts 4.40 GB (276 files, 89%), TESS light curves 0.47 GB, plots 0.06 GB, records 0.02 GB. The other 4 GB is not new data. It is the free-disk reading falling because Time Machine local snapshots hold the old copy of every file rewritten in the last 24 hours (the dashboard and ledger files are rewritten many times a batch). That part comes back by itself. **So cutouts are about nine tenths of the real growth.**
+- **Who reads a cutout after triage.** Two places only: `pixelvet._load_tpfs` (a pixel triage run, so `dipper vet` again on that star) and `packaging.py` (one sector's cutout for the difference-image figure when a star is packaged). Both fetch a missing file again by themselves. Nothing else reads `data/tesscut`.
+- **The design.**
+  - A new module `dipper/cacheclean.py` and a command `dipper cacheclean` (`--list` by default, `--apply` to delete). It is the RN 135 script made permanent, with the same checks: a cutout file name, a regular file directly in `data/tesscut`, matched to a ledger star by position, every matched star holding a stored pixel-triage result, kept if ANY star within twice the match radius is not eligible, kept if unmatched. Every run writes its list before deleting and one log line per file.
+  - The loop calls it once after each batch has finished and its status run returned 0, before the next launch check. Never during a batch.
+  - It deletes nothing but cutouts in `data/tesscut`.
+- **Gate-key impact: none.** `cacheclean.py` is new, and the hook is in `surveyloop.py`; neither is one of the 25 fingerprinted modules, and `pixelvet.py` is not edited. Key stays e200cc5fc784. It is still a change under `dipper/`, so the deploy is the usual one: RN 83 window, full suite 0 failed, a fresh truth-gate run (the 08:20 reuse rule does not apply once `dipper/` changes), serve restart.
+- **Fail-first tests:** an open star's cutout survives when the policy keeps it; an unmatched file survives; a file with a non-eligible star nearby survives; a star with no stored pixel result keeps its files; a link or a file outside `data/tesscut` is refused; `--list` deletes nothing; the keep-N-days window is honoured; a second run right after the first deletes nothing.
+- **Three choices that are the analyst's.**
+  1. **Which stars are eligible.** (i) Only the two states Matt ruled today: closed by automation, and resolved. (ii) Every star whose pixel-triage result is stored, whatever its shelf. Measured on survey_v44: 148 of its 276 cutouts (2.4 GB) belong to its 13 new candidates, so under (i) the cache still grows about 2.4 GB per TESS batch, roughly 7 GB a day, and the 40 GB kept today keeps climbing. **Code recommends (ii) with a keep window for held stars** (choice 2).
+  2. **Keep N days.** Code recommends 0 days for closed and resolved stars and 7 days for stars held on the board (open candidates, single and two-transit, set aside), counted from the file's own time. A candidate you look at in its first week has its pixels on disk; after that a re-vet or a package fetches them again (about 16 MB a sector).
+  3. **The cost of a re-fetch on a bad MAST day.** A package or re-vet of a star whose cutouts were deleted needs TESScut. On an RN 85 stop day that fails with the usual bounded error, and the decision paths already handle a failed bundle. Code recommends accepting that; the alternative is choice 1 (i).
+- **A fact that limits what (d) can do, and a correction.** Space freed by any deletion returns up to 24 hours later, because of the local snapshots (RN 135 addendum). In steady state that is harmless: each day frees what the day before fetched. But free disk will always read about one day of churn lower than the files on disk imply. Correction to the addendum: Code wrote that excluding `data/` from Time Machine might help. Code does not believe an exclusion changes local snapshots, which cover the whole volume, and has not tested it. It would shrink the external backup (the 287 GB cache is being backed up and is all re-downloadable); that is Matt's setting and a separate question.
+- **Not in this design:** Kepler and K2 pixel files (RN 135 (c), to be measured first), light curves (never deleted), the 30 GB floor (not ruled).
+- **Order.** On the analyst's answers to 1 to 3, Code builds on a branch with the tests first, reports, then asks for a window. It can share the item 82 stage B window if RN 134 is ruled by then; the two are independent and would be deployed as separate commits.
+
+### RN 135 addendum 2 — (c) measured: what still reads the Kepler target-pixel files (Code, 11:49 PST 12-30; read-only, nothing deleted)
+
+- **The files:** 32,914 Kepler target-pixel files, 83.2 GB, in `data/mastDownload/Kepler`.
+- **Who reads them:** `pixelvet._load_tpfs` (pixel triage) and `foldvet` (its pixel check). Both ask AWS first since item 82 stage A and fetch a missing file again. The truth gate runs with the network off, so every file it reads must already be on disk.
+- **By star, with the truth gate's 192 stars taken out first by name:**
+
+| Group | Size | Files | Stars | Under Matt's conditions |
+|---|---|---|---|---|
+| Truth gate stars (all 192 checked; 179 hold pixel files) | 4.3 GB | 2,021 | 179 | NEVER deleted |
+| Single and two-transit signals | 12.2 GB | 5,148 | 299 | kept (held) |
+| Open candidates | 2.2 GB | 878 | 51 | kept (open) |
+| Set aside (held) | 1.6 GB | 606 | 62 | kept (held) |
+| Extra signal on a known host | 0.1 GB | 51 | 3 | kept (held) |
+| False positives (resolved) | 27.7 GB | 10,222 | 584 | could go |
+| Closed by automation, awaiting Matt | 21.0 GB | 9,552 | 556 | could go |
+| Quiet stars | 5.8 GB | 1,140 | 69 | could go |
+| Variable stars | 4.1 GB | 1,299 | 80 | could go |
+| Known planets | 2.7 GB | 1,402 | 101 | could go |
+| Known EBs | 1.0 GB | 414 | 24 | could go |
+| Neighbour's signal | 0.5 GB | 181 | 13 | could go |
+
+- **Gain: 62.8 GB could go; 20.4 GB stays.** No risk to the gate that Code can find, because its stars are excluded by name whatever their board state, and the gate would be re-run network-off (192 of 192, 0 differences) before and after as the proof.
+- **Item 83 checks:** kinds 2, 3 and 4 read star records only, not pixel files. Kinds 5 and 6 are not built, so Code cannot say yet what they will read.
+- **Does it streamline? Code's honest reading: not much, today.** Kepler is not what is growing (the two live campaigns are TESS and K2), so this is a one-time 62.8 GB, and the 72.7 GB already deleted covers the floor once the snapshots release it. It would also sit in the local snapshots for 24 hours like everything else.
+- **Recommendation.** Do not run a second hand-deletion for (c) now. If the analyst wants the space, fold Kepler and K2 pixel files into the standing rule (RN 136) as a later, separate step with the same list-first checks and the by-name gate exclusion. If disk becomes tight again before then, this table is the set to confirm.
+- **For the Dipper analyst to confirm, per the 11:16 ruling:** the "could go" set above, or drop (c). Matt is told either way.
