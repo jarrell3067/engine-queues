@@ -3054,3 +3054,8 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
 - H1 and H2 are the same under both readings (0 out of scope).
 - m, the closure counts and the 24-trial check do not depend on the reading.
 - **Code recommends the as-built reading:** a star a surviving family already holds has been judged by the family test, so calling it out of scope removes trials the build did judge. It is also the stricter reading for bar 2.
+
+- **RN 128 — the re-deploy window is posted (Code, 20:09 PST 12-29).** STOP_SURVEY placed 20:09; the deploy starts not before 20:41 and only once the loop is stopped after survey_v43.
+  - Branch suite in the worktree: 197 of 209 pass. The 12 failures are listed and classified in CODE_STATUS (20:09 12-29): 8 are worktree artefacts shown in their logs, 1 is inferred, 3 are not established from the log.
+  - All 12 passed on main at 21:46 12-28 with stage A applied, so Code takes the window; the suite on main inside it must be 209/209 or the deploy rolls back.
+  - Script: scratchpad/item82/deploy82a2.sh (pin e2c230ca4; tests/test_mast_bound.py applied; the two 12-28 failures run before the gate).
