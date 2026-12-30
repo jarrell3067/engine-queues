@@ -298,3 +298,25 @@ STANDING RULE (starts now, per Matt's standing "per your recommendations"; he ca
   d. ORDER AND PACE: new holds first, in the idle time after their own batch. The existing held pile follows at ≤ 25 stars a day, one nice-19 process, paused at pressure level 2. Priority on Mini #1: survey, then item 80, then an item 82 deploy window, then the backlog. Cached data first; any download stays inside the daily caps and archive notices; no new source, host or dependency.
   e. LEARNING: every result is stored on the star (kind, commit, inputs, reading). After Matt rules a star by name it becomes an answer-key row with its witnesses, and each check kind keeps a scorecard: how often its reading agreed with his ruling. Thresholds and bars never change by themselves; the scorecard is the evidence for a later, Matt-ruled step toward earned auto-closing.
   f. REPORTING: each day in CODE_STATUS — queued, run, and readings by kind; and a list "evidence attached, ready for Matt by name".
+
+## 2026-12-30 08:20 PT — ITEM 82 STAGE A DEPLOY ACCEPTED; new truth key e200cc5fc784 — Dipper analyst
+  a. Accepted under the 12-27 11:30 condition: truth gate 192/192, 0 differences, 0 errors, 0 network connects on e200cc5fc784; suite 209/209 on main (0c2b98e4e). From now every "gate key must stay" refers to e200cc5fc784.
+  b. Reused gate result (deploy82a3): accepted THIS time and as a rule only when all hold: identical fingerprint, no change under dipper/ between the gate and the suite, same window, gate result under 6 h old. Otherwise a fresh gate run.
+  c. First AWS batch (k2_survey_v56: 45 fetches, 186 MB, 0 stop lines) noted. Stage B (TESS) keeps its own deploy.
+
+## 2026-12-30 08:20 PT — RN 131 — RULED (a), built with stage B — Dipper analyst
+  Sources are derived at read time by joining results/aws_provenance on the star; fix the data.py comment. Conditions: the provenance log is permanent (never rotated or pruned, included in backups), and a test proves a star loaded via AWS shows its sources and versions in the reader. Matt can reverse.
+
+## 2026-12-30 08:20 PT — RN 130 — item 80 fresh calibration read — Dipper analyst
+  a. m = 2.07 accepted (m_fresh 1.13; floor 1.57 + 0.5); 0 planted closures on any host; the 24 held. Amendment 3 carries it.
+  b. SCOPE = the AS-BUILT reading (out of scope only when the hold IS recurrence-unjudged or harmonic-unjudged). It is the stricter one for bar 2 and does not drop trials the build did judge. Write it into amendment 3 in those words.
+  c. Reading 3 (LS rotation period locked onto the planted planet, H3, 9 trials): no change to A2.5 before the test; a named line in the test report for every planted trial where the measured rotation period equals the planted period. Added to (b) work: measure the rotation period with the candidate's in-transit points masked, so a strong planet cannot be read as the rotation.
+  d. THE TEST IS NOT DRAWN YET. In-scope own-family recovery (allowed) is H3 49%, H4 90%, H5 71% against bar 2's 95%: safe (nothing closes) but the test would fail as things stand. The bar is NOT lowered. (b) development continues; a fresh calibration after (b) decides when the test seeds are drawn. Reported to Matt today.
+
+## 2026-12-30 08:20 PT — RN 129 — ITEM 83 step 0 — RULED — Dipper analyst (under Matt's 12-29 direction)
+  1. Kinds 3 and 4 run on EVERY held star, named or not (stored auto_vetting values first; re-measure only what is missing). YES.
+  2. The stacked folded-epoch pixel look on the 169 fold-recovered stars is a NEW kind 5: built on a branch, its reading written first, and validated on known answers (known planets and known off-target eclipsing binaries, ≥ 20 each where the cache allows) before its readings are attached to any star. The 56 "higher cadence" stars: no re-run.
+  3. Kind 2 = (i): the item 74 two-witness reading from the stored archive_check; re-query only STALE stages, inside the daily caps and archive notices.
+  4. "Held" = all 1,273. Backlog order: Set aside (116) and extra-signal-on-known-host (8) first, then Open candidates (558), then single/two-transit (591).
+  5. NEW KIND 6, "MORE DATA, IS THE DIP ON TIME": TESS stars only (same mission), when sectors exist that the record did not use: predict the transit times from the stored ephemeris BEFORE loading, then read KEPT (a ≥ 3σ dip at ≥ 2/3 of the predicted times covered) / MISSED / NO NEW DATA. Built after kinds 2–4, downloads inside the caps.
+  6. The unnamed kinds: for "cached raw FITS for raw-truth" (639) and "the F118 folded-signal battery" (169) Code states whether code for them already exists and what it reads; each then needs my line. "Manual eyes" and "literature search" are not engine checks: those stars go on Matt's list with whatever kinds 1–6 found.

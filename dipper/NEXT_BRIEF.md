@@ -372,3 +372,6 @@ ITEM 83 — SETTLING CHECKS JOIN THE BATTERY (Matt 14:24/14:28 12-29; rule in AN
   b. BUILD: a settling queue that runs kinds 1–4 with existing code at a recorded commit; results stored under settling_checks on the star; class untouched.
   c. FAIL-FIRST TESTS: a check never changes class or closure state; an unnamed kind refuses to run; a reading is recorded with commit and inputs; the 25/day and pressure guards hold.
   d. START: new holds from the first batch after deploy; backlog ≤ 25 a day after item 80's fresh calibration ends. Daily report per rule (f), with the "ready for Matt by name" list grouped by reading.
+  e. ITEM 83 amendments 08:20 12-30 (RN 129): kinds 3–4 on every held star; kind 2 from stored archive_check + STALE re-queries; kind 5 (stacked folded pixel look) and kind 6 (more data, dip on time; TESS only) as ruled; backlog order Set aside → Open → singles. Build order: kinds 2–4 first, then 6, then 5.
+  f. ITEM 82: RN 131 (a) derive-at-read sources with stage B; truth key is now e200cc5fc784.
+  g. ITEM 80 (b) addition (RN 130 (c)): rotation period measured with the candidate's in-transit points masked. No test seed until a post-(b) fresh calibration shows in-scope recovery near bar 2 (analyst reads it first).
