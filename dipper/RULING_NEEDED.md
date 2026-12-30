@@ -3436,3 +3436,13 @@ Nothing is built yet and no check has run. Code read the existing code and the s
 - **Ledger behind the numbers:** 2,047 TESS stars: 453 closed or resolved, 243 held, 1,351 neither; 673 hold a stored pixel result.
 - **Still Code's recommendation:** choice 1 (ii) with 0 days for closed and 7 days for held. Under (i) the kept 40 GB only grows.
 - **Next on the branch:** the loop hook (one call after each batch's status run, logged in the daily file) with its test. That part waits for nothing and Code will build it; the deploy waits for the ruling and a window.
+
+### RN 136 addendum 2 — the loop hook is built; and a finding that blocks EVERY deploy while the disk is under the floor (Code, 12:43 PST 12-30)
+
+- **Hook built on the branch** (`rn135d-cacheclean`, 08bfa447e; nothing deployed). After each batch's status run the loop calls `dipper cacheclean --apply` once. A failure never stops the loop; the return code rides in the finished-batch reason, so a failing trim is visible. Tests written first: 0 failed. **Gate key with the branch code: e200cc5fc784, unchanged**, as the design said.
+- **FINDING: three suite tests fail on main right now, only because this machine's free disk is under 30 GB.** `tests/test_ev_surveyloop.py`, `tests/test_fi_turns.py` and `tests/test_fk_disk_line.py` each drive the loop with stubs but let it read the REAL free disk, so the real disk floor stops the stubbed batch (measured on main between the 12:40 heartbeat and 12:43: all three exit 1 with "free disk 28.4 GB is below the 30 GB floor"; six other loop tests pass).
+  - **What it means.** Until free disk is back over 30 GB, the full suite cannot reach 0 failed, so no deploy window can pass: not item 82 stage B, not this rule, not the RN 133 fix. Thinning the snapshots (RN 135 addendum) clears it; so does waiting for them to age out.
+  - **The fix, on the same branch:** those three tests now give the loop a fixed free-disk number; the disk floor itself is still tested with explicit byte counts. Run in the branch worktree: `test_fi_turns` 37 checks, 0 failed; `test_fk_disk_line` PASS; `test_ev_surveyloop` 75 of 76 (the one failure is the launchd file's working directory naming the main repo path, which is a worktree artefact and passes on main).
+  - One existing check in `test_ev_surveyloop` pinned the loop's commands to "next, status"; it now reads "next, status, cacheclean".
+- **Not run:** the full suite and the truth gate (the item 80 experiment is running, and there is no window). `dipper checkpoint` likewise.
+- **Changed files, for the window:** `dipper/cacheclean.py` (new), `dipper/cli.py`, `dipper/surveyloop.py`, `tests/test_rn135d_cacheclean.py` (new), and the three tests above.
