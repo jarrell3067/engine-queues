@@ -3315,3 +3315,43 @@ Nothing is built yet and no check has run. Code read the existing code and the s
   - Neither is a wrong verdict by itself: rotation at 1.9 d and 1.05 d from one of two stars 2 arcsec apart is still not a transiting planet. What is wrong is the name on the record and the star's stored radius, mass and magnitude, which the duration and dilution tests use.
 - **This is not caused by item 82 and stage B does not change it** (these names stay on the MAST route). It is reported here because the stage B measurement is what surfaced it.
 - **Recommendation.** (a) No verdict moves. (b) Code builds a read-only check that compares each cached TESS file's header TIC with the star's own number and lists every mismatch on the board, and reports the count over all cached TESS stars, not only these 33. (c) The two signal stars are named to Matt with this note before either is closed or packaged. (d) Whether selection should skip such names, or record the pair, is the analyst's call after (b).
+
+## RN 135 — THE SURVEY LOOP STOPPED ITSELF ON ITS DISK FLOOR at 10:58:15 12-30: 28.7 GB free, floor 30 GB (Code, 11:01 PST 12-30). Needs a decision on what to delete; Code has deleted nothing.
+
+- **What happened.** survey_v44 ended clean (50/50 ok, no retry). At its own pre-launch check the loop read 28.7 GB free, under the 30 GB floor ruled in RN 45, and stopped. This is the designed stop. No batch is half-run and nothing is damaged. Launches today: 2 of 6.
+- **Code's miss.** Item 63 F lists free disk in the standing health check. Code's check-ins this session did not read it, so this arrived with no warning. Free disk is read at every check-in from now on, and reported in HEALTH.
+- **Where the disk is (measured 11:01, 460 GB volume, 26 GB free):**
+
+| What | Size | Files |
+|---|---|---|
+| Kepler target-pixel files (`data/mastDownload/Kepler`, `*targ*`) | 83.2 GB | 32,914 |
+| Kepler light curves | 71.5 GB | 166,297 |
+| **TESS pixel cutouts (`data/tesscut`)** | **108.7 GB** | 6,627 |
+| TESS light curves | 31.9 GB | 16,468 |
+| K2 target-pixel files | 9.1 GB | 1,430 |
+| K2 light curves | 1.8 GB | 4,939 |
+| plots/ | 17 GB | |
+| Code's own session scratch (old worktrees, calibration plots) | 9.0 GB | |
+
+- **What is growing.** The TESS batches. The last five added 4.2, 1.6, 8.3, 5.9 and 9.1 GB; the K2 batches add under 1 GB. Almost all of it is pixel cutouts fetched for pixel triage. At three TESS batches a day that is 15 to 25 GB a day, so any one-off clear-out buys days, not weeks.
+- **The pixel cutouts by the board state of their star** (matched by position to the ledger; 40 files, 0.6 GB, unmatched):
+
+| Board state | Cutouts | Stars |
+|---|---|---|
+| Closed by automation, awaiting Matt | 59.5 GB | 368 |
+| Open candidates | 18.9 GB | 133 |
+| Single and two-transit signals | 17.1 GB | 82 |
+| False positive, activity (resolved) | 10.3 GB | 71 |
+| Set aside (held) | 1.2 GB | 10 |
+| Neighbour's signal, known planet, other resolved false positives | 1.2 GB | 10 |
+
+- **Every cutout is a download that can be fetched again** from TESScut; none is a measurement. The star record keeps the pixel-triage result. Deleting one costs a re-download if that star is triaged again.
+- **Options.**
+  - (a) Delete the cutouts of stars already RESOLVED (false positive, neighbour's signal, known planet): 11.5 GB, 82 stars. Free disk goes to about 38 GB. Roughly one to two TESS batches of room.
+  - (b) Also delete the cutouts of the 368 stars closed by automation and awaiting Matt: 59.5 GB more, to about 98 GB free. Their triage has run and its result is stored; a later look at one re-downloads about 160 MB.
+  - (c) Delete Kepler target-pixel files outside the truth arms: up to 83 GB. Since item 82 stage A these come back from AWS, not MAST. Code has not measured how many the truth gate or open Kepler candidates still read, so this is not ready to rule.
+  - (d) Make it standing: once a star's chain has finished and its pixel result is stored, its cutouts are not kept (or kept N days). This is the only option that stops the stop recurring. It is a code change in the download path; Code would bring a design with the fingerprint impact before building.
+  - (e) Lower the floor. Not recommended.
+  - Code's own scratch (the old stage A worktree and finished calibration plots, about 4 GB) can go at once on a word; it is too small to matter by itself.
+- **Recommendation.** (a) and (b) now, by a script that lists every file first and deletes only cutouts whose star's record holds a stored pixel-triage result; then (d) as a design. (c) after Code measures it. The loop resumes by kickstart (without -k) once free disk is over 30 GB; Code will not resume it on option (a) alone without saying so, because one TESS batch would stop it again.
+- **Until ruled:** the loop stays stopped. The dashboard, the item 80 experiment and the heartbeats carry on; none of them writes more than a few MB.
