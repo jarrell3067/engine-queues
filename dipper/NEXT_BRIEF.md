@@ -366,3 +366,9 @@ ITEM 80 (b) — DETECTION UNDER HEAVY SPOTS + HARMONIC DISCRIMINATION (Matt 15:5
      - shape: transit duration consistent with the host's stellar density (TIC radius/mass from cache) and a flat-bottom / ingress-egress test versus the smooth spot profile.
   c. CALIBRATION RULE: fresh W1+W2-style trials only; the 24 named H4 trials are a development set, reported separately and never used to set a threshold.
   d. REPORT in CODE_STATUS: what was tried; per-host planted recovery and false-hold on the fresh set; the out-of-scope held pile (stars and share by host). If (b) works, the analyst writes amendment 3 to bring H4-class hosts back in scope; until then they stay held.
+
+ITEM 83 — SETTLING CHECKS JOIN THE BATTERY (Matt 14:24/14:28 12-29; rule in ANALYST_RULINGS 12-29 18:15). Build on a branch; deploy under RN 83 (it writes to star records, so suite + truth gate, key unchanged expected: a check never alters a class).
+  a. STEP 0 (read-only, now): over every held star, list the further checks its workup names, by kind, with counts; map each to kinds 1–4 or mark "no named kind". Post the table; kinds outside 1–4 wait for my line.
+  b. BUILD: a settling queue that runs kinds 1–4 with existing code at a recorded commit; results stored under settling_checks on the star; class untouched.
+  c. FAIL-FIRST TESTS: a check never changes class or closure state; an unnamed kind refuses to run; a reading is recorded with commit and inputs; the 25/day and pressure guards hold.
+  d. START: new holds from the first batch after deploy; backlog ≤ 25 a day after item 80's fresh calibration ends. Daily report per rule (f), with the "ready for Matt by name" list grouped by reading.

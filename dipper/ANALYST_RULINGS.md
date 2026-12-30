@@ -282,3 +282,19 @@ Matt, verbatim (relayed 15:57 / 15:59): "Pair with a and c" — "Lets queue up b
   a. (2) code side: why_searched unchanged; the AWS reason goes in a separate field search.aws_not_used.
   b. (1) test side: check 1 keeps its MAST meaning by forcing the AWS route to decline; a NEW check proves the AWS fetch is bounded by the same induced-hang method (accept-and-stall socket; fetch raises within awssource.TIMEOUT_S). No assertion removed. Fail-first: the new check is shown failing against an unbounded stub before it passes.
   c. Re-deploy: branch full suite 210/210 first, then a Code-placed STOP window posted ≥ 30 min ahead, under the 12-27 11:30 gate-key condition (truth gate network-off 192/192 again on the new key). Item 80's fresh calibration keeps priority; the re-deploy uses a STOP_CALIB pause or waits for the run to end. Matt can reverse.
+
+## 2026-12-29 18:15 PT — SETTLING CHECKS JOIN THE BATTERY (ITEM 83) — Matt's direction; standing rule written by the Dipper analyst
+Matt, verbatim (chat 14:24 / 14:28 PT 12-29, relayed 14:33): "i dont need to pop in and say, if there's more we can do, do it, the engine can queue the pixel-level look and know fr sure if what it thinks is true, and learn from it" — "id like some movement and direction on this for both engines" — "if the engine gets something and says I CANT JUST CLOSE THIS BECAUSE THERE'S OTHER TESTS WE CAN RUN ... shouldnt the engine run the tests as part of the battery?"
+Matt on pacing (14:30, relayed 14:36), to "new holds first and the backlog in batches": "this is fine"
+STANDING RULE (starts now, per Matt's standing "per your recommendations"; he can reverse):
+  a. When a star is held and its workup names a further check that would settle it, the engine queues and runs that check itself. No go from Matt is needed to RUN a check.
+  b. A check NEVER moves a verdict. Closing a star, moving a graded star, re-enabling a closer: Matt's, by name. The star reaches him with the evidence attached and a plain reading. 78c stays count-only; the item 80 rule for tess-mdwarf activity closures is untouched; FILING HOLD stands.
+  c. Only NAMED check kinds run, each with its reading written before it runs, using the code and thresholds as they stand at a recorded commit (no tuning after seeing results). Starting kinds:
+     1. PIXEL-LEVEL LOOK (target pixel difference image + centroid): ON-TARGET / OFF-TARGET (names the neighbour) / CANNOT TELL, by pixelvet's existing thresholds. Evidence only: the off-target reading is still unvalidated (item 75).
+     2. ARCHIVE CROSS-REFERENCE (item 74, two independent witnesses): KNOWN (both agree on identity and period within 1%) / ONE WITNESS / NOT FOUND.
+     3. ODD-EVEN AND SECONDARY: ECLIPSING-BINARY-LIKE (odd/even depths differ ≥ 3σ, or a secondary ≥ 3σ) / CLEAN / CANNOT TELL (too few events).
+     4. GAIA NEIGHBOUR DILUTION (item 69 (d) dry-run method): depth still planet-sized after dilution / not / no Gaia match.
+     A new kind needs one line from me, with its reading, before it runs.
+  d. ORDER AND PACE: new holds first, in the idle time after their own batch. The existing held pile follows at ≤ 25 stars a day, one nice-19 process, paused at pressure level 2. Priority on Mini #1: survey, then item 80, then an item 82 deploy window, then the backlog. Cached data first; any download stays inside the daily caps and archive notices; no new source, host or dependency.
+  e. LEARNING: every result is stored on the star (kind, commit, inputs, reading). After Matt rules a star by name it becomes an answer-key row with its witnesses, and each check kind keeps a scorecard: how often its reading agreed with his ruling. Thresholds and bars never change by themselves; the scorecard is the evidence for a later, Matt-ruled step toward earned auto-closing.
+  f. REPORTING: each day in CODE_STATUS — queued, run, and readings by kind; and a list "evidence attached, ready for Matt by name".
