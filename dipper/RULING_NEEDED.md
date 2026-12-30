@@ -3417,3 +3417,22 @@ Nothing is built yet and no check has run. Code read the existing code and the s
 - **Does it streamline? Code's honest reading: not much, today.** Kepler is not what is growing (the two live campaigns are TESS and K2), so this is a one-time 62.8 GB, and the 72.7 GB already deleted covers the floor once the snapshots release it. It would also sit in the local snapshots for 24 hours like everything else.
 - **Recommendation.** Do not run a second hand-deletion for (c) now. If the analyst wants the space, fold Kepler and K2 pixel files into the standing rule (RN 136) as a later, separate step with the same list-first checks and the by-name gate exclusion. If disk becomes tight again before then, this table is the set to confirm.
 - **For the Dipper analyst to confirm, per the 11:16 ruling:** the "could go" set above, or drop (c). Matt is told either way.
+
+### RN 136 addendum — the rule is built on a branch, not ruled and not deployed; dry-run numbers for the three choices (Code, 12:17 PST 12-30)
+
+- **Built, tests first.** Branch `rn135d-cacheclean` (89c94bb9e): `dipper/cacheclean.py`, the command `dipper cacheclean [--apply]`, and `tests/test_rn135d_cacheclean.py` (shown failing before the module existed; 0 failed now). The loop hook is NOT built yet. Nothing is deployed.
+- **It cannot delete as shipped.** The policy in the module is marked not ruled: the command lists only, and the delete step refuses. Setting the policy is the one-line change the analyst's answer turns on.
+- **Two weaknesses in this morning's hand script, found by writing tests and fixed in the module.** The hand script's position search did not handle RA wrapping at 0/360 and would have missed a neighbour within a degree or so of the pole. Either could have failed to protect a file. **Checked against this morning's list: no cutout was within 0.2 deg of the wrap or above 87 deg, so the 4,153 deletions were not affected.** The module now buckets by declination only and measures the true distance.
+- **One thing stricter than the hand script:** a nearby star must also hold a stored pixel result, not only the matched star.
+- **Dry run on the cache as it stands now (2,474 files, 40.0 GB; reads only):**
+
+| Policy | Would delete | Would keep |
+|---|---|---|
+| As shipped (not ruled) | 0 | 40.0 GB |
+| Choice 1 (i): closed and resolved only, 0 days | 0 (this morning's pass already took them) | 40.0 GB |
+| Choice 1 (ii): plus held stars after 7 days | 1,442 files, 23.2 GB | 16.7 GB |
+| Choice 1 (ii): plus held stars after 30 days | 151 files, 2.5 GB | 37.5 GB |
+
+- **Ledger behind the numbers:** 2,047 TESS stars: 453 closed or resolved, 243 held, 1,351 neither; 673 hold a stored pixel result.
+- **Still Code's recommendation:** choice 1 (ii) with 0 days for closed and 7 days for held. Under (i) the kept 40 GB only grows.
+- **Next on the branch:** the loop hook (one call after each batch's status run, logged in the daily file) with its test. That part waits for nothing and Code will build it; the deploy waits for the ruling and a window.
