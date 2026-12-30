@@ -3124,3 +3124,82 @@ Nothing is built yet and no check has run. Code read the existing code and the s
    - No `BRIEF_item74.md` exists; the two-witness wording Code will use is NEXT_BRIEF item 74 (2) and BRIEF_item72's eclipsing-binary line ("Kirk or VSX EA/EB/EW, AND SIMBAD EB* or DR4 vari_eclipsing_binary at our period"; SB* alone never counts).
    - SIMBAD carries an identity and no period. So KNOWN = two independent sources agree on the identity, and at least one of them carries a period matching ours at 1x, 2x or half within 1%. ONE WITNESS and NOT FOUND follow from that.
    - There is no function that re-queries only the STALE stages: `archcheck` replaces the whole block. The first build reads the stored block and reports a STALE stage as CANNOT TELL for that witness; the STALE re-query (merging the new stage into the stored block under the star lock, history kept) is built second and stays inside the daily caps.
+
+### RN 132 addendum — the branch build so far, a DRY RUN of kinds 3 and 4, one correction to point 3, and a sixth point: kind 3's odd-even half is not validated (Code, 08:47 PST 12-30)
+
+- **Built on branch `item83-settling-checks` (2e2ed2e99; nothing deployed, nothing stored on any star).**
+  - `dipper/settling.py` and `tests/test_item83_settling.py` (written first and shown failing, now 0 failed).
+  - What the test holds: a stored reading changes no key but `settling_checks` (verdict and decision included); an unnamed kind refuses; a kind with no ruled reading refuses to store and can only be dry-run; each entry carries commit, inputs and time and the log is append-only; the 25-a-day cap and the pressure guard; a missing, stale or doubtful input reads CANNOT TELL.
+  - Kinds 2, 3 and 4 are all marked "not ruled" in the code until RN 132 is answered, so the module cannot write a reading yet.
+- **Correction to point 3 above (kind 4).** Code wrote that a correction of over 100 percent would read NOT PLANET-SIZED. The archive stage's own note for that case says the counterpart match is wrong, so the build reads it CANNOT TELL. The same for a match the stage itself flags as doubtful.
+- **DRY RUN over the 1,273 held stars, stored values only, nothing written** (`scratchpad/item83/dryrun_k3k4.csv`):
+
+| Kind 4 reading | Stars |
+|---|---|
+| STILL PLANET-SIZED (corrected depth at or under 3 percent) | 832 |
+| NOT PLANET-SIZED | 33 |
+| NO GAIA MATCH | 157 |
+| CANNOT TELL | 251 |
+
+  - The 251 are: the stage flags its own match as doubtful 90; no observed depth on the record 76; stage 2 STALE 72; stage 2 recorded nothing 10; stage 2 skipped 3.
+
+| Kind 3 reading | Stars |
+|---|---|
+| ECLIPSING-BINARY-LIKE | 332 |
+| CLEAN | 91 |
+| CANNOT TELL | 850 |
+
+  - 539 of the 850 are "too few events": fewer than 2 detected epochs and no fold the decider admitted, so there is no measured period to read either test at. Code's first version read the stored numbers anyway and called 230 such stars eclipsing-binary-like; the reader now refuses, using the code's existing epoch floor (`workup.SELECTION_MIN_EPOCHS`, 2).
+- **6. Kind 3's odd-even half is NOT validated, and the dry run says it probably over-fires. Code recommends no kind 3 reading is stored until it has been checked on known answers.**
+  - 285 of the 402 held stars with an admitted fold read ECLIPSING-BINARY-LIKE, almost all on the odd-even number alone.
+  - The number is the scorer's `odd_even.diff_sigma`. Its error comes from a random-phase null, and nothing has ever calibrated it as a 3-sigma test. Any signal whose depth varies from epoch to epoch (spots, or a planet with timing variations) can exceed 3.
+  - A first look at known answers, reads only: of 87 known eclipsing binaries found blind, 56 read ECLIPSING-BINARY-LIKE, 11 CLEAN, 20 CANNOT TELL. Of the known planets found blind, only 5 have a readable odd-even number, and 3 of those 5 read ECLIPSING-BINARY-LIKE. Five is far too few to state a rate, but it is the wrong direction.
+  - **What Code proposes, read-only, before any line:** run the kind 3 reader over the truth gate's known-answer records (confirmed planets and known eclipsing binaries) and report how often each side fires per class. The secondary half and the odd-even half are reported separately, so the analyst can keep one and hold the other.
+
+### RN 132 addendum 2 — point 6 measured: kind 3's odd-even number on the truth gate's known answers (Code, 08:49 PST 12-30)
+
+- **What was run.** The branch's kind 3 reader (2e2ed2e99) over the truth gate's stored records at key e200cc5fc784: 73 confirmed planets and 40 known eclipsing binaries, classes from `truth_targets_v2_s*.csv`. Reads only; nothing written but `scratchpad/item83/known_answers_k3.csv` (script `scratchpad/item83/known_answers_k3.py`).
+- **Only the odd-even half could be read.** These records carry no auto-vet or battery block, so there is no stored secondary on them. The secondary half is still unmeasured on known answers.
+
+| Class | Stars | Odd-even readable | Fires at 3 sigma or more |
+|---|---|---|---|
+| Confirmed planets | 73 | 70 | 8 (11 percent) |
+| Known eclipsing binaries | 40 | 33 | 11 (33 percent) |
+
+- **By where the fold sits against the catalogue period:**
+
+| Class | Fold at | Stars | Fires |
+|---|---|---|---|
+| Planets | the catalogue period | 48 | 4 |
+| Planets | half the catalogue period | 4 | 3 |
+| Planets | some other period | 18 | 1 |
+| Binaries | the catalogue period | 16 | 7 |
+| Binaries | half the catalogue period | 6 | 4 |
+| Binaries | twice the catalogue period | 6 | 0 |
+| Binaries | some other period | 5 | 0 |
+
+- **What it shows.**
+  - At the right period the number fires on 4 of 48 confirmed planets (8 percent). A calibrated 3-sigma test would fire on about 1 in 370.
+  - The four are KIC 3832474 (Kepler-30, the strong timing-variation system this repo uses as a regression target, 10.1 sigma), KIC 11253827 (7.6), KIC 11773022 (6.4) and KIC 11442793 (4.5).
+  - A fold at half the true period fires on 3 of 4 planets, at 86 to 164 sigma. That is the fold being wrong, not the star being a binary.
+  - It catches 11 of 33 known binaries. It misses all 6 folded at twice the catalogue period.
+  - On the held stars it fires on 285 of 402 with an admitted fold (71 percent), which is more often than on known binaries. So on the held stars it is mostly reading something other than a binary.
+- **Code's recommendation for point 6.**
+  - The odd-even half is NOT stored as ECLIPSING-BINARY-LIKE at 3 sigma. It needs its own calibration first (a threshold set on known answers, and a check that the fold is not at half the true period).
+  - Kind 3 could start as the secondary half alone, once that half has been read on known answers too. That needs records with a stored secondary: the 87 known binaries and the known planets on the board, not the truth gate's.
+  - Until the analyst rules, kind 3 stays dry-run only, as built.
+
+### RN 132 addendum 3 — the secondary half of kind 3 on the board's known answers (Code, 08:50 PST 12-30)
+
+- **What was read.** The stored secondary numbers on the board's own known-answer records, reads only: 125 known planets (found blind, or found at an alias) and 127 known eclipsing binaries (the same two shelves).
+
+| Class | Records | With a stored secondary | At 3 sigma or more | At 4 sigma or more |
+|---|---|---|---|---|
+| Known planets | 125 | 9 | 0 | 0 |
+| Known binaries | 127 | 97 | 31 | 31 |
+
+- **What it shows.**
+  - Moving the line from 4 sigma to 3 changes nothing on these records: every known binary that fires at 3 also fires at 4. (Point 1 above asked which number rules. On known answers the choice has no effect yet; the held stars are where it would.)
+  - It catches about a third of the known binaries that have a number.
+  - The planet side is NOT measured: 9 stars is too few to state a false-alarm rate. The truth gate's 73 confirmed planets carry no stored secondary.
+- **What would measure it.** Re-measure the secondary on the truth gate's 73 confirmed planets from cached light curves, offline, with `vetting.secondary_test` as it stands. That is a heavy job, so it waits for the item 80 experiment to end (one heavy process at a time). Code will run it then unless the analyst says otherwise, and report the count here. It writes nothing to any star.
