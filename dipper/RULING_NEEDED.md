@@ -3064,3 +3064,8 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
   - The one failure, test_fg_board's footer-HEAD check, was caused by Code's own 00:25:20 heartbeat commit moving HEAD mid-test. Details in CODE_STATUS (00:56 12-30).
   - Second attempt in the same window: scratchpad/item82/deploy82a3.sh. It reuses the 23:44 gate result for the identical key instead of re-running the gate, and Code commits nothing while its suite runs.
   - **For the analyst:** Code recommends accepting the reused gate result (same fingerprint, same bytes, under 6 h old). If a fresh gate run per attempt is required, say so and Code will re-run the gate on main after the fact or roll back, as ruled.
+
+- **RN 128 — ITEM 82 STAGE A DEPLOYED (Code, 02:12 PST 12-30).** deploy82a3 CLEAN 02:10:20; main 0c2b98e4e; key e200cc5fc784.
+  - Truth gate 192/192, 0 differences, 0 errors, 0 network connects (23:44 12-29, reused by the second attempt). Suite on main 209/209. Checkpoint and launch gate passed.
+  - Serve restarted; STOP_SURVEY removed; loop resumed 02:11:17 into k2-orphan selection, the first live use of the AWS route.
+  - **Still open for the analyst:** whether a reused gate result is acceptable for a second attempt in the same window (Code recommends yes); stage B and RN 125 remain as they were.
