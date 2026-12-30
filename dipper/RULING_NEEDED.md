@@ -3257,3 +3257,37 @@ Nothing is built yet and no check has run. Code read the existing code and the s
   - Fix `resolve_lines` so each line follows the vote it describes: a withheld result says "withheld for a person"; a strong test on a downgraded or rule-2 hold says what the hold is actually waiting for (the excluded structure, or a second strong indicator).
   - Built on a branch with a fail-first test on the four named stars' vote shapes. `workup.py` is inside the truth-gate fingerprint, so the key moves: it deploys under RN 83 with a fresh gate run, in the next deploy window (with item 83 or item 82 stage B).
   - The 43 held stars whose stored votes add up to a close but hold no verdict (read at 08:59; the earlier guess of a paused closer was wrong). Every one has a recorded reason, so this is not a second defect: 40 carry a stored `proposal` (a proposed disposition waiting for a person; 35 of them on regen runs, which propose and never dispose), 3 carry a `battery_hold`, and the 5 on survey runs among the 40 also carry a `verdict_history` (a verdict that was reopened). The fix above should give these a line that says a proposal is waiting, not the weak-test sentence.
+
+## RN 134 — item 82 stage B (TESS) is built and measured on a branch; report before the deploy, with four points for the analyst (Code, 09:52 PST 12-30)
+
+- **State.** Branch `item82b-tess-source` (acb35c5cc), cut from main. Nothing deployed. The deployed code does not read the new TESS table, so the live survey is unaffected.
+- **What is built, each with a fail-first test (`tests/test_item82b_tess.py`, 0 failed; the two stage A test files still pass):**
+  - RN 124 (b): the sector table from MAST's static `tesscurl_sector_<N>_lc.sh` scripts. One request at a time, 2 s apart; at most weekly; never on an RN 85 stop day; a 403, 429 or 503 stops at once and for the day; a failed or shorter script never replaces a stored one; one provenance line per script (url, bytes, sha256, time).
+  - RN 124 (c): every file name is checked to build a valid AWS key, and a script with any line that does not is refused by name. A TIC not in the table takes the MAST route with the reason recorded. The table is used only when it is whole (sectors 1 to M with no hole), because a missing sector inside the range would silently drop that sector from every star observed in it.
+  - RN 125: one daily probe for sector M+1's script, read back from the day's provenance log. 404 = current today; 200 = every TESS star takes MAST until a refresh; any other answer or none = MAST for the day. The label "table through sector M, built <date>" rides in the derivation text and in the probe line.
+  - RN 131 (a): `awssource.sources_for(star)` derives a star's AWS files and versions from the provenance log at read time. The star page shows them under "Files & provenance". The `data.py` comment is corrected. A test checks that no line in `dipper/` deletes or truncates the log.
+  - The suite runner now switches the AWS route off for every test. Without that, a test that loads a TIC with its sockets blocked would write a "no answer" probe into the day's real log and close the TESS route for the live survey for the rest of the day.
+- **The table (fetched 09:37 to 09:47 today, 110 requests, 579 s, no stop):** sectors 1 to 109, every script adopted, 0 bad lines, 1,756,902 light-curve rows, 346 MB read and 14 MB kept. Two earlier single requests at 09:01 confirmed the script format and the bucket's key layout.
+  - **Disclosure:** Code said it would fetch after survey_v44 ended and then fetched while the batch was still running. The survey was waiting on VizieR, not on MAST, and every later stage B step needed the table. 0 MAST error rows before, during or after.
+- **Measured against every real TESS search record on disk (offline; `scratchpad/item82/equiv_tess_sidecars.py`):**
+
+| Result, of 5,874 real search records | Stars |
+|---|---|
+| Table list equals the search list (files, labels, order) | 5,075 |
+| Equal once sectors newer than the search day are set aside | 3 |
+| Not in the table, and the real search was empty too (MAST route) | 763 |
+| Not in the table, but the real search listed files (MAST route) | 33 |
+| Different files, or a different order | 0 |
+
+  - All 33 are the same case: the search returned a DIFFERENT star's light curve (the files carry another TIC number, a close neighbour that was the 2-minute target). The table does not list them under the star's own number, so they stay on the MAST route and behave exactly as today. Named in `scratchpad/item82/equiv_tess_sidecars.csv`.
+- **AWS against the cache, content and version (ruling 11:30 b; `scratchpad/item82/xcheck_tess_b.json`):** 28 files of 28 stars, one per fourth sector from 1 to 109. 27 identical. **1 version difference, by name:**
+  - TIC 153951307, sector 21, `tess2020020091053-s0021-0000000153951307-0167-s_lc.fits`. AWS: PROCVER spoc-5.0.96-20230729, DATA_REL 73. Cached: spoc-4.0.27-20200326, DATA_REL 29.
+  - This is not AWS against MAST. Of the 198 cached sector 21 files, the 73 downloaded in July and August 2026 hold the old processing and the 125 downloaded in December hold the new one, under the same file names. MAST replaced the files in place; AWS matches what MAST serves now.
+  - Stage B never replaces a cached file, so this star keeps its cached copy.
+  - RN 124 (d): for all 28 stars every cached file name is in the table.
+- **Four points for the analyst.**
+  1. **The mixed-version cache.** The cache holds old and new processings of the same sector, by download date, and this predates item 82. Code recommends: no action inside stage B; a read-only count of how many cached TESS files are an older processing than the current one, reported separately.
+  2. **The provenance log is not backed up as far as Code can tell.** `results/aws_provenance` is not in git and not ignored, and Code knows of no backup job that holds it. RN 131 makes it the only record. Code recommends committing it with the daily status commits (it is about 25 KB a day). This needs a line because the standing rule is that Code never adds `results/`.
+  3. **How the build knows an RN 85 stop day.** There is no stored marker. Code derives it from the loop's own daily log: a retry that itself ended with retryable (MAST) error rows. Confirm or replace.
+  4. **The 33 neighbour-file stars.** For these the survey has been reading a neighbour's 2-minute light curve under the target's name. That is how the MAST search behaves and stage B does not change it. Code recommends a separate read-only look at whether those 33 records say so anywhere.
+- **Deploy plan, under RN 83 and the 11:30 gate-key condition.** `data.py` changes by one line, so the key moves: fresh network-off truth gate (192/192, 0 differences) and full suite 0 failed, in a Code-placed STOP window posted 30 minutes ahead, serve restarted after. Item 80's experiment is the one heavy job now running, so the window waits for it to end or is placed with it stopped; Code will post the window time before using it.
