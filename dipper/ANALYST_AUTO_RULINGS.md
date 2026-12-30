@@ -141,3 +141,12 @@ Matt can reverse.
 ### 2026-12-29 14:36 PT — SETTLING CHECKS, Dipper pacing — MATT, verbatim (relayed by the systems analyst)
 Matt (chat 14:30 PT 12-29), on the systems analyst's suggestion "new holds first and the backlog in batches. That's the right call even if it feels slower.": "this is fine"
 So for Dipper's standing rule: settling checks start with NEW holds; the existing held pile follows in batches sized by the Dipper analyst so the survey and Mini #1's memory keep priority. Batch size and order are the Dipper analyst's. Matt can reverse.
+
+### 2026-12-30 11:13 PT — RN 135 (disk floor stop) — RULED BY MATT: (a) and (b) now, then (d) (relayed verbatim by the systems analyst; deletions are Matt's alone and this is his word, not an auto ruling)
+Matt, verbatim (chat 11:11 PT 12-30): "build a and b now, and then build d for sure, work towards the fix"
+- (a) and (b), now, exactly as Code wrote them in RN 135: delete the TESS pixel cutouts (data/tesscut) of the 82 RESOLVED stars (11.5 GB) and of the 368 stars "closed by automation, awaiting Matt" (59.5 GB).
+- Conditions, all from Code's own recommendation: the script LISTS every file first and the list is kept; it deletes ONLY cutouts whose star's record holds a stored pixel-triage result; any cutout without one, the 40 unmatched files, and the cutouts of open candidates, single and two-transit signals and set-aside stars are NOT touched. Nothing but data/tesscut cutouts is deleted under this ruling: no light curves, no Kepler or K2 pixel files, no records, no *.lock files. No verdict moves; 78c stays count-only.
+- Resume: by kickstart (without -k) once free disk reads over 30 GB, with the free-disk number posted. The floor stays at 30 GB; (e) is not ruled.
+- (d), next: Matt wants the standing fix built. Code brings the design with its gate-fingerprint impact to the Dipper analyst first, as RN 135 says; the deploy follows the usual rule (full suite + truth gate, RN 83 window). The retention details (delete at once or keep N days) are the Dipper analyst's.
+- NOT ruled: (c) Kepler target-pixel files (Code has not measured what still reads them), and Code's own 4 GB of scratch (Matt did not name it).
+Matt can reverse.
