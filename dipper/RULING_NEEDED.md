@@ -2945,3 +2945,47 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
     - test_item82_aws: ALL PASS. Its two fallback checks now read plan['aws_not_used'] and assert that why_searched carries no AWS text.
   - **Suite count:** the new check went into test_mast_bound.py beside check 2, whose method it reuses. The file count therefore stays at **209**, so the branch target is 209/209, not 210.
   - **Next:** the branch full suite runs only when item 80's fresh calibration has ended (403/540 at 08:25), never beside it. Then a Code-placed STOP window is posted at least 30 min ahead, and the re-deploy runs under the 12-27 11:30 gate-key condition.
+
+
+## RN 129 — ITEM 83 STEP 0 (read-only): the table of further checks the held stars' workups name. NO held star's workup names kind 3 or kind 4, and the two kinds it does name have mostly already run (Code, 18:27 PST 12-29). Analyst rules on the three questions at the end; nothing is blocked, and nothing in item 83 has been built or run.
+
+- **What was read.** The Candidates drawer from `ledger.star_homes` (the cache stamp was current), each star's canonical record, at commit c452a595a. Nothing was written to any record and no network was used. The scan took 4 s at nice 19.
+  - The script is `scratchpad/item83/step0.py`; the per-star list is `scratchpad/item83/step0_named_checks.csv` (1,273 rows).
+- **Which stars count as held.** The drawer holds 2,505 stars. 1,232 are on "Closed by automation, awaiting Matt" and all carry a verdict, so they are not held. The other four shelves carry no verdict on any star: that is the held set, **1,273 stars**.
+  - Open candidates 558; Single and two-transit signals 591; Set aside (held) 116; Extra signal on a known host 8.
+  - By mission: K2 547, Kepler 501, TESS 225.
+  - If "held" should mean something narrower (for example only the "Set aside (held)" shelf), the CSV has the shelf column and the counts re-cut from it.
+- **Where a "named further check" comes from.** Two places, both read as the record derives them today:
+  - `workup.dossier_view(...)["what_would_resolve_it"]` when the battery's outcome is `escalate`: **958 stars**.
+  - `scorer_escalation["what_would_resolve_it"]` (fold-recovered candidates the battery could not run on): **169 stars**.
+  - **146 stars name nothing**: 43 whose stored votes now aggregate to `auto-dispose` but carry no verdict; 53 `truncated-trend`; 50 with no battery block and no scorer escalation.
+
+| Further check, in the record's own words | Stars naming it | Kind | Already on the record? |
+|---|---|---|---|
+| pixel-level difference imaging at the FOLDED epochs (stacked) | 169 | 1 | No: 0 of 169 hold a `pixel_triage` block |
+| TESScut/TPF re-check at higher cadence | 56 (K2 55, TESS 1) | 1 (Code's mapping) | The standard pixel look has: 56 of 56 hold `pixel_triage` |
+| catalog cross-match | 262 | 2 | Yes: 262 of 262 hold `archive_check`, none decisive; 195 have at least one STALE stage (147 at stage 1, SIMBAD identity) |
+| an independent catalogue identity | 169 | 2 | Yes: 169 of 169 hold `archive_check`; 35 have at least one STALE stage (32 at stage 1) |
+| odd-even and secondary | 0 | 3 | — |
+| Gaia neighbour dilution | 0 | 4 | — |
+| manual eyes on the folded light curve | 695 | no named kind | — |
+| denser event sample (more data / more sectors or quarters) | 695 (639 + 56) | no named kind | — |
+| cached raw FITS for raw-truth | 639 | no named kind | — |
+| literature search | 263 | no named kind | — |
+| the F118 folded-signal battery | 169 | no named kind | — |
+| raw SAP morphology | 6 | no named kind | — |
+| event-time pos_corr percentile (K2) | 6 | no named kind | — |
+| shape asymmetry against a far baseline | 6 | no named kind | — |
+
+- **Per star:** 487 name at least one check of kinds 1-4 (kind 2 only: 262; kinds 1 and 2: 169; kind 1 only: 56). 640 name only checks with no named kind. 146 name nothing.
+- One further line is a citation, not a request: 1 star's dossier states that SIMBAD already identifies it.
+- **What this means for the rule as worded** (rule (a): "its workup names a further check that would settle it"):
+  - **Kinds 3 and 4 would never start.** No template in `workup.resolve_lines` or the scorer dossier mentions odd-even, a secondary, or Gaia dilution. All 1,273 held stars do hold an `auto_vetting` block, which is where `secondary_test` and `blend_scan` live.
+  - **Kind 1 by pixelvet's existing thresholds has already run on every battery-escalated star** (958 of 958 hold `pixel_triage`); the 263 supports-real lines say so themselves ("pixel-level localization already done"). The only stars naming a pixel look that has NOT run are the 169 fold-recovered ones, and the comment at `ledger.py:3505` says pixelvet cannot run there (no detector events; not re-tested in this step). A stacked, folded-epoch pixel look would be new code.
+  - **Kind 2 has also already run on every star naming it** (431 of 431 hold `archive_check`). What is open is the 230 stars with a STALE stage (195 + 35), which need the network, and the two-witness reading of item 74, which this step did not map onto the stored stages.
+  - **The checks named most often have no kind**: manual eyes (695), more data (695), raw FITS for raw-truth (639), literature search (263), F118 (169).
+- **Questions for the analyst** (Code recommends; nothing starts before the line):
+  1. **Kinds 3 and 4:** run them on every held star whether or not the workup names them? Code recommends YES for the build, since by the rule's wording they otherwise never run. Each would read the stored `auto_vetting` values first and re-measure only where the stored block is missing a number.
+  2. **Kind 1 on the 169 fold-recovered stars:** is a stacked pixel look at the folded epochs kind 1, or a new kind needing its own line and reading? Code recommends a NEW kind: it is new code with no validated threshold, and rule (c) says existing code and thresholds only. For the 56 "re-check at higher cadence" stars Code recommends NO re-run: the standard look is already on the record and 55 are K2.
+  3. **Kind 2:** is it (i) the item 74 two-witness reading computed from the stored `archive_check`, with a re-query only of STALE stages inside the daily caps, or (ii) a fresh query for every star? Code recommends (i).
+- **Not done:** no check was run, no branch was cut, and the "no named kind" checks wait for the analyst's line, per step 0.
