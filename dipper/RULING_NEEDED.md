@@ -3203,3 +3203,35 @@ Nothing is built yet and no check has run. Code read the existing code and the s
   - It catches about a third of the known binaries that have a number.
   - The planet side is NOT measured: 9 stars is too few to state a false-alarm rate. The truth gate's 73 confirmed planets carry no stored secondary.
 - **What would measure it.** Re-measure the secondary on the truth gate's 73 confirmed planets from cached light curves, offline, with `vetting.secondary_test` as it stands. That is a heavy job, so it waits for the item 80 experiment to end (one heavy process at a time). Code will run it then unless the analyst says otherwise, and report the count here. It writes nothing to any star.
+
+### RN 132 addendum 4 — kind 2 built on the branch and dry-run; four choices Code made that the analyst may want to change (Code, 08:54 PST 12-30)
+
+- **Built:** `settling.read_kind2` on branch `item83-settling-checks` (8525432ab), tests 0 failed. It reads the stored archive check and the local EB catalogue snapshot. It queries nothing and stores nothing (kind 2 is marked not ruled).
+- **DRY RUN over the 1,273 held stars** (`scratchpad/item83/dryrun_k2.csv`):
+
+| Kind 2 reading | Stars |
+|---|---|
+| KNOWN | 5 |
+| ONE WITNESS | 211 |
+| NOT FOUND | 314 |
+| CANNOT TELL | 743 |
+
+  - Why the 743 cannot tell (corrected 08:55; the first version of this line gave wrong counts and called them all stale):
+
+| What did not answer | Stars |
+|---|---|
+| SIMBAD stale, VSX answered | 349 |
+| SIMBAD stale and VSX stale | 107 |
+| VSX stale, SIMBAD answered | 7 |
+| The record holds no stage 3 at all (VSX never asked), SIMBAD answered | 205 |
+| No stage 3 at all, and SIMBAD stale | 74 |
+| Stage 3 skipped | 1 |
+
+  - **A fifth point for the analyst.** 279 held records hold only stages 1 and 2 of the archive check, so VSX was never asked. That is not a STALE stage, and the ruling says "re-query only STALE stages". Code's recommendation: kind 2's re-query also runs a stage 3 that was never run, inside the same caps, because without it those 279 can never read anything but CANNOT TELL.
+  - The 5 KNOWN: KIC 3098194, KIC 5309353, KIC 8095110, KIC 8444552 (eclipsing binary, catalogued period matching ours at 1x or 2x) and KIC 6780052 (rotating star, catalogued 3.157 d against our 1.563 d).
+- **Choices Code made, as built. Each is one line to change.**
+  1. **Two witness groups, from BRIEF_item72's wording.** Group one is SIMBAD. Group two is VSX or the EB catalogue snapshot (Kirk 2016, Prsa 2022). Two hits inside one group count as one witness. Gaia's stored non-single-star flag is not read.
+  2. **Classes are wider than eclipsing binary.** The reader uses the board's existing class tables, so a rotating or pulsating star named by both groups at our period also reads KNOWN. Item 74 point 2 says "KNOWN EB / KNOWN VARIABLE", so Code kept both.
+  3. **Two sources agree on the class but the catalogued period is not ours: ONE WITNESS.** 121 held stars read this way (SIMBAD and VSX both say rotating, at a period that is not our signal's). The three allowed readings have no better fit; the "why" line says exactly this. A caution: for K2 stars the SIMBAD rotation tag and the VSX row often come from the same paper, so these two are not always independent.
+  4. **A stage 3 that is stale only for another table still answers for VSX.** 277 stars have stage 3 stale for the VizieR catch-all alone; their VSX answer is read.
+  - Not read by this kind: planet tags (SIMBAD Pl, VSX EP). A known planet belongs to the existing known-match step.
