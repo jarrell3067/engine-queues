@@ -3291,3 +3291,27 @@ Nothing is built yet and no check has run. Code read the existing code and the s
   3. **How the build knows an RN 85 stop day.** There is no stored marker. Code derives it from the loop's own daily log: a retry that itself ended with retryable (MAST) error rows. Confirm or replace.
   4. **The 33 neighbour-file stars.** For these the survey has been reading a neighbour's 2-minute light curve under the target's name. That is how the MAST search behaves and stage B does not change it. Code recommends a separate read-only look at whether those 33 records say so anywhere.
 - **Deploy plan, under RN 83 and the 11:30 gate-key condition.** `data.py` changes by one line, so the key moves: fresh network-off truth gate (192/192, 0 differences) and full suite 0 failed, in a Code-placed STOP window posted 30 minutes ahead, serve restarted after. Item 80's experiment is the one heavy job now running, so the window waits for it to end or is placed with it stopped; Code will post the window time before using it.
+
+### RN 134 addendum — point 4 read: the 33 neighbour-file stars (Code, 10:18 PST 12-30; read-only, offline)
+
+- **What they are.** For these 33 names the MAST search returns a 2-minute light curve whose own header names a different TIC. Measured from the cached file headers against the target's stored position, the two stars are 0.1 to 4.3 arcsec apart on the 8 that have a record: the same blended source on a 21-arcsec TESS pixel, catalogued under two TIC numbers.
+- **25 of the 33 have no star record** (searched at selection, never surveyed). Nothing to correct.
+- **8 have a record, and none of the 8 names the other TIC anywhere in it.** In every one the file's star is the brighter of the two:
+
+| Star (our name) | Light curve belongs to | Apart | Our Tmag / file's Tmag | Board state |
+|---|---|---|---|---|
+| TIC 677915855 | TIC 294750180 | 2.2 arcsec | 10.30 / 9.02 | **Open candidate** (1.051 d, 519 events) |
+| TIC 640561900 | TIC 25896647 | 2.4 arcsec | 10.94 / 8.43 | **Closed by automation, awaiting Matt** ("on-target rotational activity") |
+| TIC 1817023746 | TIC 379470817 | 0.1 arcsec | 9.54 / 7.10 | Searched, nothing found |
+| TIC 455768923 | TIC 455768921 | 4.2 arcsec | 10.60 / 7.18 | Searched, nothing found |
+| TIC 631638129 | TIC 231021849 | 1.9 arcsec | 11.17 / 10.90 | Searched, nothing found |
+| TIC 640358517 | TIC 242942985 | 3.3 arcsec | 9.49 / 6.17 | Searched, nothing found |
+| TIC 842890254 | TIC 453260209 | 1.9 arcsec | 10.55 / 10.42 | Searched, nothing found |
+| TIC 985829358 | TIC 255854921 | 4.3 arcsec | 8.80 / 4.43 | Searched, nothing found |
+
+- **What this means, and what it does not.**
+  - The six "nothing found" results are statements about the blended light of the pair, diluted by a brighter star. Their search bounds overstate what was ruled out for the fainter star we named. Code has not measured by how much.
+  - The two with a signal: the signal is in the brighter neighbour's 2-minute aperture. "On-target" in TIC 640561900's closure means on that aperture, not on the star we named. Whether the variable star is ours or the neighbour 2.4 arcsec away cannot be told from TESS pixels at all.
+  - Neither is a wrong verdict by itself: rotation at 1.9 d and 1.05 d from one of two stars 2 arcsec apart is still not a transiting planet. What is wrong is the name on the record and the star's stored radius, mass and magnitude, which the duration and dilution tests use.
+- **This is not caused by item 82 and stage B does not change it** (these names stay on the MAST route). It is reported here because the stage B measurement is what surfaced it.
+- **Recommendation.** (a) No verdict moves. (b) Code builds a read-only check that compares each cached TESS file's header TIC with the star's own number and lists every mismatch on the board, and reports the count over all cached TESS stars, not only these 33. (c) The two signal stars are named to Matt with this note before either is closed or packaged. (d) Whether selection should skip such names, or record the pair, is the analyst's call after (b).
