@@ -3101,3 +3101,26 @@ Read-only: `scratchpad/item83/step0b.py` over the same 1,273-row list, at commit
 - **Correction to RN 129.** RN 129 said a stacked, folded-epoch pixel look "would be new code". That was incomplete.
   - `foldvet.pixel_fold` already builds a stacked difference image over the covered epochs and measures it with `pixelvet.event_analysis`. It is Kepler-only (it refuses other missions) and has no reading attached.
   - So for kind 5: the 113 Kepler stars can start from existing measurement code; the 56 K2 stars need a new stamp recipe. In both cases the reading and its validation on known answers are still to be built, as ruled.
+
+## RN 132 — ITEM 83 build, kinds 2 to 4: four things the rule and the code disagree on, found before any reading is written (Code, 08:41 PST 12-30)
+
+Nothing is built yet and no check has run. Code read the existing code and the stored record shapes first (read-only; a research pass, then each point below re-checked by Code in the files named). Each point needs one line; Code's recommendation is given, and the parts that do not depend on the answers are being built on a branch meanwhile.
+
+1. **Two numbers in the kind definitions differ from the code as it stands.** Rule (c) says "the code and thresholds as they stand"; the kind text gives its own numbers.
+   - Kind 2 says the period must agree "within 1%". The one period matcher in the code, `koirescue.alias_ratio`, uses 2% (`tol=0.02`).
+   - Kind 3 says "a secondary >= 3 sigma". `vetting.secondary_test` flags at more than 4 sigma (it stores the sigma itself). The battery's bootstrap secondary (`workup.SECONDARY_ALARM_SIGMA`) is already 3.0.
+   - **Code recommends: the kind text wins.** Kind 2 calls the same matcher with 1%. Kind 3 reads the battery's stored bootstrap sigma against 3 where the star has one, and the stored auto-vet sigma against 3 where it does not; the reading records which one it read.
+2. **Kind 3, odd-even: there is no odd-even number in `auto_vetting`.** The only stored one is the scorer's (`ephemeris_corroboration.odd_even`, with `diff_sigma`), which exists only on stars the scorer ran on.
+   - **Code recommends:** read the stored scorer value where present; where absent, re-measure with the same function (`corroborate.score`) on the cached light curve; CANNOT TELL when it could not be measured. No new statistic.
+3. **Kind 4: the "item 69 (d) dry-run method" never ran, and no "planet-sized" threshold is written down anywhere.**
+   - Item 69 (d) was a DR3-against-DR4 comparison of the stored blend scans; ANALYST_RULINGS says "It never ran" and its output file does not exist. DR4 wiring is not approved, so Code cannot use it.
+   - What the record does hold: `archive_check` stage 2 (Gaia DR3, 10 arcsec cone) stores a dilution factor and a dilution-corrected depth per star, and `auto_vetting.blend` stores the 105 arcsec neighbours bright enough to fake the depth.
+   - The only depth ceiling in the code is `corroborate.MAX_PLANET_DEPTH` = 3%.
+   - **Code recommends this reading, written before anything runs:** NO GAIA MATCH when stage 2 found no counterpart; STILL PLANET-SIZED when the stored dilution-corrected depth is at or under 3%; NOT PLANET-SIZED when it is over 3% or cannot be corrected (over 100%); CANNOT TELL when stage 2 is stale or absent. The 105 arcsec neighbours are listed beside it as evidence, not read into the class. If a different method or number is meant, Code needs it named.
+4. **Storing the readings so they survive a re-survey moves the truth key.** NEXT_BRIEF expects "key unchanged".
+   - A new module `dipper/settling.py` does not move the key. But a resumed survey rebuilds a star's record and keeps only the keys listed in `survey._preserve_prior_vetting`; `survey.py` is in the fingerprint, so adding `settling_checks` to that list gives a new key.
+   - **Code recommends: add it, and take the new key.** The gate result is expected to be 192/192 with 0 differences, since no class or gated field changes. Without it, a re-surveyed star silently loses its readings.
+5. **Kind 2, for the record (no line needed unless the analyst disagrees).**
+   - No `BRIEF_item74.md` exists; the two-witness wording Code will use is NEXT_BRIEF item 74 (2) and BRIEF_item72's eclipsing-binary line ("Kirk or VSX EA/EB/EW, AND SIMBAD EB* or DR4 vari_eclipsing_binary at our period"; SB* alone never counts).
+   - SIMBAD carries an identity and no period. So KNOWN = two independent sources agree on the identity, and at least one of them carries a period matching ours at 1x, 2x or half within 1%. ONE WITNESS and NOT FOUND follow from that.
+   - There is no function that re-queries only the STALE stages: `archcheck` replaces the whole block. The first build reads the stored block and reports a STALE stage as CANNOT TELL for that witness; the STALE re-query (merging the new stage into the stored block under the star lock, history kept) is built second and stays inside the daily caps.
