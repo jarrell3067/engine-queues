@@ -3081,3 +3081,23 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
   - (b) Store it: pipeline or survey writes a `data_sources` block into the star JSON. That touches fingerprinted modules, so a new gate key and another RN 83 window.
   - (c) Accept the provenance log as the record and correct the comment.
 - **Code recommends (a)**, built with stage B so it goes through one deploy, plus the comment fix. Until ruled, the provenance log is the only place the source is recorded.
+
+### RN 129 addendum — ruling (6): the two unnamed kinds, and one correction to RN 129 (Code, 08:34 PST 12-30)
+
+Read-only: `scratchpad/item83/step0b.py` over the same 1,273-row list, at commit 65df63726. Nothing was written to any record and no network was used.
+
+- **"cached raw FITS for raw-truth" (639 stars: Kepler 281, K2 184, TESS 174). Code exists, and it has already run on all 639.**
+  - It is the battery's own raw-truth test (`workup.py`; `workup._load_raw` reads the star's cached SAP and PDCSAP light-curve FITS under `data/`).
+  - Every one of the 639 holds a stored raw-truth result, and none of them says "no cached raw FITS files found". Stored votes: inconclusive 360, supports-activity 144, needs-review 132, supports-real 3.
+  - The phrase comes from one fixed sentence in `workup.resolve_lines` ("a denser event sample, cached raw FITS for raw-truth, or manual eyes ... would be the next step"). The sentence is printed whenever only a weak test voted; it does not mean the raw files are missing.
+  - **Code recommends: not a check kind.** Re-running it would return the stored vote. If a line is wanted, the honest one is "raw-truth: already on the record", with the stored vote shown.
+  - Not looked into here: why 144 stars with a supports-activity raw-truth vote still fall under the "only a weak test voted" sentence. Code will read that and report it; it does not change the answer above.
+- **"the F118 folded-signal battery" (169 stars: Kepler 113, K2 56). Code exists, but it only measures.**
+  - It is `dipper/foldvet.py` (`foldvet.measure`). By Matt's 2026-10-07 ruling it is stage 1: no test in it votes, no threshold is applied, and it writes nothing to a record.
+  - It reads the cached light curve, the cached raw SAP and PDCSAP columns, the stored scorer block, and target pixel files for its pixel test (downloading them through pixelvet's path when they are not cached).
+  - Five measurements: raw-truth stacked on the fold, duration, rotation commensurability, secondary, and a stacked pixel difference image.
+  - None of the 169 holds a stored `few_epoch_dossier`.
+  - **Code recommends: not a check kind as it stands.** Rule (c) needs a reading written before it runs, and these numbers have no validated cut. It becomes a kind only after a calibration that the analyst reads.
+- **Correction to RN 129.** RN 129 said a stacked, folded-epoch pixel look "would be new code". That was incomplete.
+  - `foldvet.pixel_fold` already builds a stacked difference image over the covered epochs and measures it with `pixelvet.event_analysis`. It is Kepler-only (it refuses other missions) and has no reading attached.
+  - So for kind 5: the 113 Kepler stars can start from existing measurement code; the 56 K2 stars need a new stamp recipe. In both cases the reading and its validation on known answers are still to be built, as ruled.
