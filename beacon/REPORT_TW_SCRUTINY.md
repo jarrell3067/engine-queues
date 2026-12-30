@@ -277,3 +277,49 @@ Measured over the 6,235 Kepler stars on disk with a Quarter-2 long-cadence file 
 - It does not close the star. KIC 7033135 stays HELD; Matt rules it by name.
 - For the door tally: the two doors that fit, eb-door-v1 (secondary, odd-even) and eb-door-v2 (secondary), read this star as an eclipsing binary. Neither has standing here and the tripwire rule held the star, so nothing closed; but had they closed it, the label would have been wrong. The pending row is entered as "workup-only", not under a door.
 - Code's recommendation: instrument. Witnesses for an answer-key row: safe-mode flag 0.39 d before the event at the end of a 2.2-d gap; SAP 1.7% high while PDCSAP is 17.1% low; 76% of 6,234 other stars disturbed in SAP in the same half day against 5% in the control; 52 co-timed survey stars on 16 other modules; 4 quarter-edge epochs carrying 96% of the fold.
+
+## Addendum 2026-12-30 04:00 PST — AUTO-SETTLE Checks N8 + P8, KIC 3938173 (Q4, channel 72). Queued by Code under §AUTO-SETTLE (Matt 14:33 12-29). Still HELD; nothing closes.
+
+**Result: UNCLEAR.** The two checks disagree under the rule written before they ran (OBSERVED 03:56 12-30). The pixel check reads "the image moves" (instrument). The neighbour check does not support the prediction: 13% of the channel's other stars are disturbed, under the 20% line. The rule gives UNCLEAR for that pair, and that is the outcome entered. The workup predicted "instrument: the top event at 384.56 BKJD is the recovery after the Quarter-4 Earth-point gap".
+
+### Check N8: the other stars on disk (cached, no request)
+
+Measured over the 6,032 Kepler stars on disk with a Quarter-4 long-cadence file (0 unreadable), at c7d71ade. Artifact: `scratchpad/briefTWSCRUTINY/scrutiny8_neighbours.json` (09be55a109ef) from `neighbours8.py` (96f60ab1e2de), 03:56:40–03:57:05.
+
+Window A = 384.31–384.81 BKJD (the first half day after the gap) against 382.06–383.39 and 385.31–387.06. A star "is disturbed" when |depth| > 3 × its own scatter.
+
+- **The target:** raw flux 1.05% low (5.1 × its scatter); corrected flux 1.08% low (4.4 ×).
+- **Channel 72, the other 52 stars:** 7 disturbed in raw flux (13%). All 7 brighten; none dims. None dims as much as the target.
+- **Module 20's other channels:** 21 of 176 (12%), all brightening.
+- **Every other module:** 2,130 of 5,803 (37%): 1,032 dim and 1,098 brighten.
+- **Corrected flux:** 2 of 52, 4 of 176, 113 of 5,803 (2%).
+- **By the 03:56 rule:** the channel's share is 13%, under 20%. This CONTRADICTS "shared with the channel".
+
+**The control window failed, and the fault is mine.** I set window B 15 d later (399.31–399.81) without checking the quarter for gaps; it falls in the data gap 396.84–400.84, so it has no cadences. The verdict does not depend on it (the 20% line alone decides).
+
+**Added after the result, for information only:** the same windows 15 d earlier (369.31–369.81), `scrutiny8b_neighbours.json` (b02a37b0198d), 03:58:58–03:59:28. Disturbed in raw flux: 0 of 52, 2 of 176, 28 of 5,804 (0.5%). So an ordinary half day shows almost nothing, and the half day after the Earth point shows 37% of the focal plane. The disturbance is real and spacecraft-wide, but on this channel it is weak and brightens.
+
+### Check P8: the star's own pixel file (one search, one download)
+
+Measured over KIC 3938173's Quarter-4 long-cadence pixel file (4,116 cadences, 6 × 6 pixels; 2,683,282 bytes; fetched 03:57:34–03:57:47 through the MAST slot), at c7d71ade. Artifact: `scratchpad/briefTWSCRUTINY/scrutiny8.json` (102928577421) from `analyze_scrutiny8.py` (0f1b37dcd610), 03:58:03–03:58:07; picture `KIC_3938173_W1.png`.
+
+Window W1: in 384.31–385.06 (37 cadences), out 379.0–383.3 and 386.5–390.5 (369 cadences).
+
+- **A much brighter star sits on the stamp's right edge.** Columns 4 and 5 hold 559,000 and 581,000 e⁻/s; the target's 8-pixel aperture (columns 2–3) holds 115,000 e⁻/s.
+- **The bright star's light slides sideways:** in the window, column 4 loses 8,273 e⁻/s and column 5 gains 7,308 e⁻/s.
+- **Aperture:** loses 1.18% (1,363 e⁻/s). Its 8 pixels do not dim together: they range from 2.3% brighter to 5.7% dimmer; 3 of 8 gain.
+- **Halo ring:** loses 0.53%, less than half the aperture's fraction. Whole stamp: 0.18%.
+- **Centroid:** the aperture's column centroid shifts +0.0019 px, 13.8 × its out-of-window scatter (row −1.0 ×). The workup's −1.6σ used a nearer baseline that includes the ramp.
+- **Flux follows position:** aperture flux against column centroid, r = −0.999 over 384.3–390.5 (286 cadences) and −0.999 over the whole quarter (3,853).
+- **Frame by frame:** aperture flux 0.989 at 384.31, 0.986 at 384.50, 0.992 at 385.05, 0.997 at 385.60, 1.000 at 386.36. One smooth recovery over 2 d.
+- **By the 14:49 12-29 rule:** "the image moves or defocuses" is met on both of its clauses; "the star dims" is not met. This CONFIRMS instrument.
+- The control window W2 (15 d later) is undefined, for the same reason as N8's.
+
+### Verdict and what it means
+
+- **By the 03:56 rule: UNCLEAR** (P confirms, N contradicts).
+- **Code's reading, after the fact and labelled as such:** the pixels explain why N8 came out as it did. The dip is the bright neighbour's light shifting by two thousandths of a pixel as the telescope settles after the Earth point; most stars have no such neighbour and barely respond. The N8 threshold I wrote assumed a response the whole channel would share. That is an interpretation made after seeing the result, so it does not change the outcome.
+- **The second event** (1246.00 BKJD, Quarter 13, channel 12) also starts where an Earth-point gap ends; there the corrected flux is 0.85% low and the raw flux is not low (cached look, 04:00; REPORT_TW_NEW addendum).
+- **KIC 3938173 stays HELD;** Matt rules it by name. Code's recommendation: instrument.
+- **Not done:** a Gaia DR3 cone to name the bright neighbour (the rule allows one; it was not in the checks written at 03:56).
+- **Witnesses for an answer-key row:** top event begins at the end of the Earth-point gap 383.39–384.31; column 4 loses 8,273 e⁻/s while column 5 gains 7,308 e⁻/s; aperture pixels −2.3% to +5.7%; flux against column centroid r −0.999; halo loses 0.53% against the aperture's 1.18%; 37% of 5,803 stars on other modules disturbed in the same half day against 0.5% in an ordinary one; second event also after an Earth-point gap.

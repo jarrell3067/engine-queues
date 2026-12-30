@@ -287,3 +287,37 @@ Worked up under the analyst's TW-NEW-WORKUP standing rule. I ran the same tw12.p
 **Note for the analyst (not acted on):** the variability door does not fit this catalogued Mira. Its 289.5-d period is longer than a quarter, so the per-quarter preparation leaves steps at quarter edges and no cycle for the door to see.
 
 **What would settle it:** the same Quarter-2 half day on the other stars on disk (cached, no download). Queued under §AUTO-SETTLE; result in REPORT_TW_SCRUTINY.md.
+
+## Addendum, 2026-12-30 04:00 PST — KIC 3938173 (CS1 day 24, cs1:5304)
+
+Worked up under the analyst's TW-NEW-WORKUP standing rule: tw12.py at 03:54:58, cached data only, under nice and alongside CS1 day 24 (5.6 s; no MAST and no AWS request by it). Output: scratchpad/briefWK/tw12/wk_3938173.json (44a48c280322). The re-score reproduces the ledger S (37.41). **HELD for Matt; nothing moved.** The star was carried from day 23 and its files came from AWS. Second tripwire of the day.
+
+**Best reading: instrument.** The top event is the recovery after the Quarter-4 Earth-point gap: a 1% dip that begins where a 0.92-d data gap ends and fades over about 2 d. The settling checks are split, so the verdict under the pre-set rule is UNCLEAR (REPORT_TW_SCRUTINY.md).
+
+**What the ledger has:**
+- Scores: S 37.41 (threshold 34.62) and P 61.33 (threshold 60.80). Both are just over.
+- Fold: 84.879 d, 0.95 d long, 0.12% deep, 15 epochs.
+- Doors: instrumental fits (clause I3), no standing here. Brightening and variability do not fit. eb-door-v1, eb-door-v2 and blend could not run.
+- Identity: DOES-NOT-FIT (SIMBAD "2MASS J19044702+3903207", type *; no VSX row).
+
+**The top event** (384.561 BKJD, width 0.25 d; Q4, channel 72, module 20; 32.2 d into the quarter):
+- **Timing:** it begins where a 0.92-d gap ends (383.39–384.31). Quality flags before the gap: "Desaturation event" and "No fine point" at 383.33; "Earth point" and "Zero crossing" at 383.50.
+- **A ramp, not a dip:** the scorer's next four events are 384.83, 385.09, 385.36 and 385.62 (z 32.8 falling to 14.2), one recovery after the gap.
+- **SAP vs PDCSAP:** 1.03% low in raw flux and 1.09% low in corrected flux (scatter 0.21%). Unlike KIC 7033135, the dip is in the raw photometry.
+- **Centroid:** −1.6σ and −0.7σ against a baseline 0.75–2.5 d away.
+- **Co-timing ±0.25 d:** 26 other survey stars on 14 other modules have their own top event there (2.0 expected). The test does not fire at ±0.25 d (no flag inside the window); at ±2 d (45 stars, 17 modules, desaturation and zero-crossing flags) it fires.
+
+**The second event** (1246.00 BKJD, z 27.9, Quarter 13, channel 12), looked at in the cached file at 04:00:
+- It also begins where a 0.92-d gap ends (1244.92–1245.84), with the Earth-point flag at 1245.84.
+- There the corrected flux is 0.85% low while the raw flux is 0.37% high (inside its scatter of 0.57%).
+- So the star's two largest events both follow an Earth point.
+
+**Fold:** the epoch at 384.72 (the top event) carries 73% of the signal; n_eff 1.78. The other 14 epochs have a median depth of −0.01%. One event, not a period.
+
+**The star:** DR25 stellar row R 3.20 R☉, Teff 5,370 K, log g 3.63, Kp 12.74. DR25 TCE table: 2 rows (one at 447.3 d); neither is a KOI. 0 rows in Kirk EB, KOI, McQuillan, Davenport, Murphy, Benko.
+
+**Occulter size:** if the 1.2% dip were a non-grazing transit, 0.35 R☉ (3.4 R_Jup). Given for completeness.
+
+**Changing-period check** (second look, for the reader only): Z 77.57 at P′ 94.74 d, dP/P −0.50%; crosses THRESHOLD_chirp_v1 (66.204).
+
+**What would settle it:** the same Quarter-4 half day on the other stars on disk (cached), and the star's own Quarter-4 pixel file (one download). Both queued under §AUTO-SETTLE; results in REPORT_TW_SCRUTINY.md.
