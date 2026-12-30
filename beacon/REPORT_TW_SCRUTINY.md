@@ -323,3 +323,23 @@ Window W1: in 384.31–385.06 (37 cadences), out 379.0–383.3 and 386.5–390.5
 - **KIC 3938173 stays HELD;** Matt rules it by name. Code's recommendation: instrument.
 - **Not done:** a Gaia DR3 cone to name the bright neighbour (the rule allows one; it was not in the checks written at 03:56).
 - **Witnesses for an answer-key row:** top event begins at the end of the Earth-point gap 383.39–384.31; column 4 loses 8,273 e⁻/s while column 5 gains 7,308 e⁻/s; aperture pixels −2.3% to +5.7%; flux against column centroid r −0.999; halo loses 0.53% against the aperture's 1.18%; 37% of 5,803 stars on other modules disturbed in the same half day against 0.5% in an ordinary one; second event also after an Earth-point gap.
+
+## Addendum 2026-12-30 08:19 PST — KIC 3938173: the Gaia DR3 cone names the bright star on the stamp's edge. Still HELD; the outcome stays UNCLEAR (analyst 08:01, not retroactive).
+
+**Result: the cone NAMES THE NEIGHBOUR.** Gaia DR3 2100064189696086656, G 9.61, lies 7.3" from the target and falls at stamp column 4.89, row 3.05: on the saturated columns the pixel check saw. It is 3.04 mag brighter than the target in G, about 16 times the light. The reading was written in OBSERVED at 08:13, before the job was submitted.
+
+Measured over the 5 Gaia DR3 sources within 30" of the position in the star's Kepler file header (RA 286.19595, Dec 39.05576), at c7d71ade. One logged-in async job (089f1eaf-046c-11f2-97d3-bc97e148b76b-O; submitted 08:14:05, completed 08:15:06, fetched once, logged out 08:15:09). Artifacts: `scratchpad/briefTWSCRUTINY/fetch.json` (key gaia_3938173) and `scrutiny8_gaia.json` (9e0a5c28b8f5) from `fetch8_gaia.py` (0b304f606a8e) and `place8_gaia.py` (29ed35a8f436).
+
+| Gaia DR3 source | G | Separation | Stamp column, row | Note |
+|---|---|---|---|---|
+| 2100064189696084864 | 12.65 | 0.4" | 3.37, 2.04 | the target; RUWE 2.66 |
+| 2100064189696086656 | 9.61 | 7.3" | 4.89, 3.05 | **the bright neighbour**; RUWE 0.84 |
+| 2100064189696083584 | 16.37 | 25.0" | off the stamp | |
+| 2100064189697089024 | 20.12 | 25.6" | off the stamp | |
+| 2100064017897397888 | 17.88 | 29.8" | off the stamp | |
+
+- By the 08:13 rule: a source at least 2 mag brighter than the target at stamp column ≥ 4 → NAMES THE NEIGHBOUR.
+- None of the 5 has a Gaia variability flag or class.
+- The target's RUWE of 2.66 is high (a single well-behaved star sits near 1.0). Context only; nothing rests on it.
+- **What this adds:** the mechanism in the pixel check now has a named cause. A G 9.6 star 7" away saturates columns 4–5 of a 6-column stamp, and its light moves between those columns as the pointing settles after the Earth point.
+- **What it does not change:** KIC 3938173's outcome stays UNCLEAR in the tally (the analyst's new P/N rule is not retroactive), and the star stays HELD. Under the new rule (ii) this case would read CONFIRMED, since P shows the mechanism that makes N inapplicable. Code's recommendation is unchanged: instrument.
