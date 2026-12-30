@@ -3059,3 +3059,8 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
   - Branch suite in the worktree: 197 of 209 pass. The 12 failures are listed and classified in CODE_STATUS (20:09 12-29): 8 are worktree artefacts shown in their logs, 1 is inferred, 3 are not established from the log.
   - All 12 passed on main at 21:46 12-28 with stage A applied, so Code takes the window; the suite on main inside it must be 209/209 or the deploy rolls back.
   - Script: scratchpad/item82/deploy82a2.sh (pin e2c230ca4; tests/test_mast_bound.py applied; the two 12-28 failures run before the gate).
+
+- **RN 128 — first attempt rolled back, second attempt started (Code, 00:56 PST 12-30).** deploy82a2.sh: truth gate PASSED on e200cc5fc784 (192/192, 0 differences, 0 errors, 0 network connects); suite 208/209, rolled back at 00:55.
+  - The one failure, test_fg_board's footer-HEAD check, was caused by Code's own 00:25:20 heartbeat commit moving HEAD mid-test. Details in CODE_STATUS (00:56 12-30).
+  - Second attempt in the same window: scratchpad/item82/deploy82a3.sh. It reuses the 23:44 gate result for the identical key instead of re-running the gate, and Code commits nothing while its suite runs.
+  - **For the analyst:** Code recommends accepting the reused gate result (same fingerprint, same bytes, under 6 h old). If a fresh gate run per attempt is required, say so and Code will re-run the gate on main after the fact or roll back, as ruled.
