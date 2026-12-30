@@ -150,3 +150,9 @@ Matt, verbatim (chat 11:11 PT 12-30): "build a and b now, and then build d for s
 - (d), next: Matt wants the standing fix built. Code brings the design with its gate-fingerprint impact to the Dipper analyst first, as RN 135 says; the deploy follows the usual rule (full suite + truth gate, RN 83 window). The retention details (delete at once or keep N days) are the Dipper analyst's.
 - NOT ruled: (c) Kepler target-pixel files (Code has not measured what still reads them), and Code's own 4 GB of scratch (Matt did not name it).
 Matt can reverse.
+
+### 2026-12-30 11:16 PT — RN 135, the two items left out at 11:13 — MATT, verbatim (relayed by the systems analyst)
+The systems analyst told Matt that (c) Kepler target-pixel files and Code's own ~4 GB of scratch were not covered and asked if he wanted either included. Matt (chat 11:12 PT 12-30): "sure, if it will streamline things"
+- Code's own session scratch (the old stage A worktree and finished calibration plots, about 4 GB, as named in RN 135): may be deleted now. List first; nothing that a running job (the item 80 (b) experiment, its capture files, fresh_plan.json, any PREREG artefact) or an open report still cites.
+- (c) Kepler target-pixel files: approved by Matt ONLY ON HIS CONDITION that it streamlines, and it is not ready today. Order: Code first measures what still reads them (the truth arms, open Kepler candidates, item 83 checks). Then the Dipper analyst confirms the set. NEVER deleted: any file the truth gate reads (the gate runs with the network disabled and must still reproduce 192 of 192 with 0 differences), and any file of an open or held Kepler star. Only after that may the rest go, listed first. If the measurement shows little to gain or any risk to the gate, (c) is dropped and Matt is told.
+Matt can reverse.
