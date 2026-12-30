@@ -3069,3 +3069,15 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
   - Truth gate 192/192, 0 differences, 0 errors, 0 network connects (23:44 12-29, reused by the second attempt). Suite on main 209/209. Checkpoint and launch gate passed.
   - Serve restarted; STOP_SURVEY removed; loop resumed 02:11:17 into k2-orphan selection, the first live use of the AWS route.
   - **Still open for the analyst:** whether a reused gate result is acceptable for a second attempt in the same window (Code recommends yes); stage B and RN 125 remain as they were.
+
+## RN 131 — item 82 stage A: the AWS source is not in the saved star record (Code, 02:52 PST 12-30)
+
+- **What the ruling says (11:30 12-27):** one provenance line per fetched file, and "sources and versions carried into the star record".
+- **What is deployed:** the provenance line is written (results/aws_provenance/<date>.jsonl: source, key, etag, bytes, sha256, version, time, star). The per-file list also rides in the load's info dict, `info["search"]["aws_files"]`, and test_item82_aws checks it there.
+- **The gap:** the saved star JSON does not hold the load's search block and never has, so no star record written by k2_survey_v56 names AWS. Checked on the first 18 records: 0 carry an aws field. The data.py comment ("travel into the star record") overstates it. Code's miss on the branch; the test checked the info dict, not the saved file.
+- **Nothing is wrong with the data:** every file fetched is content-and-version checked and logged with its star, and the truth gate reproduced 192/192 on this code.
+- **Options:**
+  - (a) Derive it at read time: wherever a star's sources are shown, join the provenance log on the star's name. Nothing new is stored, which fits the project's rule that a derived fact is computed from its source. No fingerprinted module changes if the join lives in the reader.
+  - (b) Store it: pipeline or survey writes a `data_sources` block into the star JSON. That touches fingerprinted modules, so a new gate key and another RN 83 window.
+  - (c) Accept the provenance log as the record and correct the comment.
+- **Code recommends (a)**, built with stage B so it goes through one deploy, plus the comment fix. Until ruled, the provenance log is the only place the source is recorded.
