@@ -254,3 +254,36 @@ Worked up under the analyst's TW-NEW-WORKUP standing rule. I ran the same tw12.p
 **Changing-period check** (second look, for the reader only): Z 87.80 at P′ 86.729 d, dP/P +4.00%; crosses THRESHOLD_chirp_v1 (66.204). With one epoch carrying the fold, this is the same event again.
 
 **What would settle it:** the pixel-level (TPF) look around 353.4 BKJD, and the same Quarter 4 days on other stars of channel 75. Both need a MAST download and a ruling; neither is done here.
+
+## Addendum, 2026-12-30 03:19 PST — KIC 7033135 (CS1 day 24, cs1:5298)
+
+Worked up under the analyst's TW-NEW-WORKUP standing rule. I ran the same tw12.py at 03:16:43, cached data only, under nice and alongside CS1 day 24 (5.4 s; no MAST and no AWS request by it). Output: scratchpad/briefWK/tw12/wk_7033135.json (76c153fefbbf). The re-score reproduces the ledger S (91.08). **HELD for Matt; nothing moved.** The star was carried from day 23 and its files came from AWS.
+
+**Best reading: instrument / processing.** The top event is the recovery after the Quarter-2 safe mode, and it exists only in the corrected (PDCSAP) flux; the 92.75-d fold is the star's quarter-edge steps. The star is a catalogued Mira (VSX "HQ Lyr", type M, period 289.5 d; SIMBAD "V* HQ Lyr", Mi*), a giant: R★ 115 R☉, Teff 3,688 K, log g 0.22, Kp 13.18.
+
+**What the ledger has:**
+- Scores: S 91.08 (threshold 34.62) and P 292.97 (threshold 60.80). Both cross.
+- Fold: 92.747 d, 1.04 d long, 2.94% deep, 12 epochs.
+- Doors: eb-door-v1 fits (secondary, odd-even) and eb-door-v2 fits (secondary), neither with standing here. Brightening, variability and instrumental do not fit. Blend could not run (no pixel files in the survey).
+- Identity: KNOWN-TAGGED-ONLY (the two tags above; identity_cs1_2026-12-30.csv). Tags are context only.
+
+**The top event** (183.972 BKJD, width 0.5 d; Q2, channel 21, module 8):
+- **Timing:** it begins where a 2.2-d gap in the data ends (181.52–183.72). The file's quality column flags "Safe mode", "Earth point" and "No fine point" at 183.58, 0.39 d before the event.
+- **SAP vs PDCSAP:** over ±0.25 d, PDCSAP is 17.1% low (deepest bin 23.1%) while raw SAP is 1.7% HIGH. **The dip is not in the raw photometry.** It is made by the correction.
+- **Centroid:** +3.0σ and −5.1σ (+0.008 px and −0.039 px).
+- **Shape:** no ingress (the gap hides it); recovery over 1.2 d.
+- **Co-timing ±0.25 d:** 52 other survey stars on 16 other modules have their own top event there (2.9 expected; p ≈ 1×10⁻¹⁶). The test's flag clause is not met at ±0.25 d (no flag inside the window), so it does not fire there. At ±2 d: 110 stars on 20 other modules, with zero-crossing and desaturation flags; it fires.
+
+**Event list:** after 183.97 (z 91.1), the next events are six at 352.52–353.87 (z 66–54; the first days of Quarter 4), two at 630.70 and 631.70 (z 58, 53; a quarter start) and one at 1418.59 (z 52.6). They sit at quarter starts.
+
+**Fold:** 9 of the 12 epochs have data. The 4 within 1 d of a quarter edge (352.46, 537.96, 630.70, 1001.69) carry 96% of the signal (11%, 28%, 44%, 13%); the other epochs have a median depth of 0.2%. n_eff 3.30. 92.75 d is one Kepler quarter, so the fold is the quarter boundary repeating, not the star.
+
+**Catalogues on disk:** DR25 TCE table 10 rows (pipeline threshold crossings at 321.5 d, 427.6 d and others; none is a KOI). 0 rows in Kirk EB, KOI, McQuillan, Davenport, Murphy, Benko.
+
+**Occulter size:** if the 23% dip were a non-grazing transit, the occulter would be 55.5 R☉. Not a physical reading; given for completeness.
+
+**Changing-period check** (second look, for the reader only): Z 391.74 at P′ 79.25 d, dP/P +4.00%; crosses THRESHOLD_chirp_v1 (66.204). With the fold carried by quarter edges, this is the same structure again.
+
+**Note for the analyst (not acted on):** the variability door does not fit this catalogued Mira. Its 289.5-d period is longer than a quarter, so the per-quarter preparation leaves steps at quarter edges and no cycle for the door to see.
+
+**What would settle it:** the same Quarter-2 half day on the other stars on disk (cached, no download). Queued under §AUTO-SETTLE; result in REPORT_TW_SCRUTINY.md.

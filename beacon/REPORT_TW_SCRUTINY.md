@@ -249,3 +249,31 @@ Pixel numbers are measured over the Q4 long-cadence pixel file `kplr005390438-20
 - It settles the mechanism of the top event: image motion at the start of the quarter, on a star with a very small aperture. No light was lost.
 - It does not close the star. KIC 5390438 stays HELD; Matt rules it by name.
 - Code's recommendation: instrument. Witnesses for an answer-key row: stamp total −0.002% while the aperture loses 1.22% and the halo gains 2.07%; the fixed loser/gainer pixel pair in 175 of 175 frames; centroid −27σ with r −0.98; 57 of 104 same-channel stars with the same ramp and 100 of 104 with the same centroid move; one fold epoch carrying 91%; 0 catalogue rows.
+
+## Addendum 2026-12-30 03:19 PST — AUTO-SETTLE Check N7, KIC 7033135 (Q2, channel 21). Queued by Code under §AUTO-SETTLE (Matt 14:33 12-29). Still HELD; nothing closes.
+
+**Result: CONFIRMED.** The workup predicted "instrument / processing: the top event at 183.97 BKJD is the recovery after the Quarter-2 safe mode, present only in the corrected flux". Three in four of the other stars on disk are disturbed in the same half day, and the target's own raw flux does not dim. The readings and the verdict rule were written in OBSERVED at 03:18 12-30, before the check ran.
+
+Measured over the 6,235 Kepler stars on disk with a Quarter-2 long-cadence file (0 unreadable), at c7d71ade; cached files only, no download and no request, so no auto-settle download cap is used. Artifacts: `scratchpad/briefTWSCRUTINY/scrutiny7_neighbours.json` (4e96034f902e) from `neighbours7.py` (bb97c7ed576d; neighbours6.py with only the quarter, target and windows changed), 03:18:31–03:19:01.
+
+**Windows:** A = 183.72–184.22 BKJD (the first half day after the safe-mode gap) against 184.72–186.47. B = the same windows 30 d later (213.72–214.22 against 214.72–216.47), an ordinary half day, as the control. A star "is disturbed" when |depth| > 3 × its own scatter.
+
+**The other 6,234 stars:**
+- **Raw flux (SAP), window A: 4,756 are disturbed (76%).** In the control window B: 318 (5%). That is 15 times the control.
+- By place: channel 21 (the target's), 85 of 97 (88%), 83 of them dimming; module 8's other channels, 205 of 297 (69%); every other module, 4,466 of 5,840 (76%). It is the whole focal plane's.
+- Centroid moves more than 3σ in window A on 6,058 of 6,234 (97%).
+- **Corrected flux (PDCSAP), window A: 352 are disturbed (5.6%);** in B: 145 (2.3%). The standard correction removes the disturbance for 94% of stars.
+
+**The target:**
+- SAP, window A: 1.7% HIGH (z −2.4): no dip in the raw flux.
+- PDCSAP, window A: 17.1% LOW (z 7.8). In the control window its PDCSAP depth is −0.7%.
+- So for this star the correction puts a dip where the raw flux has none. It is a Mira with a 289.5-d period and large amplitude, which the correction's trend model is not built for.
+
+**By the 03:18 rule:** the share disturbed in A (76%) is at least 20% and at least 3 × the control (5%), and the target's SAP depth is below 3 × its scatter and opposite in sign to its PDCSAP depth. This SUPPORTS the prediction, so the verdict is CONFIRMED.
+
+**What this does and does not settle.**
+- It settles the top event: a spacecraft-wide disturbance after the Quarter-2 safe mode, turned into a dip by the correction on this one star. The star did not dim.
+- The fold was not part of this check. The workup measured it: 4 quarter-edge epochs carry 96% of the 92.75-d fold (REPORT_TW_NEW addendum).
+- It does not close the star. KIC 7033135 stays HELD; Matt rules it by name.
+- For the door tally: the two doors that fit, eb-door-v1 (secondary, odd-even) and eb-door-v2 (secondary), read this star as an eclipsing binary. Neither has standing here and the tripwire rule held the star, so nothing closed; but had they closed it, the label would have been wrong. The pending row is entered as "workup-only", not under a door.
+- Code's recommendation: instrument. Witnesses for an answer-key row: safe-mode flag 0.39 d before the event at the end of a 2.2-d gap; SAP 1.7% high while PDCSAP is 17.1% low; 76% of 6,234 other stars disturbed in SAP in the same half day against 5% in the control; 52 co-timed survey stars on 16 other modules; 4 quarter-edge epochs carrying 96% of the fold.
