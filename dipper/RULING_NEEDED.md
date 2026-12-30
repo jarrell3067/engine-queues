@@ -3235,3 +3235,25 @@ Nothing is built yet and no check has run. Code read the existing code and the s
   3. **Two sources agree on the class but the catalogued period is not ours: ONE WITNESS.** 121 held stars read this way (SIMBAD and VSX both say rotating, at a period that is not our signal's). The three allowed readings have no better fit; the "why" line says exactly this. A caution: for K2 stars the SIMBAD rotation tag and the VSX row often come from the same paper, so these two are not always independent.
   4. **A stage 3 that is stale only for another table still answers for VSX.** 277 stars have stage 3 stale for the VizieR catch-all alone; their VSX answer is read.
   - Not read by this kind: planet tags (SIMBAD Pl, VSX EP). A known planet belongs to the existing known-match step.
+
+### RN 133 — the "what would resolve it" lines say the wrong thing on 457 of the 1,273 held stars (Code, 08:59 PST 12-30)
+
+- **How it was found.** This is the read Code owed from the RN 129 addendum: why 144 stars whose raw-truth test voted "activity" still carry the sentence asking for "cached raw FITS for raw-truth". Read-only, over the 1,273 held stars, through `workup.dossier_view` as the dashboard reads it.
+- **The defect.** `workup.resolve_lines` has one branch for every hold that has no supports-real vote. It writes, for each deciding vote: "<test> voted supports-activity ... but is not by itself sufficient — a strong discriminating test (duration, rotation, or raw-truth) is needed to auto-dispose ...". That sentence is only true when the deciding votes are weak tests. The same branch is reached by holds that have nothing to do with weak tests.
+
+| Why the star is really held | Stars | What the line says instead |
+|---|---|---|
+| Only weak tests voted (the sentence is right) | 208 | correct |
+| A test withheld its own result for a person (needs-review) | 248 | says that test "voted supports-activity", which it did not |
+| An unclosed structure was excluded as a truncated trend, so the close was downgraded | 135 | says a strong test is needed, naming a strong test that already voted |
+| Item 77 rule 2: a repeating family with only one strong indicator | 31 | says raw-truth is not sufficient and that raw-truth is needed |
+| The stored votes add up to a close, but the star has no verdict | 43 | the same weak-test sentence |
+
+  - Named examples: EPIC 201116678 (duration withheld; the line says "duration voted supports-activity"); EPIC 201421468 (item 77 rule 2, 15 events, raw-truth the one indicator); EPIC 201097031 (truncated-trend downgrade; raw-truth and duration both voted activity); KIC 3233234 (stored outcome auto-dispose, no verdict).
+- **Where the lines are shown.** The dashboard's candidate panel, the plain-language explainer, and the "what would resolve it" list in the packaged ExoFOP note and Zenodo text for an unresolved candidate. Nothing has been filed with them (FILING HOLD).
+- **Why it matters for item 83.** Rule (a) starts from the check a workup names. On these 457 stars the named check is wrong, which is why "cached raw FITS for raw-truth" looked like a check kind in step 0.
+- **Not a verdict change.** The votes, the outcomes and the reason lines are right. Only the next-step sentences are wrong.
+- **Code's recommendation.**
+  - Fix `resolve_lines` so each line follows the vote it describes: a withheld result says "withheld for a person"; a strong test on a downgraded or rule-2 hold says what the hold is actually waiting for (the excluded structure, or a second strong indicator).
+  - Built on a branch with a fail-first test on the four named stars' vote shapes. `workup.py` is inside the truth-gate fingerprint, so the key moves: it deploys under RN 83 with a fresh gate run, in the next deploy window (with item 83 or item 82 stage B).
+  - The 43 held stars whose stored votes add up to a close but hold no verdict (read at 08:59; the earlier guess of a paused closer was wrong). Every one has a recorded reason, so this is not a second defect: 40 carry a stored `proposal` (a proposed disposition waiting for a person; 35 of them on regen runs, which propose and never dispose), 3 carry a `battery_hold`, and the 5 on survey runs among the 40 also carry a `verdict_history` (a verdict that was reopened). The fix above should give these a line that says a proposal is waiting, not the weak-test sentence.
