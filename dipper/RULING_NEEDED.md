@@ -2989,3 +2989,68 @@ Matt by name: not a monotonicity, credential or bot-block event. But it is the f
   2. **Kind 1 on the 169 fold-recovered stars:** is a stacked pixel look at the folded epochs kind 1, or a new kind needing its own line and reading? Code recommends a NEW kind: it is new code with no validated threshold, and rule (c) says existing code and thresholds only. For the 56 "re-check at higher cadence" stars Code recommends NO re-run: the standard look is already on the record and 55 are K2.
   3. **Kind 2:** is it (i) the item 74 two-witness reading computed from the stored `archive_check`, with a re-query only of STALE stages inside the daily caps, or (ii) a fresh query for every star? Code recommends (i).
 - **Not done:** no check was run, no branch was cut, and the "no named kind" checks wait for the analyst's line, per step 0.
+
+
+## RN 130 — ITEM 80 fresh calibration SCORED: m = 2.07, zero planted closures at that m, all 24 named trials held. Three readings need the analyst: own-family recovery is under 95% on H3 and H4; 67% of H5's trials are out of scope; and on H3 the measured rotation period locked onto the planted planet in 9 trials (Code, 19:00 PST 12-29). Calibration, NOT the test. No test seed is drawn.
+
+- **The run.** 540 of 540 trials, 0 fatal, 0 network calls, 64 self-pauses, 18.9 h of trial time; it ended 18:56 12-29. Branch 1561265e0. File sha256 a67bcb0ffb062531….
+- **m (A2.4).** m_fresh = **1.13**, set by trial 80127293 (H4 allowed, P 11.947 d, depth 0.18%, step-6 score 3.87, door F). Final m = max(1.13, 1.57) + 0.5 = **2.07**. It is written into PREREG amendment 3; the commit hash is in CODE_STATUS.
+- **Planted closures.** At margin 0, 29 H4 trials close with item 80 silent (20 allowed, 9 guarded; all by door F; scores 3.87-4.82). No other host has one. **At m = 2.07 there are none on any host.**
+- **The 24-trial development check passes:** all 24 are held at m = 2.07 (scores 3.44-4.65, all in the band).
+- **The scorer is checked against RN 127:** on calib_w12.jsonl it returns the same 24 trials, H4 only.
+
+**Per host, 90 planted trials each (70 allowed, 20 guarded):**
+
+| host | step 6 scorable | step-6 hold at Z_HOLD 5.0 | any hold, margin 0 | any hold, m = 2.07 | a door closes with the planet present | of those, item 80 silent at margin 0 | silent at m = 2.07 | out of scope | own family, in-scope, allowed | own family, in-scope, guarded |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H1 | 35 (55 abstain) | 33 | 33 | 33 | 0 | 0 | 0 | 0 | 63/70 (90%) | 8/20 |
+| H2 | 36 (54 abstain) | 36 | 37 | 37 | 0 | 0 | 0 | 0 | 39/70 (56%) | 7/20 |
+| H3 | 90 | 90 | 90 | 90 | 81 | 0 | 0 | 3 (band 0, A2.5 3) | 32/68 (47%) | 5/19 |
+| H4 | 90 | 49 | 60 | 90 | 89 | 29 | 0 | 40 (band 40) | 36/40 (90%) | 8/10 |
+| H5 | 90 | 29 | 90 | 90 | 89 | 0 | 0 | 60 (band 59, A2.5 1) | 24/24 (100%) | 3/6 |
+| H6 | 43 (47 abstain) | 30 | 30 | 36 | 0 | 0 | 0 | 6 (band 6) | 64/66 (97%) | 14/18 |
+
+- "Own family" is the harness's definition: tier3's family match on the mask-and-rerun signals, or the same alias match on a kept spot-subtracted family.
+- On the quiet hosts H1, H2 and H6 no closing door fires on any planted trial, so the trials item 80 does not hold there are not closures.
+
+**Three readings for the analyst** (none changes m):
+
+1. **Own-family recovery in scope is under bar 2's 95% on two of the three active hosts** (allowed region): H3 32 of 68 (47%), H4 36 of 40 (90%), H5 24 of 24 (100%).
+   - Every one of the unrecovered trials is held; none closes. But if the test resembled this set, bar 2's recovery clause would fail on H3 and H4.
+   - This is the baseline that the (b) development work has to move. Code starts (b) next and reports each of its three parts as worked or did not work.
+2. **The out-of-scope pile is 109 trials: H3 3, H4 40, H5 60, H6 6.** On H5 that is 67% of its trials, and on H4 44%. Over the three active hosts it is 103 of 270 (38%).
+   - A2.7's first-line rule ("more than half of the active test hosts' stars out of scope") is not met over the three hosts together, but H5 alone is past half.
+3. **The h = 1 report the 08:15 ruling asks for.** 211 planted trials have a period within 1% of an explaining period.
+   - **201 of them are the planet itself being the judged period** (the blind search found the planet first): H1 69, H2 44, H3 5, H6 83. No closing door fires on any of the 201.
+   - **10 are within 1% of the measured LS rotation period: H3 9, H6 1.** On H3 this is not chance. H3's LS period reads 29.9 d in 52 of its 90 trials, but in these 9 it equals the planted period: the rotation measurement locked onto the planet.
+     - In 7 of the 9, door F closes the star with the planet present. **All 7 are held, by step 6 alone** (recurrence-excess, scores 8.24-17.08). In 4 of the 7 the planet was not recovered as a family at all; in the other 3 its family was found and matched h = 1 of the LS period.
+     - Trials: 80127183, 80127196, 80127199, 80127200, 80127206, 80127210, 80127211 (door F); 80127201, 80127218 (no door; surviving-family). H6: 80127480 (no door; in the band).
+   - **Closures among the 211: 0.**
+   - **Scored beside it under the h = 1-included set (no re-run):** m_fresh = 0.00, final m = 2.07 (the 1.57 floor plus 0.5), 0 closures. Out of scope: H1 35, H2 33, H3 90, H4 90, H5 90, H6 43. Every trial on every active host is unjudged, as the ruling expected.
+   - A2.5 as ruled (h in 0.5/2/3) fired on 4 trials: 80127192, 80127202, 80127261 (H3) and 80127365 (H5). All four are also held by another route.
+
+**What Code does next, without waiting:**
+- Sets recurrence.NEAR_MARGIN = 2.07 on the branch, fail-first.
+- Starts the (b) development work (spot-model residual re-search, per-sector phase drift, a transit-shape/density test).
+- Runs the item 82 branch full suite (target 209/209) now that the calibration has ended, between item 80 jobs and never beside one.
+
+**Question for the analyst:** does reading 3 change anything in A2.5? The planet at the LS period is held today only because step 6 fires on H3. Code recommends no change before the test, and a named line in the test report for any planted trial where the LS period equals the planted period.
+
+### RN 130 addendum (Code, 19:01 PST 12-29) — the scope counts above use A2.6 read LITERALLY; the build applies the band more narrowly, and the two readings give different bar-2 pictures. Analyst rules which one is the scope.
+
+- **The two readings:**
+  - **Literal A2.6 (used in the table above):** a trial is out of scope whenever step 6 is scorable and its score is in the band 2.93-5.0, whatever else holds the star, or whenever a family meets A2.5.
+  - **As built (familyguard.refuse_record):** the band and A2.5 are consulted only when no family survives and step 6 did not hold. A trial is out of scope only when its hold IS `recurrence-unjudged` or `harmonic-unjudged`.
+- **They differ on every active host:**
+
+| host | out of scope, literal | out of scope, as built | in the band but already held by a family | own family, in-scope allowed, literal | own family, in-scope allowed, as built |
+|---|---|---|---|---|---|
+| H3 | 3 | 0 | 0 (the 3 are A2.5, held by step 6) | 32/68 (47%) | 34/70 (49%) |
+| H4 | 40 | 30 | 10 | 36/40 (90%) | 45/50 (90%) |
+| H5 | 60 | 0 | 60 | 24/24 (100%) | 50/70 (71%) |
+| H6 | 6 | 6 | 0 | 64/66 (97%) | 64/66 (97%) |
+
+- **Why it matters:** under the literal reading H5 passes bar 2's recovery clause on this set (24 of 24) only because 46 of its 70 allowed trials leave the denominator. Under the as-built reading H5 is at 71%, and all three active hosts are under 95%.
+- H1 and H2 are the same under both readings (0 out of scope).
+- m, the closure counts and the 24-trial check do not depend on the reading.
+- **Code recommends the as-built reading:** a star a surviving family already holds has been judged by the family test, so calling it out of scope removes trials the build did judge. It is also the stricter reading for bar 2.
