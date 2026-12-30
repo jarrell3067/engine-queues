@@ -304,3 +304,11 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
 - (1) What the analyst can verify from the repo: the only disk floor on record for Beacon is 25 GB, from the radio brief RS1 on the MacBook (NEXT_BRIEF item 92, 11-11). Whether run_cs1 / run_ac1 on Mini #2 enforce any floor is NOT verified; Code is asked to state it from the code. Measured use: 357.3 GiB free on 12-02 (BRIEF_CS1) → 286 GiB free on 12-30 (CODE_STATUS 10:42): 71 GiB in 28 days, 2.5 GiB a day on average (9 of those days had no survey); today's AWS day: 1.05 GB by 171 stars.
 - Analyst ruling (standing rule; protective; Matt can change the numbers): Beacon's disk floor on Mini #2 is 50 GiB free: below it, no new download starts (CS1, AC1, auto-settle) and Code reports; a heads-up goes to Matt at 100 GiB free. The floor stops work; it never deletes anything.
 - (2) Work item RETENTION-DESIGN in NEXT_BRIEF: design only, nothing built, NOTHING DELETED. Deletions are Matt's by word (and are on the analyst's never-decide list).
+
+## 2026-12-30 11:16 PST — HELD TRIPWIRES KIC 5390438, KIC 7033135, KIC 3938173 — RULED by Matt, verbatim (chat 11:16 PST 12-30)
+"lose all three as instrument effects"
+- Read as "close all three as instrument effects" (a dropped first letter; it answers the analyst's 11:14 recommendation, which named the three and ended "Name the ones you want closed"). Matt can correct this reading.
+  - KIC 5390438: instrument — image motion at the start of Quarter 4.
+  - KIC 7033135: instrument — processing artefact on a Mira (HQ Lyr) after the Quarter-2 safe mode.
+  - KIC 3938173: instrument — a bright neighbour's light shifting after an Earth-point gap. (Its auto-settle outcome stays logged UNCLEAR by the pre-set rule; the close is Matt's ruling.)
+- TW-CLOSE-21..23 in NEXT_BRIEF; answer-key rows with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-30.csv. No held star is waiting on Matt after this.
