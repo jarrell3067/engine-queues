@@ -320,3 +320,31 @@ STANDING RULE (starts now, per Matt's standing "per your recommendations"; he ca
   4. "Held" = all 1,273. Backlog order: Set aside (116) and extra-signal-on-known-host (8) first, then Open candidates (558), then single/two-transit (591).
   5. NEW KIND 6, "MORE DATA, IS THE DIP ON TIME": TESS stars only (same mission), when sectors exist that the record did not use: predict the transit times from the stored ephemeris BEFORE loading, then read KEPT (a ≥ 3σ dip at ≥ 2/3 of the predicted times covered) / MISSED / NO NEW DATA. Built after kinds 2–4, downloads inside the caps.
   6. The unnamed kinds: for "cached raw FITS for raw-truth" (639) and "the F118 folded-signal battery" (169) Code states whether code for them already exists and what it reads; each then needs my line. "Manual eyes" and "literature search" are not engine checks: those stars go on Matt's list with whatever kinds 1–6 found.
+
+## 2026-12-30 18:20 PT — RN 135 / RN 136 (disk floor, cutout rule) — Dipper analyst, inside Matt's 11:13 and 11:16 rulings
+Matt, verbatim (11:11): "build a and b now, and then build d for sure, work towards the fix" — (11:12, on scratch and the Kepler pixel files): "sure, if it will streamline things"
+  a. SNAPSHOT THINNING: not mine and not Code's (a local backup; deletions are Matt's). Asked of Matt tonight. Without his word the loop resumes by itself when free disk reads over 30 GB (about 10:51 12-31), by kickstart without -k, number posted.
+  b. RN 136 choice 1: (i) NOW — the standing rule deletes only what Matt ruled: cutouts of stars closed by automation or resolved, with a stored pixel-triage result, 0 days. Extending it to HELD stars' cutouts ((ii), after 7 days; Code's and my recommendation, since under (i) the cache grows about 7 GB a day) is a wider deletion than Matt ruled: asked of Matt tonight; the policy line stays (i) until he says.
+  c. Choice 3: a re-fetch failing on a MAST stop day is accepted (bounded error, already handled).
+  d. The three loop tests given a fixed free-disk number, the "next, status, cacheclean" pin, and the RA-wrap / declination fixes: approved (no assertion lost; the floor is still tested with explicit bytes).
+  e. Deploy under RN 83 with a FRESH network-off gate (key expected unchanged, e200cc5fc784; any difference rolls back).
+  f. RN 135 (c), Kepler pixel files: NOT now. Code's measurement says it streamlines little today (one-time 62.8 GB, Kepler is not what grows). No hand deletion; the measured "could go" table is kept as the set to bring to Matt if disk tightens again. The 192 truth-gate stars' files and every open or held star's files are never in it. Matt is told.
+
+## 2026-12-30 18:20 PT — RN 132 (item 83 kinds 2–4) — RULED — Dipper analyst
+  1. The kind text wins: kind 2 at 1% through the existing matcher; kind 3's secondary at 3σ, the reading recording which stored number it read.
+  2/6. KIND 3 IS SPLIT. The ODD-EVEN half is NOT stored: on known answers it fires on 8% of confirmed planets at the right period and on 71% of held folds — it is not a binary test as it stands. It becomes kind 3b, to be calibrated on known answers (threshold + a half-period-fold guard) before any reading. The SECONDARY half (kind 3a) may store readings only after its planet side is measured (re-measure on the 73 confirmed truth planets, offline, after item 80's experiment) and I have read the count.
+  3. Kind 4 as Code wrote it with its own correction: NO GAIA MATCH / STILL PLANET-SIZED (corrected depth ≤ 3%) / NOT PLANET-SIZED (> 3%) / CANNOT TELL (stale, absent, doubtful match, or a correction over 100%). The 105-arcsec neighbours are listed as evidence only.
+  4. settling_checks joins survey._preserve_prior_vetting; the key moves; accepted only under the 12-27 11:30 condition (fresh network-off gate, 192/192, 0 differences).
+  5. Kind 2 as built, with: the re-query also runs a stage 3 that never ran (same caps); choices 1, 2 and 4 accepted; choice 3 accepted with one addition — where SIMBAD's and VSX's entries cite the same paper they count as ONE witness, and where that cannot be told the "why" line says the two may not be independent.
+  Kinds 2 and 4 may store readings after deploy. Kind 3a waits for (2/6).
+
+## 2026-12-30 18:20 PT — RN 133 — RULED: fix resolve_lines as recommended — Dipper analyst
+  Each line follows the vote it describes (withheld-for-a-person; excluded structure; second strong indicator needed; proposal waiting). Fail-first on the four named vote shapes. No vote, outcome or verdict changes; workup.py is fingerprinted, so a new key under the 12-27 11:30 condition. Item 83 step 0's "named check" table is re-read after the fix.
+
+## 2026-12-30 18:20 PT — RN 134 (item 82 stage B) — RULED — Dipper analyst
+  1. Mixed-version TESS cache: no action inside stage B; a read-only count of cached TESS files on an older processing than MAST/AWS now serve, by sector, reported separately. No file replaced (the 12-27 re-derivation rule stands). Version difference recorded by name: TIC 153951307 sector 21 (cached spoc-4.0.27 / DATA_REL 29; AWS spoc-5.0.96 / DATA_REL 73).
+  2. results/aws_provenance (and the tesscurl script provenance) IS committed with the daily status commits: a named exception to "Code never adds results/", for these logs only.
+  3. RN 85 stop day derived from the loop's daily log: confirmed, fail-safe — if the log cannot be read, it is a stop day.
+  4. Neighbour-file stars: (a) no verdict moves; (b) build the read-only header-TIC check over ALL cached TESS stars and post the count; (c) TIC 677915855 (open candidate) and TIC 640561900 (closed by automation, awaiting Matt) carry a note naming the brighter neighbour and are not closed, accepted or packaged without it — named to Matt today; (d) selection policy after (b).
+  5. The early table fetch (during survey_v44, not after) is noted; no harm (0 MAST error rows). Stage B deploy approved under the 11:30 condition once the suite can pass (disk over the floor).
+  DEPLOY ORDER when disk is back, separate commits, survey priority between windows: cutout rule (key unchanged) → stage B → RN 133 fix + item 83 kinds 2/4.
