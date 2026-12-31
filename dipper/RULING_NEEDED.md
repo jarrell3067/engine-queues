@@ -3587,3 +3587,51 @@ One pass over file headers (`scratchpad/item82/header_tic_check.py`; outputs `he
 - Guard 1 works only at "any point", where it leaves 14 of 61 planets readable; on held stars it would turn most readings into CANNOT TELL.
 - The combination that separates the two classes on this set is: remove the siblings' predicted transits before measuring, and give no reading where a sibling is within 5% of a 2-to-1 period ratio (1 of 46 planets against 8 of 16 binaries). That changes what is MEASURED, so it is a new stored number, not a reading of the stored one: kind 3a would have to measure at reading time (cached light curve, offline), which rule (c) allows only if the analyst names it.
 - **For the analyst to say:** (i) adopt that combination and let kind 3a measure, (ii) adopt guard 1 at "any point" as worded and accept that most stars read CANNOT TELL, or (iii) leave kind 3a unstored. Code recommends (i), shown first on the held dry-run set (how many of the 29 held ECLIPSING-BINARY-LIKE readings survive) before anything is stored. Nothing is built until then.
+
+## RN 138 — ITEM 83 kind 5 (stacked pixel look): the reading validated on known answers, as ruled. One line needed before it may store (Code, 09:00 PST 12-31). The analyst rules.
+
+Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NOT ruled in the code: it refuses to store.
+
+- **The reading was written and committed before any measurement was looked at** (branch item83-kind5, 125772609, 08:51; the validation first ran at 08:53). It reads the existing stacked difference image (`foldvet.pixel_fold`, unchanged). The offset's uncertainty is the quarter-to-quarter scatter of the offset.
+  - OFF TARGET: offset at least 2.0 arcsec and at least 3 times its uncertainty.
+  - ON TARGET: offset under 1.0 arcsec, with the uncertainty small enough that 2.0 arcsec would have shown at 3 sigma.
+  - CANNOT TELL: everything else, including a stack that does not detect the dip (z under 3), fewer than 3 quarters, a saturated host, K2, or a measurement that could not run.
+- **What ran.** `scratchpad/item83/kind5_validate.py`: read-only, offline (0 connects attempted), cached pixel files only, one nice-19 process, 163 measurements, 0 errors. It paused itself three times at memory pressure 2 and stopped once (restarted with a resume). Per-star rows: `scratchpad/item83/kind5_validate.csv`.
+- **Four rows, never pooled:**
+
+| Row | Known answer | Stars | ON TARGET | OFF TARGET | CANNOT TELL |
+|---|---|---|---|---|---|
+| A | Real confirmed planets, folded at their own period | 49 | 17 | **3 (wrong)** | 29 |
+| B | Real off-target: KOI false positives with the centroid-offset flag, folded at that KOI's period | 16 | 0 | 8 | 8 |
+| C | Planted one pixel off, on row A's hosts | 49 | **1 (wrong)** | 12 | 36 |
+| D | Planted on the target, on row A's hosts (control) | 49 | 12 | **1 (wrong)** | 36 |
+
+- **Where the wrong readings are.**
+  - Row A: KIC 12116489 (2.5 arcsec, z 4.5), KIC 9757613 (2.1 arcsec, z 9.9) and KIC 7366258 (2.9 arcsec, z 21.8). All three are fainter than magnitude 14.7 and sit 3.1 to 3.6 times their uncertainty, just over the 3 sigma line.
+  - Row C: KIC 6508221 read ON TARGET at z 4.2. Row D: KIC 12116489 again, at z 4.2.
+  - So 3 of the 5 wrong readings are weak detections (z under 5), and all 3 wrong OFF readings on real planets are under 4 sigma.
+- **Most stars get no answer.** Of the 49 real planets, 12 are not detected by the stack and 17 fall between the cuts. The reading gives an answer on 20 of 49.
+- **Row B.** Of the 10 stars the stack detects, 8 read OFF TARGET, none ON TARGET, 2 between the cuts (1.2 and 1.4 arcsec). The other 6 are not detected.
+- **The same measurements re-read under stricter lines** (no new measurement; this is fitting on the same stars, so it shows direction, not a validated cut). Cells are ON / OFF / CANNOT TELL:
+
+| Detection gate, sigma | A real on-target (49) | B real off-target (16) | C planted off (49) | D planted on (49) |
+|---|---|---|---|---|
+| z 3, 3 sigma (as written) | 17 / 3 / 29 | 0 / 8 / 8 | 1 / 12 / 36 | 12 / 1 / 36 |
+| z 5, 3 sigma | 15 / 2 / 32 | 0 / 6 / 10 | 0 / 12 / 37 | 12 / 0 / 37 |
+| z 5, 4 sigma | 11 / 0 / 38 | 0 / 5 / 11 | 0 / 8 / 41 | 10 / 0 / 39 |
+| z 10, 4 sigma | 10 / 0 / 39 | 0 / 5 / 11 | 0 / 6 / 43 | 9 / 0 / 40 |
+
+  - At z 5 and 4 sigma there is no wrong reading in any row: 0 of 11, 0 of 5, 0 of 8, 0 of 10. The cost is fewer answers (11 of 49 real planets).
+- **Limits, stated.**
+  - The planted eclipses are all close in. The injector puts the eclipse on the brightest pixel next to the target's pixel, which is the one the target leans toward: 2.1 to 3.7 arcsec away (median 2.7), right at the 2.0 arcsec cut. At z 10 or more the measured offset is a median 0.75 of the planted one. Nothing was planted farther out, so the table says nothing about a blend 6 or 10 arcsec away except through row B.
+  - Row B's truth is the Kepler pipeline's centroid flag. The cached KOI table has the flag, not the size of the offset, so a row B star under 2 arcsec is not a failure of the reading. Only 16 of the 46 flagged stars with cached pixel files have a stored record folded at that KOI's period.
+  - Row A is 49 of the 73 truth planets (the ones whose stored fold is the planet's own period), all on multi-planet hosts, none saturated.
+  - KIC 7366258 reads 2.9 arcsec off at z 21.8. Code cannot tell from here whether that is the method or a real offset on a confirmed planet; its on-target planted control reads 1.1 arcsec.
+  - The z 5 / 4 sigma line was found on these stars. It has not been checked on stars it was not chosen from.
+- **What kind 5 can reach today:** 33 of the 113 held Kepler fold-recovered stars have cached pixel files. The other 80 need a paced fetch (the planner's part, not built). The 56 K2 stars wait for a stamp recipe.
+- **For the analyst to say (one line):**
+  - (a) **Code recommends:** move the two lines to z 5 and 4 sigma, re-check them on known answers they were not chosen from (the other 24 truth planets at their stored fold where usable, the row B stars not yet folded, and planted eclipses two pixels out), and only then rule kind 5 to store. Code brings those counts back first.
+  - (b) Rule kind 5 to store now at z 5 and 4 sigma, on the table above.
+  - (c) Rule it as written (z 3, 3 sigma), accepting 3 of 20 real planets read OFF TARGET.
+  - (d) Leave kind 5 unstored.
+  - Either way the reading only attaches a line to a held star. It moves no verdict.
