@@ -209,3 +209,38 @@ Measured over the 11 crossing rows in ac1 ledger lines 467–494 (tonight's run,
 - **One would-be wrong close gets through: KIC 9410527** (line 481, pulsator arm, held-out; fold 0.99 d, secondary clause). Condition 1 had nothing to read: VSX has no entry for it, and SIMBAD did not answer that night (both lookups "no response"). Condition 2 does not apply (n_eff 1,157).
 - **What that shows:** as pre-registered, a failed catalogue lookup counts the same as "no conflict tag". That breaks "could-not-run is not a pass". A v3 would have to say that a star whose SIMBAD lookup failed is "condition 1 could not run" and is not closed. I have not changed v2.
 - Also tonight: KIC 5640750 (line 483), a Kirk EB that crosses both scores with n_eff 2.15, so neither EB door runs on it. It is never an EB self-close under any version, and 2b never gets to act on it.
+
+## AP1 EB self-close: FORWARD test (Code, 2026-12-31 08:18 PST; analyst ruling 08:01 12-31)
+
+**The rule tested:** v1 + veto + condition 1 (class conflict), frozen at pre-registration 795bfed854f9. Condition 2 (quarter fold) is a warning flag only. Shadow mode: no ledger, door, dossier or book changes. Script `scratchpad/briefAP1/forward_eb_close.py` (98dbabecac72), which runs the unchanged v2 scorer and tallies the new lines.
+
+**Words:** "would close" = the rule closes the row as an eclipsing binary. Right = a Kirk 2016 EB (AC1), or an EB in the answer key or catalogues (CS1). Wrong = a must-not-close row or a rotation / pulsator arm row (AC1), or a non-EB class (CS1). Unlabelled = no class anywhere (CS1 only). Precision = right / (right + wrong); the 95% lower bound is the one-sided exact (Clopper-Pearson) bound.
+
+### Per day
+
+| Day | Lines | Rows v1 + veto would close | Blocked by condition 1 | Would close | Right | Wrong | Unlabelled |
+|---|---|---|---|---|---|---|---|
+| AC1, night of 12-30 (scored after the pre-registration; before the ruling's start date) | 467–494 | 5 | 0 | 5 | 4 | 1 | n/a |
+| CS1, 12-31 so far | 5,565–5,674 | 2 | 2 | 0 | 0 | 0 | 0 |
+| AC1, 12-31 | none yet (runs tonight) | | | | | | |
+
+Measured over those ledger lines at 309e2755: `scratchpad/briefAP1/forward/eb_forward_2026-12-30_night.json` (824b188aa39c) and `eb_forward_2026-12-31_to5674.json` (a65c93fa014e). The CS1 row is the day so far; the day's final row is written at the close.
+
+### The rows
+
+- **AC1 right (4):** KIC 5374999, 8097902, 9935245, 3956545: all Kirk EBs with a VSX EB type.
+- **AC1 wrong (1): KIC 9410527** (line 481, pulsator arm, held-out; fold 0.99 d). Condition 1 did not block it because it had nothing to read: VSX has no entry, and both SIMBAD lookups failed that night ("no response"). **The 08:01 ruling's count of wrong closes (one, KIC 9956120) was written before this row was reported; with it the count on AC1 "other" rows is two.**
+- **CS1 blocked by condition 1 (2):** KIC 7274171 (the held Mira HN Lyr; VSX M, SIMBAD Mi*; fold 92.05 d) and KIC 4990101 (VSX SRB, SIMBAD LP*; fold 89.20 d). Both also carry the quarter-fold flag. Without condition 1 both would have closed as eclipsing binaries.
+
+### Precision on AC1 held-out, forward rows only
+
+| Rows | Would close | Right | Wrong | Precision | 95% lower bound |
+|---|---|---|---|---|---|
+| Lines 467–494 (night of 12-30) | 4 | 3 | 1 | 75% | 25% |
+| From 12-31 on | 0 | | | not measurable yet | |
+
+Four rows is too few to say much: the lower bound is 25%.
+
+### One point for the rule (not changed by Code)
+
+A failed catalogue lookup is read as "no conflict tag". That is how KIC 9410527 got through. Under "could-not-run is not a pass", a row whose SIMBAD lookup failed should count as "condition 1 could not run" and not close. That would be a change to the frozen rule, so it is the analyst's or Matt's to make; the forward tally keeps the rule as frozen and counts the row as wrong.

@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-31 08:18 — AP1-EB-FORWARD OPEN, daily (analyst 08:01 12-31): rule v1 + veto + condition 1, frozen at prereg 795bfed854f9. First run: scratchpad/briefAP1/forward/ (AC1 night of 12-30: 5 would close, 4 right, 1 wrong; CS1 12-31 so far: 2 blocked by condition 1, 0 would close). Report in REPORT_AP1 (queue copy). Next: CS1 day final at the close, AC1 when tonight's run ends.
 2026-12-30 18:20 — AP1-EB-TIGHTEN-2 DONE (shadow mode): prereg 795bfed854f9, re-score in scratchpad/briefAP1/eb_close_v2.json, report in REPORT_AP1 (queue copy). Both bars pass; condition 1 carries it; condition 2 costs one Kirk EB (KIC 4054905). OPEN: the forward test on later ledger lines.
 2026-12-30 18:12 — Rulings of 18:01: AP1-EB-TIGHTEN-2 OPEN (shadow mode; pre-register, then re-score AC1 and the CS1 crossings; report in REPORT_AP1). BRIEF_CS1 40 GiB amendment note: noted. RETENTION: no build, waiting for Matt.
 2026-12-30 17:44 — DONE at the close: TW-CLOSE-21..23 applied (17:24); lock-test helper fix (08:01 ruling 3); DISK FLOOR 50 GiB in run_cs1.py and run_ac1.py (11:14 (b)); fingerprint unmoved. OPEN for the analyst: BRIEF_CS1.md still names 40 GiB; loaders, draw and auto-settle scripts have no floor of their own (check-in enforces).
