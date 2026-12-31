@@ -199,3 +199,13 @@ Measured over the 147 crossing stars in cs1 ledger lines 1–5,564 at 309e2755, 
 
 ### One fault of mine
 The first run (18:15–18:17) could not compute condition 2 for any row: the scorer read the cached segments the wrong way. Condition 1's numbers were on screen at that point. I fixed the scorer, not the rule, and re-ran; the first output is kept as `eb_close_v2_run1_c2_could_not_run.json`. Condition 1's numbers are the same in both runs.
+
+### AP1-EB-TIGHTEN-2 — first forward rows (Code, 2026-12-30 23:45 PST)
+
+Measured over the 11 crossing rows in ac1 ledger lines 467–494 (tonight's run, scored after the pre-registration) at 309e2755, scratchpad/briefAP1/eb_close_v2_to494_5564.json; same file 795bfed854f9, unchanged:
+
+- Must-not-close: 0 closes (bar holds).
+- Labelled EBs (Kirk): 4 closed by v1, 4 kept under both conditions. None lost.
+- **One would-be wrong close gets through: KIC 9410527** (line 481, pulsator arm, held-out; fold 0.99 d, secondary clause). Condition 1 had nothing to read: VSX has no entry for it, and SIMBAD did not answer that night (both lookups "no response"). Condition 2 does not apply (n_eff 1,157).
+- **What that shows:** as pre-registered, a failed catalogue lookup counts the same as "no conflict tag". That breaks "could-not-run is not a pass". A v3 would have to say that a star whose SIMBAD lookup failed is "condition 1 could not run" and is not closed. I have not changed v2.
+- Also tonight: KIC 5640750 (line 483), a Kirk EB that crosses both scores with n_eff 2.15, so neither EB door runs on it. It is never an EB self-close under any version, and 2b never gets to act on it.
