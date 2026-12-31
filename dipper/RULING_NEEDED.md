@@ -3539,3 +3539,51 @@ One pass over file headers (`scratchpad/item82/header_tic_check.py`; outputs `he
 - **Not measured here:** the battery's bootstrap secondary, which kind 3a reads FIRST where a star has one (6 of the 29 held ECLIPSING-BINARY-LIKE dry-run readings come from it; 23 from the auto-vet number measured here). It needs the full battery per star and is a longer job.
 - **Code's recommendation: kind 3a does not store yet.** An 8% false alarm on confirmed planets, with half of it from sibling planets, is too high for a reading called ECLIPSING-BINARY-LIKE. Two guards would address what was seen, each to be shown on these same 113 stars before any reading: (1) do not read the secondary where a known or detected second signal on the star predicts a transit at phase 0.5; (2) read the battery's bootstrap number only, since it is built from the star's own scatter. Say if a different guard is wanted, or if 8% is acceptable with the reading renamed.
 
+### RN 132 addendum 6 — kind 3a: both guards on the same 113 stars, as ruled 08:20 12-31 (Code, 08:48 PST 12-31) — for the analyst to read before any reading is stored
+
+- **What ran.** `scratchpad/item83/secondary_guards.py`, read-only, offline (0 connects attempted, all would be refused), one nice-19 process after the item 80 pool job ended, 3 minutes, run twice (the second pass added columns; it reproduces the first on 113 of 113). The same 73 confirmed planets and 40 known eclipsing binaries as addendum 5, the same light curve, the same fold. The auto-vet number reproduces addendum 5 on 113 of 113. Per-star rows: `scratchpad/item83/secondary_guards.csv`. Nothing was written to any star.
+- **"Fires" below means 3 sigma or more**, the line kind 3a reads. "Readable" is kind 3a's own rule (a measured period that is the BLS peak): 61 planets, 26 binaries.
+
+**Guard 2: the battery's bootstrap number only.**
+
+| | Planets, all 73 | Planets, readable 61 | Binaries, all 40 | Binaries, readable 26 |
+|---|---|---|---|---|
+| Auto-vet number fires (no guard) | 6 (8%) | 5 (8%) | 21 (52%) | 16 (62%) |
+| Bootstrap number fires | 4 (5%) | 4 (7%) | 4 (10%) | 3 (12%) |
+
+- **Guard 2 removes the binaries, not the planets.** On the 16 readable binaries where the auto-vet number fires (12.8 to 830 sigma), the bootstrap number reads 0.7 to 7.3 and fires on 3. On planets it drops 6 to 4. Read alone it could not tell a planet host (7%) from a known binary (12%).
+  - Code's reading of why, not measured: the bootstrap takes its scatter from random fold phases of the same curve, and on a short-period binary that scatter is the binary's own out-of-eclipse variation and eclipses.
+  - One thing it does fix: no planet reads beyond minus 3 on the bootstrap number (4 do on the auto-vet number).
+
+**Guard 1: no reading where a known or detected second signal predicts a transit at phase 0.5.**
+- Second signals used: every KOI row on the host (cached list with epochs: `data/koi_truth_v1.csv`) and every detected family on the gate record. A predicted transit is t0 + k x P, as wide as the signal's duration.
+- **It had to leave out signals at the fold's own period.** As first written it withheld 19 of the 21 binaries that fire, because a binary's own secondary eclipse is itself listed as a KOI or found as a second family at the same period. All counts below leave those out (a signal within 1% of the fold's period is the same system, not a sibling).
+- **"Predicts a transit at phase 0.5" needs a strictness.** Over four years an unrelated sibling lands some transit there on most stars, so three are shown: any window point inside a predicted transit; 10% of the window points; 25%.
+
+| Strictness | Planets readable: withheld / read / fire | Binaries readable: withheld / read / fire |
+|---|---|---|
+| No guard | 0 / 61 / 5 | 0 / 26 / 16 |
+| Any point | 47 / 14 / 1 | 14 / 12 / 8 |
+| 10% of points | 4 / 57 / 5 | 9 / 17 / 8 |
+| 25% of points | 0 / 61 / 5 | 8 / 18 / 9 |
+
+  - All 73 planets and all 40 binaries: any point 52 withheld, 21 read, 1 fires (planets); 21 withheld, 19 read, 8 fire (binaries).
+  - With both guards together at "any point": 1 of 14 readable planets fires; 2 of 12 readable binaries.
+- **What guard 1 shows.** At "any point" it leaves 1 planet firing but refuses to read 47 of 61. At 10% it reads nearly all and stops none of the 5. The one planet left at "any point" is KIC 11253827 (Kepler-396 c, 4.3 sigma): no predicted transit touches its window at all, because its sibling at half the period has large transit-timing variations and a straight-line ephemeris puts the transits in the wrong place. Kepler-9 b is the same case.
+- **The binaries it withholds are mostly folds at the wrong period.** Of the 16 readable binaries that fire, 7 are folded at the true period, 6 at twice it, 1 at half, 2 elsewhere. Where the fold is at twice the period, the KOI entry at the true period predicts an eclipse at phase 0.5 and the guard withholds: correctly, since that "secondary" is the primary eclipse.
+
+**Two things measured beside the two guards (not asked; shown because they explain the counts).**
+- **Removing the siblings' predicted transits and measuring again**, in place of withholding: planets that fire go 6 to 3 (readable 5 to 3); binaries 21 to 18 (readable 16 to 15). The 3 planets left: Kepler-9 b (5.6), Kepler-396 c (4.3), Kepler-20 c (3.6).
+- **Withholding where a sibling sits within 5% of a 2-to-1 period ratio** (from the periods alone, so it does not depend on predicting transit times): withholds 15 of 61 readable planets and 10 of 26 readable binaries; of the rest, 3 planets and 8 binaries fire. It catches Kepler-9 and Kepler-396.
+- **Both of those together:** of 46 readable planets read, 1 fires (Kepler-20 c, 3.6 sigma, 2%); of 16 readable binaries read, 8 fire (50%). On all stars: 1 of 57 planets, 10 of 25 binaries.
+
+**Limits, stated.**
+- Every one of the 73 planets is on a multi-planet host, so none of this says what a single-planet host does.
+- "Known" here is the KOI list, which exists for Kepler only. On TESS and K2 holds the known-signal half of guard 1 would have to come from another cached table, and on a star with no catalogue entry only the detected half exists.
+- 113 stars. The differences between 1, 3 and 5 planets firing are a few stars each.
+
+**Code's recommendation: kind 3a still does not store, and neither guard as worded is the one to adopt.**
+- Guard 2 alone should not be used: it gives up the binaries. If the bootstrap number is kept at all it is as a second condition, not the only one.
+- Guard 1 works only at "any point", where it leaves 14 of 61 planets readable; on held stars it would turn most readings into CANNOT TELL.
+- The combination that separates the two classes on this set is: remove the siblings' predicted transits before measuring, and give no reading where a sibling is within 5% of a 2-to-1 period ratio (1 of 46 planets against 8 of 16 binaries). That changes what is MEASURED, so it is a new stored number, not a reading of the stored one: kind 3a would have to measure at reading time (cached light curve, offline), which rule (c) allows only if the analyst names it.
+- **For the analyst to say:** (i) adopt that combination and let kind 3a measure, (ii) adopt guard 1 at "any point" as worded and accept that most stars read CANNOT TELL, or (iii) leave kind 3a unstored. Code recommends (i), shown first on the held dry-run set (how many of the 29 held ECLIPSING-BINARY-LIKE readings survive) before anything is stored. Nothing is built until then.
