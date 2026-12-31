@@ -3475,3 +3475,43 @@ One pass over file headers (`scratchpad/item82/header_tic_check.py`; outputs `he
 - **Gate key.** workup.py is fingerprinted: the key with the branch code is 7aec8ded6cd2 (main: e200cc5fc784). It deploys under the 12-27 11:30 condition, third in the ruled order, in the same window as item 83 kinds 2 and 4.
 - **Not run:** the full suite and the truth gate (the item 80 job is running and there is no window).
 - **Owed after it deploys:** re-read item 83 step 0's named-check table (ruling).
+
+## RN 137 — ITEM 83 kind 2's re-ask of stale archive stages: one design choice before it is built, because a re-asked SIMBAD stage feeds stored fields the runner computes inline (Code, 18:28 PST 12-30) — analyst may rule
+
+**Not blocking.** Kinds 2 and 4 are built and ruled on branch item83-settling-checks (9eed9ddf1) and read the stored archive check as it stands. This is only about the re-ask ruled at 08:20 ("re-query only STALE stages") and 18:20 ("also runs a stage 3 that never ran").
+
+**Measured (read-only, the 1,310 held stars).** 764 have a stage to re-ask:
+
+| What needs asking | Stars |
+|---|---|
+| SIMBAD (stage 1) stale, stage 3 usable for VSX | 368 |
+| SIMBAD stale and stage 3 never ran | 75 |
+| SIMBAD stale and stage 3 stale for VSX | 107 |
+| SIMBAD answered, stage 3 never ran | 206 |
+| SIMBAD answered, stage 3 stale for VSX | 8 |
+
+- That is 550 SIMBAD asks and 396 stage-3 sweeps. At the ruled 25 stars a day it is 31 days.
+- None of the 764 has a verdict. 3 already carry a stored decisive identity on the block (2 short-circuited at stage 1).
+
+**The problem.** `run_archive_check` replaces the whole block, and it computes three block-level fields INLINE from stage 1's answer: `decisive`, `short_circuited_at` and `reexam_period_match`. There is no function that evaluates them alone.
+- `simbad_identity(ra, dec)` and `catalog_sweep(target, ra, dec, det_period=...)` each return a complete stage record. So one stage can be re-asked and put in place of the old one, as RN 96 (a) did for the Gaia stage.
+- RN 96 (a) was safe because "stage 2 feeds nothing else at write time". Stage 1 is not like that. If a re-asked stage 1 comes back with a binary type on the target, the block's stored `decisive` still says none.
+- Who reads the block's `decisive`: the proposal text (`propose.py`), the "what would resolve it" line (`workup.resolve_lines`' archive hit), and the survey and `dipper archcheck` doors in their own flow. On a star with a detection that is not a re-examination target, the survey door WRITES A VERDICT from a stage-1 short-circuit. A settling check must never do that (rule b).
+
+**Options.**
+- **(a) Replace the stage only, and evaluate nothing at block level — Code's recommendation.**
+  - The unchanged stage functions are called; the new block is the old block with that stage replaced, plus `_carry_repairs` (the append-only stale-to-fixed history), written through the unchanged `store_archive_check` under the star lock, so the old block goes to `archive_check_history`.
+  - The block's own `date`, `decisive`, `short_circuited_at` and `reexam_period_match` are left exactly as stored. The replaced stage carries `reasked: {at, by: "item 83 kind 2", block_fields_not_re_evaluated: true}`.
+  - A still-stale answer is never written over a stale one. A record that changed since it was read is refused.
+  - **Any re-asked stage 1 that names a binary type on the target is listed BY NAME in the daily report as Matt's**, with what SIMBAD said. No verdict, no proposal, no close. Kind 2 then reads it as a witness like any other.
+  - Cost, stated: for such a star the block says no decisive identity while its stage 1 holds one, until Matt rules or a full `dipper archcheck` is run on it by his word. The marker on the stage is what makes that visible.
+  - No fingerprinted module changes beyond the item 83 key already reported (archcheck.py is untouched).
+- **(b) First move the stage-1 evaluation out of `run_archive_check` into a function** (no behaviour change, fail-first), then have the re-ask call it so the block stays self-consistent. Cleaner. It edits the fingerprinted archive chain (the key moves again), and a re-ask could then set `short_circuited_at`, which the dossier text reads.
+- **(c) Re-run stages 1 and 3 through `run_archive_check` for every one of the 764.** The sanctioned writer, but it asks SIMBAD again for the 214 stars whose SIMBAD answer is good, which is wider than "only STALE stages", and it drops stages 2, 4 and 5 from the live block.
+
+**Asked with it, each one line:**
+1. **Pacing.** One request at a time, at least 2 s apart; any 403 or 429 from a host stops the re-ask for the day; not run on an RN 85 stop day. Hosts are the ones `archcheck` already uses (SIMBAD and VizieR at CDS, VSX at AAVSO, the NASA archive). No new host.
+2. **A never-run stage 3 stores more than VSX** (the KOI table, the planet tables, the VizieR keyword sweep, as every stage 3 does). Code reads the 18:20 ruling as accepting that, since it is the same stage the chain runs. Say if only the VSX leg should be asked.
+3. **References for the same-paper rule.** Stored SIMBAD hits hold a reference count, not the references, and VSX rows hold none. So independence reads "cannot tell" on every star today. Recording SIMBAD's bibcodes and VSX's reference would need a change to what the two stage functions ask for (archcheck.py, fingerprinted). Code recommends NOT doing that now: the caveat line is honest as it stands, and 5 KNOWN and 124 two-source ONE WITNESS readings carry it.
+- **Nothing is built for the re-ask and no archive was asked.** Until this is ruled, a stale or never-run stage reads CANNOT TELL, as built.
+
