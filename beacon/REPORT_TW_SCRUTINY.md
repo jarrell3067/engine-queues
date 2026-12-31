@@ -343,3 +343,43 @@ Measured over the 5 Gaia DR3 sources within 30" of the position in the star's Ke
 - The target's RUWE of 2.66 is high (a single well-behaved star sits near 1.0). Context only; nothing rests on it.
 - **What this adds:** the mechanism in the pixel check now has a named cause. A G 9.6 star 7" away saturates columns 4–5 of a 6-column stamp, and its light moves between those columns as the pointing settles after the Earth point.
 - **What it does not change:** KIC 3938173's outcome stays UNCLEAR in the tally (the analyst's new P/N rule is not retroactive), and the star stays HELD. Under the new rule (ii) this case would read CONFIRMED, since P shows the mechanism that makes N inapplicable. Code's recommendation is unchanged: instrument.
+
+## Addendum 2026-12-31 02:46 PST — AUTO-SETTLE Check C9, KIC 7274171 (the Mira HN Lyr). Queued by Code under §AUTO-SETTLE (Matt 14:33 12-29). Still HELD; nothing closes.
+
+**Result: UNCLEAR.** The workup predicted "the star's own brightness, misread where a data stretch starts while it rises steeply; no dip". Two of the three conditions hold: the raw flux has no dip, and the events sit at the starts of data stretches. The third fails: the star is not rising at every one of those starts. The readings and the verdict rule were written in OBSERVED before the check ran.
+
+Measured over the star's 18 cached light-curve files (65,894 finite cadences) at 309e2755; cached files only, no download and no request, so no auto-settle download cap is used. Artifacts: `scratchpad/briefTWSCRUTINY/scrutiny9_own.json` (b6195f503457) from `check9_own_flux.py` (6897a42f40f1), 02:45:12–02:45:13.
+
+**Why no pixel file and no neighbour check:** those ask where a dip in the raw flux comes from. This star's raw flux has none, so the P/N rule of 08:01 12-30 does not apply.
+
+**The three conditions:**
+
+| | Condition | Measured | |
+|---|---|---|---|
+| a | No 0.25-d bin of raw flux more than 1% below a smooth curve, 169.75–178.25 BKJD | lowest bin −0.16%; scatter 0.12% | holds |
+| b1 | At least 80% of the top 10 events' summed z within 3 d after a data stretch starts | 86.1% (9 of 10 events) | holds |
+| b2 | Raw flux rising at least 1% a day at every such start | 3 of 6 starts | **fails** |
+
+**Condition b2 by stretch start:**
+
+| Stretch start (BKJD) | Raw slope, % a day | Top-10 events there |
+|---|---|---|
+| 169.52 (Quarter 2) | +3.60 | 170.87 |
+| 443.49 (Quarter 5) | +1.15 | 443.66, 443.92 |
+| 476.29 | +2.62 | 476.41, 476.68 |
+| 1064.12 | −1.72 | 1064.39 |
+| 1182.74 (Quarter 13) | −0.11 | 1183.25, 1183.76 |
+| 256.34 (2.1-d stretch at the end of Quarter 2) | −1.23 | 258.38 |
+
+**Control (not part of the verdict):** of the 52 stretch starts, some steep rises carry no top-10 event (937.80: +4.14% a day; 539.47: +2.60; 1245.84: +2.81). A steep rise at a stretch start does not by itself make an event. That part of my reading was wrong.
+
+**After the verdict, not part of it** (`scrutiny9_after.json`, b69b5583be0c): the first day of seven stretches, raw and corrected flux against a straight line through days 1–3.
+- At 443.49, 476.29 and 1064.12 (each after a monthly gap, each carrying 0.25-d events) the raw flux stays within 0.2% of the line. The corrected flux (PDCSAP) is 4.1–5.4% low in the first quarter day and recovers over a day.
+- At the three steep starts with no event the corrected flux is 0.2–2.1% high.
+- So those events are dips that exist only in the corrected flux, the same thing found on KIC 7033135 (the Mira HQ Lyr, closed by Matt on 12-30). The Quarter-2 event is different: raw and corrected agree there, and the "dip" is the steep rise seen against a later, brighter baseline.
+
+**What this does and does not settle.**
+- It settles that the star does not dim at any of its ten largest events: the raw flux is smooth to 0.2% at each.
+- It settles that nine of the ten sit in the first 2.1 d of a data stretch, and that the 92-d fold is the quarter length.
+- It does not give one cause for all ten. Two mechanisms are in play (the correction after a gap; the preparation at a steep quarter start), and my pre-set rule named only one.
+- The star stays HELD. Matt rules by name.

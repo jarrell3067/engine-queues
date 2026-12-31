@@ -321,3 +321,38 @@ Worked up under the analyst's TW-NEW-WORKUP standing rule: tw12.py at 03:54:58, 
 **Changing-period check** (second look, for the reader only): Z 77.57 at P′ 94.74 d, dP/P −0.50%; crosses THRESHOLD_chirp_v1 (66.204).
 
 **What would settle it:** the same Quarter-4 half day on the other stars on disk (cached), and the star's own Quarter-4 pixel file (one download). Both queued under §AUTO-SETTLE; results in REPORT_TW_SCRUTINY.md.
+
+## Addendum, 2026-12-31 02:46 PST — KIC 7274171 (CS1 day 25, cs1:5592)
+
+Worked up under the analyst's TW-NEW-WORKUP standing rule: tw12.py at 02:42:31, cached data only, under nice and alongside CS1 day 25 (6.2 s; no MAST and no AWS request by it). Output: scratchpad/briefWK/tw12/wk_7274171.json (29a32529629c). The re-score reproduces the ledger S (75.09). **HELD for Matt; nothing moved.** First tripwire of the day.
+
+**Best reading: a catalogued Mira (HN Lyr) whose own 18-fold yearly swing is misread at the starts of data stretches. The star does not dim at any of its ten largest events.** The settling check came back UNCLEAR under its pre-set rule, because my explanation of why those starts fire was wrong in part (REPORT_TW_SCRUTINY.md).
+
+**What the ledger has:**
+- Scores: S 75.09 (threshold 34.62) and P 191.16 (threshold 60.80).
+- Fold: 92.050 d, 1.04 d long, 1.8% deep, 15 epochs. One Kepler quarter.
+- Doors: eb-door-v1 fits (secondary, odd-even) and eb-door-v2 fits (secondary); instrumental fits (IC2d). None has standing here. Brightening and variability (R1) do not fit. Blend could not run.
+- Identity: KNOWN-TAGGED-ONLY. VSX "HN Lyr", type M, period 387.0 d; SIMBAD "V* HN Lyr", type Mi*.
+
+**The star:** DR25 stellar row Teff 3,273 K, log g 0.12, R 154 R☉, Kp 10.57. 0 rows in Kirk EB, KOI, DR25 TCE, McQuillan, Davenport, Murphy, Benko.
+
+**Its raw flux over the mission:** from 217,659 to 3,886,853 e⁻/s, a factor 17.9. Maxima in Quarters 2, 6, 10 and 14; minima at the Quarter 4/5, 8/9, 12/13 and 16/17 boundaries. One cycle a year, as catalogued.
+
+**The top event** (170.868 BKJD, width 2.0 d; Q2, channel 38, module 12; 1.36 d into the quarter):
+- **Raw flux:** rises without a break from 1,809,053 e⁻/s (169.75) to 2,480,155 e⁻/s (178.00), 3.6% a day. No 0.25-d bin is more than 0.16% below a smooth curve. There is no dip.
+- **Corrected flux (PDCSAP):** agrees with the raw flux within 0.2% here.
+- **Why the workup says "10.4% low":** its baseline lies 2.0–3.75 d later, where the star is brighter. The number is the slope.
+- **Centroid:** drifts smoothly (column 308.090 → 308.069 px, row 46.683 → 46.622 px over 8 d); the workup's 6.4σ and 3.2σ are that drift.
+- **Co-timing ±0.25 d:** 9 other survey stars on 7 other modules (3.0 expected); does not fire.
+
+**The other large events:** 443.66 and 443.92 (Quarter 5 start), 476.41 and 476.68, 1064.39, 1183.25 and 1183.76 (Quarter 13 start), 258.38 (Quarter 2 end). Nine of the ten sit within 2.1 d after a data stretch starts.
+
+**Fold:** n_eff 4.02. The epochs that carry signal sit 0.33–1.25 d from a quarter edge (1183.31: 38%; 170.76: 24%; 1275.36: 16%; 907.16: 15%; 631.01: 6%). The other epochs have a median depth of −0.01%.
+
+**The EB doors:** both fit on the secondary clause. The star's catalogue class (Mira) contradicts an eclipsing binary, and the fold is the quarter length. This is the case AP1-EB-TIGHTEN-2 was written for (class conflict and quarter fold); the forward measurement is made at the day's close.
+
+**Occulter size:** if the 6.5% "dip" were a non-grazing transit, 39 R☉. Given for completeness; there is no dip in the raw flux.
+
+**Changing-period check** (second look, for the reader only): Z 209.97 at P′ 90.69 d, dP/P +0.25%; crosses THRESHOLD_chirp_v1.
+
+**What would settle it:** the star's own raw flux at each event (cached). Queued under §AUTO-SETTLE as Check C9; result in REPORT_TW_SCRUTINY.md. No pixel file was downloaded: there is no dip in the raw flux to place.
