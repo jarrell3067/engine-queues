@@ -144,3 +144,58 @@ The rule of PREREG_AP1_EB_CLOSE_v1.md (b59272c1b34f; the file re-hashed and chec
 4. **The variability door's 100-d limit** leaves every Mira outside it by design; raising it would not help while the preparation removes the wave quarter by quarter.
 
 Any of these as a rule change is a new pre-registration (v2), and a change to a CS1 door is a monotonicity event listed for Matt by name first.
+
+## AP1-EB-TIGHTEN-2 — two extra conditions for an EB self-close (Code, 2026-12-30 18:20 PST)
+
+Asked by the Beacon analyst, 18:01 PST 12-30. Shadow mode only: no CS1 door, ledger, book or verdict changed.
+
+**Result: with both conditions the EB class makes 0 would-be wrong closes on the CS1 crossings and 0 must-not-close closes on AC1. Condition 1 does that by itself. Condition 2 costs one known EB and blocks nothing that condition 1 misses.**
+
+- Pre-registration: `scratchpad/briefAP1/PREREG_AP1_EB_CLOSE_v2.md`, sha256 795bfed854f9…, logged in OBSERVED (line 5851) before any re-score.
+- Scorer: `scratchpad/briefAP1/score_eb_close_v2.py` (5cf4cadfc3d0); output `eb_close_v2.json` (ebaa8c6c75ed); cached light curves only, 104 s.
+- Base rule: v1 (b59272c1b34f) with the veto. Condition 1 (class conflict): a non-EB variability tag blocks the close unless a Kirk or VSX EB tag is present. Condition 2 (quarter fold): blocked when the fold is 88–98 d (2a), or n_eff < 3 (2b), or ≥ 50% of the fold signal lies within 1 d of a quarter edge (2c).
+
+### AC1
+Measured over the 159 crossing rows in ac1 ledger lines 1–466 at 309e2755, scratchpad/briefAP1/eb_close_v2.json:
+
+| Group | Crossing rows | An EB door fits | v1 + veto | + condition 1 | + condition 2 | + both |
+|---|---|---|---|---|---|---|
+| Must-not-close | 35 | 9 | 0 | 0 | 0 | 0 |
+| Labelled EB (Kirk) | 91 | 81 | 81 | 81 | 80 | 80 |
+| Other (rotation and pulsator arms) | 33 | 14 | 5 | 1 | 5 | 1 |
+
+- **Bar, 0 must-not-close closes after the veto: PASS** (0).
+- **"Must keep the 63": 62 kept.** On lines 1–372 v1 kept 63 labelled EBs and v2 keeps 62. On all 466 lines it is 81 and 80. Dev: 48 of 48. Held-out: 32 of 33.
+- **The one lost: KIC 4054905** (line 54, held-out, Kirk EB). Its fold is 91.48 d, so 2a blocks it; 2c also holds (67% of its secondary signal is within 1 d of a quarter edge); n_eff is 5.0. Condition 1 does not touch it. A real long-period EB at the quarter length is exactly what 2a cannot tell from the artefact.
+- **Condition 1 removes 4 of the 5 "other" closes**, all wrong closes of stars from the rotation and pulsator arms: KIC 4949295 (VSX ROT), KIC 5620711 (VSX ROT), KIC 10213964 (VSX DSCT|GDOR|SXPHE; SIMBAD dS*), KIC 11093203 (VSX DSCT|GDOR|SXPHE). Condition 2 removes none of them.
+- **Still closed under both: KIC 9956120** (line 405, dev, fold 0.73 d, secondary clause): it carries no VSX or SIMBAD variability tag, so condition 1 has nothing to read.
+
+### CS1
+Measured over the 147 crossing stars in cs1 ledger lines 1–5,564 at 309e2755, scratchpad/briefAP1/eb_close_v2.json. Class: the answer key first (23 stars ruled by Matt), then an EB tag, then a non-EB tag, else unlabelled.
+
+| Rule | Would-be wrong closes | Which |
+|---|---|---|
+| Today's rule (any EB door fits) | 8 | instrument 2, pulsator 3, pulsator/rotation 1, rotation 1, rotational-spots 1 |
+| v1 + veto | 3 | KIC 7033135 (the Mira, ruled instrument), KIC 8255839, KIC 2721835 (both VSX DSCT|GDOR|SXPHE) |
+| + condition 1 | 0 | |
+| + condition 2 | 2 | KIC 8255839, KIC 2721835 remain |
+| + both | 0 | |
+
+- **Bar, 0 would-be wrong closes under both conditions: PASS** (0). KIC 7033135 is in-sample (the conditions were written after it); the two pulsators are not.
+- **Stars each condition changes:** condition 1 blocks KIC 7033135, KIC 8255839 and KIC 2721835. Condition 2 blocks only KIC 7033135 (fold 92.75 d; 86% of its primary signal within 1 d of a quarter edge; n_eff 4.0).
+- **Still closed under both, 12 stars:** 2 EB-tagged (KIC 8129631, VSX ELL; KIC 8630455, VSX E) and 10 unlabelled (KIC 10934543, 5739026, 4842735, 9605643, 9782947, 8556061, 8509694, 7620801, 11020521, 12117243). The unlabelled ones are neither right nor wrong: no catalogue or ruling says what they are.
+- 2b (n_eff < 3) fired on no star in either survey.
+
+### What to take from it
+1. **Condition 1 carries the result.** It removes every known wrong close in both surveys and costs no labelled EB.
+2. **Condition 2 adds nothing here and costs KIC 4054905.** As pre-registered it is kept in the tally; I would not adopt 2a as a block. If a quarter-fold guard is wanted, 2c is the part that describes the artefact, and it needs its own test.
+3. **Condition 1 is only as good as the catalogues.** It cannot help a star with no tag (KIC 9956120 on AC1; the 10 unlabelled on CS1). Gaia DR3 variability classes are not on disk for these stars and were not used.
+4. **The out-of-sample evidence is thin:** two CS1 pulsators and four AC1 stars. The forward test (AC1 lines after 466, CS1 lines after 5,564, same file) is the fair one.
+
+### Choices of mine inside the analyst's wording
+- VSX RS and BY count as a conflict; VSX ELL counts as an EB tag, as in the identity door's table. That rescues KIC 8129631 (VSX ELL, SIMBAD dS*).
+- SIMBAD cone matches are not read (they can be a neighbour); only the star's own SIMBAD entry.
+- Types met that are in neither list (neutral by the rule): SIMBAD "TT?" once on AC1; VSX "roAm" and "roAp" once on CS1, on a star already in conflict through ACV and SXARI.
+
+### One fault of mine
+The first run (18:15–18:17) could not compute condition 2 for any row: the scorer read the cached segments the wrong way. Condition 1's numbers were on screen at that point. I fixed the scorer, not the rule, and re-ran; the first output is kept as `eb_close_v2_run1_c2_could_not_run.json`. Condition 1's numbers are the same in both runs.
