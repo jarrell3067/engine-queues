@@ -557,3 +557,7 @@
 
 ## 2026-12-30 18:01 PST — Beacon evening note
 - CS1 day 24 finished 300 of 300 by ~17:20 on AWS (0 carried; no MAST use for Kepler files). AC1 runs one worker this evening until 23:20. Disk 285 GiB free (floor 50).
+
+## 2026-12-31 08:01 PST — Beacon daily status
+- CS1 day 24 closed 300 of 300 (12-30, on AWS); AC1 ran the evening. Day 25 running since 00:31: 103 scored by 07:42, all Kepler files from AWS (1,517 GETs, 0 fallbacks, no stop). 1 tripwire held (KIC 7274171), settling check from cache, 0 downloads. Disk 284 GiB free (floor 50). Memory 61% free.
+- STATUS: 08:01 PST — Beacon: CS1 day 25 running on AWS — MAST OK.
