@@ -1,14 +1,28 @@
-2026-12-30 20:01 PT — OK — ledger $1,362.32; servers up; disk 306 GB free; memory 61% free
+2026-12-31 07:01 PT — OK — execute 06:45 ok (reconcile match); ledger $1,362.32; servers up
 
-- window 2026-12-30 14:01 — 2026-12-30 20:01 PT
+- window 2026-12-30 20:01 — 2026-12-31 07:01 PT
+- execute Thu 06:45–06:45; run ok; 12 PASS, 0 FAIL; reconcile match; 0 placed, 0 blocked; ledger $1,362.32, deployed $1,287.76
+-   [PASS] reconcile: broker positions match the expected book
+-   [PASS] account: daily loss <= 5%
+-   [PASS] account: drawdown from 30-day high <= 15%
+-   [PASS] batch: orders today <= 100
+-   [PASS] batch: names after <= 80
+-   [PASS] batch: deployed <= ledger
+-   [PASS] batch: turnover <= 40% outside a quarterly rebalance
+-   [PASS] pot: core deployed <= its own ledger
+-   [PASS] pot: bear trend deployed <= its own ledger
+-   [PASS] pot: play deployed <= its own ledger
+-   [PASS] pot: hedge deployed <= its own ledger
+-   [PASS] pot: ballast deployed <= its own ledger
+-   pots deployed: core $1,059.17 of $1,060.00; bear trend $31.76 of $32.00; play $0.00 of $20.00; hedge $105.20 of $150.00; ballast $91.63 of $100.32
+- com.mastf.execute: last exit code 0
 - ledger $1,362.32: ballast $100.32, bear trend $32.00, core $1,060.00, hedge $150.00, play $20.00 — unchanged
 - core equity $1,097.05 (daily record 2026-12-30)
 - HALT absent, SHIP_CRITICAL absent
 - servers: dashboard 127.0.0.1:8765 listening, pocket tailnet:8765 listening
-- disk 306 GB free; memory 61% free
-- no agent run in the window
 
 EARLIER
+2026-12-30 20:01 PT — OK — ledger $1,362.32; servers up; disk 306 GB free; memory 61% free
 2026-12-30 14:01 PT — OK — update 13:20 ok; ledger $1,362.32; servers up
 2026-12-30 12:46 PT — OK — expiry 12:30 ok; ledger $1,362.32; servers up
 2026-12-30 07:01 PT — OK — execute 06:45 ok (reconcile match); ledger $1,362.32; servers up
