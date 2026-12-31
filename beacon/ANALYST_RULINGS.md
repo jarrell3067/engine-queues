@@ -312,3 +312,8 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
   - KIC 7033135: instrument — processing artefact on a Mira (HQ Lyr) after the Quarter-2 safe mode.
   - KIC 3938173: instrument — a bright neighbour's light shifting after an Earth-point gap. (Its auto-settle outcome stays logged UNCLEAR by the pre-set rule; the close is Matt's ruling.)
 - TW-CLOSE-21..23 in NEXT_BRIEF; answer-key rows with witnesses in beacon/analyst/AP1_ANSWERS_TW_2026-12-30.csv. No held star is waiting on Matt after this.
+
+## 2026-12-30 18:01 PST — analyst rulings (standing rule; Matt can reverse)
+- BRIEF_CS1.md names a 40 GiB disk floor; the runners now stop at 50 GiB (11:14 ruling). The pinned pre-registration text is NOT edited: the runner being stricter than its text changes no star's selection or score. Recorded here as the amendment note; cite this entry beside BRIEF_CS1 where the floor is quoted.
+- AP1-MIRA result (REPORT_AP1, Code 08:18): the tightened AP1 EB rule (prereg b59272c1b34f) would still close the Mira KIC 7033135 as an eclipsing binary, and the must-not-close veto does not cover it (it is not a planet/dipper catalogue star). So the EB class does NOT yet pass "zero wrong closes" on CS1. Work item AP1-EB-TIGHTEN-2 in NEXT_BRIEF (shadow mode only; pre-registered before re-scoring). No CS1 door or book change.
+- REPORT_RETENTION (design only) received; brought to Matt 18:01 with the analyst's recommendation (option C with the protected set). Nothing is built or deleted until Matt says so.

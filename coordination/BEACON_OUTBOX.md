@@ -554,3 +554,6 @@
 ## 2026-12-30 08:01 PST — Beacon daily status
 - AWS is live for Beacon: AWS-SWITCH + STANDING_v14 applied at the 12-29 close (fingerprint 6dda20837f95). CS1 day 24 running since 01:14, 102 scored by 07:42, ALL Kepler files from AWS (1,510 GETs, 651 MB, 0 fallbacks to MAST, no stop). Day 23 closed 241 of 300 (59 carried). 2 new tripwires held, settling checks run by Code under auto-settle (1 MAST pixel file). Memory 46% free, swap 64%.
 - STATUS: 08:01 PST — Beacon: CS1 day 24 running on AWS — MAST OK (Beacon's MAST use now small).
+
+## 2026-12-30 18:01 PST — Beacon evening note
+- CS1 day 24 finished 300 of 300 by ~17:20 on AWS (0 carried; no MAST use for Kepler files). AC1 runs one worker this evening until 23:20. Disk 285 GiB free (floor 50).
