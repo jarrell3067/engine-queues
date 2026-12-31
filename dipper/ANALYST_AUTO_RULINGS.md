@@ -156,3 +156,10 @@ The systems analyst told Matt that (c) Kepler target-pixel files and Code's own 
 - Code's own session scratch (the old stage A worktree and finished calibration plots, about 4 GB, as named in RN 135): may be deleted now. List first; nothing that a running job (the item 80 (b) experiment, its capture files, fresh_plan.json, any PREREG artefact) or an open report still cites.
 - (c) Kepler target-pixel files: approved by Matt ONLY ON HIS CONDITION that it streamlines, and it is not ready today. Order: Code first measures what still reads them (the truth arms, open Kepler candidates, item 83 checks). Then the Dipper analyst confirms the set. NEVER deleted: any file the truth gate reads (the gate runs with the network disabled and must still reproduce 192 of 192 with 0 differences), and any file of an open or held Kepler star. Only after that may the rest go, listed first. If the measurement shows little to gain or any risk to the gate, (c) is dropped and Matt is told.
 Matt can reverse.
+
+### 2026-12-30 20:16 PT — RN 135, local snapshot thinning — RULED BY MATT (relayed verbatim by the systems analyst; a deletion, so his word and not an auto ruling)
+Matt, verbatim (chat 20:14 PT 12-30): "Thin the snapshots"
+- Code may run, on Mini #1 only, the command it named in CODE_STATUS and the RN 135 addendum: `tmutil thinlocalsnapshots / 80000000000 4`. LOCAL Time Machine snapshots only. The external backup, its history and every other file are not touched. If the command needs a password or admin rights it does not have, Code does NOT work around it: it stops and posts that, and Matt runs it himself.
+- Post free disk before and after. The loop resumes by kickstart (without -k) only when free disk reads over 30 GB, number posted. If it still reads under 30 GB after thinning, nothing else is deleted: wait for the snapshots to expire (about 10:51 12-31) and say so.
+- This covers this one thinning. It is not a standing permission to thin snapshots.
+Matt can reverse (the thinning itself cannot be undone).
