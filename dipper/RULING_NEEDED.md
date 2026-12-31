@@ -3515,3 +3515,27 @@ One pass over file headers (`scratchpad/item82/header_tic_check.py`; outputs `he
 3. **References for the same-paper rule.** Stored SIMBAD hits hold a reference count, not the references, and VSX rows hold none. So independence reads "cannot tell" on every star today. Recording SIMBAD's bibcodes and VSX's reference would need a change to what the two stage functions ask for (archcheck.py, fingerprinted). Code recommends NOT doing that now: the caveat line is honest as it stands, and 5 KNOWN and 124 two-source ONE WITNESS readings carry it.
 - **Nothing is built for the re-ask and no archive was asked.** Until this is ruled, a stale or never-run stage reads CANNOT TELL, as built.
 
+### RN 132 addendum 5 — kind 3a's planet side, measured as ruled (2/6): the secondary on the truth gate's known answers (Code, 20:26 PST 12-30) — for the analyst to read before kind 3a may store
+
+- **What ran.** `scratchpad/item83/secondary_planets.py`, read-only, offline (every network connect refused: 0 attempted), one nice-19 process after the item 80 job ended, about 4 minutes. 73 confirmed planets and the 40 known eclipsing binaries, from cached light curves, with `vetting.secondary_test` as it stands, on the light curve the auto-vet builds (clip, flatten, bin), at each star's stored BLS peak. 113 of 113 measured. Per-star rows: `scratchpad/item83/secondary_planets.csv`. Nothing was written to any star.
+
+| Class | Stars | At 3 sigma or more | At 4 sigma or more (the auto-vet flag) |
+|---|---|---|---|
+| Confirmed planets | 73 | 6 (8%) | 3 (4%) |
+| Known eclipsing binaries | 40 | 21 (52%) | 20 (50%) |
+
+- **Only the stars kind 3a would actually read** (a measured period that is the BLS peak):
+
+| Class | Readable | At 3 sigma or more |
+|---|---|---|
+| Confirmed planets | 61 | 5 (8%) |
+| Known eclipsing binaries | 26 | 16 (62%) |
+
+- **The six planets that fire**, all at 3 sigma or more: KIC 3323887 (Kepler-9 b, 8.9), KIC 6850504 (Kepler-20 c, 4.5), KIC 11253827 (Kepler-396 c, 4.3), KIC 8008067 (Kepler-139, 3.9), KIC 9946525 (Kepler-148 d, 3.7), KIC 3247268 (Kepler-418 b, 3.4).
+  - Every one is a host with other confirmed planets. Kepler-9 b and c and Kepler-396 b and c are near a 2-to-1 period ratio, where the sibling's transits fall at phase 0.5 of the fold.
+  - This set cannot say what happens on a single-planet host: all 73 truth planets sit on hosts with two or more planets or candidates in the KOI table.
+- **The number is not a calibrated sigma.** 4 more planets read MINUS 3 sigma or lower (a brightening at phase 0.5; the lowest is -23.8). So 10 of 73 planets are beyond 3 either way, where well-behaved noise would give about 0.2 of a star. The test divides by the scatter over the square root of the point count, which is too small where the noise is correlated.
+- **The line between 3 and 4 matters on planets, not on binaries.** Moving it from 4 to 3 adds 3 planets and 1 binary.
+- **Not measured here:** the battery's bootstrap secondary, which kind 3a reads FIRST where a star has one (6 of the 29 held ECLIPSING-BINARY-LIKE dry-run readings come from it; 23 from the auto-vet number measured here). It needs the full battery per star and is a longer job.
+- **Code's recommendation: kind 3a does not store yet.** An 8% false alarm on confirmed planets, with half of it from sibling planets, is too high for a reading called ECLIPSING-BINARY-LIKE. Two guards would address what was seen, each to be shown on these same 113 stars before any reading: (1) do not read the secondary where a known or detected second signal on the star predicts a transit at phase 0.5; (2) read the battery's bootstrap number only, since it is built from the star's own scatter. Say if a different guard is wanted, or if 8% is acceptable with the reading renamed.
+
