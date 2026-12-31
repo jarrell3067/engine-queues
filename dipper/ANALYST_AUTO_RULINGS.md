@@ -163,3 +163,9 @@ Matt, verbatim (chat 20:14 PT 12-30): "Thin the snapshots"
 - Post free disk before and after. The loop resumes by kickstart (without -k) only when free disk reads over 30 GB, number posted. If it still reads under 30 GB after thinning, nothing else is deleted: wait for the snapshots to expire (about 10:51 12-31) and say so.
 - This covers this one thinning. It is not a standing permission to thin snapshots.
 Matt can reverse (the thinning itself cannot be undone).
+
+### 2026-12-30 20:19 PT — RN 136 choice 1 (ii), held stars' cutouts after 7 days — RULED YES BY MATT (relayed verbatim by the systems analyst; a deletion rule, so his word)
+The Dipper analyst asked Matt (18:20) whether the standing cutout rule may also remove HELD stars' TESS pixel cutouts after 7 days, as it and Code recommend. Matt, verbatim (chat 20:15 PT 12-30): "removing held stars' cutouts after 7 days yes, isn't this just purging old data?"
+- The standing rule's policy line may move from (i) to (ii): cutouts of closed or resolved stars at 0 days as already ruled, and cutouts of HELD stars 7 days after their pixel-triage result is stored.
+- Unchanged conditions: only data/tesscut cutouts; only where the star's record holds a stored pixel-triage result; never a file a running check or a queued item 83 settling check still needs; no light curves, records, Kepler or K2 pixel files; no verdict moves. The exact wording, the tests and the deploy (RN 83 window, fresh network-off truth gate, key expected unchanged e200cc5fc784) are the Dipper analyst's and Code's as ruled at 18:20.
+Matt can reverse.
