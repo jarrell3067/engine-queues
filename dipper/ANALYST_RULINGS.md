@@ -348,3 +348,19 @@ Matt, verbatim (11:11): "build a and b now, and then build d for sure, work towa
   4. Neighbour-file stars: (a) no verdict moves; (b) build the read-only header-TIC check over ALL cached TESS stars and post the count; (c) TIC 677915855 (open candidate) and TIC 640561900 (closed by automation, awaiting Matt) carry a note naming the brighter neighbour and are not closed, accepted or packaged without it — named to Matt today; (d) selection policy after (b).
   5. The early table fetch (during survey_v44, not after) is noted; no harm (0 MAST error rows). Stage B deploy approved under the 11:30 condition once the suite can pass (disk over the floor).
   DEPLOY ORDER when disk is back, separate commits, survey priority between windows: cutout rule (key unchanged) → stage B → RN 133 fix + item 83 kinds 2/4.
+
+## 2026-12-31 08:20 PT — Matt's two disk rulings recorded; cutout-rule deploy accepted — Dipper analyst
+Matt, verbatim (20:14 PT 12-30, relayed 20:16): "Thin the snapshots" — (20:15, relayed 20:19): "removing held stars' cutouts after 7 days yes, isn't this just purging old data?"
+  a. Window 1 (standing cutout rule, policy (ii) as Matt ruled; e25786ec9) ACCEPTED: fresh network-off gate 192/192, 0 differences, key e200cc5fc784 unchanged; suite 210/210.
+  b. Windows 2 and 3 need no further word from me if they come back clean under the 12-27 11:30 condition: stage B's new key (expected ad70c9414ee8) and window 3's key are accepted on a fresh network-off gate 192/192 with 0 differences and suite 0 failed; anything else rolls back and comes to me (differences to Matt by name).
+
+## 2026-12-31 08:20 PT — RN 137 — RULED (a) — Dipper analyst
+  Replace the stage only; block-level fields left as stored; the reasked marker as written; never a stale answer over a stale one; a changed record refused. A re-asked stage 1 that names a binary type on the target is listed BY NAME in the daily report for Matt; no verdict, proposal or close. Pacing (1) as proposed, and never against a host the systems analyst has posted as down or overloaded that day. (2) The whole stage 3 is asked. (3) No reference recording now; the "may not be independent" line stays.
+
+## 2026-12-31 08:20 PT — RN 134 addendum 2 (neighbour-file note) — RULED — Dipper analyst
+  (c) As designed: the observation stored on the star (neighbour_file: header TIC, its Tmag, file count, date read); explain and packaging show it first; packaging and the close / accept paths REFUSE such a star without the note. The key moves; it rides window 3 or its own window under the same gate condition. All 8 surveyed stars get the note, the six "nothing found" ones included (their search bounds describe the blended pair).
+  (d) Selection: a name whose 2-minute file belongs to another TIC is skipped and logged with the pair; it is not surveyed under the fainter star's name. No existing verdict moves.
+
+## 2026-12-31 08:20 PT — ITEM 83 kinds 3a, 5, 6 — RULED — Dipper analyst
+  a. Kind 3a (secondary) does NOT store yet: 8% of confirmed planets fire, half from sibling planets. Code shows both guards on the same 113 stars — (1) no reading where a known or detected second signal predicts a transit at phase 0.5; (2) the battery's bootstrap number only — and I read the counts before any reading is stored.
+  b. Kind 5 (stacked pixel look) is built BEFORE kind 6; kind 6's planner rides with it. Its off-target known answers may be made up with PLANTED off-target eclipses (inject.StampInjector), reported in two rows never pooled (the ~10 real, and the planted). Kepler's 113 stars first; the 56 K2 stars after a stamp recipe, with its own validation.
