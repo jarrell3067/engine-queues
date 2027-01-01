@@ -426,3 +426,70 @@ So the one raw low is not light moving out of the aperture (my C5 reading was wr
 - Not run: the Gaia cone (a neighbour list does not bear on these failures); it stays available under the rule.
 - Downloads: 1 (auto-settle use today: 1 held star of 5, 1 download of 15). No 403/429, no MAST alarm.
 - The star stays HELD. Back to the analyst for Matt.
+
+## Addendum 2027-01-01 08:28 PST — TW-VERIFY-7274171-B (analyst 08:01 01-01): KIC 7274171 scored on its RAW flux. **By the rule set beforehand: VERIFIED-AS-NOT-THE-STAR. On raw flux it is no longer a tripwire, but the periodic score still crosses.** It closes nothing: the star stays HELD; the verdict is Matt's by name.
+
+Cached only: no download, no request, no ledger write. The facts of step (4) and the readings were written in OBSERVED at 08:14, before the scorer ran on raw flux. Scripts and outputs: `scratchpad/briefTWSCRUTINY/verify_7274171_b_pre.py` → `verify_7274171_b_pre.json` (45783fc8e8da); `verify_7274171_b.py` (c91a039623d0) → `verify_7274171_b.json` (6c7a075bab1c).
+
+### Step (4), stated first: saturation and event sizes
+
+- **Saturation is seen directly only in Quarter 2**, the one pixel file on disk. Measured over its 4,087 cadences: the brightest pixel stays between 186,218 and 193,123 e⁻/s (3.7% spread) while the aperture total moves between 1.84 and 3.46 million e⁻/s (88% spread); 11 pixels sit within 10% of that ceiling, in column 5.
+- **Other quarters are inferred, not seen** (no pixel file): from the raw flux level and the pipeline aperture in each light-curve file.
+
+| Channel | Quarters | Median raw flux (million e⁻/s) | Aperture column run (pixels) | Saturated? |
+|---|---|---|---|---|
+| 38 | 2, 6, 10, 14 | 2.42–3.26 | 10–19 | yes (seen in Q2; inferred in Q6, 10, 14) |
+| 62 | 3, 7, 11, 15 | 1.16–1.66 (maximum 2.47–3.28) | 8–11 | at least when bright (inferred) |
+| 22 | 0, 1, 5 | 0.80–1.11 | 4–5 | probably (inferred) |
+| 22 | 9, 13, 17 | 0.22–0.43 | 5 | uncertain |
+| 46 | 4, 8, 12, 16 | 0.29–0.34 | 4 | probably not |
+
+- **Event sizes already measured** (the original run's events ranked 11–40): one raw low of −1.08% (184.24 BKJD), the other 29 between −0.051% and +0.437%; raw scatter 0.004% to 0.132%. So the −1% line sits 8 to 250 times above this star's raw scatter.
+
+### (1) The same scorer on raw flux
+
+Same loader, same preparation, same thresholds; only the flux column differs. Measured over the star's 18 long-cadence quarters (66,864 cadences read, 49,692 kept by the preparation in both runs), `verify_7274171_b.json`:
+
+| | Corrected flux (the ledger row) | Raw flux (this run) | Threshold |
+|---|---|---|---|
+| Aperiodic score S | 75.09 | **28.68** | 34.62 |
+| Periodic score P | 191.16 | **77.09** | 60.80 |
+| Fold period | 92.05 d, 15 epochs | 86.63 d, 16 epochs | |
+| Crosses | both (tripwire) | periodic only | |
+
+- On raw flux the aperiodic score falls below its threshold, so the star is not a tripwire there (a tripwire needs both).
+- **The periodic score still crosses on raw flux** (77.09 against 60.80). The brief's verdict rule does not use it; it is reported because the question was whether the star still trips.
+
+### (2) The raw run's 20 largest events
+
+| Where | Events | Days after the stretch start | Raw depth | Raw slope there |
+|---|---|---|---|---|
+| Quarter 2, channel 38, 170.12–173.76 BKJD | 8 (ranks 1, 2, 3, 4, 5, 8, 13, 16) | 0.60–4.23 | −0.237% to +0.090% | rising 3.6–4.0% a day |
+| Quarter 6, channel 38, 539.60–542.68 BKJD | 11 (ranks 6, 7, 9–12, 14, 15, 17–19) | 0.12–3.21 | −0.070% to +0.184% | rising 2.6% a day |
+| Quarter 15, channel 62, 1470.98 BKJD | 1 (rank 20) | 34.74 (0.16 d before the stretch ends) | +0.004% | falling 1.6% a day |
+
+- **No event is below −1%.** The lowest is −0.237% (rank 8, 172.67 BKJD); the range is −0.237% to +0.184%. All 20 were measured.
+- **Star-only dimmings: 0 of 20.** Unmeasured: 0.
+- **Channel share** (other stars on the same channel low by more than 3× their scatter): rank 1 is shared by 55 of 86 stars (64%); rank 2 by 16 of 86 (19%); the other 18 by 0 to 5 stars of 80–86 (0–6%). Because no event is below −1%, the share never had to decide anything.
+- **Control 15 d away:** 0 to 2 of 80–81 stars low, for the 12 events in Quarters 6 and 15. **No control exists for the 8 Quarter 2 events:** that stretch is 12 d long (169.52–181.52), so neither +15 d nor −15 d falls inside it.
+- 19 of the 20 sit in the first 4.3 days of a stretch on channel 38, the quarters where the star is saturated and its raw flux is climbing by 2.6–4.0% a day.
+
+### (3) Informational: the original run's events ranked 41–50
+
+Raw depth −0.035% to +0.080%; none below −1%; all measured. One (rank 50, 908.34 BKJD, −0.035%) is below −5× its own scatter (0.006%); under C1's second clause that would count, at a size 30 times smaller than the −1% line. In corrected flux the same ten run −0.102% to +0.598%.
+
+### Verdict by the pre-set reading
+
+**VERIFIED-AS-NOT-THE-STAR:** zero of the 20 are star-only dimmings (none is below −1% in raw flux), and none went unmeasured.
+
+### What this does not show
+
+- It does not explain the periodic crossing on raw flux (P 77.09, fold 86.63 d). Nothing here tested that fold.
+- The 12-31 result stands beside it unchanged: NOT VERIFIED by its own rule, with the one −1.08% raw low at 184.24 BKJD shared by 72 of 82 stars on the channel.
+- Saturation outside Quarter 2 is inferred.
+
+### Run record
+
+- First run 08:16:05–08:19:04: computed everything, then failed writing its JSON (a numpy array); it printed and wrote nothing, so no result was seen. Fix: a JSON helper only (MINE, logged).
+- Second run 08:20:55–08:23:55: the numbers above. Its JSON carried a 66,864-entry per-cadence list.
+- Third run 08:24:59–08:28:00: the same script writing that list as counts. Every number equals the second run's; the only differences are the time stamps and the count of quarter files scanned (one more per quarter: the CS1 run had added a star to disk, not on these channels).
