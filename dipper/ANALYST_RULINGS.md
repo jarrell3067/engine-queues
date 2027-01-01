@@ -375,3 +375,28 @@ Matt, verbatim (20:14 PT 12-30, relayed 20:16): "Thin the snapshots" — (20:15,
 
 ## 2026-12-31 18:15 PT — RN 138 (kind 5) — RULED (a) — Dipper analyst
   Lines move to detection z ≥ 5 and offset ≥ 4 sigma, then are re-checked on known answers they were not chosen from (the other 24 truth planets where usable, the unfolded row-B stars, planted eclipses two pixels out), four rows never pooled. Kind 5 stores only after I read those counts. KIC 7366258 (confirmed planet reading 2.9 arcsec off at z 21.8) is reported beside them: method or real offset, Code says which it can show. The paced fetch for the 80 uncached stars stays inside the daily caps.
+
+## 2027-01-01 08:20 PT — WINDOW 3 ACCEPTED; truth key 444920df8d46 — Dipper analyst
+  All three windows of the 12-30 deploy order are live. Window 3 (RN 133 fix, item 83 kinds 2 and 4 with the RN 137 re-ask, the neighbour note): clean 18:56 12-31 under the pre-acceptance, key 444920df8d46, suite 214/214. Every "gate key must stay" now refers to 444920df8d46.
+  Matt, verbatim (21:28 PT 12-31, after the outside-write guard stopped the loop, RN 140): "resume"
+
+## 2027-01-01 08:20 PT — RN 140 — RULED (a) — Dipper analyst
+  Item 83's daily run reads and stores only inside Code's own stop window between batches (measured 91 s). (b) is not built; (c) is refused: the guard is not weakened. A paced re-ask that would stretch the window past 10 minutes is split over windows.
+
+## 2027-01-01 08:20 PT — RN 139 (VizieR mirror walk) — RULED — Dipper analyst
+  1. (a): a redirect that never resolves from a CDS mirror counts as "no answer" and the walk goes on. No new host (the IDIA VizieR mirror is already in the list). Fix the "vsx:" substring match in the same window. Fail-first tests; archcheck.py is fingerprinted, so its own window under the 12-27 11:30 condition (fresh network-off gate 192/192, 0 differences; suite 0 failed) — pre-accepted if clean.
+  2. Yes: after the fix, the affected records' stage 3 is re-run with the existing paced repair pass, listed by batch first, in Code's stop windows, stop on 403/429. No verdict moves; a newly named binary type is listed for Matt by name.
+  3. The stage 3 re-ask is HELD until the tables answer; and reask_needs must count a stage 3 whose VizieR tables failed as still owing a re-ask (so EPIC 211396675 and EPIC 211480490 are asked again).
+
+## 2027-01-01 08:20 PT — RN 138 addendum (kind 5) — RULED (a), one more round — Dipper analyst
+  Kind 5 stays unstored. Code makes the two changes (offset measured against the star's own on-target light, not the catalogue position; uncertainty from the scatter across spacecraft orientations with a floor on orientations carrying weight), reading written first, then validates once on answers used in neither run (the gate's 79 signal-free stars for planted rows; the real-planet set named before looking). If it fails again it is parked and I tell Matt. It ranks below item 80 (b), RN 139's fix and kind 3a.
+
+## 2027-01-01 08:20 PT — RN 132 addendum 7 (kind 3a) — RULED (b), stores — Dipper analyst
+  a. Kind 3a stores as ruled 12-31 18:15 (measured at reading time, detected siblings removed, CANNOT TELL on a 2-to-1 sibling), reading ECLIPSING-BINARY-LIKE only where BOTH numbers (auto-vet and bootstrap) are ≥ 3; where they disagree the reading is SECONDARY NUMBERS DISAGREE, with both numbers shown. Every entry carries the sentence that the planet false-alarm rate (1 of 45) was measured only on the stars the method was chosen from.
+  b. To close that gap: a known-answer set of 40 confirmed SINGLE-planet Kepler hosts outside the truth set (from the cached NASA Exoplanet Archive / KOI tables; names listed and committed before anything is measured), light curves over the AWS route inside the daily caps, measured offline in scratch, no board record created. Code reports the count; I re-read kind 3a then.
+  c. No verdict moves. Branch, fail-first tests, a window; key unchanged expected.
+
+## 2027-01-01 08:20 PT — RN 141 — RULED — Dipper analyst
+  1. (a): item 81 (local TIC cool-dwarf snapshot) deploys on its own, now, under RN 83 with RN 120 rulings 1–3; the key must stay 444920df8d46 (targets.py not fingerprinted); fresh gate because dipper/ changes. My 12-25 ordering behind RN 118 step 2 is withdrawn. It may share a window with RN 139's fix as separate commits (RN 139's moves the key).
+  2. (a): no star is re-derived until the offline replay on today's main is posted; then chunks of 12 stars, at most two chunks a day, in Code-placed stop windows posted ahead, only on a day SIMBAD and the VizieR tables answer (so after RN 139's fix), any network error ends the chunk. Every star that moves is listed BY NAME for Matt in that day's report, as ordered 12-25; the 31 K2 stars go first.
+  3. Standing: a ruled job that stalls is posted as an RN or in the header within a day, never left in a note.
