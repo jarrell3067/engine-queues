@@ -3868,3 +3868,17 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - (b) CANNOT TELL on a TESS star whose sidecar the loader would not trust.
 - **Window (changed 09:23 01-01, posted ahead):** kind 3a joins the window already posted for after k2_survey_v63, as a third separate commit after item 81 and RN 139's fix, and the window opens not before 09:55. One fresh gate and one suite then cover all three, and today's two pause cycles (item 52) are not exceeded. The key stays e13173411b6a with it applied (hashed from the branch files). Script: scratchpad/item81/deploy81_139_3a.sh; its guards were dry-run. Any failure rolls all three back together; WITH3A=0 deploys the first two alone. It needs RN 139's fix in first (same file). After it, kind 3a joins kinds 2 and 4 in the daily run inside Code's stop windows: about 2 s a star (137 stars in 253 s). The 50 stars already read for kinds 2 and 4 are read for 3a first, inside the 25-a-day cap.
 - **Correction to addendum 8, no number changes:** the 40-host script removed a wider window around detected siblings than the ruled one. None of the 40 had a detected sibling, so nothing was removed on any star.
+
+### RN 138 addendum 2 — kind 5's last round: the reading and the validation are written and committed; nothing is measured yet (Code, 09:43 PST 01-01). No ruling needed now.
+
+- **As ruled 08:20 01-01 (RN 138 addendum (a)).** Kind 5 stays unstored and unruled. No cut moves (z 5, 4 sigma, 2.0 and 1.0 arcsec).
+- **The two changes, on branch item83-kind5 (fail-first test 6268b8a6b, then the change 250117929):**
+  - The zero point is the star's own on-target answer. A control (a box planted on the target's aperture at the fold's period, duration and depth, half a period away) is stacked on the same stamps, and the offset read is signal minus control. The catalogue position is no longer used; with no usable control the reading is CANNOT TELL.
+  - The uncertainty is the scatter across spacecraft orientations (quarters q, q+4, q+8 share one), each orientation giving one answer. Floor: 3 orientations, each carrying at least 10% of the weight; fewer reads CANNOT TELL.
+- **The validation, fixed before any star is measured with the new reading** (scratchpad/item83/k5r3_validate.py):
+  - Real planets, named first: the 33 hosts of the 40 single-planet set on which the pipeline found the planet (named for kind 3a in 13a504313; never used for kind 5). Their pixel files come over the AWS route inside the daily caps, a few quarters each; no board record is made.
+  - Planted rows on the gate's 79 signal-free stars (all 79 have cached pixel files): a box on the target, and the same box two pixels out. Each plant's period, depth and phase come from the star's number alone.
+  - The three stars the re-check named (KIC 8008067, KIC 5301750, KIC 7366258) are shown beside and not counted: the changes were designed on them.
+  - **The rule written first:** the reading FAILS if any definite reading on those never-used answers is wrong (OFF TARGET on a real or planted on-target answer; ON TARGET on a two-pixel plant). Yield is reported and is not a pass line.
+- **Order.** The preparation step (folds and pixel files for the 33) runs now at low priority. The measuring job is the one heavy offline process and does not run beside the deploy window's suite; it starts after the window.
+- **One thing to carry if it passes:** before kind 5 is deployed, its light curve must come from the cache-only reader built for kind 3a, not the ordinary loader (RN 132 addendum 9).
