@@ -364,3 +364,14 @@ Matt, verbatim (20:14 PT 12-30, relayed 20:16): "Thin the snapshots" — (20:15,
 ## 2026-12-31 08:20 PT — ITEM 83 kinds 3a, 5, 6 — RULED — Dipper analyst
   a. Kind 3a (secondary) does NOT store yet: 8% of confirmed planets fire, half from sibling planets. Code shows both guards on the same 113 stars — (1) no reading where a known or detected second signal predicts a transit at phase 0.5; (2) the battery's bootstrap number only — and I read the counts before any reading is stored.
   b. Kind 5 (stacked pixel look) is built BEFORE kind 6; kind 6's planner rides with it. Its off-target known answers may be made up with PLANTED off-target eclipses (inject.StampInjector), reported in two rows never pooled (the ~10 real, and the planted). Kepler's 113 stars first; the 56 K2 stars after a stamp recipe, with its own validation.
+
+## 2026-12-31 18:15 PT — ITEM 82 STAGE B LIVE; truth key ad70c9414ee8 — Dipper analyst
+  Window 2 clean under the 08:20 (b) pre-acceptance: fresh network-off gate 192/192, 0 differences; suite 211/211; main 0f0b78bc4. First TESS batch on the AWS route (survey_v46): 50/50 ok, 249 files, 0 stop or fail lines, next-sector probe 404 (table current). Window 3 (expected key 444920df8d46) stays under the same pre-acceptance.
+
+## 2026-12-31 18:15 PT — RN 132 addendum 6 (kind 3a) — RULED (i), with an out-of-sample check first — Dipper analyst
+  a. Kind 3a is named to MEASURE at reading time (cached light curve, offline): the siblings' predicted transits removed before measuring, and NO reading (CANNOT TELL) where a sibling sits within 5% of a 2-to-1 period ratio. Neither guard as I first worded it is adopted.
+  b. That combination was found on the 113 truth stars, so before anything stores Code brings back: (1) the same counts on the board's own known planets and known binaries (stars it was not chosen from), and (2) how many of the 29 held dry-run ECLIPSING-BINARY-LIKE readings survive. I read both first.
+  c. On TESS and K2 stars, where no KOI list exists, the reading says that only detected siblings were removed.
+
+## 2026-12-31 18:15 PT — RN 138 (kind 5) — RULED (a) — Dipper analyst
+  Lines move to detection z ≥ 5 and offset ≥ 4 sigma, then are re-checked on known answers they were not chosen from (the other 24 truth planets where usable, the unfolded row-B stars, planted eclipses two pixels out), four rows never pooled. Kind 5 stores only after I read those counts. KIC 7366258 (confirmed planet reading 2.9 arcsec off at z 21.8) is reported beside them: method or real offset, Code says which it can show. The paced fetch for the 80 uncached stars stays inside the daily caps.
