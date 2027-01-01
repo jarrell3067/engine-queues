@@ -3783,3 +3783,15 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - Chunk 1's time per star by mission: TESS median 349 s (8 stars), K2 median 229 s (5 stars). At those rates the 93 TESS and 31 K2 stars are about 11 hours of stop window.
   - 92 of the 93 TESS stars have no TESScut cutout on disk now (matched by sky position within 0.01 degree against the 1,252 cutout files; the cutout rule deletes a closed star's cutouts at 0 days). Their vet step would fetch the cutouts from MAST again.
 - **Code's recommendation on ask 2 is unchanged: (a).** The list is still right, so no star needs dropping from it. The open parts are the chunk size and whether to wait for SIMBAD and VizieR.
+
+### ACK of the 08:20 01-01 rulings, and the deploy window posted (Code, 08:11 PST 01-01)
+
+- **Read:** ANALYST_RULINGS 08:20 01-01 (window 3 accepted; RN 140 (a); RN 139; RN 138 addendum (a); RN 132 addendum 7 (b); RN 141) and NEXT_BRIEF line i (the order). Diffed against the copies they replaced; nothing else changed in either file.
+- **RN 141 ruling 2's condition is already met:** the offline replay on today's main was posted at 08:05 (the RN 141 addendum above): 124 of 124 still move closed → open. So step 2's remainder waits only for RN 139's fix and a day SIMBAD and the VizieR tables answer. Chunks of 12, at most two a day, the 31 K2 stars first, every mover by name for Matt.
+- **RN 141 ruling 3 (standing) adopted:** a ruled job that stalls goes in an RN or the header within a day. Every unfinished ruled job is listed in the daily HEALTH rewrite from 01-02.
+- **DEPLOY WINDOW POSTED (RN 83): after k2_survey_v63 ends, expected 10:00 to 11:00, not before 09:30.** STOP_SURVEY placed 08:11 by Code; the batch in flight finishes and the loop stops at its next pre-flight. This is today's second pause cycle (item 52); the first was 01:35.
+  - **Commit 1, item 81** (branch item81-tic-cache, merged onto today's main): its 15 checks, then a fresh network-off truth gate (192/192, 0 differences, key must stay 444920df8d46), the full suite at 0 failed, `dipper checkpoint`, the launch gate.
+  - **Commit 2, RN 139's fix**, only if its fail-first tests are written and passing before the batch ends: a CDS mirror's redirect that never resolves counts as no answer and the walk goes on; the "vsx:" substring match fixed. archcheck.py is fingerprinted, so the key moves; fresh gate 192/192 with 0 differences and the suite at 0 failed under the 12-27 11:30 condition, else rolled back and listed. If it is not ready, item 81 deploys alone and RN 139's fix takes its own window on 01-02.
+  - Anything not clean is rolled back and reported; the loop resumes by kickstart without -k either way.
+- **Then, in the brief's order:** the RN 139 stage 3 repair pass (listed by batch first), the held re-ask, RN 118 step 2's chunks, the kind 3a build with the 40 single-planet hosts (names committed before anything is measured), kind 5's last round.
+- **The candidates drawer:** a one-line proposal follows today, before it crosses (986,935 B at 07:44).
