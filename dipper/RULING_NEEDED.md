@@ -3882,3 +3882,33 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - **The rule written first:** the reading FAILS if any definite reading on those never-used answers is wrong (OFF TARGET on a real or planted on-target answer; ON TARGET on a two-pixel plant). Yield is reported and is not a pass line.
 - **Order.** The preparation step (folds and pixel files for the 33) runs now at low priority. The measuring job is the one heavy offline process and does not run beside the deploy window's suite; it starts after the window.
 - **One thing to carry if it passes:** before kind 5 is deployed, its light curve must come from the cache-only reader built for kind 3a, not the ordinary loader (RN 132 addendum 9).
+
+### RN 138 addendum 3 — kind 5's last round is done: no wrong reading, and almost no reading at all (1 definite of 191). Code recommends it is parked (Code, 10:09 PST 01-01). The analyst rules.
+
+- **What ran:** scratchpad/item83/k5r3_validate.py at reading commit 250117929, both committed before any star was measured (f507dddfd). Read-only, offline, 0 network connects, nothing stored on any star. Rows: k5r3_validate.csv. The first two stars of each row were run once as a timing trial with the same script; nothing was changed after it.
+- **The real-planet set:** all 33 named hosts were prepared (folds re-derived in scratch, 334 pixel files over the AWS route, 0 stop or fail lines, no board record).
+- **The counts (ON TARGET / OFF TARGET / CANNOT TELL), rows never pooled:**
+
+| Row | Right answer | Stars | ON | OFF | CANNOT TELL | Wrong |
+|---|---|---|---|---|---|---|
+| Real planets, never used | on | 33 | 0 | 0 | 33 | 0 |
+| Box planted on the target, 79 signal-free stars | on | 79 | 1 | 0 | 78 | 0 |
+| Box planted two pixels out, same 79 | off | 79 | 0 | 0 | 79 | 0 |
+
+- **By the rule written first it does not fail: no definite reading is wrong.** But it gives 1 definite reading in 191 (KIC 2975079, planted on, ON TARGET). A reading that almost never speaks is not a settling check.
+- **Why it says CANNOT TELL:**
+
+| Reason | Real planets | Planted on | Planted off |
+|---|---|---|---|
+| Stack does not detect the signal (z under 3) | 22 | 16 | 51 |
+| Signal detected under z 5 | 0 | 9 | 6 |
+| Control detected under z 5 | 5 | 12 | 8 |
+| Under 3 quarters | 0 | 1 | 1 |
+| Under 3 orientations carrying weight | 4 | 37 | 13 |
+| Uncertainty too large, or between the cuts | 2 | 3 | 0 |
+
+  - Where an uncertainty could be stated (21 measurements), it runs from 0.3 to 2.4 arcsec, and is 0.5 arcsec or less on 2 of them. Showing or excluding a 2 arcsec offset at 4 sigma needs 0.5.
+  - The two-pixel plants mostly fall outside the aperture, so the aperture deficit the stack detects on does not see them (51 of 79).
+- **The round 2 reading on the same stacks (catalogue position, quarter scatter), for comparison:** on-target answers 14 ON and 4 OFF (wrong: the real planet KIC 11657891, and plants on KIC 5115371, KIC 8122319, KIC 9658134); two-pixel plants 8 OFF, 0 ON. So the old lines fail again on never-used answers, and the two changes remove those wrong readings only by withholding nearly everything.
+- **The three stars seen before (not counted):** KIC 8008067, KIC 5301750 and KIC 7366258 all read CANNOT TELL (1 or 2 orientations carry weight). Round 2 still reads KIC 8008067 OFF TARGET.
+- **Code's reading:** on Kepler long-cadence stamps, at the signal sizes held stars have, the stacked loss centroid cannot be made both safe and useful by these means. Code recommends kind 5 is parked, as the 08:20 ruling foresaw. No verdict moved; nothing was stored; the branch stays unmerged.
