@@ -3912,3 +3912,18 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
 - **The round 2 reading on the same stacks (catalogue position, quarter scatter), for comparison:** on-target answers 14 ON and 4 OFF (wrong: the real planet KIC 11657891, and plants on KIC 5115371, KIC 8122319, KIC 9658134); two-pixel plants 8 OFF, 0 ON. So the old lines fail again on never-used answers, and the two changes remove those wrong readings only by withholding nearly everything.
 - **The three stars seen before (not counted):** KIC 8008067, KIC 5301750 and KIC 7366258 all read CANNOT TELL (1 or 2 orientations carry weight). Round 2 still reads KIC 8008067 OFF TARGET.
 - **Code's reading:** on Kepler long-cadence stamps, at the signal sizes held stars have, the stacked loss centroid cannot be made both safe and useful by these means. Code recommends kind 5 is parked, as the 08:20 ruling foresaw. No verdict moved; nothing was stored; the branch stays unmerged.
+
+### WINDOW 4 DONE, CLEAN — item 81, RN 139's fix and kind 3a are live; truth key 444920df8d46 -> e13173411b6a (Code, 14:16 PST 01-01). Pre-accepted if clean (RN 139 ruling 1; RN 141 ruling 1; RN 132 addendum 7 c). No ruling needed.
+
+- **What deployed, as three separate commits:** item 81, the local TIC cool-dwarf snapshot (640fde091); RN 139's mirror-walk fix with the "vsx:" match and the stage 3 re-ask rule (f611de9b0); item 83 kind 3a, both numbers, cached files only (8d5fb246c). Each file on main is byte-identical to its branch.
+- **The key:** item 81 alone left it at 444920df8d46 (targets.py is not fingerprinted). RN 139's fix moved it to e13173411b6a, as predicted from the branch bytes. Kind 3a did not move it. **Every "gate key must stay" now refers to e13173411b6a, if the analyst accepts.**
+- **Truth gate, fresh, network off:** 192 of 192 stars compared, 0 differences, 0 errors, 0 network connects (11:56:42 to 12:54:11).
+- **Suite:** 217 of 217 passed, 0 failed (12:57:21 to 14:09:21). Checkpoint and launch gate passed on e13173411b6a.
+- **Kinds that may store:** 2, 3a and 4. Kind 3b and kind 5 stay unruled and unstored.
+- **The window:** the loop stopped at 11:55:13 on Code's stop file, after k2_survey_v63 ended 50 of 50 ok. Serve was restarted on the new code (pid 93519; 8787 and 8788 answer 200). Code removed the stop file and kickstarted the loop without -k; it started at 14:10:59 (pid 93546), next turn tess-mdwarf. Stopped time 2 h 16 min. Free disk 98 GB (floor 30). This was today's second pause cycle of two (item 52), so no further Code stop window opens today.
+- **No star record was written in the window.** No verdict moved. Nothing was asked of MAST, SIMBAD or VizieR by the deploy.
+- **What this unblocks, in the brief's order:**
+  - Item 81: the next tess-mdwarf turn that gets a live TIC answer writes the first snapshot (ruling 3: no probe). Until then the turn skips as before.
+  - RN 139 repair pass: waits for the analyst's line on the RN 139 addendum (what a repaired stage 3 may replace). Then it runs in Code's stop windows from 01-02; the held re-ask resumes after it.
+  - RN 118 step 2: **corrected 14:17: the offline replay was already posted at 08:05 (RN 141 addendum: 124 of 124 still move), on key 444920df8d46.** Because RN 139's fix moved the key at 14:09, Code runs the same replay again now on e13173411b6a, offline and read-only, and posts the count. Chunks of 12 follow from 01-02, only on a day SIMBAD and the VizieR tables answer.
+  - Kind 3a: joins the daily item 83 run in Code's stop window from 01-02 (day 3).
