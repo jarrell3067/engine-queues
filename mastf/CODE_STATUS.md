@@ -1,14 +1,15 @@
-2027-01-01 12:46 PT — OK — expiry 12:30 ok; ledger $1,362.32; servers up
+2027-01-01 14:01 PT — OK — update 13:20 ok; ledger $1,362.32; servers up
 
-- window 2027-01-01 07:01 — 2027-01-01 12:46 PT
-- expiry Fri 12:30–12:30; run ok; expiry 0 expiring held, 0 cancelled, 0 DNE, 0 sold
-- com.mastf.expiry: last exit code 0
+- window 2027-01-01 12:46 — 2027-01-01 14:01 PT
+- update Fri 13:20–13:20; run ok; update 0 bars, split check 2/2 ok; propose no rebalance, 0 proposals (0 new)
+- com.mastf.update: last exit code 0
 - ledger $1,362.32: ballast $100.32, bear trend $32.00, core $1,060.00, hedge $150.00, play $20.00 — unchanged
 - core equity $1,085.44 (daily record 2026-12-31)
 - HALT absent, SHIP_CRITICAL absent
 - servers: dashboard 127.0.0.1:8765 listening, pocket tailnet:8765 listening
 
 EARLIER
+2027-01-01 12:46 PT — OK — expiry 12:30 ok; ledger $1,362.32; servers up
 2027-01-01 07:01 PT — OK — execute 06:45 ok (reconcile match); ledger $1,362.32; servers up
 2026-12-31 20:01 PT — OK — ledger $1,362.32; servers up; disk 303 GB free; memory 63% free
 2026-12-31 14:01 PT — OK — update 13:20 ok; ledger $1,362.32; servers up
