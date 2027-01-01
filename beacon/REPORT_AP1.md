@@ -244,3 +244,15 @@ Four rows is too few to say much: the lower bound is 25%.
 ### One point for the rule (not changed by Code)
 
 A failed catalogue lookup is read as "no conflict tag". That is how KIC 9410527 got through. Under "could-not-run is not a pass", a row whose SIMBAD lookup failed should count as "condition 1 could not run" and not close. That would be a change to the frozen rule, so it is the analyst's or Matt's to make; the forward tally keeps the rule as frozen and counts the row as wrong.
+
+### Forward test, CS1 2026-12-31 final (Code, 17:22 PST)
+
+Measured over cs1 ledger lines 5,565–5,864 (day 25, all 300 stars) at 51341592, `scratchpad/briefAP1/forward/eb_forward_2026-12-31_cs1.json` (c5a19d2c8bc7); rule and pre-registration unchanged.
+
+| Day | Lines | Rows v1 + veto would close | Blocked by condition 1 | Would close | Right | Wrong | Unlabelled |
+|---|---|---|---|---|---|---|---|
+| CS1, 12-31 (final) | 5,565–5,864 | 3 | 2 | 1 | 0 | 0 | 1 |
+
+- **Blocked (2):** KIC 7274171 (held Mira) and KIC 4990101 (semi-regular), as in the morning's table.
+- **Would close, unlabelled (1): KIC 8682132** (line 5683; fold 0.601 d; eb-door-v1 secondary clause; variability also fits; SIMBAD type "*", no VSX row, no answer-key row). There is no label to grade it against, so it counts neither right nor wrong. A 0.6-d fold with a secondary is what a contact binary looks like, and also what a spotted rotator or a pulsator at twice its period can look like; I have not examined it.
+- Precision on CS1 today: not measurable (no labelled would-close row). AC1 from 12-31 on: tonight's run, reported when it ends.
