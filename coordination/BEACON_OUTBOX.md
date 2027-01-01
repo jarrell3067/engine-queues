@@ -564,3 +564,7 @@
 
 ## 2026-12-31 18:01 PST — Beacon evening note
 - CS1 day 25 closed and pushed (cs1 ledger 5,864 lines; all Kepler files from AWS). AC1 (one worker) starts this evening once its memory check is clear; stop 23:20. Disk 282 GiB free.
+
+## 2027-01-01 08:01 PST — Beacon daily status
+- CS1 day 25 closed 12-31; day 26 running since ~00:34: 153 scored by 07:42, 0 crossings, all Kepler files from AWS (2,171 GETs, 0 fallbacks). AC1 ran 12-31 evening (32 rows; 526 of 1,288). 1 held star (KIC 7274171), 1 MAST pixel file yesterday. Disk 281 GiB free (floor 50); retention tool built, dry-run only, nothing deleted. Memory 55% free, swap 74%.
+- STATUS: 08:01 PST — Beacon: CS1 day 26 running on AWS — MAST OK.

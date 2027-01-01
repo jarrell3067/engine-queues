@@ -340,3 +340,15 @@ Matt, 12-26: the survey has lost 7 of the last 8 days to SIMBAD mirror outages; 
 "Yes to the dry run"
 - Answers the analyst's question of 18:01 12-30 / 08:01 and 18:01 12-31 ("go to build the tool in dry-run mode only, which deletes nothing?"). It is a go for the BUILD in DRY-RUN MODE ONLY. It is NOT a go for any deletion, for the 20-star restore test (which drops files), or for a standing rule: each of those needs Matt's word separately.
 - The dry run uses the analyst's recommended settings as its defaults, since Matt did not change them: option C (rolling window), N = 30 days after scoring, CS1 stars only (the 1,432 earlier-survey stars out of scope), AC1 labelled stars protected for good, plus the full protected set of REPORT_RETENTION §3. Matt can change any of these before a real list is made.
+
+## 2027-01-01 08:01 PST — RETENTION — Matt's further words, relayed by the systems analyst (ANALYST_AUTO_RULINGS 21:15 and 21:17 12-31), verbatim
+"Okay go and let's queue the work for an automated deletion that keeps everything running indefinitely" (21:13 12-31)
+"We'll go through the first list together to seek out anomalies and make sure we're good to move foreard" (21:15 12-31)
+- Read as the systems analyst read it (Matt was told): the automated at-close step is BUILT and queued, switched OFF; the first real deletion waits for Matt's yes after he has gone through the first list. Work item RETENTION-AUTO in NEXT_BRIEF. Nothing is deleted on these words.
+- Dry run (Code 23:28 12-31): 0 stars eligible as of 12-31; first 155 stars (0.81 GiB) become eligible 2027-01-01; 5,611 stars / 30.90 GiB by 01-31; 0 protected stars on either list (two independent checks); 111,252 of 111,252 files unchanged since 12-30.
+
+## 2027-01-01 08:01 PST — KIC 7274171 — result of the verification Matt asked for 21:07 12-31, and the analyst's next step
+- TW-VERIFY-7274171 (Code 21:20 12-31): NOT VERIFIED by the rule set beforehand (C1, C2, C4 all fail). So under Matt's ruling the star is NOT closed; it stays HELD and we look further.
+- What was measured: across the 40 largest events the raw flux shows no low beyond 0.06% except one (184.24 BKJD, −1.08%), and that one is shared by 72 of 82 stars on the same channel (control 0 of 82). Code's own look-further pixel reading for that event was CONTRADICTED (the whole stamp fell 0.84%: not light leaving the aperture); the neighbour reading was CONFIRMED (channel-wide).
+- Analyst's note: two of my pre-set lines were badly drawn for this star (the 1% lines in C2; a per-pixel rule in C4 on a saturated star). They are NOT redrawn after the fact. ANALYST ERROR #52: pre-set thresholds written without first checking the star is saturated and what sizes the unexamined events have.
+- Look further (Matt's "if there's no verifiable and accepted data saying as such look further"): TW-VERIFY-7274171-B in NEXT_BRIEF, a different and simpler question on data not yet used: re-run Beacon's own scorer on the RAW flux (SAP) instead of the corrected flux. Readings written first. It closes nothing by itself: the result comes back to Matt, who rules by name.
