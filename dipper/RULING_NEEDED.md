@@ -3661,3 +3661,41 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - 2. The 53 records (more by the time of a fix), plus the two re-asked stars: after a fix, re-run their stage 3 with the existing paced repair pass? Code recommends yes, listed by batch before it runs.
   - 3. The stage 3 re-ask: hold it until the VizieR tables answer (Code recommends), or carry on as ruled and accept stages stored without the tables.
 - **One smaller thing seen on the way, same file:** `archcheck` decides whether R-A's VSX leg is dead by looking for the text "vsx:" in the stage 3 status, and "B/vsx/vsx:" contains it. So a failed VizieR copy reads as a dead direct VSX. It errs to "could not establish", never to a pass; none of the 53 records shows it firing. It could be fixed in the same window as (a) if the analyst wants.
+
+## RN 138 addendum — kind 5 at z 5 and 4 sigma, re-checked on known answers the lines were not chosen from: the lines do NOT hold. 3 of 8 definite on-target readings say OFF TARGET (Code, 20:34 PST 12-31). The analyst rules.
+
+- **As ruled at 18:15 (RN 138 (a)):** the lines were moved on the branch (item83-kind5 8836b50b9, fail-first test first), then re-checked out of sample. Offline, cached pixel files, 0 network connects, nothing stored on any star. Script written and committed before the stars were measured: scratchpad/item83/kind5_recheck.py; rows in kind5_recheck.csv.
+- **The counts (ON TARGET / OFF TARGET / CANNOT TELL), rows never pooled:**
+
+| Row | What the right answer is | Stars | ON | OFF | CANNOT TELL | Wrong |
+|---|---|---|---|---|---|---|
+| A2 | real planets not in the first validation, at a stored fold of the planet | 13 | 2 | 1 | 10 | 1 (KIC 8008067) |
+| D2 | box planted on the target, same 13 hosts | 13 | 3 | 2 | 8 | 2 (KIC 8008067, KIC 5301750) |
+| C2 | box planted two pixels out, same 13 hosts | 13 | 0 | 2 | 11 | 0 |
+| B2 | flagged off-target stars not yet folded | 30 | 1 | 1 | 28 | see below |
+| E | box planted two pixels out on the first validation's 49 hosts (same stars the lines were chosen from) | 49 | 0 | 3 | 46 | 0 |
+
+- **What it says:**
+  - On-target answers: 8 definite readings, 3 of them OFF TARGET. The first validation had none wrong at these lines; that was the lines fitting the stars they were found on.
+  - Off-target answers: 5 definite readings (C2 and E), all OFF TARGET. None wrong, but 57 of 62 read CANNOT TELL.
+  - Yield: 5 of the 26 on-target measurements read ON TARGET.
+- **The wrong readings, by name:**
+  - KIC 8008067 (mag 12.7, planet at 157.06 d): the real planet reads 3.1 arcsec off (1.7 E, 2.5 S) at 4.2 sigma, z 10.6. The box planted ON the target reads the same place: 3.1 arcsec (1.7 E, 2.6 S) at 7.3 sigma, z 20.8. Two answers that agree with each other and disagree with the catalogue position: on this star the zero point is off, not the noise.
+  - KIC 5301750 (mag 14.8): the on-target plant reads 2.9 arcsec off at 4.2 sigma, z 8.8. The real planet on the same star reads 1.8 arcsec (CANNOT TELL).
+- **KIC 7366258, as asked (method or real offset): Code can show it is the method.**
+  - Its 2.9 arcsec is one season's answer. Quarters 4 and 8 (the same spacecraft orientation) carry 95% of the weight and put the loss at about 1.3 W, 2.9 N. Quarters 3 and 7 (another orientation) agree with each other on 1.7 E, 0.8 S, about 4.5 arcsec away.
+  - A real offset is one place on the sky in every orientation. This one follows the orientation.
+  - The stated uncertainty (0.82 arcsec) comes from quarter-to-quarter scatter, and two quarters of one orientation agree for the same reason they are both off. Its per-quarter depths also run from -0.6% to 5.2% on a 0.28% planet with 2 epochs a quarter.
+  - Its on-target plant reads 1.1 arcsec. At 4 sigma the star now reads CANNOT TELL (3.6 sigma), so it is no longer a wrong reading; the cause is still there.
+  - What Code cannot show: whether any real sub-pixel offset sits under it. Per-quarter rows: scratchpad/item83/kind5_recheck.kic7366258.json.
+- **Row B2 is weak, and Code says so:**
+  - The cached KOI table has the period only, so each epoch is a box fit to the light curve. Code's written rule (a real dip, at least 7 times its error, not at the window's edge) excluded none of the 30: the best box out of a search clears 7 on most light curves. The rule did not do its job.
+  - Only 10 of the 30 stack at z 5 or more. The two definite readings: KIC 7024222 OFF TARGET (3.2 arcsec, 5.0 sigma); KIC 9827094 ON TARGET (0.9 arcsec; its fit is strong, 89 times its error, 0.66% deep). The flag does not give the offset's size, so that ON may be a true small offset or a wrong reading.
+- **Two things the measurement itself needs, which no pair of cuts fixes:**
+  - 1. The offset is measured from the catalogue position. On KIC 8008067 the star's own light sits 3 arcsec from it. Measuring the loss against the star's own on-target answer (the planted control, or the out-of-transit light) removes that.
+  - 2. The uncertainty treats quarters as independent. Quarters in one orientation share their error. It should be the scatter across orientations, with a floor on how many orientations carry weight.
+- **For the analyst to say (one line):**
+  - (a) **Code recommends:** kind 5 stays unstored. Code changes the two things above on the branch (reading written first, fail-first tests), then validates once more. That needs known answers not used in either run: the gate's 79 signal-free stars for planted rows (on target and two pixels out), and Code names the real-planet set before looking.
+  - (b) Kind 5 stays unstored and is parked; Code moves to kind 3a's check.
+  - (c) Rule it to store at z 5 and 4 sigma on the table above, accepting 3 wrong of 8 on-target readings. Code does not recommend this.
+  - Either way no verdict moves; nothing has been stored.
