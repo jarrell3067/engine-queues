@@ -256,3 +256,21 @@ Measured over cs1 ledger lines 5,565–5,864 (day 25, all 300 stars) at 51341592
 - **Blocked (2):** KIC 7274171 (held Mira) and KIC 4990101 (semi-regular), as in the morning's table.
 - **Would close, unlabelled (1): KIC 8682132** (line 5683; fold 0.601 d; eb-door-v1 secondary clause; variability also fits; SIMBAD type "*", no VSX row, no answer-key row). There is no label to grade it against, so it counts neither right nor wrong. A 0.6-d fold with a secondary is what a contact binary looks like, and also what a spotted rotator or a pulsator at twice its period can look like; I have not examined it.
 - Precision on CS1 today: not measurable (no labelled would-close row). AC1 from 12-31 on: tonight's run, reported when it ends.
+
+## Forward test, AC1 night of 2026-12-31 (lines 495–526) — 23:29 PST 12-31
+
+Rule frozen at pre-registration 795bfed854f9: v1 + veto + condition 1; condition 2 a warning flag only. Measured over ac1 ledger lines 495–526 (32 scored) at 84d5c53f, `scratchpad/briefAP1/forward/eb_forward_2026-12-31_ac1.json`.
+
+| | Count | Stars |
+|---|---|---|
+| v1 + veto would close | 2 | KIC 5041843 (515), KIC 8285394 (520) |
+| Blocked by condition 1 | 1 | KIC 8285394 (rotational-spots arm; VSX says ROT) — the block is right |
+| **Would close** | **1** | KIC 5041843 (eclipsing-binary arm, held-out; Kirk EB; fold 0.91 d) |
+| Right | 1 | |
+| Wrong | 0 | |
+| Unlabelled | 0 | |
+
+- AC1 held-out tonight: 1 right of 1; precision 100%, 95% lower bound 5% (one star).
+- The three must-not-close rows that crossed with an EB door fitting (KIC 8780959, KIC 8494142, KIC 6061773; lines 498, 506, 518) are not closed: none is a close under v1 + veto.
+- Running forward total on AC1 held-out since the rule was frozen (12-30 night and 12-31 night): 4 right of 5 would-close rows; the one wrong is KIC 9410527 (12-30).
+- CS1 on 12-31 was reported above (1 would close, unlabelled).
