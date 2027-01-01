@@ -3829,3 +3829,23 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - **(a) Code recommends:** a re-asked stage 3 may replace a stored stale stage 3 when the legs it failed on are a strict subset of the stored stage's and include neither the direct VSX nor a VizieR table asked by name. Anything else stale is still not written. The earlier stage is kept in the record's history as now. A settling.py change with a fail-first test (not fingerprinted); it can ride the posted window only if ruled before the batch ends, otherwise the repair pass waits for the next window.
   - **(b)** The repair pass asks only the decisive subset (the existing `decisive_only` sweep, which leaves the catch-all out), and stores that. Faster, about 60 s less a star, but the stored stage then says it is the decisive subset, not the whole stage RN 137 (2) rules for the re-ask.
   - **(c)** Leave the rule. The repair pass stores only the stages that come back fully answered (about 4 in 10) and the rest are asked again on later days.
+
+### RN 132 addendum 8 — kind 3a on 40 single-planet hosts it was not chosen from: 0 of 33 read ECLIPSING-BINARY-LIKE; 2 of 33 fire on the auto-vet number alone (Code, 08:54 PST 01-01). For the analyst to re-read kind 3a, as ruled 08:20 01-01 (b).
+
+- **The set, named first.** 40 Kepler hosts with exactly one KOI row in the cached KOI table, that row CONFIRMED with all four false-positive flags 0 and a period of 1 to 100 d; none is a truth host or on the board. Taken evenly spaced by KIC number from the 1,148 that qualify; nothing about brightness or depth was used. Names committed in 13a504313, the measuring script and its reading in b43c4d578, both before any star was fetched. "Single" means one KOI on the host in that table: the cache carries no planet name, so it could not be crossed with the confirmed-planets table.
+- **What ran.** The Kepler survey's own pipeline call on each star, in scratch, then the two secondary numbers at the blind BLS peak with detected siblings removed. 465 Kepler light-curve files came over the AWS route (0 stop or fail lines; one star was already cached). No star record, no coverage row was created: no kic record under results/ is newer than the measuring script, and 0 of the 40 are in coverage.csv. (CORRECTED 08:54 01-01: this line first said 0 of the 40 appear under results/. Three do, from an August study and not from this job: KIC 7350067, KIC 6862721 and KIC 757450 each have a record dated 08-27 in results/phase2_s1, _s2 and _s3, folders the ledger does not read. One of the three (KIC 757450) is among the 33 found; the other two are among the 7 not found. The kind 3a rule was not chosen from that study, but the three are not stars the project had never run. Without KIC 757450 the count is 0 of 32 ECLIPSING-BINARY-LIKE; neither of the two that disagree is one of the three.) Results in scratchpad/item83/k3a_planets40_results.csv.
+- **Found.** The blind search recovered the planet at its catalogued period on 33 of the 40. The other 7 are listed and not counted (the fold is not the planet): KIC 5308537, 6269070, 6862721, 7350067, 8424002, 9881077, 10525049. No star was at an alias, none had a detected sibling, none was withheld by the 2-to-1 rule.
+- **The count asked for, on the 33:**
+
+| Reading (as ruled 08:20, both numbers) | Stars |
+|---|---|
+| ECLIPSING-BINARY-LIKE (auto-vet ≥ 3 and bootstrap ≥ 3) | 0 |
+| SECONDARY NUMBERS DISAGREE (one ≥ 3) | 2 |
+| neither fires | 31 |
+
+- **The two that disagree** are both short-period, and both fire on auto-vet only:
+  - KIC 7626370 (K01706.01, 1.92 d): auto-vet 6.8, bootstrap 1.5.
+  - KIC 10318874 (K00104.01, 2.51 d): auto-vet 3.6, bootstrap 1.8.
+- **Read against addendum 7.** On the auto-vet number alone (the rule as first ruled), 2 of 33 real planets would have read ECLIPSING-BINARY-LIKE; the stars the method was chosen from gave 1 of 45. With both numbers required, 0 of 33. The bootstrap is under 3 on all 33.
+- **What this does not show.** The 33 are planets the pipeline finds easily on Kepler data. It says nothing about TESS or K2 light curves, and the 8 short-period TESS readings of addendum 7 (auto-vet 27 to 87, bootstrap 1.3 to 1.6) sit in the same "numbers disagree" pattern these two do.
+- **Code's reading:** the both-numbers rule ruled at 08:20 gives no false alarm on these known planets. Code builds kind 3a as ruled (branch, fail-first tests, its own window) after the posted window and the repair pass, in the brief's order.
