@@ -3795,3 +3795,17 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - Anything not clean is rolled back and reported; the loop resumes by kickstart without -k either way.
 - **Then, in the brief's order:** the RN 139 stage 3 repair pass (listed by batch first), the held re-ask, RN 118 step 2's chunks, the kind 3a build with the 40 single-planet hosts (names committed before anything is measured), kind 5's last round.
 - **The candidates drawer:** a one-line proposal follows today, before it crosses (986,935 B at 07:44).
+
+## RN 142 — The candidates drawer before it crosses 1,000,000 B: the proposal the 08:20 brief asks for (Code, 08:16 PST 01-01). Analyst rules; nothing is blocked.
+
+- **Proposal, in one line:** move the "Auto-resolved — activity" link list out of the drawer onto its own static page, linked from the drawer with its count; the drawer drops from about 988,000 B to about 700,000 B.
+- **Measured on the page as built at 08:13 (drawer 987,554 B):**
+  - The searchable table's data: 441,871 B for 2,723 stars.
+  - Three plain lists of star links under "Decision panels": 534,062 B for 3,070 items, about 171 B an item. Open on the live lists 1,300 items (221,086 B); Set aside 121 (22,768 B); Auto-resolved — activity 1,623 (287,822 B).
+  - Everything else: about 12,000 B.
+- **Why that list and not all three.** The lists cannot simply be dropped in favour of the table: 584 of the auto-resolved stars and 9 of the open ones are not in the table. The auto-resolved list is the largest, it is collapsed by default, and no decision button hangs off it.
+- **The deploy is not at risk today.** The suite's own budget for the drawer is 1,200,000 B (tests/test_fh_board.py, RN 105 (a)). 1,000,000 B is the reporting flag. At about 25,000 B a day the flag is crossed tonight or on 01-02, and the budget about 8 days later.
+- **Options:**
+  - **(a) Code recommends:** the proposal above. ledger.py is not fingerprinted, so the key stays; its own RN 83 window; test_fh_board gains a check that the list is on its own page and every star in it still has a link.
+  - **(b)** Keep all three lists in the drawer but store them as data and draw them when opened. About 320,000 B saved (an item costs about 70 B as data); more code than (a).
+  - **(c)** Raise the reporting flag to 1,100,000 B and change nothing. That buys about four days.
