@@ -3635,3 +3635,29 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - (c) Rule it as written (z 3, 3 sigma), accepting 3 of 20 real planets read OFF TARGET.
   - (d) Leave kind 5 unstored.
   - Either way the reading only attaches a line to a held star. It moves no verdict.
+
+## RN 139 — Every VizieR table in archive stage 3 has failed since 10:52 12-30: the CfA mirror answers with a redirect to itself, and the mirror walk stops there instead of trying the third mirror, which works (Code, 19:55 PST 12-31). The analyst rules.
+
+- **What happened, in one line:** for a day and a half, every new candidate's archive check has run stage 3 without the three VizieR tables. The stage says so on each record (STALE, tables named); nothing was closed on it.
+- **Counts, read from the records:**
+  - 53 of 53 stage 3 runs since 12-30 10:52 failed all three VizieR table legs (J/MNRAS/488/4905, J/AJ/151/68, B/vsx/vsx). By batch: survey_v44 12, k2_survey_v57 7, survey_v45 13, k2_survey_v58 10, survey_v46 9, k2_survey_v59 2 so far.
+  - The two batches before (survey_v43, k2_survey_v56): 18 of 18 stage 3 runs had all three tables.
+  - The direct VSX leg (AAVSO's own service) answered on all 53. The keyword catch-all failed on 45 of the 53.
+  - None of the 53 stars has a verdict. No proposal or close rests on these stages.
+- **Cause, read today with one request per host (generic client name, 2 s apart):**
+  - Strasbourg: its "Page unavailable" 404 page. Already known and handled (`CDS_PRIMARY_KNOWN_DOWN`); the walk moves on.
+  - CfA mirror (vizier.cfa.harvard.edu): HTTP 301 whose Location is its own URL. curl follows until it gives up (rc 47).
+  - `archcheck._http` treats an HTTP status from a mirror as an ANSWER and raises, so the walk ends at CfA.
+  - IDIA mirror (vizier.idia.ac.za), third in the same list: answered the same query with 200 in 12.8 s. It is never reached.
+- **How it was found:** item 83's re-ask (RN 137) asked stage 3 on two held stars tonight and both came back with the VizieR tables failed. Code stopped the job and looked.
+  - The two stars (EPIC 211396675, EPIC 211480490) now hold a stage 3 where VSX answered and the three tables are named as failed, with the re-ask marker. That is what RN 137 (a) rules; the earlier archive check is kept in each record's history. No verdict on either.
+  - Code's first reading of the log was that VSX itself had failed and the re-ask had stored it anyway. That was wrong: "B/vsx/vsx" is VizieR's copy of VSX, "vsx" is the direct service, and the direct one answered.
+- **What Code is doing meanwhile:** holding the stage 3 re-ask. A stage stored tonight would be stored without the binary catalogues, and `reask_needs` would never ask that star again (it only re-asks a stage 3 that is stale for VSX). Readings (kinds 2 and 4, offline) go on. The survey is not stopped: the stage marks itself stale and the stars stay held.
+- **For the analyst to say:**
+  - 1. The mirror walk:
+    - (a) **Code recommends:** a redirect that never resolves from a CDS mirror counts as "no answer", so the walk goes on to the next mirror. No new host (IDIA is already in the list, used first for the catch-all since RN 67). `archcheck.py` is fingerprinted, so the key moves: its own window under the 12-27 11:30 condition, fail-first test first.
+    - (b) Put IDIA ahead of CfA in the list. Same file, same key move; it does not cover the next mirror that misbehaves this way.
+    - (c) Change nothing and wait for CfA. New candidates keep a stale stage 3 meanwhile.
+  - 2. The 53 records (more by the time of a fix), plus the two re-asked stars: after a fix, re-run their stage 3 with the existing paced repair pass? Code recommends yes, listed by batch before it runs.
+  - 3. The stage 3 re-ask: hold it until the VizieR tables answer (Code recommends), or carry on as ruled and accept stages stored without the tables.
+- **One smaller thing seen on the way, same file:** `archcheck` decides whether R-A's VSX leg is dead by looking for the text "vsx:" in the stage 3 status, and "B/vsx/vsx:" contains it. So a failed VizieR copy reads as a dead direct VSX. It errs to "could not establish", never to a pass; none of the 53 records shows it firing. It could be fixed in the same window as (a) if the analyst wants.
