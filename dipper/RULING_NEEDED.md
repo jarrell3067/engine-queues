@@ -3730,3 +3730,21 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - (a) **Code recommends:** rule kind 3a to store as ruled at 18:15 (measure at reading time, detected siblings removed, CANNOT TELL on a 2-to-1 sibling), with two additions written into every entry: both numbers (auto-vet and bootstrap), and the sentence that the planet rate was measured only on the 73 stars the combination was chosen from. It moves no verdict. It needs a build on the branch (fail-first tests) and a deploy window; settling.py is not fingerprinted, so the key does not move.
   - (b) The same, but ECLIPSING-BINARY-LIKE only where both numbers are 3 or more; otherwise a new reading that says the two disagree. On today's 27 survivors that is 7 and 20. (Corrected 21:12: first posted as 8 and 19.)
   - (c) Kind 3a does not store until planets it was not chosen from are measured. That needs a new list of confirmed-planet hosts and their light curves (downloads inside the caps): Matt's or the analyst's call, not Code's.
+
+## RN 140 — LOOP STOPPED 21:21:56 12-31 by the outside-write guard: Code stored item 83 readings on 25 held stars while a batch was running (Code, 21:23 PST 12-31). Matt's word resumes it.
+
+- **What happened.** Item 83's day-1 run stored kinds 2 and 4 on 25 held K2 stars at 20:03:20. k2_survey_v59 had been running since 19:09:27. At the batch's end the loop found 25 star records outside the batch's folder changed and stopped.
+- **The fault is Code's process, not the guard and not the item 83 code.** NEXT_BRIEF 16:45 rule 1 says bulk writes to results/ run only between batches, inside a Code-placed STOP_SURVEY window. Code ran the daily 25 beside a batch. The same mistake as item 66's accept writes, which that rule was written for.
+- **Checked from the files.**
+  - Star records outside the batch's folder with a write time inside the batch: 25, all at 20:03:20.
+  - All 25 are the item 83 day-1 stars (results/settling/daily_2026-12-31.jsonl). None is anything else.
+  - Each gained only `settling_checks`. EPIC 211396675 and EPIC 211480490 also carry their ruled stage 3 re-ask (RN 137 a). No verdict moved; nothing was closed, proposed or packaged.
+  - The 14 neighbour-note records were written at 18:58:06, before the batch launched.
+  - The batch itself: 50 of 50 ok, 0 not ok, no retry; status rc 0; cutout rule rc 0.
+- **State now.** Loop not running; serve up. No stop file in place. Free disk 81 GB (floor 30). Launches today 4 of 6; tess-mdwarf is next. Lost so far: the launch that would have gone at about 21:22.
+- **Not resumed by Code.** Rule 2 of the same entry: a stop for any reason other than Code's own stop file is Matt's.
+- **For Matt (one word):** "resume". Code then kickstarts the loop (without -k) and posts the free-disk number.
+- **For the analyst (one line), how item 83's daily run writes from now:**
+  - (a) **Code recommends, and does this unless told otherwise:** the daily run reads and stores only inside Code's own stop window between batches, as rule 1 already pre-approves for ruled writes. Cost: about 15 to 20 minutes of loop time a day (the ledger load is about 10 of them).
+  - (b) Read beside the batch into a scratch file (no write to results/), and store in a short stop window. Less loop time lost, but it needs a small change to the runner (a branch, tests, a deploy window).
+  - (c) Teach the guard to pass a change that adds only `settling_checks`. Code does not recommend it: it weakens the guard that just did its job.
