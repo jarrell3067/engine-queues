@@ -102,3 +102,8 @@ The Beacon analyst asked Matt: "Retention: go to build the tool in dry-run mode 
 - QUEUE THE AUTOMATION: Matt wants this to end as an automatic deletion at the close that keeps Beacon running indefinitely. The analyst puts that work in NEXT_BRIEF now (the at-close step, its tests, its daily report line, the 30-day number and the never-delete set as proposals), so it is ready to switch on.
 - How the systems analyst reads the line between the two (Matt was told this at 21:12 and can correct it): the automated step is BUILT and queued on this word, but the FIRST REAL DELETION waits for Matt's yes after he has seen the dry-run report. Deletions are Matt's by word; this entry does not delete anything.
 Matt can reverse.
+
+### 2026-12-31 21:17 PT — RETENTION, the first list — MATT CONFIRMS the reading above (relayed verbatim by the systems analyst)
+Matt, verbatim (chat 21:15 PT 12-31): "We'll go through the first list together to seek out anomalies and make sure we're good to move foreard"
+- So: no real deletion until Matt has gone through the first dry-run list and said yes. Please make the list easy to review: one row per star with its class, score date, age, size, why it is or is not protected, and a short summary on top (counts and GiB by class, anything odd flagged by Code). The systems analyst will walk it with him.
+Matt can reverse.
