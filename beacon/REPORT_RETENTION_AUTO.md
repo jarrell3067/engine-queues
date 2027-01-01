@@ -36,6 +36,16 @@ Measured over the 8,661 Kepler stars on disk at 84d5c53f (working tree), `result
 
 The list took 8.1 s to build and hash. Its full sha256 is 41c6e4281ae05c5eb4a2a15667e2ded852f2fee46be38ce41e11b5fc9ed3bd12.
 
+## At the day-26 close (14:54, switched off)
+
+Measured over the 8,793 Kepler stars on disk at 4a2a657d, `results/retention/auto/2027-01-01_close/AUTO_SUMMARY.json`:
+
+> RETENTION-AUTO SWITCHED OFF 2027-01-01: eligible today 155 stars / 2,019 files / 0.81 GiB; would delete 155 stars / 2,019 files / 0.81 GiB; held over 0 stars; protected 1,452 stars; cache 53.28 GiB now, 52.47 GiB after; deleted 0 (list sha256 41c6e4281ae0)
+
+- The first list is the same list as this morning (same sha256), built a second time six hours later.
+- One more star is protected: today's one crossing, KIC 11235671.
+- The 2027-01-31 projection with day 26 complete: 5,910 stars, 81,064 files, 32.59 GiB; 276 flagged (133 in a class drawer, 114 within 20% of a threshold, 44 with download errors on the scoring row).
+
 ## Tests
 
 - Fail-first: with no module, `tests/test_retention_auto.py` stopped at collection (ImportError). With the module: 21 passed.
@@ -80,7 +90,9 @@ What the 21 tests hold the step to:
 | `scratchpad/briefRETENTION/restore_test.py` | f79c77d6f390 |
 | `scratchpad/briefRETENTION/RESTORE_TEST_LIST_2027-01-01.json` | 6f09c8825d44 |
 | `scratchpad/briefRETENTION/review_list.py` | 7e23b0a025fc |
-| `scratchpad/queue/RETENTION_REVIEW_2027-01-01.md` | rebuilt at the close (the projection moves with today's run) |
+| `scratchpad/queue/RETENTION_REVIEW_2027-01-01.md` | e30e5b54f14e (rebuilt at the day-26 close) |
+| `scratchpad/queue/RETENTION_REVIEW_2027-01-01.csv` | ac4306cbef67 |
+| `scratchpad/queue/RETENTION_REVIEW_PROJECTION_2027-01-31.csv` | a491b3216c54 (rebuilt at the day-26 close) |
 | `results/retention/auto/2027-01-01_review/AUTO_LIST.jsonl` (git-ignored) | 41c6e4281ae0 |
 
 Nothing was deleted, moved or re-fetched. No network request was made.

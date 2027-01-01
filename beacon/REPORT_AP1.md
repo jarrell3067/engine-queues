@@ -274,3 +274,15 @@ Rule frozen at pre-registration 795bfed854f9: v1 + veto + condition 1; condition
 - The three must-not-close rows that crossed with an EB door fitting (KIC 8780959, KIC 8494142, KIC 6061773; lines 498, 506, 518) are not closed: none is a close under v1 + veto.
 - Running forward total on AC1 held-out since the rule was frozen (12-30 night and 12-31 night): 4 right of 5 would-close rows; the one wrong is KIC 9410527 (12-30).
 - CS1 on 12-31 was reported above (1 would close, unlabelled).
+
+## Forward test, CS1 day 26, 2027-01-01 (lines 5,865–6,164) — 14:54 PST 01-01
+
+Rule frozen at pre-registration 795bfed854f9: v1 + veto + condition 1; condition 2 a warning flag only. Measured over cs1 ledger lines 5,865–6,164 (day 26, all 300 scored) at 4a2a657d, `scratchpad/briefAP1/forward/eb_forward_2027-01-01_cs1.json` (d75d74bb5217).
+
+| Day | Lines | Rows v1 + veto would close | Blocked by condition 1 | Would close | Right | Wrong | Unlabelled |
+|---|---|---|---|---|---|---|---|
+| CS1, 2027-01-01 | 5,865–6,164 | 1 | 0 | 1 | 0 | 0 | 1 |
+
+- **Would close, unlabelled (1): KIC 11235671** (line 6,036; periodic score 77.39 against 60.80; fold 12.96 d; both eclipsing-binary doors fit on the secondary clause; no conflict tag). It is the day's only crossing. There is no label to grade it against, so it counts neither right nor wrong; I have not examined it.
+- Precision on CS1 today: not measurable (no labelled would-close row).
+- AC1 for 01-01: tonight's run, reported when it ends.

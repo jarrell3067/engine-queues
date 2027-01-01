@@ -1,12 +1,12 @@
 # Retention — first review list for Matt (nothing is deleted)
 
-Built 2027-01-01 08:25 PST by scratchpad/briefRETENTION/review_list.py (no light curve opened, no request, no file changed). The retention step is BUILT and SWITCHED OFF; its delete function is a stub that raises. No deletion before Matt's yes.
+Built 2027-01-01 14:54 PST by scratchpad/briefRETENTION/review_list.py (no light curve opened, no request, no file changed). The retention step is BUILT and SWITCHED OFF; its delete function is a stub that raises. No deletion before Matt's yes.
 
 ## Summary
 
-- **The 2027-01-01 list:** 155 stars, 2,019 files, 0.81 GiB (measured over the 8,661 Kepler stars on disk, RETENTION_REVIEW_2027-01-01.csv sha256 ac4306cbef67). Every one is a CS1 star scored on ['2026-12-02'], 30 or more days ago, with its score stored, holding only long-cadence light curves, named by no protection rule.
-- **The 2027-01-31 projection:** 5,779 stars, 79,237 files, 31.86 GiB (RETENTION_REVIEW_PROJECTION_2027-01-31.csv sha256 22c766046001): what the same rule lists on 01-31 if nothing is deleted before and no star gains protection. Stars scored after today are not in it.
-- **Not listed, as of 2027-01-01:** protected 1,451 stars; CS1 scored but younger than 30 d 5,624; CS1 could-not-run 45; not CS1 1,386; non-Kepler files kept whole 2,620.
+- **The 2027-01-01 list:** 155 stars, 2,019 files, 0.81 GiB (measured over the 8,793 Kepler stars on disk, RETENTION_REVIEW_2027-01-01.csv sha256 ac4306cbef67). Every one is a CS1 star scored on ['2026-12-02'], 30 or more days ago, with its score stored, holding only long-cadence light curves, named by no protection rule.
+- **The 2027-01-31 projection:** 5,910 stars, 81,064 files, 32.59 GiB (RETENTION_REVIEW_PROJECTION_2027-01-31.csv sha256 a491b3216c54): what the same rule lists on 01-31 if nothing is deleted before and no star gains protection. Stars scored after today are not in it.
+- **Not listed, as of 2027-01-01:** protected 1,452 stars; CS1 scored but younger than 30 d 5,755; CS1 could-not-run 45; not CS1 1,386; non-Kepler files kept whole 2,620.
 - **Thresholds in force** (beacon.decide): aperiodic S 34.6223, periodic P 60.7964. A star that crossed either is protected and cannot be on a list.
 - **Plan's own odd rows, 01-01:** {"scored CS1 stars on disk in no CS1 day list": [], "CS1 ledger stars scored but with no Kepler file on disk": 0, "eligible stars with a file that is not a long-cadence light curve": []}
 
@@ -17,7 +17,7 @@ Flags are for the walk-through; none of them is a protection rule. "Within 20% o
 The projection moves while today's CS1 run goes on (stars scored today become eligible on 2027-01-31); the first list does not.
 
 **2027-01-01 list:** 8 of 155 stars carry a flag: book drawer 7; within 20% of a threshold 1.
-**2027-01-31 projection:** 271 of 5,779 stars carry a flag: book drawer 129; within 20% of a threshold 113; download errors on the scoring row 44.
+**2027-01-31 projection:** 276 of 5,910 stars carry a flag: book drawer 133; within 20% of a threshold 114; download errors on the scoring row 44.
 
 Flagged stars on the 2027-01-01 list:
 
@@ -32,7 +32,7 @@ Flagged stars on the 2027-01-01 list:
 | 10903222 | 0.17 | 0.94 | survey-nothing-found | within 20% of a threshold |
 | 11567254 | 0.23 | 0.23 | rotational-spots | book drawer: rotational-spots |
 
-Projection stars within 20% of a threshold: 113. The 25 nearest:
+Projection stars within 20% of a threshold: 114. The 25 nearest:
 
 | KIC | score date | S / threshold | P / threshold | book drawer |
 |---|---|---|---|---|
@@ -88,7 +88,7 @@ Projection stars within 20% of a threshold: 113. The 25 nearest:
 | 2027-01-28 | 2026-12-29 | 230 | 3,139 | 1.26 | 6 |
 | 2027-01-29 | 2026-12-30 | 294 | 4,143 | 1.66 | 5 |
 | 2027-01-30 | 2026-12-31 | 291 | 4,025 | 1.62 | 12 |
-| 2027-01-31 | 2027-01-01 | 168 | 2,390 | 0.96 | 8 |
+| 2027-01-31 | 2027-01-01 | 299 | 4,217 | 1.69 | 13 |
 
 ## The 2027-01-01 list, one row per star
 
