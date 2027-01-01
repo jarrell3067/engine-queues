@@ -3699,3 +3699,34 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - (b) Kind 5 stays unstored and is parked; Code moves to kind 3a's check.
   - (c) Rule it to store at z 5 and 4 sigma on the table above, accepting 3 wrong of 8 on-target readings. Code does not recommend this.
   - Either way no verdict moves; nothing has been stored.
+
+## RN 132 addendum 7 — kind 3a's check before anything stores, as ruled 18:15 12-31: the binary half is done, the planet half cannot be done from the board, and 27 of the 29 held readings survive (Code, 21:04 PST 12-31). The analyst rules.
+
+- **What ran:** scratchpad/item83/kind3a_board.py, written and committed before the board stars were measured. Read-only, offline, 0 network connects, 250 stars, nothing stored. Rows: kind3a_board.csv. "Fires" is 3 sigma or more on the auto-vet number, measured again on the battery's light curve with the siblings' predicted transits removed. "Readable" is kind 3a's own rule.
+- **(1) The board's own known answers.**
+  - **Known planets: none to count.** Of 3,702 board stars with a detection outside the truth set, none is folded at the period of a confirmed planet, a planet candidate or a TOI. The target lists leave those out by construction. Every known planet Code has cached (the 73) was used to find the combination, so its planet number (1 of 45 fire) is still measured on the stars it was chosen from.
+  - **Known binaries: two rows, never pooled.**
+
+| Readable stars only | Stars | Fire with no guard | Withheld by the 2-to-1 rule | Read | Fire |
+|---|---|---|---|---|---|
+| Truth planets (chosen from) | 61 | 5 | 16 | 45 | 1 (2%) |
+| Truth binaries (chosen from) | 26 | 16 | 10 | 16 | 8 (50%) |
+| Board: catalogued binaries (Kirk 2016, Prsa 2022) | 16 | 6 | 2 | 14 | 5 (36%) |
+| Board: KOI false positives with the stellar-eclipse flag | 66 | 20 | 16 | 50 | 12 (24%) |
+
+  - The board's binaries fire less often than the truth binaries did (24% and 36% against 50%), with or without the guards. The guards cost them little: 6 to 5, and 20 to 12 with 16 withheld.
+  - The catalogued-binary row is 12 TESS and 8 Kepler stars; the KOI row is Kepler only. No K2 binary catalogue is cached, so there is no K2 row.
+  - The KOI row was added after a two-star trial showed there were no planets to count, and before any of its stars was measured.
+- **Ruling (c), "only detected siblings were removed": it costs nothing on the truth set.** Removing detected siblings only gives the same planets as removing the known KOI siblings too (3 of 73 fire either way; 1 of 45 after the 2-to-1 rule). So the reading does not need KOI transit times, which are cached for the 113 truth hosts only. The 2-to-1 rule uses KOI periods, which are cached for every Kepler star.
+  - The truth-planet row reads 45 here against 46 in addendum 6: the 2-to-1 rule now takes its periods from the full KOI table, and one more star is withheld.
+- **(2) The 29 held ECLIPSING-BINARY-LIKE readings: 27 survive.**
+  - Withheld by the 2-to-1 rule, 1: KIC 3742855. It is folded at 6.397 d with a detected family at 3.199 d, so its "secondary" is the primary eclipse of a binary folded at twice its period. The rule is right to withhold it; the star is no less a binary.
+  - No longer fires, 1: TIC 175289623 (stored 6.1, measured again 2.5). No sibling is involved: the number moved because the reading measures on the battery's light curve (flattened), and the stored one was measured on the survey's.
+  - Only 1 of the 29 has any detected sibling. On held stars the guards almost never have anything to do.
+- **One thing the check shows that the guards do not touch.** 8 of the 27 survivors are TESS stars folded at 1.0 to 1.7 d where the auto-vet number reads 27 to 87 sigma and the battery's bootstrap number reads 1.3 to 1.6. Among the 27, the bootstrap number is 3 or more on 7 and under 3 on 20. (Corrected 21:12: first posted as 9 stars.)
+  - Code does not say which number is right. Addendum 6 showed the bootstrap number also goes quiet on known binaries. On a star that varies smoothly at the fold period, the auto-vet number measures the other half of the wave.
+  - TIC 677915855, the neighbour-file star, is one of the 8.
+- **For the analyst to say (one line):**
+  - (a) **Code recommends:** rule kind 3a to store as ruled at 18:15 (measure at reading time, detected siblings removed, CANNOT TELL on a 2-to-1 sibling), with two additions written into every entry: both numbers (auto-vet and bootstrap), and the sentence that the planet rate was measured only on the 73 stars the combination was chosen from. It moves no verdict. It needs a build on the branch (fail-first tests) and a deploy window; settling.py is not fingerprinted, so the key does not move.
+  - (b) The same, but ECLIPSING-BINARY-LIKE only where both numbers are 3 or more; otherwise a new reading that says the two disagree. On today's 27 survivors that is 7 and 20. (Corrected 21:12: first posted as 8 and 19.)
+  - (c) Kind 3a does not store until planets it was not chosen from are measured. That needs a new list of confirmed-planet hosts and their light curves (downloads inside the caps): Matt's or the analyst's call, not Code's.
