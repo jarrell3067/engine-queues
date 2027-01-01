@@ -383,3 +383,46 @@ Measured over the star's 18 cached light-curve files (65,894 finite cadences) at
 - It settles that nine of the ten sit in the first 2.1 d of a data stretch, and that the 92-d fold is the quarter length.
 - It does not give one cause for all ten. Two mechanisms are in play (the correction after a gap; the preparation at a steep quarter start), and my pre-set rule named only one.
 - The star stays HELD. Matt rules by name.
+
+## Addendum 2026-12-31 21:20 PST — TW-VERIFY-7274171 (Matt 21:07 12-31, conditional; analyst's check). **NOT VERIFIED. One look-further check of Code's was CONTRADICTED, one CONFIRMED.** KIC 7274171 stays HELD; nothing closes.
+
+**Matt, 21:07, verbatim:** "KIC 7274171 if we can verify it's an instrument effect close, if there's no verifiable and accepted data saying as such look further".
+
+**Order of events.** The readings and Code's working definitions were written in OBSERVED at 21:14 (line 5960) before anything ran. C1–C3 ran at 21:15 (cached). The look-further readings for the failed event were written at 21:16, before the pixel file was fetched. One search and one download at 21:17 (Quarter 2 pixel file, 8,207,728 B). C4 and C5 ran at 21:17; the neighbour check's readings were written before it ran at 21:19.
+
+**The analyst's prediction:** "no event of KIC 7274171 is a dimming of the star; each is either (A) a dip present only in corrected flux (PDCSAP) in the first days after a data-stretch start, or (B) a steep real rise/fall of the Mira read against a shifted baseline".
+
+**The pre-set check, events ranked 11–40** (`verify_7274171.json` 94d4ab9b52bc; `verify_7274171_pixels.json` db686820e157):
+
+| | Condition | Measured | |
+|---|---|---|---|
+| C1 | No event more than 1% low in raw flux, none below −5× the local scatter | 29 of 30 within −0.05% to +0.44%; **rank 25 (184.24 BKJD) −1.08%, 22× scatter** | **fails** |
+| C2 | At most 3 of 30 events in neither class A nor B | A 6, B 15, **NEITHER 9** | **fails** |
+| C3 | Control: 30 seeded non-event times | 0 more than 1% low; 1 below −5× scatter (−0.12%) | informational |
+| C4 | Stamp total at 170.87 not below −0.2% of a straight line; no aperture pixel dims more than 1% while the total rises | total −0.109% (holds); **2 of 28 aperture pixels dim −2.91% and −2.43%** while the total rises +3.00% | **fails** |
+
+Pre-set verdict: CONFIRMED only if C1, C2 and C4 all pass. **NOT VERIFIED.**
+
+**The nine NEITHER events.** None shows a raw dip (raw flux within 0.09% of its curve). They miss the pre-set lines:
+- Ranks 15, 21, 27, 34 (stretch start 906.84): corrected flux 0.16–0.72% low, under the 1% line for A; raw slope +0.3 to +0.4% a day, under the 1% line for B.
+- Ranks 16, 23, 29, 37 (stretch start 1182.74): corrected flux between −0.08% and +0.26%; raw slope −0.1% a day.
+- Rank 36 (444.72): corrected flux +1.98% high, on the recovery side of the 443.49 dip.
+
+**C4's two pixels.** Both are edge pixels of the aperture (0.40% and 0.05% of its flux). The star is saturated in Quarter 2: the four brightest pixels of column 5 sit near 185,000 e⁻/s and barely change while pixels at the ends of that column grow by +8% to +896%. The rule was "no aperture pixel may dim by more than 1%", read literally; it fails.
+
+**Looking further at rank 25 (184.24 BKJD, 0.52 d after the gap that ends at 183.72).**
+
+| Check | Code's prediction, written first | Measured | Outcome |
+|---|---|---|---|
+| C5, the star's own pixels | the light left the optimal aperture | aperture −1.080% (matches the light curve); **whole stamp −0.839%**; outside the aperture +2.81% but only 6.2% of the light | **CONTRADICTED** |
+| N10, the other stars on disk (`verify_7274171_neighbours.json` 7789b1a4be57) | a settling of the detector, common to its stars | channel 38: **72 of 82 stars low (88%)**, median −0.553%, 5 of 82 at or below −1.08%; control 15 d later: 0 of 82. All channels: 52.8% off their curve against 0.03% at the control | **CONFIRMED** |
+
+So the one raw low is not light moving out of the aperture (my C5 reading was wrong); it is a low shared by nearly every star on the same channel at that moment. The star's own −1.08% is about twice the channel median and inside the channel's range.
+
+**What this does and does not settle.**
+- It does not verify the star as an instrument effect by the rule set beforehand. The close (TW-CLOSE-24) is not applied.
+- Across the 40 largest events now measured, the raw flux shows no low beyond 0.06% except rank 25, and rank 25 is common to the channel.
+- The pre-set lines for C2 and C4 were not met. Lines redrawn now would be drawn after seeing the data. Only events ranked 41–50 remain unexamined.
+- Not run: the Gaia cone (a neighbour list does not bear on these failures); it stays available under the rule.
+- Downloads: 1 (auto-settle use today: 1 held star of 5, 1 download of 15). No 403/429, no MAST alarm.
+- The star stays HELD. Back to the analyst for Matt.
