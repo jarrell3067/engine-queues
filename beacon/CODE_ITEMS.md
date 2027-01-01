@@ -1,6 +1,7 @@
 # CODE_ITEMS — Code's record of brief items by ID (Code-owned; replaces marking DONE inside NEXT_BRIEF.md, Matt 2026-12-11 ~21:55)
 Newest first. One line per change: <date time PST> <item ID> <state> — <where the record is>.
 
+2026-12-31 18:16 — AC1-SINGLE-WORKER-GUARD (analyst 18:01 12-31) APPLIED, NOT YET COMMITTED — run_ac1.py c650e75efc8a (growth clause only for a two-worker run), tests/test_ac1_worker2.py d7444305d2d0 (fail-first 1 failed, then 12 passed on the two files that touch the runner); fingerprint 6dda20837f95 before and after; full suite and commit at the day-26 close; AC1 started 18:14:51 (OBSERVED 18:16 12-31).
 2026-12-31 17:22 — AP1-EB-FORWARD, CS1 12-31 final: 3 base closes, 2 blocked by condition 1, 1 would close (KIC 8682132, unlabelled), 0 right, 0 wrong (scratchpad/briefAP1/forward/eb_forward_2026-12-31_cs1.json). AC1 12-31 rows: after tonight's run.
 2026-12-31 08:18 — AP1-EB-FORWARD OPEN, daily (analyst 08:01 12-31): rule v1 + veto + condition 1, frozen at prereg 795bfed854f9. First run: scratchpad/briefAP1/forward/ (AC1 night of 12-30: 5 would close, 4 right, 1 wrong; CS1 12-31 so far: 2 blocked by condition 1, 0 would close). Report in REPORT_AP1 (queue copy). Next: CS1 day final at the close, AC1 when tonight's run ends.
 2026-12-30 18:20 — AP1-EB-TIGHTEN-2 DONE (shadow mode): prereg 795bfed854f9, re-score in scratchpad/briefAP1/eb_close_v2.json, report in REPORT_AP1 (queue copy). Both bars pass; condition 1 carries it; condition 2 costs one Kirk EB (KIC 4054905). OPEN: the forward test on later ledger lines.
