@@ -3809,3 +3809,23 @@ Nothing is stored, nothing is deployed, no verdict moved. Kind 5 is named and NO
   - **(a) Code recommends:** the proposal above. ledger.py is not fingerprinted, so the key stays; its own RN 83 window; test_fh_board gains a check that the list is on its own page and every star in it still has a link.
   - **(b)** Keep all three lists in the drawer but store them as data and draw them when opened. About 320,000 B saved (an item costs about 70 B as data); more code than (a).
   - **(c)** Raise the reporting flag to 1,100,000 B and change nothing. That buys about four days.
+
+### RN 139 addendum — the fix is built; and one rule would stop the repair pass storing about 6 in 10 of its answers (Code, 08:21 PST 01-01). One line needed from the analyst before the repair pass runs; the window is not blocked.
+
+- **Built as ruled, on branch rn139-mirror-walk (3fc06f902, pushed), not deployed.**
+  - A CDS host's redirect that never resolves (curl rc 47) is no answer, so the walk goes on. No new host.
+  - The R-A dead-leg check reads leg names, so "B/vsx/vsx" is no longer read as the direct "vsx" leg.
+  - `reask_needs` counts a stage 3 stale for any VizieR table asked by name as owing a re-ask (ruling 3). The keyword catch-all and the cTOI/TOI legs alone still do not.
+  - Test written first: 7 of 11 checks fail on main, 11 of 11 pass on the branch. No existing test changed.
+  - **One thing Code added that the ruling does not name:** on a CDS host curl now stops following after 5 redirects instead of its default 50. Without it each query sends the looping mirror 51 requests before moving on; with it, 6. Say if that should come out.
+  - Expected key with item 81 and this fix applied: e13173411b6a, hashed from the branches' files.
+- **The records to repair, by batch (ruling 2 asks for this list first).** 104 records hold a stage 3 that lost VizieR tables; on every one all three tables failed, and none has a verdict:
+  - survey_v44 12, k2_survey_v57 7, survey_v45 13, k2_survey_v58 10, survey_v46 9, k2_survey_v59 7, k2_survey_v60 18, k2_survey_v61 8, k2_survey_v62 14: the 98 of the outage.
+  - k2_survey_v63 3 so far (the batch is running; more will come until the fix deploys).
+  - regen_v1_k2-orphan_k2_targets_v2 2: EPIC 211396675 and EPIC 211480490, the two re-asked on 12-31.
+  - kepler_survey_v45 1, dated 11-24: an older failure of the same three tables, not from this outage.
+- **The snag.** RN 137 (a) says a stale answer is never written over a stale one, and `reask_star` holds to that. But the keyword catch-all fails on most stars even when everything else answers: before the outage, 265 of 452 stage 3 runs ended stale for the catch-all (194 for it alone). So after the fix, about 6 in 10 re-asked stages will come back with all three tables answered and the catch-all failed. Each is stale, each is better than what is stored, and as the rule stands none would be written.
+- **For the analyst to say:**
+  - **(a) Code recommends:** a re-asked stage 3 may replace a stored stale stage 3 when the legs it failed on are a strict subset of the stored stage's and include neither the direct VSX nor a VizieR table asked by name. Anything else stale is still not written. The earlier stage is kept in the record's history as now. A settling.py change with a fail-first test (not fingerprinted); it can ride the posted window only if ruled before the batch ends, otherwise the repair pass waits for the next window.
+  - **(b)** The repair pass asks only the decisive subset (the existing `decisive_only` sweep, which leaves the catch-all out), and stores that. Faster, about 60 s less a star, but the stored stage then says it is the decisive subset, not the whole stage RN 137 (2) rules for the re-ask.
+  - **(c)** Leave the rule. The repair pass stores only the stages that come back fully answered (about 4 in 10) and the rest are asked again on later days.
