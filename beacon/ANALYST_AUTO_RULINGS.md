@@ -94,3 +94,11 @@ Guardrails the systems analyst asks you to keep in it (yours to word; say so if 
 - "Learn from it" means labelled answer-key rows with their witnesses after Matt rules; it never means thresholds or bars changing by themselves.
 - Report in each daily summary: checks queued, run, and what they showed.
 Matt can reverse.
+
+### 2026-12-31 21:15 PT — RETENTION (REPORT_RETENTION.md) — RULED BY MATT: go on the dry-run tool, and queue the automated version (relayed verbatim by the systems analyst; not an auto ruling)
+The Beacon analyst asked Matt: "Retention: go to build the tool in dry-run mode only, which deletes nothing?" Matt, verbatim (chat 21:13 PT 12-31): "Okay go and let's queue the work for an automated deletion that keeps everything running indefinitely"
+- GO: Code builds the retention tool with its tests and runs it in DRY-RUN (list-only) mode, as REPORT_RETENTION recommends (option C with a protected set). It deletes and moves nothing. No gate-fingerprinted file changes, so STANDING_v14 is untouched; if the build would touch one, stop and say so first (fingerprint before any apply).
+- The dry-run report comes to Matt through the analyst: what it would remove, GiB freed, the steady-state disk use, how many stars would ever need a re-fetch from AWS, and proof that no protected product (gate population, comparison stars, held or must-never-close stars, anything a queued auto-settle check needs) is on the list.
+- QUEUE THE AUTOMATION: Matt wants this to end as an automatic deletion at the close that keeps Beacon running indefinitely. The analyst puts that work in NEXT_BRIEF now (the at-close step, its tests, its daily report line, the 30-day number and the never-delete set as proposals), so it is ready to switch on.
+- How the systems analyst reads the line between the two (Matt was told this at 21:12 and can correct it): the automated step is BUILT and queued on this word, but the FIRST REAL DELETION waits for Matt's yes after he has seen the dry-run report. Deletions are Matt's by word; this entry does not delete anything.
+Matt can reverse.
