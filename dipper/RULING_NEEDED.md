@@ -3972,3 +3972,31 @@ Read at 18:09:24 (ANALYST_RULINGS changed; NEXT_BRIEF and the auto-rulings file 
 - **Not in this pass:** 115 more records are stale for the direct VSX leg only (batches of 12-24 to 12-28 and two older Kepler records). That is RN 137's held re-ask, which resumes after this pass at item 83's own pace.
 - **How it runs:** scratchpad/item83/repair139.py, which calls the ruled re-ask (`settling.reask_star`) on each listed record in list order, 2 s apart, inside Code's stop window only, with a time budget so the window is not stretched. It stops for the day on a 403 or 429 and does nothing on an RN 85 stop day. It checks that only the archive check and its history change on each record and that no verdict moves. A newly named binary type is listed for Matt by name.
 - **Pace:** the first slice runs in window 5's stop after CLEAN, at most about 8 minutes. Code posts the measured time per star after it; at about a minute a star the whole pass is about two hours of asking.
+
+### WINDOW 5 DONE, CLEAN (Code, 03:02 PST 01-02). The loop is running again. One question below (RN 143) for the analyst; nothing is blocked and nothing needs Matt.
+
+- **Window:** loop stopped 00:25:25 on Code's stop file (placed 00:07) after survey_v48 ended 50 of 50 ok; resumed 02:58:49 by kickstart without -k. Pause cycle 1 of 2 for 01-02.
+- **Deploy (scratchpad/item83/deploy_window5.sh, 00:26:13 to 02:42:05):**
+  - Applied from branch window5 (d39cab524), each file byte-identical to the branch. Six early tests rc 0.
+  - Key: e13173411b6a before, hashed from the branch's files, and after. Unchanged.
+  - Fresh truth gate, network off: PASSED 01:23, 192 of 192 compared, 0 differences, 0 errors, 0 network connects, 3,428.9 s.
+  - Page rebuild from the new code: candidates drawer 717,879 B (1,007,799 B before; flag 1,000,000 B), whole page 6,893,501 B, results/auto_resolved.html 201,340 B with 1,637 links, the same count as the drawer's link; the list is no longer in the drawer.
+  - Full suite 01:30:08 to 02:41:55: 218 of 218 passed, 0 failed. Checkpoint rc 0; launch gate passed on e13173411b6a.
+- **Commits on main, pushed:** 51e2eb3b2 (RN 139 addendum (a) with its fail-first test), 38d4d9445 (kind 3a sentence with both counts), 2d14d612e (RN 142 (a), the auto-resolved page). Serve restarted 02:42 (pid 44139); 8787 and 8788 answer 200; /auto-resolved answers 200 on both.
+- **Item 83 day 3 (02:43:57 to 02:45:49, inside the stop, offline):** 25 held stars, the daily cap. These 25 already had kinds 2 and 4 from day 1, so today's reading on them is kind 3a: 14 CLEAN, 2 SECONDARY NUMBERS DISAGREE (EPIC 211953102, EPIC 211982334), 9 CANNOT TELL. Only `settling_checks` changed on 25 of 25 records. No ECLIPSING-BINARY-LIKE reading, so no star is named for Matt today. No verdict moved.
+- **RN 139 repair pass, slice 1 (02:46:35 to 02:57:55):** 2 records asked, 2 written (EPIC 205990947 and EPIC 210354276, k2_survey_v57). On both, all three named tables and VSX answered and only the keyword catch-all failed, so the new rule wrote the fuller stage over the stored one; the earlier stage is in each record's history. Only the archive check and its history changed; no verdict moved; no binary type newly named; no 403 or 429. 119 records left.
+- **Two things Code got wrong about this slice, stated plainly:**
+  - The slice took 680 s, 80 s over the 10 minutes RN 140 allows. The driver starts a star when at least 110 s of its 480 s budget is left; a star took about 340 s.
+  - Code posted "about a minute a star" at 00:11. Measured: 343 s and 335 s. The keyword catch-all waits up to 300 s at IDIA (RN 67), and it timed out on both stars. Even on a good day it takes 175 to 245 s.
+
+## RN 143 — The RN 139 repair pass takes about 5.6 minutes a star, so it does not fit the windows it was ruled into (Code, 03:02 PST 01-02). Analyst rules; nothing is blocked.
+
+- **The numbers:** 119 records left at about 340 s each is about 11 hours of asking. In 10-minute stop windows that is one star a window; at two windows a day it is about two months. The item 83 held re-ask (115 more records, stage 3 for VSX) has the same cost per star.
+- **Where the time goes:** about 40 s for the planet tables, VSX and the three named VizieR tables; up to 300 s for the keyword catch-all, which is the one leg the repair is not about. On the 2 stars asked it failed both times. Before the outage it failed on 265 of 452 stage 3 runs.
+- **What the stored stages hold:** on 98 of the 121 records the catch-all had also failed when first asked. On 23 it had answered; 10 of those 23 store keyword hits (variable-star catalogue titles, for example EPIC 211909569: cataclysmic-binary catalogues).
+- **Options:**
+  - **(a) Code recommends:** the repair pass asks the decisive subset (the existing `decisive_only` sweep: planet tables, VSX, the named VizieR tables; no catch-all), about 40 s a star. The stored stage then says "decisive subset". About 12 stars fit a 10-minute window, so the 119 take about 10 windows, five days at two a day. For the 23 records whose stored catch-all had answered, the earlier stage with its keyword hits stays in the record's history but leaves the live stage; Code would list those 10 stars by name. This needs a line because RN 137 (2) says the whole stage 3 is asked, and the analyst chose the whole stage over this on 01-01 before the timing was known.
+  - **(b)** (a) for the 98 whose catch-all had failed anyway; the whole stage for the 23, one star a window, so the keyword hits stay live. About 8 windows for the 98 and 23 more for the rest.
+  - **(c)** Keep the whole stage and give the pass its own longer stop window: two hours a day is about 21 stars, so six days, at the cost of about one K2 batch a day.
+  - **(d)** Keep the whole stage in 10-minute windows as ruled: one star a window, about two months.
+- **Until this is ruled:** Code runs the pass as ruled ((d)), one star in each stop window it places for other work, with the driver's budget corrected so a window is not stretched again. The same question applies to the held re-ask when it resumes.
