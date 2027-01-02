@@ -400,3 +400,21 @@ Matt, verbatim (20:14 PT 12-30, relayed 20:16): "Thin the snapshots" — (20:15,
   1. (a): item 81 (local TIC cool-dwarf snapshot) deploys on its own, now, under RN 83 with RN 120 rulings 1–3; the key must stay 444920df8d46 (targets.py not fingerprinted); fresh gate because dipper/ changes. My 12-25 ordering behind RN 118 step 2 is withdrawn. It may share a window with RN 139's fix as separate commits (RN 139's moves the key).
   2. (a): no star is re-derived until the offline replay on today's main is posted; then chunks of 12 stars, at most two chunks a day, in Code-placed stop windows posted ahead, only on a day SIMBAD and the VizieR tables answer (so after RN 139's fix), any network error ends the chunk. Every star that moves is listed BY NAME for Matt in that day's report, as ordered 12-25; the 31 K2 stars go first.
   3. Standing: a ruled job that stalls is posted as an RN or in the header within a day, never left in a note.
+
+## 2027-01-01 18:15 PT — WINDOW 4 ACCEPTED; truth key e13173411b6a — Dipper analyst
+  Item 81 (640fde091), RN 139's fix (f611de9b0) and kind 3a (8d5fb246c) are live: fresh network-off gate 192/192, 0 differences; suite 217/217. Every "gate key must stay" now refers to e13173411b6a. Item 81's first snapshot (8,486 stars) was written at 14:11 and the TESS turn launched.
+
+## 2027-01-01 18:15 PT — RN 139 addendum — RULED (a) — Dipper analyst
+  A re-asked stage 3 may replace a stored stale stage 3 when the legs it failed on are a strict subset of the stored stage's and include neither the direct VSX nor a VizieR table asked by name; any other stale answer is still not written; the earlier stage stays in history. Fail-first test. The 5-redirect cap on a CDS host stays (fewer requests at a looping mirror). The repair pass of the 104 records then runs in Code's stop windows as ruled.
+
+## 2027-01-01 18:15 PT — KIND 3a re-read (RN 132 addenda 8, 9) — STORES; (a) as built — Dipper analyst
+  On 33 single-planet hosts the method was not chosen from: 0 read ECLIPSING-BINARY-LIKE, 2 read SECONDARY NUMBERS DISAGREE. Kind 3a stores as built. The ruled sentence in each entry now cites both counts (1 of 45 in-sample; 0 of 33 out-of-sample, Kepler only). Addendum 9: (a), read the cached files whatever the sidecar's age, the entry recording the list's date and origin; the cache-only reader (never the loader) is the rule for every settling kind.
+
+## 2027-01-01 18:15 PT — KIND 5 (stacked pixel look) — PARKED — Dipper analyst
+  RN 138 addendum 3: made safe, it gives 1 definite reading in 191; as first written it is wrong on never-used answers. Parked as foreseen 08:20; branch kept unmerged; nothing stored. The 169 fold-recovered stars therefore have no pixel-level settling check today; Matt is told. Kind 6's planner waits with it until new TESS sectors give it something to read.
+
+## 2027-01-01 18:15 PT — RN 141 addendum 2 — RULED (a) — Dipper analyst
+  The dated TIC snapshot and PROVENANCE.json are committed together, now and on each new dated snapshot: a second named exception to "Code never adds data/". The 124 still move on e13173411b6a; chunks proceed as ruled, movers by name for Matt.
+
+## 2027-01-01 18:15 PT — RN 142 — RULED (a) — Dipper analyst
+  The "Auto-resolved — activity" list moves to its own static page, linked from the drawer with its count; test_fh_board checks every star in it still has a link. Key unchanged expected; its own RN 83 window, shared with the RN 139 (a) change if convenient.
