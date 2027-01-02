@@ -3960,3 +3960,15 @@ Read at 18:09:24 (ANALYST_RULINGS changed; NEXT_BRIEF and the auto-rulings file 
 - **Script:** scratchpad/item83/deploy_window5.sh. Any failure restores every changed file, removes the new test and the new page, and leaves the loop stopped with line 1 saying so.
 - **In the same stop, after CLEAN and the commits:** item 83 day 3 (kinds 2, 3a and 4, about 2 minutes), then the first slice of RN 139's repair pass. The affected records are listed by batch in this file before the first one is asked. A stage 3 re-ask takes about a minute a star, so at most about 8 stars fit in the 10 minutes RN 140 allows; the pass will take several days of windows and is listed as unfinished in each daily HEALTH rewrite until done.
 - **Later on 01-02 (pause cycle 2, posted ahead):** the next repair slice and RN 118 step 2's first 12-star chunk (K2 stars first), only if SIMBAD and the VizieR tables answer that day.
+
+### RN 139 repair pass — the records, by batch, before any is asked (Code, 00:11 PST 01-02). No ruling needed; ruling 2 asks for this list first.
+
+- **121 records** hold a stored stage 3 that lost at least one VizieR table asked by name. None has a verdict. Two were re-asked before (the two of 12-31). The list with paths is scratchpad/item83/repair139_list.json, made read-only by scratchpad/item83/repair139_list.py.
+  - survey_v44 12, k2_survey_v57 7, survey_v45 13, k2_survey_v58 10, survey_v46 9, k2_survey_v59 7, k2_survey_v60 18, k2_survey_v61 8, k2_survey_v62 14: the 98 of the outage, as posted 08:21 01-01.
+  - k2_survey_v63 19 (3 when first posted; the batch ran until 11:55, before the fix deployed at 14:09).
+  - k2_survey_v64 1: EPIC 206477939, checked 01-01 AFTER the fix. Two tables failed (B/vsx/vsx and J/MNRAS/488/4905) and one answered, so the mirror walk is working but a mirror still failed that once.
+  - regen_v1_k2-orphan_k2_targets_v2 2 (EPIC 211396675, EPIC 211480490) and kepler_survey_v45 1 (dated 11-24), as before.
+- **What failed on them:** all three tables and the catch-all 98; all three tables 22; two tables 1.
+- **Not in this pass:** 115 more records are stale for the direct VSX leg only (batches of 12-24 to 12-28 and two older Kepler records). That is RN 137's held re-ask, which resumes after this pass at item 83's own pace.
+- **How it runs:** scratchpad/item83/repair139.py, which calls the ruled re-ask (`settling.reask_star`) on each listed record in list order, 2 s apart, inside Code's stop window only, with a time budget so the window is not stretched. It stops for the day on a 403 or 429 and does nothing on an RN 85 stop day. It checks that only the archive check and its history change on each record and that no verdict moves. A newly named binary type is listed for Matt by name.
+- **Pace:** the first slice runs in window 5's stop after CLEAN, at most about 8 minutes. Code posts the measured time per star after it; at about a minute a star the whole pass is about two hours of asking.
