@@ -286,3 +286,23 @@ Rule frozen at pre-registration 795bfed854f9: v1 + veto + condition 1; condition
 - **Would close, unlabelled (1): KIC 11235671** (line 6,036; periodic score 77.39 against 60.80; fold 12.96 d; both eclipsing-binary doors fit on the secondary clause; no conflict tag). It is the day's only crossing. There is no label to grade it against, so it counts neither right nor wrong; I have not examined it.
 - Precision on CS1 today: not measurable (no labelled would-close row).
 - AC1 for 01-01: tonight's run, reported when it ends.
+
+## Forward test, AC1 night of 2027-01-01 (lines 527–581) — 23:40 PST 01-01
+
+Rule frozen at pre-registration 795bfed854f9: v1 + veto + condition 1; condition 2 a warning flag only. Measured over ac1 ledger lines 527–581 (55 scored) at 5a14ef67, `scratchpad/briefAP1/forward/eb_forward_2027-01-01_ac1.json`.
+
+| | Count | Stars |
+|---|---|---|
+| v1 + veto would close | 10 | lines 527, 535, 539, 543, 547, 555, 559, 563, 565, 575 |
+| Blocked by condition 1 | 0 | |
+| **Would close** | **10** | |
+| Right | 9 | nine Kirk eclipsing binaries (KIC 10854621, 3232823, 11247386, 3353233, 6615041, 8654097, 4936680, 7591456, 9346655) |
+| **Wrong** | **1** | **KIC 4752731** (line 565; pulsator arm, held-out; fold 1.15 d; secondary clause) |
+| Unlabelled | 0 | |
+
+- **The wrong one:** KIC 4752731 is on the list as a pulsator, and VSX types it EW, so condition 1 sees an eclipsing-binary tag and no conflict tag and lets the close through. Either the list's label or the VSX type is wrong for this star; I have not examined its light curve. Under the frozen rule it counts as wrong.
+- AC1 held-out tonight: 6 right of 7 would-close rows; precision 86%.
+- Running forward total on AC1 held-out since the rule was frozen (nights of 12-30, 12-31, 01-01): 10 right of 12 would-close rows; the two wrong are KIC 9410527 (12-30) and KIC 4752731 (01-01).
+- The three must-not-close or non-EB rows that crossed tonight without closing: KIC 6921944 and KIC 9289704 (must-not-close-koi arm; no EB door fits), KIC 12018805 (rotational-spots; no EB door fits), KIC 10989859 (pulsator; no EB door fits).
+- CS1 day 26 was reported above (1 would close, unlabelled).
+- **SIMBAD did not answer on 17 of tonight's 55 rows** ("no response" on the identifier lookup on 17, on the cone lookup on 15; no 403 or 429 in the run log, so it is "did not answer", not a refusal). Six of the ten would-close rows are among them (lines 527, 535, 547, 563, 565, 575), **including the wrong one, KIC 4752731**: for it condition 1 saw VSX only. This is the point already raised for KIC 9410527 on 12-30: a failed lookup is read as "no conflict tag". If a row whose SIMBAD lookup failed counted as "condition 1 could not run" and did not close, tonight would be 4 would-close rows, 4 right, 0 wrong (and 5 right closes would be lost). I have not changed the frozen rule; whether to change it is the analyst's or Matt's.
