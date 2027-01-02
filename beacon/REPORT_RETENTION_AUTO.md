@@ -64,6 +64,23 @@ Measured over the 2,019 files (155 stars) of the 2027-01-01 review list at 5a14e
 - What it shows: for every file on the first list, AWS holds today a file of the same length and the same md5 as the local one. So the step's verification would pass its AWS checks on this list, and a re-fetch would bring back the same bytes. It does not run the restore test (re-fetch and re-score), which still needs Matt's word.
 - The per-star result is in the review files: column `local_equals_aws` ("yes" for all 155) and `aws_files_same` in `RETENTION_REVIEW_2027-01-01.csv`, a "local = AWS" column and a summary section in the `.md`.
 
+## After Matt's walk-through (chat 19:40 PT 01-01: "Yes, queue 1-5 in order"; relayed 19:43) — steps 1 to 4 done, step 5 open
+
+Full posting: `scratchpad/queue/RETENTION_REISSUED_2027-01-01.md` (+ `.csv`). In short, measured over the Kepler stars on disk by a fresh plan at 5a14ef67 plus tonight's uncommitted change to `beacon/retention.py`:
+
+| Step | Result |
+|---|---|
+| 1. Protect near-misses (S or P at 0.80 or more of its threshold) | rule added; names 554 stars on disk; 1 of the walked 155 (KIC 10903222) |
+| 2. Error-row stars protected until re-scored | rule added; names 45 stars on disk; 0 of the walked 155 |
+| 3. Protect the eclipsing-binary book drawer | rule added; names 26 stars on disk; 0 of the walked 155 |
+| 4. The 27 short stars | AWS manifest = held = scored for all 27: 0 scoring gaps (0 among the other 128) |
+| Re-issued first list | **154 stars, 2,002 files, 0.81 GiB**; 1 removed, 0 added, 0 stop conditions |
+| 5. The deletion | **not run**: the delete function is still the stub that raises |
+
+- The three rules were written tests-first (4 failing tests, then 34 passing over the retention test files). The full suite has not run on them yet.
+- The 2027-01-31 projection with the rules in force: 5,752 stars, 78,704 files, 31.65 GiB.
+- Step 5 plan: the delete function as a new build with tests first, the full suite at the day-27 close, commit, then the deletion of the re-issued list, reported. The nightly step stays switched off.
+
 ## Tests
 
 - Fail-first: with no module, `tests/test_retention_auto.py` stopped at collection (ImportError). With the module: 21 passed.
