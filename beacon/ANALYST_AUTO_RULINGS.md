@@ -113,3 +113,17 @@ Matt, verbatim (chat 19:36 PT 01-01): "Close as instrument"
 - Context he was given: his conditional ruling of 12-31 21:07; TW-VERIFY-7274171 (12-31) NOT VERIFIED on lines the analyst says it drew badly (ERROR #52, not redrawn); TW-VERIFY-7274171-B (01-01) VERIFIED-AS-NOT-THE-STAR by its pre-written reading (on raw flux no longer a tripwire; none of the 20 largest raw events a star-only dimming); the Beacon analyst's recommendation: close as instrument (processing artefacts on a Mira), with the answer-key row recording BOTH test outcomes.
 - The answer-key row, its witnesses and the apply at a close are the Beacon analyst's and Code's, as for the earlier by-name closes.
 Matt can reverse.
+
+### 2027-01-01 19:43 PT — RETENTION, the walk-through of the first list — RULED BY MATT: "queue 1-5 in order" (relayed verbatim by the systems analyst; deletions are Matt's by word)
+The systems analyst went through RETENTION_REVIEW_2027-01-01.csv (155 stars, 2,019 files, 0.83 GiB) and the 01-31 projection with Matt and put five numbered steps to him. Matt, verbatim (chat 19:40 PT 01-01): "Yes, queue 1-5 in order"
+The five steps as put to him, to be done in this order:
+1. PROTECT NEAR-MISSES: any star whose S or P is 0.80 or more of its threshold is kept (a new protection rule). In the projection: 114 stars, about 0.70 GiB; on the first list: KIC 10903222 (P/threshold 0.941).
+2. ERROR-DAY STARS: the stars with download errors on their scoring row (44 in the projection; 17 scored 12-25, 10 scored 12-19) are not dropped until they have been re-scored. How and when they are re-scored is the Beacon analyst's (inside the existing caps); until then they are protected.
+3. PROTECT the stars in the eclipsing-binary book drawer (2 in the projection), while the AP1 EB self-close rule is in shadow mode.
+4. THE 27 SHORT STARS: 27 of the 155 first-list stars hold only 1 to 4 files (0.26 to 1.40 MB) where the others hold 17 or 18. Read-only question for Code: for each of the 27, how many long-cadence files does the AWS manifest list for that star, against how many Beacon holds and scored? Report it per star. If any was scored on fewer files than exist, say so by name: that star is not dropped and goes to the analyst as a scoring gap.
+5. THEN THE FIRST REAL DELETION: the first list, re-issued after steps 1 to 4, is approved by Matt for deletion (so without KIC 10903222 and without anything steps 1 to 4 protect or hold).
+How the systems analyst reads the edges (told to Matt; he can correct):
+- Step 5 is Matt's yes for the FIRST LIST ONLY (the stars scored 12-02). Before deleting, post the re-issued list with its counts; it may differ from the 155 only by REMOVALS. If anything is added, or step 4 finds a star scored on partial data that is still on it, stop and come back to Matt.
+- Delete only long-cadence light-curve files of the listed stars, list kept, each file's size and sha256 recorded first, AWS identity already shown (HEAD pass 01-01, 0 mismatches). Never during a running CS1 or AC1 day's scoring of that star; nothing a queued auto-settle check needs; no gate-fingerprinted file touched (fingerprint before any apply).
+- RETENTION-AUTO (the nightly step) stays OFF. Switching it on is a separate word from Matt after the first real deletion has been reported to him.
+Matt can reverse (a deletion itself cannot be undone, but every file is re-fetchable from AWS and was shown identical).
