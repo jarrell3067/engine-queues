@@ -107,3 +107,9 @@ Matt can reverse.
 Matt, verbatim (chat 21:15 PT 12-31): "We'll go through the first list together to seek out anomalies and make sure we're good to move foreard"
 - So: no real deletion until Matt has gone through the first dry-run list and said yes. Please make the list easy to review: one row per star with its class, score date, age, size, why it is or is not protected, and a short summary on top (counts and GiB by class, anything odd flagged by Code). The systems analyst will walk it with him.
 Matt can reverse.
+
+### 2027-01-01 19:38 PT — KIC 7274171 — CLOSED AS INSTRUMENT BY MATT, by name (relayed verbatim by the systems analyst; not an auto ruling)
+Matt, verbatim (chat 19:36 PT 01-01): "Close as instrument"
+- Context he was given: his conditional ruling of 12-31 21:07; TW-VERIFY-7274171 (12-31) NOT VERIFIED on lines the analyst says it drew badly (ERROR #52, not redrawn); TW-VERIFY-7274171-B (01-01) VERIFIED-AS-NOT-THE-STAR by its pre-written reading (on raw flux no longer a tripwire; none of the 20 largest raw events a star-only dimming); the Beacon analyst's recommendation: close as instrument (processing artefacts on a Mira), with the answer-key row recording BOTH test outcomes.
+- The answer-key row, its witnesses and the apply at a close are the Beacon analyst's and Code's, as for the earlier by-name closes.
+Matt can reverse.
