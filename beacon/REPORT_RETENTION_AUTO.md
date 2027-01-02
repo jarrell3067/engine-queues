@@ -46,6 +46,24 @@ Measured over the 8,793 Kepler stars on disk at 4a2a657d, `results/retention/aut
 - One more star is protected: today's one crossing, KIC 11235671.
 - The 2027-01-31 projection with day 26 complete: 5,910 stars, 81,064 files, 32.59 GiB; 276 flagged (133 in a class drawer, 114 within 20% of a threshold, 44 with download errors on the scoring row).
 
+## HEAD-only pass: local bytes = AWS bytes (analyst 18:01 01-01; ran 18:13:58–18:41:49)
+
+Measured over the 2,019 files (155 stars) of the 2027-01-01 review list at 5a14ef67, `scratchpad/briefRETENTION/head_pass_2027-01-01.json` (2804a2d3edd5; one line per file in `head_pass_2027-01-01.jsonl`, bd3e55df1ea0):
+
+| | Count |
+|---|---|
+| Files asked | 2,019 of 2,019 (all HTTP 200, 0 charged) |
+| **Same** (AWS length = local size and AWS ETag = the local file's md5) | **2,019** |
+| **Mismatches** | **0** |
+| Could not compare | 0 |
+| Local file no longer the listed file | 0 |
+| Stars with local = AWS on every file | 155 of 155 |
+
+- The rule (same / differs / could-not-compare, a multipart ETag never a pass) was written in OBSERVED before the pass ran. Each local file was hashed during the pass, not taken from the list.
+- One anonymous HEAD request at a time through the lock the pass shared with the AC1 run, at least 0.5 s apart; no stop code. It deleted, moved and fetched nothing.
+- What it shows: for every file on the first list, AWS holds today a file of the same length and the same md5 as the local one. So the step's verification would pass its AWS checks on this list, and a re-fetch would bring back the same bytes. It does not run the restore test (re-fetch and re-score), which still needs Matt's word.
+- The per-star result is in the review files: column `local_equals_aws` ("yes" for all 155) and `aws_files_same` in `RETENTION_REVIEW_2027-01-01.csv`, a "local = AWS" column and a summary section in the `.md`.
+
 ## Tests
 
 - Fail-first: with no module, `tests/test_retention_auto.py` stopped at collection (ImportError). With the module: 21 passed.
@@ -75,7 +93,7 @@ What the 21 tests hold the step to:
 ## For the analyst and Matt
 
 1. **The delete function is not written**, as the brief says. On Matt's yes it is one small function in a new build with its own fail-first tests; everything before it is in place.
-2. **Are the local files the same bytes AWS holds?** All 2,019 files on the first list came from MAST (scored 12-02, before the AWS switch); none is in the AWS fetch record. The only measurement so far: 12 of 12 Kepler long-cadence files sampled on 12-27 were byte-identical (`scratchpad/briefAWS/checksums.csv`). If some are not, verification stops at the first one, by design. A HEAD-only pass over the first list (2,019 requests, no download, no deletion) would measure all of them before the walk. **Not run: the brief puts AWS requests behind the switch. Code recommends ruling it in.**
+2. **Are the local files the same bytes AWS holds?** All 2,019 files on the first list came from MAST (scored 12-02, before the AWS switch); none is in the AWS fetch record. The only measurement so far: 12 of 12 Kepler long-cadence files sampled on 12-27 were byte-identical (`scratchpad/briefAWS/checksums.csv`). If some are not, verification stops at the first one, by design. A HEAD-only pass over the first list (2,019 requests, no download, no deletion) would measure all of them before the walk. **Not run: the brief puts AWS requests behind the switch. Code recommends ruling it in.** *Update 18:42 01-01: the analyst approved it at 18:01 and it ran; the answer is yes for all 2,019 files (section below).*
 3. **"Stops on any mismatch" is read strictly:** one bad file stops the whole list, not just that star.
 4. **Pace once enabled:** 4,000 files a day and 6,000 AWS requests kept back for the survey runs. At that pace the 2027-01-31 backlog (about 79,000 files) would take about 20 days if the switch came late. Both numbers are constants and easy to change.
 5. **From tonight** Code runs the step at each close, switched off, and puts its line in CODE_STATUS. It costs seconds and writes only under `results/retention/auto/`.
@@ -89,9 +107,11 @@ What the 21 tests hold the step to:
 | `tests/test_retention_auto.py` | f419f20ccc7e |
 | `scratchpad/briefRETENTION/restore_test.py` | f79c77d6f390 |
 | `scratchpad/briefRETENTION/RESTORE_TEST_LIST_2027-01-01.json` | 6f09c8825d44 |
-| `scratchpad/briefRETENTION/review_list.py` | 7e23b0a025fc |
-| `scratchpad/queue/RETENTION_REVIEW_2027-01-01.md` | e30e5b54f14e (rebuilt at the day-26 close) |
-| `scratchpad/queue/RETENTION_REVIEW_2027-01-01.csv` | ac4306cbef67 |
+| `scratchpad/briefRETENTION/review_list.py` | ad6f46bdcb72 (extended 18:14 01-01 for the HEAD pass) |
+| `scratchpad/briefRETENTION/head_pass.py` | 54aebb587aa2 |
+| `scratchpad/briefRETENTION/head_pass_2027-01-01.json` / `.jsonl` / `.log` | 2804a2d3edd5 / bd3e55df1ea0 / — |
+| `scratchpad/queue/RETENTION_REVIEW_2027-01-01.md` | 2b57ba6b9896 (rebuilt 18:42 with the HEAD pass) |
+| `scratchpad/queue/RETENTION_REVIEW_2027-01-01.csv` | ec0ef7857943 (two columns added 18:42) |
 | `scratchpad/queue/RETENTION_REVIEW_PROJECTION_2027-01-31.csv` | a491b3216c54 (rebuilt at the day-26 close) |
 | `results/retention/auto/2027-01-01_review/AUTO_LIST.jsonl` (git-ignored) | 41c6e4281ae0 |
 
